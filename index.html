@@ -28,6 +28,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="kids/kids.css">
 <style>
 :root{
   --bg:#f3ead6; --paper:#fbf6ea; --ink:#1c1810; --ink2:#5a5246; --ink3:#7a7266; --line:#e0d2b4;
@@ -1074,6 +1075,7 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
     </div>
     <span class="spacer"></span>
     <div class="hbtns">
+      <button class="iconbtn kidsbtn" id="kidsBtn" data-i18n-aria="kids.btnAria" data-i18n-title="kids.btnTitle" aria-label="Kid Corner: Bible stories for kids" title="Kid Corner (Hive Scribe: Scribelets): Bible stories, quizzes, verse songs, family devotions and Sunday school lessons for kids"><img class="ke" src="kids/scribelets-icon-64.png" srcset="kids/scribelets-icon-64.png 1x, kids/scribelets-icon-128.png 2x, kids/scribelets-icon-256.png 4x" width="26" height="26" alt="" decoding="async"><span class="kt" data-i18n="kids.btn">Kid Corner</span></button>
       <button class="iconbtn" id="searchBtn" data-i18n-aria="aria.search" data-i18n-title="aria.searchTitle" aria-label="Search and jump (Ctrl+K or ⌘K)" title="Search: references, Strong's, Hebrew/Greek words, English (Ctrl+K / ⌘K)" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
       <button class="iconbtn" id="settingsBtn" data-i18n-aria="aria.settings" aria-label="Reading settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M12 3.2v2.2M12 18.6v2.2M4.7 6.3l1.6 1.6M17.7 16.1l1.6 1.6M3.2 12h2.2M18.6 12h2.2M4.7 17.7l1.6-1.6M17.7 7.9l1.6-1.6M7.2 4.2l1.1 2M15.7 17.8l1.1 2M4.2 16.8l2-1.1M17.8 8.3l2-1.1"/></svg></button>
       <button class="iconbtn" id="themeBtn" data-i18n-aria="aria.theme" aria-label="Toggle light/dark">◐</button>
@@ -1342,6 +1344,8 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <script src="js/i18n.js"></script>
 <script src="js/apibible.config.js"></script>
 <script src="js/plus.js"></script>
+<script src="kids/stories.js"></script>
+<script src="kids/kids.js"></script>
 <script>
 // ===================== Hive Scribe: full-Bible app =====================
 // Data: data/index.json + per-book English (data/en/*.json.gz) + per-chapter originals (data/ch/*.json.gz),
@@ -2529,6 +2533,7 @@ async function updateOfflineInfo(){
   const info=$('#dlInfo'), btn=$('#dlBtn'), clr=$('#dlClear'), pause=$('#dlPause'), cancel=$('#dlCancel');
   if(INLINE){ info.textContent=T('dl.sample'); btn.hidden=true; clr.hidden=true; return; }
   if(!('caches' in window)){ info.textContent=T('dl.noCache'); btn.disabled=true; return; }
+  if(!INDEX || !INDEX.files) return;   // language can be applied before the Bible index has loaded
   const c=await caches.open(DATA_CACHE); const have=await dlHave(c);
   const n=INDEX.files.filter(f=>have.has(f[0])), bytes=n.reduce((a,f)=>a+f[1],0), all=n.length===INDEX.files.length;
   let quota='';
