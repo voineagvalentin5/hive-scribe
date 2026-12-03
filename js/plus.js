@@ -49,12 +49,42 @@ function gWordStems(n){
 }
 async function greekApprox(word){
   const [gf,L]=await Promise.all([morph('gform'),lex('G')]); buildG(L);
-  const n=gnorm(word); if(!n) return null;
+  return matchGreek(gnorm(word),gf);
+}
+function matchGreek(n,gf,allowStems=true){
+  if(!n) return null;
   if(gf[n]) return {keys:gf[n].split('|'), conf:'high', how:'This exact spelling is tagged in the Greek New Testament data (SBLGNT/TAGNT, RP2018); the word here is matched by spelling only.'};
   if(G_LEMMA.has(n)) return {keys:G_LEMMA.get(n).slice(0,3), conf:'medium', how:'The word is spelled like the dictionary form of this lexicon entry.'};
+  if(!allowStems) return null;
   for(const c of gWordStems(n)){ const hit=G_STEM.get(c.s); if(hit) return {keys:hit.slice(0,3), conf:'low', how:c.how==='augment'?'Stem guess: the ending and the augment were stripped, and the rest compared with lexicon headwords.':c.how==='prefix'?'Stem guess: the ending was stripped, a shortened prefix restored, and the rest compared with lexicon headwords.':'Stem guess: the ending was stripped and the rest compared with lexicon headwords.'}; }
   return {keys:[], conf:'none', how:'No lexicon headword could be matched to this spelling.'};
 }
+
+HSP.fillLxxGlosses = async function(root){
+  const words=root.querySelectorAll('.inter[data-lxx] .word');
+  if(!words.length) return;
+  try{
+    const [forms,entries]=await Promise.all([morph('gform'),lex('G')]);
+    buildG(entries);
+    const glosses=new Map();
+    for(const word of words){
+      if(!word.isConnected || word.querySelector('.g')) continue;
+      const spelling=gnorm(word.querySelector('.o').textContent);
+      if(!glosses.has(spelling)){
+        const match=matchGreek(spelling,forms,false);
+        const meanings=new Set((match?.keys||[]).map(key=>entries[key]?.[3]?.trim()));
+        glosses.set(spelling,meanings.size===1?meanings.values().next().value:'');
+      }
+      const meaning=glosses.get(spelling);
+      if(!meaning) continue;
+      const gloss=document.createElement('span');
+      gloss.className='g';
+      gloss.lang='en';
+      gloss.textContent=meaning;
+      word.appendChild(gloss);
+    }
+  }catch(e){ /* Keep the Greek readable when word-matching data is unavailable. */ }
+};
 
 // ---------- Hebrew / Aramaic ----------
 let H_CONS=null, H_SKEL=null;
