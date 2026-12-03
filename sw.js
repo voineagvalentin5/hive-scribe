@@ -1,11 +1,11 @@
 // Hive Scribe service worker.
 // App shell (HTML, fonts, icons) is precached. Bible data (data/...) goes to a separate cache ("hsdata")
 // as chapters are visited, or all at once via "Download entire canon for offline".
-const CACHE = 'hive-scribe-20261203-interlinear-glosses';
+const CACHE = 'hive-scribe-20261203-interlinear-glosses-r2';
 const DATA = 'hsdata';
-const PRECACHE = ["./", "index.html", "js/i18n.js", "js/apibible.config.js", "js/plus.js", "kids/kids.css", "kids/kids.js", "kids/stories.js", "kids/scribelets-icon-64.png", "kids/scribelets-icon-128.png", "kids/scribelets-icon-256.png", "manifest.webmanifest", "fonts/fonts.css", "fonts/NotoSerif-italic-latin.woff2", "fonts/NotoSerif-normal-greek-ext.woff2", "fonts/NotoSerif-normal-greek.woff2", "fonts/NotoSerif-normal-latin.woff2", "fonts/NotoSerifHebrew-normal-hebrew.woff2", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-192.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/favicon-16.png", "brand/logo-dark-64.png", "brand/logo-light-64.png", "brand/brand-full-640.webp", "vendor/three.module.min.js", "studies/index.json", "studies/oneness-of-god.json"];
+const PRECACHE = ["./", "index.html", "js/i18n.js", "js/apibible.config.js", "js/plus.js?v=20261203-glosses", "kids/kids.css", "kids/kids.js", "kids/stories.js", "kids/scribelets-icon-64.png", "kids/scribelets-icon-128.png", "kids/scribelets-icon-256.png", "manifest.webmanifest", "fonts/fonts.css", "fonts/NotoSerif-italic-latin.woff2", "fonts/NotoSerif-normal-greek-ext.woff2", "fonts/NotoSerif-normal-greek.woff2", "fonts/NotoSerif-normal-latin.woff2", "fonts/NotoSerifHebrew-normal-hebrew.woff2", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-192.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/favicon-16.png", "brand/logo-dark-64.png", "brand/logo-light-64.png", "brand/brand-full-640.webp", "vendor/three.module.min.js", "studies/index.json", "studies/oneness-of-god.json"];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE.map(path => new Request(path, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('hive-scribe-') && k !== CACHE).map(k => caches.delete(k))))
@@ -32,7 +32,7 @@ self.addEventListener('fetch', e => {
     }))));
     return;
   }
-  e.respondWith(caches.match(req, {ignoreSearch: true}).then(hit => hit || fetch(req).then(r => {
+  e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
     if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
     return r;
   })));
