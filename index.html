@@ -930,16 +930,13 @@ body.cmdk-on{overflow:hidden}
 .cmdk-foot{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink3)}
 @media (max-width:600px){ .cmdk-pn{margin-top:8px;max-height:calc(100vh - 16px);border-radius:14px} .cmdk-foot span{display:none} .cmdk-opts .cmdk-hint{font-size:11px} }
 /* API.Bible live translations: copyright line under the text / offline notice */
-.livecopy{margin:14px 4px 4px;padding:10px 12px;border-top:1px solid var(--line,rgba(127,127,127,.25));font-size:.82rem;line-height:1.45;color:var(--ink2,inherit)}
+.livecopy{margin:8px 4px 4px;padding:6px 8px;border-top:1px solid var(--line,rgba(127,127,127,.25));font-size:.75rem;line-height:1.45;color:var(--ink2,inherit)}
 .livecopy a{color:inherit;text-decoration:underline}
 .livecopy .lc-msg{font-weight:600}
-/* "New" badge + announcement for NLT / NKJV */
-.newtag{display:inline-block;margin-left:2px;padding:1px 6px;border-radius:999px;background:var(--gold,#b07a10);color:#fff;font:700 10px/1.5 var(--ui);letter-spacing:.04em;text-transform:uppercase;vertical-align:1px}
+/* "New" badge in the Bible version selector */
+.newtag{display:inline-block;padding:0 4px;border-radius:999px;background:var(--gold);color:var(--bg);font:700 10px/1.4 var(--ui);vertical-align:1px}
 .seg button[aria-pressed=true] .newtag{background:var(--paper);color:var(--accent)}
-.hint.welcome.livenews .wl-title .newtag{margin:0 4px 0 0;vertical-align:2px}
 #enDesc a{color:var(--accent)}
-.hint.welcome.livenews .ln-body{margin:2px 0 8px;line-height:1.45}
-@media print{ #liveNews{display:none !important} }
 </style>
 
 
@@ -1032,6 +1029,9 @@ nav.tabs .tabdesc{display:none}
 .bc__item--module a,.bc__item--extra a,.bc__item--extra span.cur{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:44px}
 .bc__item--extra:last-child{flex-shrink:1;min-width:3em}
 .bc__item--module{flex-shrink:3;min-width:2.5em}
+.bc__feedback{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:44px;padding:0 10px;border:1px solid rgba(224,165,38,.42);border-radius:8px;color:#e0a526;font:650 13px var(--ui);text-decoration:none}
+.bc__feedback:hover,.bc__feedback:focus-visible{color:#ffd36b;border-color:currentColor}
+.bc__feedback:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media (max-width:560px){
   .bc__in{padding:0 12px;gap:8px}
   .bc__list{font-size:14px}
@@ -1056,7 +1056,7 @@ nav.tabs .tabdesc{display:none}
       <li class="bc__item bc__item--academy"><a href="https://academy.codex-hive.com/" aria-label="Hive Academy"><span class="bc__t">Hive Academy</span><span class="bc__dots" aria-hidden="true">…</span></a></li>
       <li class="bc__item bc__item--module"><a href="https://scribe.codex-hive.com/" aria-current="page">Hive Scribe</a></li>
     </ol>
-    
+    <a class="bc__feedback" href="mailto:VoineagValentin@codex-hive.com?subject=Hive%20Scribe%20feedback" data-i18n="feedback">Feedback</a>
   </div>
 </nav>
 <!-- /chl-bc -->
@@ -1139,12 +1139,6 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
     <select class="sel" id="vfSel" data-i18n-aria="aria.showVerses" aria-label="Show verses"></select>
     <select class="sel ensel" id="enSel" data-i18n-aria="aria.bibleVer" aria-label="Bible version"></select>
     <button type="button" class="barbtn" id="flipAll" data-i18n="flipAll">Flip All</button>
-  </div>
-  <div class="hint welcome livenews" id="liveNews" role="region" aria-labelledby="liveNewsTitle" hidden>
-    <button type="button" class="hintx" id="liveNewsX" data-i18n-aria="aria.dismissNews" aria-label="Dismiss this announcement">✕</button>
-    <p class="wl-title" id="liveNewsTitle"><span class="newtag" data-i18n="news.badge">New</span> <b data-i18n="news.title">Now with the NLT, NKJV, and the Reina-Valera 1909</b></p>
-    <p class="ln-body" data-i18n="news.body">Hive Scribe now has the New Living Translation and the New King James Version, which load live, with permission, from API.Bible and need an internet connection, and the Reina-Valera 1909 (Español), which is built in and works offline. Pick them in the Bible version menu.</p>
-    <div class="wl-foot"><button type="button" class="btn primary" id="liveNewsTry" data-i18n="news.try">Read in the NLT</button><button type="button" class="btn" id="liveNewsLater" data-i18n="news.later">Not now</button></div>
   </div>
   <div class="hint welcome" id="hint" role="note" aria-labelledby="hintTitle">
     <button type="button" class="hintx" id="hintDismiss" data-i18n-aria="aria.dismissTips" aria-label="Dismiss these tips">✕</button>
@@ -1918,19 +1912,6 @@ function liveAboutHTML(){
 function liveAboutInit(){ const box=$('#liveCopyAbout'); if(!box) return; const h=liveAboutHTML(); box.innerHTML=h; const hd=$('#copyright'); if(hd) hd.hidden=!h; box.hidden=!h; }
 document.addEventListener('click',e=>{ const a=e.target.closest('[data-livecopy]'); if(!a) return; e.preventDefault(); showTab('about'); requestAnimationFrame(()=>{ const h=$('#copyright'); if(h) h.scrollIntoView({block:'start'}); }); });
 function liveCopyLimit(vs){ const ev=ENV; return (ev && ev.live && vs.length>APIB.copyMax) ? vs.slice(0,APIB.copyMax) : vs; }
-// ---- "New" badge + one-time announcement for the live versions ----
-function enIsNew(x){ if(!x || !(x.live || x.isNew)) return false; const u=x.newUntil || APIB.newUntil; return !u || Date.now() < Date.parse(u+'T23:59:59'); }
-var NEWS_KEY='hiveScribe.news.nltNkjv.v1';
-function liveNewsInit(){
-  const box=$('#liveNews'); if(!box) return;
-  let gone=false; try{ gone=localStorage.getItem(NEWS_KEY)==='dismissed'; }catch(e){}
-  box.hidden = gone || !EN_VERSIONS.some(x=>x.id==='nlt' && x.live);
-}
-function liveNewsDismiss(){ try{ localStorage.setItem(NEWS_KEY,'dismissed'); }catch(e){} const box=$('#liveNews'); if(box) box.hidden=true; }
-document.addEventListener('click',e=>{
-  if(e.target.closest('#liveNewsTry')){ liveNewsDismiss(); if(state.tab!=='read') showTab('read'); setEnVer('nlt'); return; }
-  if(e.target.closest('#liveNewsX,#liveNewsLater')) liveNewsDismiss();
-});
 
 // ---------- Read view ----------
 function renderWitSeg(){
@@ -4002,11 +3983,12 @@ function canonInit(){
 // An entry drops out of this list automatically once a real version with the same id is in EN_VERSIONS.
 const EN_SOON=[{id:'nlt',abbr:'NLT',full:'New Living Translation'},{id:'nkjv',abbr:'NKJV',full:'New King James Version'}];
 function enSoon(){ return EN_SOON.filter(x=>!EN_VERSIONS.some(e=>e.id===x.id)); }
+function enIsNew(x){ if(!(x.live || x.isNew)) return false; const u=x.newUntil || APIB.newUntil; return !u || Date.now() < Date.parse(u+'T23:59:59'); }
 function enUI(){
   const cur=enPref().id;
   const seg=$('#enSeg'); if(seg) seg.innerHTML=EN_VERSIONS.map(x=>`<button type="button" data-env="${x.id}" aria-pressed="${x.id===cur}" title="${esc(x.full)}">${esc(x.abbr)}${enIsNew(x)?' <span class="newtag">'+esc(T('newtag'))+'</span>':''}</button>`).join('')
     +enSoon().map(x=>`<button type="button" class="soon" data-ensoon="${x.id}" aria-disabled="true" title="${esc(T('soon.title',{name:x.full}))}">${esc(x.abbr)} <span class="soontag">${esc(T('soon'))}</span></button>`).join('');
-  const sel=$('#enSel'); if(sel){ sel.innerHTML=EN_VERSIONS.map(x=>`<option value="${x.id}"${x.id===cur?' selected':''}>${esc(x.name||x.abbr)}</option>`).join('')
+  const sel=$('#enSel'); if(sel){ sel.innerHTML=EN_VERSIONS.map(x=>`<option value="${x.id}"${x.id===cur?' selected':''}>${esc((x.name||x.abbr)+(enIsNew(x)?' · '+T('newtag'):''))}</option>`).join('')
     +enSoon().map(x=>`<option value="soon:${x.id}" disabled>${esc(x.abbr)} · ${esc(T('soon'))}</option>`).join(''); sel.title=T('en.selTitle',{full:enPref().full}); }
   const d=$('#enDesc'); if(d && enPref().live){ const p=enPref(); d.innerHTML=T('enDesc.live',{full:esc(p.full),owner:esc(p.owner),abbr:esc(p.abbr)}); return; }
   if(d && cur==='rvr1909'){ const p=enPref(); d.innerHTML=T('enDesc.rvr',{full:esc(p.full),lic:esc(p.lic)}); return; }
@@ -4037,7 +4019,6 @@ document.addEventListener('click',e=>{ const b=e.target.closest('#enSeg [data-en
 { const sel=$('#enSel'); if(sel) sel.addEventListener('change',()=>setEnVer(sel.value)); }
 enUI();
 liveAboutInit();
-liveNewsInit();
 canonInit();
 
 // ---------- Passage panel: verse highlights, passage notes, copy; "My highlights & notes" ----------
