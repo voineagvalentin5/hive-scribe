@@ -8,6 +8,8 @@ A free, installable interlinear Bible study app by [Codex Hive Labs](https://cod
 
 ## How to use
 
+The original-language view shows short English glosses where available. Targum, Vulgate, Septuagint and untagged Textus Receptus glosses are approximate. With RVR 1909 selected, Greek words use a limited Spanish glossary of common terms. Words outside that glossary are left blank.
+
 Open the live app in a browser on your phone or computer. Tap a verse to flip it to the original language with a short English gloss under each word. Press and hold a word for its definition, grammar, Strong’s number, transliteration, and gematria. Cross-references appear as a free-flowing ring (or optional sphere) on the Canonical Chords tab. Guided Studies, including “The Oneness of God,” are in the header and under Lexicon & Notes. Notes and study progress can be exported (Markdown, JSON, or a print-to-PDF page) and imported from JSON on another device.
 
 ### Install on your phone
