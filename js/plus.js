@@ -49,12 +49,74 @@ function gWordStems(n){
 }
 async function greekApprox(word){
   const [gf,L]=await Promise.all([morph('gform'),lex('G')]); buildG(L);
-  const n=gnorm(word); if(!n) return null;
+  return matchGreek(gnorm(word),gf);
+}
+function matchGreek(n,gf){
+  if(!n) return null;
   if(gf[n]) return {keys:gf[n].split('|'), conf:'high', how:'This exact spelling is tagged in the Greek New Testament data (SBLGNT/TAGNT, RP2018); the word here is matched by spelling only.'};
   if(G_LEMMA.has(n)) return {keys:G_LEMMA.get(n).slice(0,3), conf:'medium', how:'The word is spelled like the dictionary form of this lexicon entry.'};
   for(const c of gWordStems(n)){ const hit=G_STEM.get(c.s); if(hit) return {keys:hit.slice(0,3), conf:'low', how:c.how==='augment'?'Stem guess: the ending and the augment were stripped, and the rest compared with lexicon headwords.':c.how==='prefix'?'Stem guess: the ending was stripped, a shortened prefix restored, and the rest compared with lexicon headwords.':'Stem guess: the ending was stripped and the rest compared with lexicon headwords.'}; }
   return {keys:[], conf:'none', how:'No lexicon headword could be matched to this spelling.'};
 }
+
+// Short Spanish dictionary meanings for commonly occurring Greek Strong's entries.
+const GLOSS_ES = {
+  25:'amar',26:'amor',40:'santo',71:'llevar',80:'hermano',165:'siglo; eternidad',
+  166:'eterno',225:'verdad',230:'verdaderamente',235:'pero',253:'sal',302:'si',
+  435:'hombre',444:'ser humano',473:'en lugar de',502:'sacar',575:'de; desde',
+  746:'principio',846:'él; mismo',932:'reino',976:'libro',1093:'tierra',
+  1096:'llegar a ser',1100:'lengua',1125:'escribir',1135:'mujer',1161:'pero; y',
+  1223:'por medio de',1325:'dar',1343:'justicia',1391:'gloria',1437:'si',
+  1487:'si',1492:'ver; saber',1510:'ser; estar',1519:'hacia; para',1537:'de; desde',
+  1722:'en',1785:'mandamiento',1849:'autoridad',2036:'decir',2064:'venir',
+  2098:'evangelio',2192:'tener',2198:'vivir',2222:'vida',2250:'día',
+  2288:'muerte',2309:'querer',2316:'Dios',2424:'Jesús',2443:'para que',
+  2532:'y; también',2564:'llamar',2590:'fruto',2596:'según; contra',2675:'preparar',
+  2889:'mundo',2962:'Señor',2980:'hablar',2983:'recibir; tomar',3004:'decir',
+  3056:'palabra',3101:'discípulo',3306:'permanecer',3326:'con; después de',
+  3361:'no',3501:'nuevo; joven',3551:'ley',3588:'el; la; los; las',3614:'casa',
+  3708:'ver',3739:'que; quien',3754:'que; porque',3756:'no',3772:'cielo',
+  3956:'todo',3962:'padre',4012:'acerca de',4100:'creer',4102:'fe',
+  4151:'espíritu',4160:'hacer',4172:'ciudad',4183:'mucho',4190:'malo',
+  4314:'hacia; con',4383:'rostro',4487:'palabra; dicho',4561:'carne',
+  4653:'oscuridad',4982:'salvar',4983:'cuerpo',5043:'hijo',5087:'poner',
+  5204:'agua',5207:'hijo',5316:'aparecer; alumbrar',5457:'luz',
+  5485:'gracia',5547:'Cristo',5590:'alma; vida',5613:'como'
+};
+const spanishGreekGloss = key => GLOSS_ES[Number(/^G(\d+)/.exec(key||'')?.[1])] || '';
+
+async function inlineMeaning(witness, spelling, key, spanish){
+  if(key) return spanishGreekGloss(key);
+  const match=await HSP.approx(witness,spelling);
+  if(!match || !['high','medium'].includes(match.conf)) return '';
+  if(match.lat) return match.lat[0].mean.split(';')[0].trim();
+  const entries=LEXF[witness==='tg'?'H':'G'];
+  const meanings=new Set(match.keys.map(k=>spanish?spanishGreekGloss(k):entries[k]?.[3]?.trim()));
+  return meanings.size===1?meanings.values().next().value:'';
+}
+
+HSP.fillInlineGlosses = async function(root){
+  const words=root.querySelectorAll('.inter[data-gloss-witness] .word');
+  const glosses=new Map();
+  await Promise.all(Array.from(words,async word=>{
+    if(word.querySelector('.g')) return;
+    const inter=word.closest('.inter');
+    const witness=inter.dataset.glossWitness, spanish=inter.dataset.glossLang==='es';
+    const key=word.dataset.glossKey;
+    const spelling=word.querySelector('.o').textContent;
+    const cacheKey=key||spelling;
+    if(!glosses.has(cacheKey)){
+      glosses.set(cacheKey,inlineMeaning(witness,spelling,key,spanish).catch(()=> ''));
+    }
+    const meaning=await glosses.get(cacheKey);
+    if(!meaning || !word.isConnected || word.querySelector('.g')) return;
+    const gloss=document.createElement('span');
+    gloss.className='g';
+    gloss.lang=spanish?'es':'en';
+    gloss.textContent=meaning;
+    word.appendChild(gloss);
+  }));
+};
 
 // ---------- Hebrew / Aramaic ----------
 let H_CONS=null, H_SKEL=null;
@@ -91,6 +153,7 @@ async function hebApprox(word, aram){
 let LAT=null;
 async function latData(){
   if(LAT) return LAT; const d=await morph('lat');
+  if(LAT) return LAT;
   const stem=new Map(); d.e.forEach((e,ei)=>e[0].forEach((s,si)=>{ if(s) (stem.get(s)||stem.set(s,[]).get(s)).push([ei,si+1]); }));
   const uniq=new Map(); d.u.forEach(u=>(uniq.get(u[0])||uniq.set(u[0],[]).get(u[0])).push(u));
   const byEnd=new Map(); d.i.forEach(x=>(byEnd.get(x[3])||byEnd.set(x[3],[]).get(x[3])).push(x));

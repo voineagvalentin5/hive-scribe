@@ -8,6 +8,8 @@ A free, installable interlinear Bible study app by [Codex Hive Labs](https://cod
 
 ## How to use
 
+The original-language view shows short English glosses where available. Targum, Vulgate, Septuagint and untagged Textus Receptus glosses are approximate. With RVR 1909 selected, Greek words use a limited Spanish glossary of common terms. Words outside that glossary are left blank.
+
 Open the live app in a browser on your phone or computer. Tap a verse to flip it to the original language with a short English gloss under each word. Press and hold a word for its definition, grammar, Strong’s number, transliteration, and gematria. Cross-references appear as a free-flowing ring (or optional sphere) on the Canonical Chords tab. Guided Studies, including “The Oneness of God,” are in the header and under Lexicon & Notes. Notes and study progress can be exported (Markdown, JSON, or a print-to-PDF page) and imported from JSON on another device.
 
 ### Install on your phone
@@ -37,7 +39,7 @@ Text size (S–XL), a dyslexia-friendly reading mode, Hebrew vowel-point and can
 - **Hebrew and Greek, word by word:** every Protestant Old and New Testament book, with Strong’s numbers, morphology, glosses, and gematria.
 - **Orthodox and appendix books:** Prayer of Manasseh, 1 Esdras, 3 Maccabees, Psalm 151, 4 Maccabees and 2 Esdras, in WEB English with Brenton's Septuagint Greek (2 Esdras is English only). Tagged Orth / App in the Library and shown or hidden with **Books shown**.
 - **Byzantine Greek NT:** Robinson-Pierpont Byzantine Textform 2018, word by word with Strong’s numbers and Robinson parsing (public domain). When both Greek NT texts are on, words that differ from the SBLGNT are marked (+ only in this text, ≈ different form, ‸ the other text has extra words).
-- **Septuagint:** Brenton’s Greek text for most Old Testament and deuterocanonical verses (no word-level tagging; tapping a word gives an approximate lexicon match, see below).
+- **Septuagint:** Brenton’s Greek text for most Old Testament and deuterocanonical verses with approximate English glosses under words whose spelling or dictionary form yields a single meaning in the STEPBible Greek lexicon.
 - **Targum:** Onkelos on the Torah and Jonathan on the Prophets (no word-level tagging; approximate matches).
 - **Latin Vulgate:** Clementine Vulgate (public domain; Tweedale / vulsearch transcription), automatically placed next to WEB verses; the Vulgate reference is shown when it differs. Tapping a word suggests dictionary entries and parses from William Whitaker’s WORDS.
 - **Textual variants, no empty Greek cards:** where the SBLGNT lacks a verse the Byzantine text has (e.g. John 7:53–8:11), the SBLGNT card shows RP2018 marked **Textual Variant: Byzantine**; Luke 17:36, Acts 8:37, 15:34 and 24:7 (in the KJV but in neither Greek text) show Scrivener’s 1894 Textus Receptus marked **Textual Variant: TR**.
