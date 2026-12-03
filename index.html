@@ -1669,8 +1669,8 @@ const BADGE = {
   grk:'<span class="badge ok">Sourced: SBLGNT text + MorphGNT parsing; glosses &amp; Strong\'s from STEPBible TAGNT (CC BY 4.0)</span>',
   byz:'<span class="badge ok">Sourced: Robinson-Pierpont Byzantine Textform 2018, Strong\'s &amp; Robinson parsing (public domain)</span><span class="badge warn">glosses borrowed from TAGNT where the word matches</span>',
   lxx:'<span class="badge ok">Sourced: Brenton LXX Greek (public domain)</span><span class="badge warn">verse placement aligned automatically · approximate English glosses from STEPBible (CC BY 4.0)</span>',
-  tg:'<span class="badge ok">Sourced: Sefaria, public domain edition</span><span class="badge warn">untagged text · words matched approximately</span>',
-  vul:'<span class="badge ok">Sourced: Clementine Vulgate (public domain; Tweedale / vulsearch transcription)</span><span class="badge warn">verse placement aligned automatically · words matched approximately (Whitaker\'s WORDS)</span>',
+  tg:'<span class="badge ok">Sourced: Sefaria, public domain edition</span><span class="badge warn">untagged text · approximate English glosses from STEPBible (CC BY 4.0)</span>',
+  vul:'<span class="badge ok">Sourced: Clementine Vulgate (public domain; Tweedale / vulsearch transcription)</span><span class="badge warn">verse placement aligned automatically · approximate English glosses from Whitaker\'s WORDS</span>',
   tr:'<span class="badge ok">Sourced: Scrivener 1894 Textus Receptus, Robinson transcription (public domain)</span><span class="badge warn">unaccented · words matched approximately</span>'
 };
 async function loadChapter(b,c){
@@ -1959,10 +1959,15 @@ function interHTML(v){
   const vd=ws.fill?null:varFor(wit.id,v), gaps=(vd&&vd.gapsA)||{};
   const fillNote=ws.fill==='byz'?`<div class="varfill"><span class="badge varbadge">Textual Variant: Byzantine</span> ${wit.id==='grk'?'Not in the SBLGNT. ':''}Shown from the Robinson-Pierpont Byzantine Textform 2018.</div>`:ws.fill==='tr'?`<div class="varfill"><span class="badge varbadge">Textual Variant: TR</span> In neither the SBLGNT nor the Byzantine text (RP2018). Shown from Scrivener's 1894 Textus Receptus (unaccented transcription).</div>`:'';
   const sayTxt=ws.map(w=>w.w).join(' ');
+  const spanishGreek=wit.cls==='grk' && enPref().id==='rvr1909';
+  const glossWitness=ws.fill==='tr'?'tr':wit.id;
+  const lookupGloss=spanishGreek||['lxx','tg','vul','tr'].includes(glossWitness);
+  const glossAttrs=lookupGloss?` data-gloss-witness="${glossWitness}" data-gloss-lang="${spanishGreek?'es':'en'}"`:'';
+  const glossNote=spanishGreek?'<span class="badge warn" lang="es">Glosas aproximadas en español · vocabulario limitado</span>':'';
   return fillNote+(rn?`<div class="lxxref">${esc(rn)}</div>`:'')+
-    `<div class="inter ${wit.cls}"${wit.id==='lxx'?' data-lxx':''} dir="${wit.rtl?'rtl':'ltr'}" lang="${lang}">`+
-    ws.map((w,i)=>{ const hit=state.hl&&String(state.hl.v)===String(v)&&state.hl.strongs&&w.raw&&state.hl.strongs.some(s=>strongMatch(w.raw[3],s)); const va=varWordAttrs(vd&&vd.markA&&vd.markA[i],vd&&vd.other); return (gaps[i]?varGapHTML(gaps[i],vd.other):'')+`<div tabindex="0" role="button" aria-pressed="false" class="word${NOTES[`w|${state.book}|${state.ch}|${wit.id}|${v}|${i}`]?' noted':''}${hit?' hl':''}${va.cls}"${va.title} data-v="${v}" data-i="${i}"><span class="o">${esc(view(w.w,wit.cls))}</span>${w.g?`<span class="g">${esc(w.g)}</span>`:''}${va.sr}</div>`; }).join('')+(gaps[ws.length]?varGapHTML(gaps[ws.length],vd.other):'')+
-    `</div>${vd?varLegendHTML(vd,wit.id):''}<div class="inter-foot">${HSP.sayBtn(sayTxt,HSP.kindOf(wit.cls),'Listen to this verse in '+(wit.cls==='grk'?'Greek':wit.cls==='lat'?'Latin':wit.cls==='arc'?'Aramaic':'Hebrew'))}</div><div>${ws.fill==='byz'?BADGE.byz:ws.fill==='tr'?BADGE.tr:BADGE[wit.id]}</div>`;
+    `<div class="inter ${wit.cls}"${glossAttrs} dir="${wit.rtl?'rtl':'ltr'}" lang="${lang}">`+
+    ws.map((w,i)=>{ const hit=state.hl&&String(state.hl.v)===String(v)&&state.hl.strongs&&w.raw&&state.hl.strongs.some(s=>strongMatch(w.raw[3],s)); const va=varWordAttrs(vd&&vd.markA&&vd.markA[i],vd&&vd.other); const key=spanishGreek&&wpKeyOf(w.raw,w.fill==='byz'?'byz':wit.id); return (gaps[i]?varGapHTML(gaps[i],vd.other):'')+`<div tabindex="0" role="button" aria-pressed="false" class="word${NOTES[`w|${state.book}|${state.ch}|${wit.id}|${v}|${i}`]?' noted':''}${hit?' hl':''}${va.cls}"${va.title} data-v="${v}" data-i="${i}"${key?` data-gloss-key="${esc(key)}"`:''}><span class="o">${esc(view(w.w,wit.cls))}</span>${w.g&&!spanishGreek?`<span class="g">${esc(w.g)}</span>`:''}${va.sr}</div>`; }).join('')+(gaps[ws.length]?varGapHTML(gaps[ws.length],vd.other):'')+
+    `</div>${vd?varLegendHTML(vd,wit.id):''}<div class="inter-foot">${HSP.sayBtn(sayTxt,HSP.kindOf(wit.cls),'Listen to this verse in '+(wit.cls==='grk'?'Greek':wit.cls==='lat'?'Latin':wit.cls==='arc'?'Aramaic':'Hebrew'))}</div><div>${ws.fill==='byz'?BADGE.byz:ws.fill==='tr'?BADGE.tr:BADGE[wit.id]}${glossNote}</div>`;
 }
 function renderVerses(){
   if(!CH){ return; }
@@ -1972,7 +1977,7 @@ function renderVerses(){
     return `<article class="verse${open?' open':''}${vxClass(v)}" id="v-${state.book}-${state.ch}-${v}" data-id="${id}" data-v="${v}"><span class="vhead vref" tabindex="0" role="button" aria-label="${esc(refName(state.book,state.ch,v))}: open the passage panel (Shift+Enter extends the selection)" title="${esc(refName(state.book,state.ch,v))}">${esc(String(v))}</span><button class="vnote${NOTES[`v|${state.book}|${state.ch}|${v}`]?' has':''}" data-note="v|${state.book}|${state.ch}|${v}" aria-label="${esc(T('aria.noteOn',{ref:refName(state.book,state.ch,v)}))}">✎</button>${vxMarks(v)}<div class="eng">${enVerseHTML(v)}</div>${inter}</article>`;
   }).join('') || '<div class="loading">No verses.</div>';
   wpSync();
-  HSP.fillLxxGlosses($('#verses'));
+  HSP.fillInlineGlosses($('#verses'));
 }
 function animateVerse(card, open){
   const v=card.dataset.v;
@@ -1980,7 +1985,7 @@ function animateVerse(card, open){
   if(open){
     if(!wrap){ wrap=document.createElement('div'); wrap.className='interwrap'; wrap.innerHTML=`<div class="inter-inner">${interHTML(v)}</div>`; card.appendChild(wrap); }
     card.classList.add('open');
-    HSP.fillLxxGlosses(wrap);
+    HSP.fillInlineGlosses(wrap);
     requestAnimationFrame(()=>requestAnimationFrame(()=>wrap.classList.add('open')));
   } else {
     card.classList.remove('open');
