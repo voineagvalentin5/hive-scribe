@@ -1343,7 +1343,7 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <div class="callout" id="callout" role="dialog" aria-modal="true"></div>
 <script src="js/i18n.js"></script>
 <script src="js/apibible.config.js"></script>
-<script src="js/plus.js"></script>
+<script src="js/plus.js?v=20261203-glosses"></script>
 <script src="kids/stories.js"></script>
 <script src="kids/kids.js"></script>
 <script>
@@ -1977,7 +1977,7 @@ function renderVerses(){
     return `<article class="verse${open?' open':''}${vxClass(v)}" id="v-${state.book}-${state.ch}-${v}" data-id="${id}" data-v="${v}"><span class="vhead vref" tabindex="0" role="button" aria-label="${esc(refName(state.book,state.ch,v))}: open the passage panel (Shift+Enter extends the selection)" title="${esc(refName(state.book,state.ch,v))}">${esc(String(v))}</span><button class="vnote${NOTES[`v|${state.book}|${state.ch}|${v}`]?' has':''}" data-note="v|${state.book}|${state.ch}|${v}" aria-label="${esc(T('aria.noteOn',{ref:refName(state.book,state.ch,v)}))}">✎</button>${vxMarks(v)}<div class="eng">${enVerseHTML(v)}</div>${inter}</article>`;
   }).join('') || '<div class="loading">No verses.</div>';
   wpSync();
-  HSP.fillInlineGlosses($('#verses'));
+  HSP.fillInlineGlosses?.($('#verses'));
 }
 function animateVerse(card, open){
   const v=card.dataset.v;
@@ -1985,7 +1985,7 @@ function animateVerse(card, open){
   if(open){
     if(!wrap){ wrap=document.createElement('div'); wrap.className='interwrap'; wrap.innerHTML=`<div class="inter-inner">${interHTML(v)}</div>`; card.appendChild(wrap); }
     card.classList.add('open');
-    HSP.fillInlineGlosses(wrap);
+    HSP.fillInlineGlosses?.(wrap);
     requestAnimationFrame(()=>requestAnimationFrame(()=>wrap.classList.add('open')));
   } else {
     card.classList.remove('open');
