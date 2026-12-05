@@ -43,38 +43,73 @@
    "parts": 8,
    "passages": 50,
    "words": 9
-  }
- ],
- "soon": [
+  },
   {
    "id": "anger",
    "title": "Anger",
-   "es_title": "Ira"
+   "es_title": "Ira",
+   "tagline": "What the Bible says to a hot heart: slow to anger, quick to listen, and leaving justice with God.",
+   "es_tagline": "Lo que la Biblia dice a un corazón encendido: lento para la ira, pronto para oír, y dejando la justicia a Dios.",
+   "icon": "flame",
+   "parts": 7,
+   "passages": 45,
+   "words": 9
   },
   {
    "id": "loneliness",
    "title": "Loneliness",
-   "es_title": "Soledad"
+   "es_title": "Soledad",
+   "tagline": "You are not forgotten: God with us, from Eden to the new creation.",
+   "es_tagline": "No estás olvidado: Dios con nosotros, desde el Edén hasta la nueva creación.",
+   "icon": "person",
+   "parts": 8,
+   "passages": 46,
+   "words": 7
   },
   {
    "id": "money",
    "title": "Money",
-   "es_title": "Dinero"
+   "es_title": "Dinero",
+   "tagline": "What Scripture says about wealth, want and enough, with Christ and the Kingdom at the center.",
+   "es_tagline": "Lo que dice la Escritura sobre la riqueza, la necesidad y lo suficiente, con Cristo y el Reino en el centro.",
+   "icon": "coin",
+   "parts": 8,
+   "passages": 50,
+   "words": 9
   },
   {
    "id": "marriage",
    "title": "Marriage",
-   "es_title": "Matrimonio"
+   "es_title": "Matrimonio",
+   "tagline": "What Scripture says about marriage: from Eden, through the law and the prophets, to the Lamb’s wedding.",
+   "es_tagline": "Lo que dice la Escritura sobre el matrimonio: desde el Edén, la ley y los profetas, hasta las bodas del Cordero.",
+   "icon": "rings",
+   "parts": 7,
+   "passages": 41,
+   "words": 10
   },
   {
    "id": "temptation",
    "title": "Temptation",
-   "es_title": "Tentación"
+   "es_title": "Tentación",
+   "tagline": "How temptation works, how Jesus met it, and the way of escape God provides.",
+   "es_tagline": "Cómo actúa la tentación, cómo la enfrentó Jesús y la salida que Dios provee.",
+   "icon": "door",
+   "parts": 7,
+   "passages": 46,
+   "words": 10
   },
   {
    "id": "doubt",
    "title": "Doubt",
-   "es_title": "Duda"
+   "es_title": "Duda",
+   "tagline": "Honest questions, patient answers: how God meets those who struggle to believe.",
+   "es_tagline": "Preguntas sinceras, respuestas pacientes: cómo Dios sale al encuentro de quien lucha por creer.",
+   "icon": "question",
+   "parts": 8,
+   "passages": 44,
+   "words": 8
   }
- ]
+ ],
+ "soon": []
 }

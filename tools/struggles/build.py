@@ -9,7 +9,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import kjv
 HERE=os.path.dirname(os.path.abspath(__file__)); R=os.path.abspath(os.path.join(HERE,'..','..'))
 OUT=R+'/struggles'
-ORDER=['fear','anxiety','grief','forgiveness']+sys.argv[1:]  # extra topics appended via argv
+ORDER=['fear','anxiety','grief','forgiveness','anger','loneliness','money','marriage','temptation','doubt']+sys.argv[1:]  # extra topics appended via argv
 ORDER=[t for t in dict.fromkeys(ORDER) if os.path.exists(f'{HERE}/topics/{t}.py')]
 ix=json.load(open(R+'/data/index.json'))
 BOOKS=[b['id'] for b in ix['books']]
