@@ -315,6 +315,73 @@ select.sel{min-height:44px;border:1px solid var(--line);border-radius:12px;backg
 .more{margin-top:6px}
 .vtitle{font:600 11px var(--ui);color:var(--ink3)}
 
+
+/* ===== Struggles: "What are you facing?" ===== */
+.sg-wrap{max-width:72ch}
+.sggrid{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0}
+@media (min-width:560px){.sggrid{grid-template-columns:1fr 1fr}}
+.sgcard{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:16px;padding:14px;min-height:64px;cursor:pointer;font:inherit}
+.sgcard:hover,.sgcard:focus-visible{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,var(--paper))}
+.sgfeature{margin:12px 0 4px;border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+.sgico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold)}
+.sgico svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sgico.big{width:52px;height:52px;border-radius:14px}.sgico.big svg{width:28px;height:28px}
+.sgtxt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sgt{font:600 18px/1.2 'Noto Serif',Georgia,serif}
+.sgs{font-size:13.5px;line-height:1.4;color:var(--ink2)}
+.sgm{font-size:11.5px;color:var(--ink3);margin-top:2px}
+.sghead{display:flex;gap:12px;align-items:center;margin:4px 0 8px}
+.sghead h2{margin:0}
+.sgprose{font-size:15px;line-height:1.62;margin:8px 0;color:var(--ink)}
+.sgintro .sgprose:first-child::first-letter{font:600 1.5em 'Noto Serif',Georgia,serif;color:var(--gold)}
+.sgtocwrap{display:flex;flex-direction:column;gap:2px;margin:4px 0 14px}
+.sgtoc{text-align:left;border:0;background:transparent;color:var(--ink2);font:500 14px var(--ui);min-height:40px;padding:6px 8px;border-radius:10px;cursor:pointer}
+.sgtoc:hover{background:color-mix(in srgb,var(--gold) 10%,transparent);color:var(--ink)}
+.sgtoc b{display:inline-block;min-width:1.5em;color:var(--gold)}
+.sgsec{padding:14px 0}
+.sgsec h3,#sgwords h3,#sgconn h3,#sgapply h3{font:600 clamp(18px,4.6vw,22px)/1.25 'Noto Serif',Georgia,serif;margin:2px 0 6px}
+#sgwords,#sgconn,#sgapply{scroll-margin-top:calc(var(--chl-nav-h,52px) + 70px);padding:14px 0}
+.sgv{margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;background:var(--paper);scroll-margin-top:calc(var(--chl-nav-h,52px) + 90px)}
+.sgv.flash{animation:sgflash 1.6s}
+@keyframes sgflash{0%,60%{background:color-mix(in srgb,var(--gold) 22%,var(--paper))}100%{background:var(--paper)}}
+.sgvh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sgref{font:700 13px var(--ui);color:var(--accent)}
+.sgdir{font:600 10.5px var(--ui);letter-spacing:.06em;color:var(--ink3)}
+.sgvt{font:calc(16.5px*var(--fs,1))/1.6 'Noto Serif',Georgia,serif;margin:4px 0 6px;color:var(--ink)}
+.sgchips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.sgchip{font:600 12px var(--ui);padding:4px 10px;min-height:32px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--accent) 8%,transparent);color:var(--ink2);cursor:pointer}
+.sgheb{font-family:var(--heb);font-size:1.15em}.sgel{font-family:var(--grk)}
+.sgacts{display:flex;flex-wrap:wrap;gap:6px}
+.sgbtn{min-height:40px;padding:6px 12px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;font:600 12.5px var(--ui);cursor:pointer}
+.sgbtn:hover{border-color:var(--gold);color:var(--gold)}
+.sgword{padding:12px;margin:10px 0;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.sgwh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.sglemma{font-size:26px;line-height:1.2}
+.sgtr{font:italic 15px 'Noto Serif',Georgia,serif;color:var(--ink2)}
+.sgst{font:700 12px var(--ui);color:var(--gold)}
+.sggloss{font:600 13px var(--ui);color:var(--ink2)}
+.sgwhere{margin:4px 0}
+.sgref2{display:inline-block;border:0;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);font:700 12px var(--ui);padding:6px 10px;min-height:32px;border-radius:999px;margin:2px 4px 2px 0;cursor:pointer}
+#sgChord{width:100%;height:auto;display:block;background:var(--paper);border:1px solid var(--line);border-radius:16px;margin-top:8px;max-width:520px;margin-inline:auto}
+#sgChord .sgline.e{opacity:.95}
+.sglegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink2);margin:8px 2px}
+.sgl{display:inline-block;width:22px;height:0;border-top:3px solid var(--accent);vertical-align:middle;margin-right:4px}
+.sgl.e{border-top:3px dashed var(--gold)}
+.sgpanel{margin-top:8px}
+.sgpanel h3{margin:0 0 6px;font-size:15px}
+.sglk{padding:8px 0;border-top:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+.sglk:first-of-type{border-top:0}
+.sgmini{margin:6px 0}
+.sgmini .sgvt{font-size:14.5px;display:block;margin-top:4px}
+.sgh4{font:700 12px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:16px 0 4px}
+.sgecho{display:block;width:100%;text-align:left;border:0;background:transparent;color:inherit;padding:8px 2px;min-height:44px;cursor:pointer;border-radius:8px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.sgecho:hover{background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.sgecho .r{display:block;font:700 12.5px var(--ui);color:var(--accent)}
+.sgecho .n{display:block;font-size:13.5px;line-height:1.5;color:var(--ink2)}
+.sgul{padding-left:20px;margin:8px 0}.sgul li{margin:6px 0;line-height:1.55;font-size:15px}
+#tab-struggles[aria-selected=true]{border-color:var(--gold);color:var(--gold)}
+@media print{#struggleBody .sgacts,#sgTopSeg{display:none!important}}
+
 /* ===== v6: free-flowing Read + edge-to-edge Chords ===== */
 body[data-tab=read] main, body[data-tab=conn] main{max-width:none}
 body[data-tab=conn] main{padding-left:0;padding-right:0}
@@ -1079,6 +1146,7 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
       <button class="iconbtn" id="searchBtn" data-i18n-aria="aria.search" data-i18n-title="aria.searchTitle" aria-label="Search and jump (Ctrl+K or ⌘K)" title="Search: references, Strong's, Hebrew/Greek words, English (Ctrl+K / ⌘K)" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
       <button class="iconbtn" id="settingsBtn" data-i18n-aria="aria.settings" aria-label="Reading settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M12 3.2v2.2M12 18.6v2.2M4.7 6.3l1.6 1.6M17.7 16.1l1.6 1.6M3.2 12h2.2M18.6 12h2.2M4.7 17.7l1.6-1.6M17.7 7.9l1.6-1.6M7.2 4.2l1.1 2M15.7 17.8l1.1 2M4.2 16.8l2-1.1M17.8 8.3l2-1.1"/></svg></button>
       <button class="iconbtn" id="themeBtn" data-i18n-aria="aria.theme" aria-label="Toggle light/dark">◐</button>
+      <button class="iconbtn" id="tab-struggles" data-i18n-aria="aria.struggles" data-i18n-title="aria.struggles" aria-label="What are you facing?" title="What are you facing?"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.500V20M7.500 11h9M5 14c0 3.500 3 6 7 6s7-2.500 7-6"/></svg></button>
       <button class="iconbtn" id="tab-study" data-i18n-aria="aria.studies" aria-label="Studies"><svg viewBox="0 0 24 24"><path d="M4 5h10a3 3 0 0 1 2 1v13H6a2 2 0 0 0-2 2z"/><path d="M16 6h4v15h-4"/></svg></button>
       <button class="iconbtn" id="tab-about" data-i18n-aria="aria.about" aria-label="About and sources"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
     </div>
@@ -1181,6 +1249,10 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 
 <section id="view-study" hidden>
   <div id="studyBody"><div class="loading" data-i18n="loading.studies">Loading studies…</div></div>
+</section>
+
+<section id="view-struggles" hidden>
+  <div id="struggleBody"><div class="loading" data-i18n="loading.struggles">Loading…</div></div>
 </section>
 
 <section id="view-lex" hidden>
@@ -1343,7 +1415,7 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <div class="callout" id="callout" role="dialog" aria-modal="true"></div>
 <script src="js/i18n.js"></script>
 <script src="js/apibible.config.js"></script>
-<script src="js/plus.js?v=20261203-glosses"></script>
+<script src="js/plus.js?v=20261204-struggles"></script>
 <script src="kids/stories.js"></script>
 <script src="kids/kids.js"></script>
 <script>
@@ -2172,7 +2244,7 @@ function restorePopup(){
 }
 
 // ---------- tabs ----------
-const TABS=['read','poly','conn','lex','about','study'];
+const TABS=['read','poly','conn','lex','about','study','struggles'];
 function showTab(name, init){
   if(!init){ closePopup(); closeSheets(); saveScroll(); }
   TABS.forEach(n=>{ $('#tab-'+n).setAttribute('aria-selected',n===name); $('#view-'+n).hidden=n!==name; });
@@ -2183,6 +2255,7 @@ function showTab(name, init){
   if(name==='lex'){ renderLex(); renderNotebook(); }
   if(name==='about') renderCovList();
   if(name==='study') renderStudy();
+  if(name==='struggles') renderStruggles();
   if(window.chordsGL) chordsGL.setActive(name==='conn');
   restoreScroll(); persist();
   if(!init) HSP.sync('push');
@@ -3284,7 +3357,9 @@ function renderStudyList(ix){
       <div class="study-prog">${n?`${n} lesson${n===1?'':'s'} completed`:''}</div>
       <button type="button" class="btn primary" data-open-study="${esc(s.id)}">Open study</button></article>`;
   }).join('') || '<div class="note">No studies are bundled in this copy.</div>';
+  const sgCard=`<button type="button" class="sgcard sgfeature" data-open-struggles="1"><span class="sgico">${sgIcon('shield')}</span><span class="sgtxt"><span class="sgt">${esc(T('sg.heading'))}</span><span class="sgs">${esc(T('sg.studiesCard'))}</span></span></button>`;
   $('#studyBody').innerHTML=`<div class="study-wrap"><h2>Studies</h2>
+    ${sgCard}
     <p class="study-meta">Guided topical studies. Lesson notes are written for this app and labelled as presenting an author’s position; they do not reproduce copyrighted book text. Tapping a verse opens it in Read, flipped to the original language, with selected words highlighted. Your progress and study notes stay on this device and also appear in the Scribe Notebook.</p>
     ${items}
     <div class="btnrow" style="margin-top:16px">
@@ -3376,6 +3451,210 @@ $('#studyBody').addEventListener('click',e=>{
   }
 });
 window.__studies={openStudy,renderStudy,prog:()=>STUDY_PROG};
+
+// ---------- Struggles: "What are you facing?" (data-driven: struggles/*.json) ----------
+// Original topical studies. Verse text is never stored in the study files: it is read from the app's own
+// bundled KJV (or, in Español, RVR 1909) data at display time, so quotations are exact.
+let SG=null, SG_IX=null, SG_SEL=null, SG_TOP=3, SG_WI={}, SG_TX={};
+const SG_ICONS={
+  shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>',
+  cloud:'<path d="M7 18a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8.5 4.8 4.8 0 0 1 17 18z"/>',
+  drop:'<path d="M12 3.5s6 6.3 6 10.5a6 6 0 0 1-12 0C6 9.800 12 3.500 12 3.500z"/>',
+  heart:'<path d="M12 20s-7.500-4.600-7.500-10.300A4.200 4.200 0 0 1 12 7.400a4.200 4.200 0 0 1 7.500 2.300C19.500 15.400 12 20 12 20z"/>',
+  flame:'<path d="M12 3c1 4 5 5.500 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
+  person:'<circle cx="12" cy="8" r="3.200"/><path d="M5.500 20c.500-4 3-6 6.500-6s6 2 6.500 6"/>',
+  coin:'<circle cx="12" cy="12" r="8"/><path d="M12 7.500v9M9.500 10c0-1.200 1-2 2.500-2s2.500.800 2.500 2-1 1.700-2.500 2-2.500.800-2.500 2 1 2 2.500 2 2.500-.800 2.500-2"/>',
+  rings:'<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>',
+  door:'<path d="M6 20V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v15M4 20h16M13 12h.01"/>',
+  question:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.400-1 .900-1 1.700M12 17v.01"/>'
+};
+const sgLang=()=> (typeof HS_I18N!=='undefined' && HS_I18N.getLang()==='es') ? 'es' : 'en';
+const sgIcon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${SG_ICONS[n]||SG_ICONS.question}</svg>`;
+const sgTitle=o=> sgLang()==='es' && o.es_title ? o.es_title : o.title;
+const sgTag=o=> sgLang()==='es' && o.es_tagline ? o.es_tagline : o.tagline;
+async function loadSgIndex(){
+  if(SG_IX) return SG_IX;
+  const r=await fetch('struggles/index.json'); if(!r.ok) throw new Error('HTTP '+r.status);
+  return (SG_IX=await r.json());
+}
+async function loadSg(id){
+  const r=await fetch('struggles/'+encodeURIComponent(id)+'.json'); if(!r.ok) throw new Error('HTTP '+r.status);
+  return r.json();
+}
+function sgParse(ref){ const m=/^(\w+)\.(\d+)\.(\d+)(?:-(\d+))?$/.exec(ref); return {b:m[1],c:+m[2],v1:+m[3],v2:+(m[4]||m[3])}; }
+function sgLabel(ref){ const p=sgParse(ref); return `${bookLabel(p.b)} ${p.c}:${p.v1}${p.v2!==p.v1?'–'+p.v2:''}`; }
+function sgShort(ref){ const p=sgParse(ref); return `${p.b} ${p.c}:${p.v1}${p.v2!==p.v1?'–'+p.v2:''}`; }
+const sgBpos=b=>BOOKS.findIndex(x=>x.id===b);
+// Exact text of a passage from the bundled data: KJV, or RVR 1909 in Español when that book has it.
+async function sgText(ref){
+  const p=sgParse(ref), es=sgLang()==='es';
+  const dir = es && BOOK[p.b] && BOOK[p.b].rvr1909 ? 'rvr1909' : 'kjv';
+  const key=dir+'|'+ref; if(SG_TX[key]) return SG_TX[key];
+  const bk=await getJSON(`${dir}/${p.b}.json.gz`); const ch=bk[String(p.c)]||{}; const out=[];
+  for(let v=p.v1; v<=p.v2; v++){ if(ch[String(v)]!=null) out.push(ch[String(v)]); }
+  return (SG_TX[key]={dir, text:out.join(' ')});
+}
+function sgHTML(t){ return esc(t||'').replace(/\[([^\]]*)\]/g,'<i class="kit">$1</i>').replace(/¶\s*/g,''); }
+async function sgWordInfo(strong){
+  if(SG_WI[strong]) return SG_WI[strong];
+  const L=strong[0]; if(!LEXF[L]) await lexFile(L);
+  const key=await resolveStrong(strong); const e=LEXF[L][key]||[];
+  return (SG_WI[strong]={strong, key, lemma:e[0]||'', tr:e[1]||'', gloss:e[3]||'', n:e[5]||0, L});
+}
+function sgScroll(el,smooth){ if(!el) return; const h=document.querySelector('header.noselect'); const off=(h?h.getBoundingClientRect().bottom:0)+8;
+  scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-off),behavior:smooth===false?'auto':'smooth'}); }
+const sgEra=e=>{ const k='sg.era.'+String(e).toLowerCase().replace(/[^a-z]+/g,'-'); const v=T(k); return v===k?e:v; };
+function sgPassages(t){ const a=[]; t.sections.forEach((s,si)=>s.verses.forEach(v=>a.push(Object.assign({si},v)))); return a; }
+function renderSgList(ix){
+  const cards=(ix.topics||[]).map(t=>`<button type="button" class="sgcard" data-sg-open="${esc(t.id)}">
+    <span class="sgico">${sgIcon(t.icon)}</span>
+    <span class="sgtxt"><span class="sgt">${esc(sgTitle(t))}</span><span class="sgs">${esc(sgTag(t))}</span>
+    <span class="sgm">${esc(T('sg.meta',{parts:t.parts,passages:t.passages,words:t.words}))}</span></span></button>`).join('');
+  $('#struggleBody').innerHTML=`<div class="study-wrap sg-wrap">
+    <h2>${esc(T('sg.heading'))}</h2>
+    <p class="study-meta">${esc(T('sg.intro'))}</p>
+    <div class="sggrid">${cards}</div>
+    ${(ix.soon&&ix.soon.length)?`<p class="note sgsoon"><b>${esc(T('sg.soon'))}</b> ${ix.soon.map(x=>esc(sgTitle(x))).join(' · ')}</p>`:''}
+    <p class="note">${esc(T('sg.foot'))}</p>
+    <button type="button" class="textnav" id="sgToStudies">${esc(T('sg.toStudies'))}</button>
+  </div>`;
+}
+async function renderSgTopic(t){
+  const el=$('#struggleBody'); const tok=t;
+  const psg=sgPassages(t);
+  await Promise.all([lexFile('H').catch(()=>{}),lexFile('G').catch(()=>{})]);
+  const [texts,wis]=await Promise.all([Promise.all(psg.map(p=>sgText(p.ref))), Promise.all(t.words.map(w=>sgWordInfo(w.strong)))]);
+  if(SG!==tok || state.tab!=='struggles') return;
+  const tx={}, idx={}; psg.forEach((p,i)=>{ tx[p.ref]=texts[i]; idx[p.ref]=i; });
+  const WI={}; wis.forEach(w=>WI[w.strong]=w);
+  const es=sgLang()==='es';
+  const verseCard=p=>{ const x=tx[p.ref], q=sgParse(p.ref);
+    const chips=(p.s||[]).map(s=>{ const w=WI[s]; if(!w) return ''; return `<button type="button" class="slink sgchip" data-conc="${esc(w.key)}" title="${esc(T('sg.wordOpen'))}"><span class="${w.L==='H'?'sgheb':'sgel'}">${esc(w.lemma)}</span> ${esc(plainStrong(s))}</button>`; }).join('');
+    const note = es && x.dir!=='rvr1909' ? `<span class="sgdir">KJV</span>` : (x.dir==='rvr1909'?'<span class="sgdir">RVR 1909</span>':'<span class="sgdir">KJV</span>');
+    return `<div class="sgv" id="sgv-${idx[p.ref]}"><div class="sgvh"><span class="sgref">${esc(sgLabel(p.ref))}</span>${note}</div>
+      <div class="sgvt" lang="${x.dir==='rvr1909'?'es':'en'}">${sgHTML(x.text)}</div>
+      ${chips?`<div class="sgchips">${chips}</div>`:''}
+      <div class="sgacts"><button type="button" class="sgbtn" data-sg-read="${esc(p.ref)}">${esc(T('sg.read'))}</button><button type="button" class="sgbtn" data-sg-xref="${esc(p.ref)}">${esc(T('sg.xref'))}</button><button type="button" class="sgbtn" data-sg-word="${esc(p.ref)}">${esc(T('sg.wordStudy'))}</button></div></div>`; };
+  const secs=t.sections.map((s,i)=>`<article class="lesson sgsec" id="sgsec-${i}"><div class="chlab">${esc(T('sg.part',{n:i+1}))} · ${esc(sgEra(s.era))}</div><h3>${esc(s.title)}</h3>
+    ${s.prose.map(p=>`<p class="sgprose">${esc(p)}</p>`).join('')}
+    ${s.verses.map(verseCard).join('')}</article>`).join('');
+  const toc=t.sections.map((s,i)=>`<button type="button" class="sgtoc" data-sg-go="sgsec-${i}"><b>${i+1}</b> ${esc(s.title)}</button>`).join('')+
+    `<button type="button" class="sgtoc" data-sg-go="sgwords">${esc(T('sg.words'))}</button><button type="button" class="sgtoc" data-sg-go="sgconn">${esc(T('sg.conn'))}</button><button type="button" class="sgtoc" data-sg-go="sgapply">${esc(T('sg.apply'))}</button>`;
+  const words=t.words.map(w=>{ const i=WI[w.strong]; const where=psg.filter(p=>(p.s||[]).includes(w.strong));
+    return `<div class="sgword"><div class="sgwh"><span class="sglemma ${i.L==='H'?'sgheb':'sgel'}" dir="${i.L==='H'?'rtl':'ltr'}">${esc(i.lemma)}</span><span class="sgtr">${esc(i.tr)}</span><span class="sgst">${esc(plainStrong(w.strong))}</span></div>
+      <div class="sggloss">${esc(i.gloss)}</div><p class="sgprose">${esc(w.note)}</p>
+      <div class="sgwhere"><span class="label">${esc(T('sg.appears'))}</span> ${where.map(p=>`<button type="button" class="sgref2" data-sg-go="sgv-${idx[p.ref]}">${esc(sgShort(p.ref))}</button>`).join('')}</div>
+      <div class="btnrow"><button type="button" class="btn slink" data-conc="${esc(i.key)}">${esc(T('sg.openLex'))}</button></div></div>`; }).join('');
+  const qs=t.questions.map(q=>`<li>${esc(q)}</li>`).join('');
+  SG_SEL=null;
+  el.innerHTML=`<div class="study-wrap sg-wrap">
+    <button type="button" class="textnav" id="sgBack">${esc(T('sg.back'))}</button>
+    <div class="sghead"><span class="sgico big">${sgIcon(SG_IX&&(SG_IX.topics.find(x=>x.id===t.id)||{}).icon)}</span><div><h2>${esc(sgTitle(t))}</h2><div class="study-meta">${esc(sgTag(t))}</div></div></div>
+    ${es?`<p class="study-disc">${esc(T('sg.esNote'))}</p>`:''}
+    <div class="sgintro">${t.intro.map(p=>`<p class="sgprose">${esc(p)}</p>`).join('')}</div>
+    <div class="label">${esc(T('sg.inStudy'))}</div><div class="sgtocwrap">${toc}</div>
+    ${secs}
+    <section class="lesson" id="sgwords"><div class="chlab">${esc(T('sg.original'))}</div><h3>${esc(T('sg.words'))}</h3><p class="study-meta">${esc(T('sg.wordsIntro'))}</p>${words}</section>
+    <section class="lesson" id="sgconn"><div class="chlab">${esc(T('sg.chords'))}</div><h3>${esc(T('sg.conn'))}</h3><p class="study-meta">${esc(T('sg.connIntro'))}</p>
+      <div class="seg" id="sgTopSeg" role="group">${[-1,3,5,0].map(n=>`<button type="button" data-sg-top="${n}" aria-pressed="${n===SG_TOP}">${n<0?T('sg.echoOnly'):n?T('sg.top',{n}):T('sg.all')}</button>`).join('')}</div>
+      <svg id="sgChord" viewBox="0 0 360 360" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(T('sg.chordAria'))}"></svg>
+      <div class="legend sglegend"><span><i class="sgl x"></i> ${esc(T('sg.legX'))}</span><span><i class="sgl e"></i> ${esc(T('sg.legE'))}</span></div>
+      <div id="sgPanel" class="pcard sgpanel"></div>
+      <h4 class="sgh4">${esc(T('sg.echoes'))}</h4><div id="sgEchoList"></div></section>
+    <section class="lesson" id="sgapply"><div class="chlab">${esc(T('sg.living'))}</div><h3>${esc(T('sg.apply'))}</h3>
+      <ul class="sgul">${t.apply.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>
+      <div class="label">${esc(T('sg.questions'))}</div><ol class="qlist">${qs}</ol>
+      <p class="study-disc">${esc(T('sg.disc'))}</p>
+      <div class="btnrow"><button type="button" class="btn" id="sgBack2">${esc(T('sg.back'))}</button></div></section>
+  </div>`;
+  sgDrawChord(t, tx);
+  sgPanelReset(t);
+}
+function sgLinks(t){
+  const per={}; (t.links||[]).forEach(l=>{ [l.a,l.b].forEach(r=>(per[r]=per[r]||[]).push(l)); });
+  const keep=new Set();
+  if(SG_TOP<0){} else if(SG_TOP===0) (t.links||[]).forEach(l=>keep.add(l));
+  else Object.values(per).forEach(a=>a.slice().sort((x,y)=>y.votes-x.votes).slice(0,SG_TOP).forEach(l=>keep.add(l)));
+  const out=[]; keep.forEach(l=>out.push({kind:'x',a:l.a,b:l.b,votes:l.votes}));
+  const ek=new Set(out.map(l=>l.a+'|'+l.b));
+  (t.echoes||[]).forEach(e=>out.push({kind:'e',a:e.a,b:e.b,note:e.note,votes:0}));
+  out.forEach((l,i)=>l.k=i); return out;
+}
+let SG_LINKS=[], SG_GEO=null;
+function sgDrawChord(t, tx){
+  const svg=$('#sgChord'); if(!svg) return;
+  const psg=sgPassages(t); const nodes=psg.map(p=>Object.assign({id:p.ref},sgParse(p.ref)))
+    .sort((a,b)=>sgBpos(a.b)-sgBpos(b.b)||a.c-b.c||a.v1-b.v1);
+  const n=nodes.length; const col={}; nodes.forEach((x,i)=>col[x.id]=`hsl(${Math.round(360*i/Math.max(1,n))} 62% 47%)`);
+  SG_LINKS=sgLinks(t);
+  const C=180, R=118, gap=1.2; const groups=[]; nodes.forEach(x=>{ const g=groups[groups.length-1]; if(g&&g.b===x.b) g.ns.push(x); else groups.push({b:x.b,ns:[x]}); });
+  const total=n+groups.length*gap; let u=0; const pos={}, arcs=[];
+  groups.forEach(g=>{ u+=gap/2; const a0=-Math.PI/2+(u/total)*2*Math.PI;
+    g.ns.forEach(x=>{ const a=-Math.PI/2+((u+.5)/total)*2*Math.PI; pos[x.id]={x:C+R*Math.cos(a),y:C+R*Math.sin(a)}; u+=1; });
+    const a1=-Math.PI/2+(u/total)*2*Math.PI; u+=gap/2; arcs.push({b:g.b,a0,a1}); });
+  let s='';
+  arcs.forEach((A,i)=>{ s+=`<path d="${arcPath(C,R+7,A.a0,A.a1)}" stroke="${BOOK[A.b]&&BOOK[A.b].nt?css('--gold'):css('--accent')}" stroke-width="5" fill="none" opacity=".6"/>`;
+    const am=(A.a0+A.a1)/2, lr=R+20, lx=C+lr*Math.cos(am), ly=C+lr*Math.sin(am); let deg=am*180/Math.PI; const flip=Math.cos(am)<0; if(flip) deg+=180;
+    s+=`<text class="booklabel" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${flip?'end':'start'}" dominant-baseline="middle" transform="rotate(${deg.toFixed(1)} ${lx.toFixed(1)} ${ly.toFixed(1)})" style="pointer-events:none">${esc(A.b)}</text>`; });
+  SG_LINKS.slice().sort((x,y)=>(x.kind==='e')-(y.kind==='e')).forEach(L=>{ const a=pos[L.a], b=pos[L.b]; if(!a||!b) return;
+    const d=`M${a.x.toFixed(1)},${a.y.toFixed(1)} Q${C},${C} ${b.x.toFixed(1)},${b.y.toFixed(1)}`;
+    const stroke=L.kind==='e'?css('--gold'):col[L.a]; const w=L.kind==='e'?3:(1+Math.min(2.2,L.votes/150));
+    s+=`<path class="chordline sgline ${L.kind}" data-k="${L.k}" d="${d}" stroke="${stroke}" ${L.kind==='e'?'stroke-dasharray="5 3"':''} style="stroke-width:${w.toFixed(2)}"/><path class="chordhit" data-k="${L.k}" d="${d}"/>`; });
+  nodes.forEach(x=>{ const p=pos[x.id]; s+=`<g class="node" data-id="${esc(x.id)}" style="cursor:pointer"><circle class="nodedot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.600" fill="${col[x.id]}"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="9" fill="transparent"/></g>`; });
+  svg.innerHTML=s; SG_GEO={col};
+  const ex=SG_LINKS.filter(l=>l.kind==='x').length, ee=SG_LINKS.length-ex;
+  const el=$('#sgEchoList'); if(el) el.innerHTML=SG_LINKS.filter(l=>l.kind==='e').map(l=>`<button type="button" class="sgecho" data-sg-link="${l.k}"><span class="r">${esc(sgShort(l.a))} ↔ ${esc(sgShort(l.b))}</span><span class="n">${esc(l.note)}</span></button>`).join('');
+}
+function sgPanelReset(t){ const p=$('#sgPanel'); if(p) p.innerHTML=`<h3>${esc(T('sg.tap'))}</h3><div class="note">${esc(T('sg.tapNote'))}</div>`; }
+async function sgShowLinks(ks, title){
+  const p=$('#sgPanel'); if(!p||!SG) return;
+  document.querySelectorAll('#sgChord .sgline').forEach(l=>{ const on=ks.includes(+l.dataset.k); l.classList.toggle('active',on); l.classList.toggle('faded',!on); });
+  const ls=ks.map(k=>SG_LINKS[k]).filter(Boolean);
+  const refs=[...new Set(ls.flatMap(l=>[l.a,l.b]))].slice(0,12);
+  const tx={}; await Promise.all(refs.map(async r=>tx[r]=await sgText(r)));
+  p.innerHTML=`<h3>${esc(title)}</h3>`+ls.map(l=>`<div class="sglk"><div class="sglkh"><span class="badge ${l.kind==='e'?'warn':'ok'}">${esc(l.kind==='e'?T('sg.badgeE'):T('sg.badgeX'))}</span></div>
+    ${l.note?`<p class="sgprose">${esc(l.note)}</p>`:''}
+    ${[l.a,l.b].map(r=>`<div class="sgmini"><button type="button" class="sgref2" data-sg-read="${esc(r)}">${esc(sgLabel(r))}</button> <span class="sgvt" lang="${tx[r].dir==='rvr1909'?'es':'en'}">${sgHTML(tx[r].text)}</span></div>`).join('')}</div>`).join('');
+  { const r=p.getBoundingClientRect(), h=document.querySelector('header.noselect'), top=(h?h.getBoundingClientRect().bottom:0); if(r.top<top||r.top>innerHeight*.55) sgScroll(p); }
+}
+async function renderStruggles(){
+  const el=$('#struggleBody'); if(!el) return;
+  try{
+    if(SG) await renderSgTopic(SG);
+    else { el.innerHTML='<div class="loading">'+esc(T('loading.struggles'))+'</div>'; renderSgList(await loadSgIndex()); }
+  }catch(e){ el.innerHTML=`<div class="err">${esc(T('sg.err',{err:e.message}))}</div>`; }
+}
+async function openStruggle(id){
+  const ix=await loadSgIndex();
+  if(!(ix.topics||[]).some(x=>x.id===id)){ SG=null; showTab('struggles'); return; }
+  const t=await loadSg(id); SG=t;
+  if(state.tab!=='struggles') showTab('struggles'); else { await renderStruggles(); HSP.sync('push'); }
+  scrollTo(0,0);
+}
+function sgCloseTopic(){ SG=null; renderStruggles(); HSP.sync('push'); scrollTo(0,0); }
+$('#struggleBody').addEventListener('click',async e=>{
+  const g=(s)=>e.target.closest(s);
+  let b;
+  if(g('#sgBack')||g('#sgBack2')){ sgCloseTopic(); return; }
+  if(g('#sgToStudies')){ SG=null; showTab('study'); return; }
+  if((b=g('[data-sg-open]'))){ await openStruggle(b.dataset.sgOpen); return; }
+  if((b=g('[data-sg-go]'))){ const t=document.getElementById(b.dataset.sgGo); if(t){ sgScroll(t); if(t.classList.contains('sgv')){ t.classList.add('flash'); setTimeout(()=>t.classList.remove('flash'),1600); } } return; }
+  if((b=g('[data-sg-top]'))){ SG_TOP=+b.dataset.sgTop; document.querySelectorAll('#sgTopSeg button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.sgTop===SG_TOP)); sgDrawChord(SG,{}); sgPanelReset(SG); return; }
+  if((b=g('[data-sg-read]'))){ const p=sgParse(b.dataset.sgRead); await HSP.goRef({b:p.b,c:p.c,v:String(p.v1)}); return; }
+  if((b=g('[data-sg-xref]'))){ const p=sgParse(b.dataset.sgXref); await HSP.apply({tab:'conn',b:p.b,c:p.c,v:String(p.v1)}); HSP.sync('push'); return; }
+  if((b=g('[data-sg-word]'))){ const ref=b.dataset.sgWord, p=sgParse(ref);
+    const v=SG&&sgPassages(SG).find(x=>x.ref===ref);
+    await jumpTo(p.b,p.c,null,String(p.v1),null,{hl:(v&&v.s)||[], preferWit:BOOK[p.b]&&BOOK[p.b].nt?'grk':'heb'}); return; }
+  if((b=g('[data-sg-link]'))){ const k=+b.dataset.sgLink; const L=SG_LINKS[k]; if(L) sgShowLinks([k],`${sgShort(L.a)} ↔ ${sgShort(L.b)}`); return; }
+  const h=g('.chordhit'); if(h){ const k=+h.dataset.k, L=SG_LINKS[k]; sgShowLinks([k],`${sgShort(L.a)} ↔ ${sgShort(L.b)}`); return; }
+  const nd=g('#sgChord .node'); if(nd){ const id=nd.dataset.id; const ks=SG_LINKS.filter(l=>l.a===id||l.b===id).map(l=>l.k);
+    if(!ks.length){ $('#sgPanel').innerHTML=`<h3>${esc(sgShort(id))}</h3><div class="note">${esc(T('sg.noLinks'))}</div>`; return; }
+    sgShowLinks(ks,`${sgShort(id)}: ${ks.length===1?T('sg.oneLink'):T('sg.nLinks',{n:ks.length})}`); return; }
+});
+const sgBtn=$('#tab-struggles'); if(sgBtn) sgBtn.onclick=()=>{ SG=null; showTab('struggles'); };
+const openSgBtn=$('#openStruggles'); if(openSgBtn) openSgBtn.onclick=()=>{ SG=null; showTab('struggles'); };
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-open-struggles]'); if(b){ SG=null; showTab('struggles'); } });
+window.__struggles={open:openStruggle,render:renderStruggles,topic:()=>SG};
 
 // ---------- Export / import: notes + studies ----------
 function isoNow(){ return new Date().toISOString(); }
@@ -4252,6 +4531,7 @@ window.hsAfterI18n=function(){
   if(typeof canonUI==='function') canonUI();
   if(typeof libRender==='function' && LIB_READY) libRender();
   if(typeof renderCovList==='function') renderCovList();
+  if(typeof renderStruggles==='function' && state.tab==='struggles') renderStruggles();
   if(typeof updateOfflineInfo==='function') updateOfflineInfo();
   if(typeof refreshBackupLast==='function') refreshBackupLast();
   if(typeof hlCount==='function') hlCount();

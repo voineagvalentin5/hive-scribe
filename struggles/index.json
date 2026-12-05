@@ -1,0 +1,80 @@
+{
+ "topics": [
+  {
+   "id": "fear",
+   "title": "Fear",
+   "es_title": "Miedo",
+   "tagline": "From “I was afraid” in the garden to “Fear not” in Revelation.",
+   "es_tagline": "Del “tuve miedo” en el huerto al “No temas” del Apocalipsis.",
+   "icon": "shield",
+   "parts": 8,
+   "passages": 48,
+   "words": 8
+  },
+  {
+   "id": "anxiety",
+   "title": "Anxiety",
+   "es_title": "Ansiedad",
+   "tagline": "What to do with a heart that will not settle: cast it, trust, and rest.",
+   "es_tagline": "Qué hacer con un corazón que no se aquieta: echarlo, confiar y reposar.",
+   "icon": "cloud",
+   "parts": 7,
+   "passages": 40,
+   "words": 9
+  },
+  {
+   "id": "grief",
+   "title": "Grief",
+   "es_title": "Duelo",
+   "tagline": "God is near the brokenhearted: weeping, comfort and hope from Genesis to Revelation.",
+   "es_tagline": "Dios está cerca de los quebrantados de corazón: llanto, consuelo y esperanza de Génesis a Apocalipsis.",
+   "icon": "drop",
+   "parts": 8,
+   "passages": 40,
+   "words": 8
+  },
+  {
+   "id": "forgiveness",
+   "title": "Forgiveness",
+   "es_title": "Perdón",
+   "tagline": "Forgiven by God, and learning to forgive: the whole story from Genesis to Revelation.",
+   "es_tagline": "Perdonados por Dios y aprendiendo a perdonar: toda la historia de Génesis a Apocalipsis.",
+   "icon": "heart",
+   "parts": 8,
+   "passages": 50,
+   "words": 9
+  }
+ ],
+ "soon": [
+  {
+   "id": "anger",
+   "title": "Anger",
+   "es_title": "Ira"
+  },
+  {
+   "id": "loneliness",
+   "title": "Loneliness",
+   "es_title": "Soledad"
+  },
+  {
+   "id": "money",
+   "title": "Money",
+   "es_title": "Dinero"
+  },
+  {
+   "id": "marriage",
+   "title": "Marriage",
+   "es_title": "Matrimonio"
+  },
+  {
+   "id": "temptation",
+   "title": "Temptation",
+   "es_title": "Tentación"
+  },
+  {
+   "id": "doubt",
+   "title": "Doubt",
+   "es_title": "Duda"
+  }
+ ]
+}

@@ -290,7 +290,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-say]'); i
 HSP.kindOf = cls => cls==='grk'?'grc':cls==='lat'?'la':cls==='arc'?'arc':'he';
 
 // ===================== deep links =====================
-const TABHASH={read:'',conn:'conn',poly:'poly',lex:'lex',study:'study',about:'about'};
+const TABHASH={read:'',conn:'conn',poly:'poly',lex:'lex',study:'study',struggles:'struggles',about:'about'};
 let applying=0;
 const slug = b => String(b||'').toLowerCase();
 function bookFromSlug(s){ s=String(s||'').toLowerCase(); return (BOOKS.find(b=>b.id.toLowerCase()===s)||{}).id || HSP.resolveBook(s); }
@@ -299,6 +299,7 @@ HSP.hashFor = function(){
   const t=state.tab; const base=`${slug(state.book)}.${state.ch}`;
   if(t==='lex'){ return '#lex'+(typeof lexOpen!=='undefined'&&lexOpen?'/'+lexOpen:''); }
   if(t==='study'){ return '#study'+(typeof STUDY!=='undefined'&&STUDY&&STUDY.id?'/'+STUDY.id:''); }
+  if(t==='struggles'){ return '#struggles'+(typeof SG!=='undefined'&&SG&&SG.id?'/'+SG.id:''); }
   if(t==='about') return '#about';
   if(t==='conn'||t==='poly'){ const v=t==='conn'&&state.xVerse&&state.xVerse!=='all'?state.xVerse:(HSP.focus&&HSP.focus.v); return `#${t}/${base}${v?'.'+v:''}`; }
   const f=HSP.focus, ws=wpState;
@@ -316,10 +317,11 @@ HSP.parse = function(hash){
   let h=decodeURIComponent(String(hash||'').replace(/^#/,'')); if(!h) return null;
   let q=''; const qi=h.indexOf('?'); if(qi>=0){ q=h.slice(qi+1); h=h.slice(0,qi); }
   const P=new URLSearchParams(q); let tab='read', rest=h;
-  const m=/^(conn|poly|lex|study|about)(?:\/(.*))?$/i.exec(h); if(m){ tab=m[1].toLowerCase(); rest=m[2]||''; }
+  const m=/^(conn|poly|lex|study|struggles|about)(?:\/(.*))?$/i.exec(h); if(m){ tab=m[1].toLowerCase(); rest=m[2]||''; }
   const r={tab, wit:P.get('wit'), word:P.get('word'), i:P.has('i')?+P.get('i'):null, q:P.get('q')};
   if(tab==='lex'){ r.key=rest||null; return r; }
   if(tab==='study'){ r.study=rest||null; return r; }
+  if(tab==='struggles'){ r.struggle=rest?rest.toLowerCase():null; return r; }
   if(tab==='about') return r;
   if(!rest) return tab==='read'?null:r;
   const mm=/^(.+?)[.\s:](\d+)(?:[.:](\d+[a-z]?))?$/i.exec(rest); if(!mm) return null;
@@ -332,6 +334,7 @@ HSP.apply = async function(r, opts){
   try{
     if(r.tab==='lex'){ if(r.key) await openConcordance(r.key); else showTab('lex'); return true; }
     if(r.tab==='study'){ showTab('study'); if(r.study && typeof openStudy==='function'){ try{ await openStudy(r.study); }catch(e){} } return true; }
+    if(r.tab==='struggles'){ if(r.struggle && typeof openStruggle==='function'){ try{ SG=null; await openStruggle(r.struggle); }catch(e){} } else { SG=null; showTab('struggles'); } return true; }
     if(r.tab==='about'){ showTab('about'); return true; }
     if(r.b && (r.b!==state.book||r.c!==state.ch||!CH)){ state.vf='all'; await gotoChapter(r.b,r.c,{keepScroll:!!opts.initial}); }
     if(r.wit && WITS.some(w=>w.id===r.wit)) state.wit=r.wit;

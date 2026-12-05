@@ -97,3 +97,7 @@ Then open <http://localhost:8000>.
 ## License
 
 See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). The repository contains original Hive Scribe app code and branding by Codex Hive Labs, together with third-party Bible texts, linguistic data, and fonts under the licenses listed above. Those third-party terms govern the corresponding materials and must be followed.
+
+## Struggles: "What are you facing?"
+
+In-depth topical studies (Fear, Anxiety, Grief, Forgiveness) live in `struggles/*.json` and open at `#struggles` / `#struggles/<id>`. Each is a set of themed parts with original prose and verse references; the verse text is never stored: it is read at display time from the bundled KJV (or RVR 1909 in Español). Sources are in `tools/struggles/topics/`; run `python3 tools/struggles/build.py` to rebuild the JSON. The build checks that every reference resolves, is in canonical order, and that every key word exists in the lexicon and appears in the study, and it computes the cross-connection links among a study's passages from the app's own OpenBible.info cross-reference data. Bump the service-worker cache name when shipping.
