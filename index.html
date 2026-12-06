@@ -38,7 +38,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="kids/kids.css?v=20261205-r7">
+<link rel="stylesheet" href="kids/kids.css?v=20261205-r8">
 <style>
 :root{
   --bg:#f3ead6; --paper:#fbf6ea; --ink:#1c1810; --ink2:#5a5246; --ink3:#7a7266; --line:#e0d2b4;
@@ -1168,6 +1168,8 @@ body.dn-present .dnpshort{display:none}
 .dquote{margin:0;font:italic 15px/1.45 'Noto Serif',Georgia,serif;color:#f3d27a;max-width:36em}
 .dquote cite{display:block;font-style:normal;font-size:12px;color:var(--dn-muted);margin-top:4px}
 .dnart{position:relative}
+/* The Hebrew chips on the small before/after thumbnails sit under the picture, never over a face */
+.dnfinal .dnheb{position:static;margin:6px auto 0;display:flex;width:max-content;max-width:100%}
 .dnart .dnpic,.dnpic{display:block;width:100%;height:auto;border-radius:12px}
 .dnpic-cover{max-height:160px;object-fit:cover}
 .dnheb{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 10px;border-radius:999px;border:1px solid var(--dn-gold);background:rgba(7,17,31,.82);color:#f3d27a;font:600 12px var(--ui);cursor:pointer}
@@ -1231,6 +1233,7 @@ body.dn-present .dnpshort{display:none}
 .dnjdot{position:absolute;left:-18px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--dn-gold);box-shadow:0 0 0 3px var(--dn-navy)}
 .dnjbody h3{margin:0 0 8px}
 .dnjpic{max-height:200px;object-fit:cover;margin-bottom:8px}
+@media (min-width:760px){.dnjpic{max-height:none;max-width:640px}}   /* tablet/desktop: show the whole painting, no crop */
 @media (max-width:759px){
   .dn-dashwrap{grid-template-columns:1fr}
   .dn-side{position:sticky;top:calc(var(--chl-nav-h,52px) + 58px);z-index:6;padding:8px 10px}
@@ -1689,11 +1692,11 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <div id="lift" aria-hidden="true"><span class="o"></span><span class="g"></span></div>
 <div class="arm" id="arm"></div>
 <div class="callout" id="callout" role="dialog" aria-modal="true"></div>
-<script src="js/i18n.js?v=20261205-r7"></script>
-<script src="js/apibible.config.js?v=20261205-r7"></script>
-<script src="js/plus.js?v=20261205-r7"></script>
-<script src="kids/stories.js?v=20261205-r7"></script>
-<script src="kids/kids.js?v=20261205-r7"></script>
+<script src="js/i18n.js?v=20261205-r8"></script>
+<script src="js/apibible.config.js?v=20261205-r8"></script>
+<script src="js/plus.js?v=20261205-r8"></script>
+<script src="kids/stories.js?v=20261205-r8"></script>
+<script src="kids/kids.js?v=20261205-r8"></script>
 <script>
 // ===================== Hive Scribe: full-Bible app =====================
 // Data: data/index.json + per-book English (data/en/*.json.gz) + per-chapter originals (data/ch/*.json.gz),
@@ -3839,11 +3842,31 @@ function dnVisual(kind){
   }
   return '';
 }
+let DN_ART={};
+// Focal points (tools/courses/art_focal.json, via studies/daniel-70-weeks.json "art"): fx,fy is where the faces are.
+// dnFocus() turns that into object-position for whatever box the picture is shown in, so faces stay centred, never cut.
 function dnPic(name, alt, opt){
   opt=opt||{};
-  const base='studies/daniel-70-weeks/'+name, ar=opt.ar||'16:9', w=1280, h=ar==='4:3'?960:720;
+  const a=DN_ART[name]||{}, base='studies/daniel-70-weeks/'+name, ar=opt.ar||'16:9';
+  const w=a.w||1280, h=a.h||(ar==='4:3'?960:720);
+  const fx=a.fx!=null?a.fx:0.5, fy=a.fy!=null?a.fy:0.5;
   const eager=!!opt.eager, sizes=opt.sizes||'(max-width:700px) 100vw, 720px';
-  return `<img class="${opt.cls||'dnpic'}" alt="${esc(alt)}" width="${w}" height="${h}" ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async" src="${base}-640.webp" srcset="${base}-640.webp 640w, ${base}-1280.webp 1280w" sizes="${sizes}">`;
+  return `<img class="${opt.cls||'dnpic'}" alt="${esc(alt)}" width="${w}" height="${h}" data-fx="${fx}" data-fy="${fy}" style="object-position:${(fx*100).toFixed(1)}% ${(fy*100).toFixed(1)}%" ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async" src="${base}-640.webp" srcset="${base}-640.webp 640w, ${base}-1280.webp 1280w" sizes="${sizes}">`;
+}
+function dnFocusImg(img){
+  const fx=parseFloat(img.dataset.fx), fy=parseFloat(img.dataset.fy);
+  const bw=img.clientWidth, bh=img.clientHeight;
+  if(!(bw>0&&bh>0)||isNaN(fx)||isNaN(fy)) return;
+  const ar=parseInt(img.getAttribute('width'),10)/parseInt(img.getAttribute('height'),10);   // natural aspect
+  const sc=Math.max(bw/ar,bh), iw=ar*sc, ih=sc;                                              // size of the image once covered
+  const pos=(f,i,b)=> i-b<1?50:Math.max(0,Math.min(100,(f*i-b/2)/(i-b)*100));
+  img.style.objectPosition=pos(fx,iw,bw).toFixed(1)+'% '+pos(fy,ih,bh).toFixed(1)+'%';
+}
+let DN_RO=null;
+function dnFocus(root){
+  const imgs=[...(root||document).querySelectorAll('img.dnpic[data-fx]')];
+  if(window.ResizeObserver){ if(!DN_RO) DN_RO=new ResizeObserver(es=>es.forEach(e=>dnFocusImg(e.target))); imgs.forEach(i=>DN_RO.observe(i)); }
+  imgs.forEach(i=>{ dnFocusImg(i); i.addEventListener('load',()=>dnFocusImg(i),{once:true}); });
 }
 function dnHebBtn(w, style, latin){
   if(!w) return '';
@@ -3971,8 +3994,8 @@ function dnDashHTML(s,p,verseCard,WI){
   const ring=`<svg class="dnring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="28" fill="none" stroke="rgba(212,160,23,.2)" stroke-width="6"/><circle cx="36" cy="36" r="28" fill="none" stroke="var(--dn-gold)" stroke-width="6" stroke-linecap="round" transform="rotate(-90 36 36)" stroke-dasharray="${(pct/100)*176} 176"/></svg>`;
   const pills=nav.map(([id,lab],i)=>`<button type="button" class="dnpill" data-cr-go="${esc(id)}">${esc(lab)}</button>`).join('');
   const heroTags=[
-    dnHebBtn(heb.H7620,'left:3%;top:10%','shavua'),
-    dnHebBtn(heb.H4899,'right:3%;top:12%','mashiach')
+    dnHebBtn(heb.H7620,'right:3%;top:8%','shavua'),
+    dnHebBtn(heb.H4899,'right:3%;top:calc(8% + 46px)','mashiach')
   ];
   const cutTags=[dnHebBtn(heb.H3772,'left:8%;bottom:12%','karath'), dnHebBtn(heb.H4899,'right:8%;bottom:12%','mashiach')];
   return `<section class="dn-dash dnslide" id="crdash">
@@ -4268,6 +4291,7 @@ async function renderCourse(s){
   await Promise.all([lexFile('H').catch(()=>{}),lexFile('G').catch(()=>{})]);
   const [texts,wis]=await Promise.all([Promise.all(refs.map(r=>sgText(r))), Promise.all(s.words.map(w=>sgWordInfo(w.strong)))]);
   if(STUDY!==tok || state.tab!=='study') return;
+  DN_ART=s.art||{};
   const WI={}; wis.forEach(w=>WI[w.strong]=w);
   const idx={}; refs.forEach((r,i)=>idx[r]=i);
   const verseCard=(v,extra)=>{ extra=extra===true; const i=idx[v.ref], x=texts[i]; if(!x) return '';
@@ -4355,6 +4379,7 @@ async function renderCourse(s){
   if(!DN_Q.study || DN_Q.study!==s.id) DN_Q={i:0,score:0,answered:false,study:s.id};
   if(s.quiz) dnQuizDraw(s);
   dnInitJourney();
+  dnFocus($('#studyBody'));
   dnApplyPresent();
 }
 const dnIcon=()=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 4 6 4 9s-4 4-4 9M16 3c0 5-4 6-4 9s4 4 4 9"/></svg>';

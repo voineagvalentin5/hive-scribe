@@ -86,6 +86,8 @@ for mod in mods:
     out['lessons']=lessons; out['words']=C['words']; out['kids']=C['kids']; out['questions']=C['questions']
     if purposes: out['purposes']=purposes
     if quiz: out['quiz']=quiz
+    ap=HERE+'/art_focal.json'   # per-image focal points + faces, written by art_build.py
+    if os.path.exists(ap) and C['id']=='daniel-70-weeks': out['art']=json.load(open(ap))
     json.dump(out,open(f"{R}/studies/{C['id']}.json",'w'),ensure_ascii=False,indent=1)
     # index entry
     ixp=R+'/studies/index.json'; sx=json.load(open(ixp)); e={'id':C['id'],'title':C['title'],'es_title':C['es_title'],'author':C['author'],'work':C['work'],'publisher':C['publisher'],'year':C['year'],'lessons':len(lessons),'format':'course','blurb':C['blurb'],'es_blurb':C['es_blurb'],'file':C['id']+'.json'}
