@@ -1007,6 +1007,42 @@ body.cmdk-on{overflow:hidden}
 #enDesc a{color:var(--accent)}
 .hint.welcome.livenews .ln-body{margin:2px 0 8px;line-height:1.45}
 @media print{ #liveNews{display:none !important} }
+/* ===== Courses (Studies with format:'course'), e.g. Daniel's 70 Weeks ===== */
+.dn-course .dnnote{font-size:13px;line-height:1.45;color:var(--ink2);margin:2px 0 2px;font-style:italic}
+.dntl{margin:16px 0 8px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.dntl h3{font:600 clamp(18px,4.6vw,22px)/1.25 'Noto Serif',Georgia,serif;margin:0 0 6px}
+#crtimeline,#crwords,#crkids,#crq{scroll-margin-top:calc(var(--chl-nav-h,52px) + 70px)}
+.dnsvg{display:block;width:100%;height:auto;max-width:520px;margin:6px auto}
+.dnmini{display:block;width:100%;max-width:300px;height:auto;margin:6px 0}
+.dnsvg text,.dnmini text{font-family:var(--ui)}
+.dnt{font-size:12px;font-weight:600;fill:var(--ink)}
+.dnbs{font-size:11.5px;fill:var(--ink2)}.dnbs3{font-size:11.5px;fill:var(--bg)}.dnbs2{font-size:11px;fill:var(--ink2)}
+.dnbt{font-size:13px;font-weight:700;fill:var(--bg)}.dnbt2{font-size:15px;font-weight:700;fill:var(--ink)}.dnbt3{font-size:12px;font-weight:700;fill:var(--bg)}
+.dnln{stroke:var(--ink3);stroke-width:1.2}
+.dnb7{fill:var(--gold)}.dnb62{fill:var(--accent)}.dnb1{fill:var(--warn)}
+.dnbr{fill:none;stroke:var(--ink3);stroke-width:1.4}
+.dnfun{fill:none;stroke:var(--ink3);stroke-width:1;stroke-dasharray:3 3}
+.dnz{fill:color-mix(in srgb,var(--warn) 14%,var(--paper));stroke:var(--warn);stroke-width:1.4;stroke-dasharray:5 3}
+.dngap{fill:none;stroke:var(--ink3);stroke-width:1.2;stroke-dasharray:3 3}
+.dnms{list-style:none;margin:8px 0 0;padding:0}
+.dnms li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px solid color-mix(in srgb,var(--line) 80%,transparent);font-size:14px;line-height:1.4}
+.dnms li:first-child{border-top:0}
+.dnmsn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--gold);font:700 13px var(--ui)}
+.dnmsd{display:block;color:var(--ink2);font-size:13px}
+.dnblock{margin:10px 0}
+.dncards{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:760px){.dncards{grid-template-columns:1fr 1fr}}
+.dncard{padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.dnch{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 8px;font-size:14.5px}
+.dntag{font:700 11px var(--ui);letter-spacing:.04em;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line));border-radius:999px;padding:2px 8px}
+.dncard ul{margin:6px 0 2px;padding-left:18px;font-size:14px;line-height:1.5}
+.dncard li{margin:4px 0}
+.dnformula{display:grid;gap:6px;margin:10px 0}
+.dnfr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:8px 12px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;background:var(--paper);font-size:14.5px}
+.dnfr i{font-style:normal;color:var(--ink3)}.dnfr b{color:var(--accent)}
+.dncallout{margin:10px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--gold) 10%,var(--paper));border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));font-size:14.5px;line-height:1.55}
+.dnkids{padding:12px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--gold) 6%,var(--paper))}
+.dncredit a{color:var(--accent);font-weight:600}
 </style>
 
 
@@ -3352,6 +3388,8 @@ function parseStudyRef(ref){ // "Deut.6.4" or "Deut.6.4-Deut.6.5"
 function renderStudyList(ix){
   const items=(ix.studies||[]).map(s=>{
     const p=studyProg(s.id); const n=(p.completed||[]).length;
+    if(s.format==='course'){ const es=sgLang()==='es';
+      return `<button type="button" class="sgcard sgfeature dncourse" data-open-study="${esc(s.id)}"><span class="sgico">${dnIcon()}</span><span class="sgtxt"><span class="sgt">${esc(es&&s.es_title?s.es_title:s.title)}</span><span class="sgs">${esc(es&&s.es_blurb?s.es_blurb:s.blurb)}</span><span class="sgm">${esc(dnT('cardMeta',{n:s.lessons}))}${n?' · '+esc(dnT('prog',{n,m:s.lessons})):''}</span></span></button>`; }
     return `<article class="lesson"><h3>${esc(s.title)}</h3>
       <div class="study-meta">${esc(s.author)}, <i>${esc(s.work)}</i> (${esc(s.publisher)}, ${s.year}) · ${s.lessons} lessons</div>
       <div class="study-prog">${n?`${n} lesson${n===1?'':'s'} completed`:''}</div>
@@ -3371,6 +3409,7 @@ function renderStudyList(ix){
     </div>`;
 }
 function renderStudyDetail(s){
+  if(s.format==='course') return renderCourse(s);
   const p=studyProg(s.id);
   const lessons=s.lessons.map(L=>{
     const done=(p.completed||[]).includes(L.id);
@@ -3408,11 +3447,133 @@ function renderStudyDetail(s){
     ${lessons}
   </div>`;
 }
+// ---------- Courses: guided teaching studies with live verse cards (studies/<id>.json with format:'course') ----------
+// Verse text is never stored in the course file: it is read from the app's own KJV (or RVR 1909 in Español) data.
+const dnT=(k,v)=>T('dn.'+k,v);
+function dnTimelineSVG(){
+  const x0=10, W=340, a=W*7/70, b=W*62/70, c=W/70, xa=x0+a, xb=x0+a+b, xe=x0+W;
+  const t=(x,y,s,cls,anc)=>`<text x="${x}" y="${y}" class="${cls||'dnt'}"${anc?` text-anchor="${anc}"`:''}>${esc(s)}</text>`;
+  return `<svg class="dnsvg" viewBox="0 0 360 252" role="img" aria-label="${esc(dnT('tlAria'))}">
+    ${t(x0,14,dnT('tlStart1'),'dnt','start')}${t(x0,28,dnT('tlStart2'),'dnt','start')}
+    <line x1="${x0}" y1="34" x2="${x0}" y2="60" class="dnln"/>
+    ${t(xe,14,dnT('tlMsg1'),'dnt','end')}${t(xe,28,dnT('tlMsg2'),'dnt','end')}
+    <line x1="${xb.toFixed(1)}" y1="34" x2="${xb.toFixed(1)}" y2="60" class="dnln"/>
+    <rect x="${x0}" y="60" width="${a.toFixed(1)}" height="34" class="dnb7"/>
+    <rect x="${xa.toFixed(1)}" y="60" width="${b.toFixed(1)}" height="34" class="dnb62"/>
+    <rect x="${xb.toFixed(1)}" y="60" width="${c.toFixed(1)}" height="34" class="dnb1"/>
+    ${t((x0+a/2).toFixed(1),82,'7','dnbt','middle')}
+    ${t(((xa+xb)/2).toFixed(1),77,dnT('tl62'),'dnbt','middle')}${t(((xa+xb)/2).toFixed(1),90,dnT('tl62b'),'dnbs3','middle')}
+    <path d="M${x0} 102v6h${(xb-x0).toFixed(1)}v-6" class="dnbr"/>
+    ${t(((x0+xb)/2).toFixed(1),124,dnT('tl69'),'dnt','middle')}
+    <path d="M${xe} 96L${xe} 156" class="dnfun"/>
+    <rect x="${x0}" y="156" width="${W/2}" height="30" class="dnz"/><rect x="${x0+W/2}" y="156" width="${W/2}" height="30" class="dnz"/>
+    ${t(x0+W/4,170,'3½','dnbt2','middle')}${t(x0+W/4,182,dnT('tlYrs'),'dnbs2','middle')}
+    ${t(x0+3*W/4,170,'3½','dnbt2','middle')}${t(x0+3*W/4,182,dnT('tlYrs'),'dnbs2','middle')}
+    ${t(x0,150,dnT('tlZoom'),'dnt','start')}
+    <line x1="${x0+W/2}" y1="186" x2="${x0+W/2}" y2="198" class="dnln"/><line x1="${x0}" y1="186" x2="${x0}" y2="198" class="dnln"/><line x1="${xe}" y1="186" x2="${xe}" y2="198" class="dnln"/>
+    ${t(x0,212,dnT('tlCov'),'dnt','start')}${t(x0+W/2,212,dnT('tlMid1'),'dnt','middle')}${t(x0+W/2,226,dnT('tlMid2'),'dnt','middle')}${t(xe,212,dnT('tlEnd1'),'dnt','end')}${t(xe,226,dnT('tlEnd2'),'dnt','end')}
+    ${t(x0,244,dnT('tlViews'),'dnbs','start')}
+  </svg>`;
+}
+function dnMini(kind){
+  const gap=kind==='gap';
+  return `<svg class="dnmini" viewBox="0 0 300 44" role="img" aria-label="${esc(dnT(gap?'dGapAria':'dContAria'))}">
+    <rect x="4" y="6" width="190" height="24" rx="4" class="dnb62"/><text x="99" y="22" class="dnbt3" text-anchor="middle">${esc(dnT('d69'))}</text>
+    ${gap?`<rect x="198" y="6" width="44" height="24" rx="4" class="dngap"/><text x="220" y="22" class="dnt" text-anchor="middle">${esc(dnT('dPause'))}</text>
+    <rect x="246" y="6" width="50" height="24" rx="4" class="dnz"/><text x="271" y="22" class="dnt" text-anchor="middle">${esc(dnT('dWk70'))}</text>
+    <text x="271" y="40" class="dnbs" text-anchor="middle">${esc(dnT('dAhead'))}</text>`
+    :`<rect x="198" y="6" width="50" height="24" rx="4" class="dnz"/><text x="223" y="22" class="dnt" text-anchor="middle">${esc(dnT('dWk70'))}</text>
+    <text x="223" y="40" class="dnbs" text-anchor="middle">${esc(dnT('dNext'))}</text>`}
+  </svg>`;
+}
+function dnBlock(bl){
+  if(bl.type==='cards') return `<div class="dnblock">${bl.title?`<div class="label">${esc(bl.title)}</div>`:''}<div class="dncards">${bl.cards.map(c=>`<div class="dncard">
+      <div class="dnch"><b>${esc(c.head)}</b>${c.tag?`<span class="dntag">${esc(c.tag)}</span>`:''}</div>${c.diagram?dnMini(c.diagram):''}
+      <ul>${c.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</div>${bl.note?`<p class="note">${esc(bl.note)}</p>`:''}</div>`;
+  if(bl.type==='formula') return `<div class="dnformula">${bl.rows.map(r=>`<div class="dnfr"><span>${esc(r[0])}</span><i aria-hidden="true">→</i><b>${esc(r[1])}</b></div>`).join('')}</div>`;
+  if(bl.type==='callout') return `<div class="dncallout">${esc(bl.text)}</div>`;
+  return '';
+}
+async function renderCourse(s){
+  const p=studyProg(s.id), es=sgLang()==='es', tok=s;
+  const refs=[]; s.lessons.forEach(L=>L.verses.forEach(v=>refs.push(v.ref)));
+  await Promise.all([lexFile('H').catch(()=>{}),lexFile('G').catch(()=>{})]);
+  const [texts,wis]=await Promise.all([Promise.all(refs.map(r=>sgText(r))), Promise.all(s.words.map(w=>sgWordInfo(w.strong)))]);
+  if(STUDY!==tok || state.tab!=='study') return;
+  const WI={}; wis.forEach(w=>WI[w.strong]=w);
+  const idx={}; refs.forEach((r,i)=>idx[r]=i);
+  const verseCard=v=>{ const i=idx[v.ref], x=texts[i];
+    const chips=(v.s||[]).map(sn=>{ const w=WI[sn]; if(!w) return ''; return `<button type="button" class="slink sgchip" data-conc="${esc(w.key)}" title="${esc(T('sg.wordOpen'))}"><span class="${w.L==='H'?'sgheb':'sgel'}">${esc(w.lemma)}</span> ${esc(plainStrong(sn))}</button>`; }).join('');
+    return `<div class="sgv" id="crv-${i}"><div class="sgvh"><span class="sgref">${esc(sgLabel(v.ref))}</span><span class="sgdir">${x.dir==='rvr1909'?'RVR 1909':'KJV'}</span></div>
+      <div class="dnnote">${esc(v.note)}</div>
+      <div class="sgvt" lang="${x.dir==='rvr1909'?'es':'en'}">${sgHTML(x.text)}</div>
+      ${chips?`<div class="sgchips">${chips}</div>`:''}
+      <div class="sgacts"><button type="button" class="sgbtn" data-cr-read="${esc(v.ref)}">${esc(T('sg.read'))}</button><button type="button" class="sgbtn" data-cr-xref="${esc(v.ref)}">${esc(T('sg.xref'))}</button><button type="button" class="sgbtn" data-cr-word="${esc(v.ref)}">${esc(T('sg.wordStudy'))}</button></div></div>`; };
+  const lessons=s.lessons.map(L=>{
+    const done=(p.completed||[]).includes(L.id);
+    const note=(p.notes&&p.notes[L.id])|| (NOTES[`s|${s.id}|${L.id}`]||{}).text||'';
+    return `<article class="lesson sgsec" id="lesson-${esc(L.id)}">
+      <div class="chlab">${esc(dnT('part',{n:L.chapter}))} · ${esc(L.era)}${done?`<span class="done"> · ${esc(dnT('completed'))}</span>`:''}</div>
+      <h3>${esc(L.title)}</h3>
+      <p class="study-meta">${esc(L.summary)}</p>
+      ${L.prose.map(t=>`<p class="sgprose">${esc(t)}</p>`).join('')}
+      ${(L.blocks||[]).map(dnBlock).join('')}
+      <div class="label">${esc(dnT('passages'))}</div>
+      ${L.verses.map(verseCard).join('')}
+      <div class="label">${esc(dnT('reflect'))}</div>
+      <ol class="qlist">${L.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+      <div class="lesson-notes"><label class="label" for="sn-${esc(L.id)}">${esc(dnT('notesFor'))}</label>
+        <textarea class="notebox" id="sn-${esc(L.id)}" data-snote="${esc(L.id)}" placeholder="${esc(dnT('ph'))}">${esc(note)}</textarea>
+        <div class="btnrow"><button type="button" class="btn" data-save-snote="${esc(L.id)}">${esc(T('note.save'))}</button>
+          <button type="button" class="btn" data-done-lesson="${esc(L.id)}">${esc(dnT(done?'markUndone':'markDone'))}</button>
+          <span class="saved" id="smsg-${esc(L.id)}"></span></div></div>
+    </article>`; }).join('');
+  const toc=`<button type="button" class="sgtoc" data-cr-go="crtimeline"><b>◷</b> ${esc(dnT('tlTitle'))}</button>`+
+    s.lessons.map(L=>`<button type="button" class="sgtoc" data-cr-go="lesson-${esc(L.id)}"><b>${L.chapter}</b> ${esc(L.title)}</button>`).join('')+
+    `<button type="button" class="sgtoc" data-cr-go="crwords">${esc(dnT('words'))}</button><button type="button" class="sgtoc" data-cr-go="crkids">${esc(dnT('kidsTitle'))}</button><button type="button" class="sgtoc" data-cr-go="crq">${esc(dnT('questions'))}</button>`;
+  const ms=[1,2,3,4,5,6].map(i=>`<li><span class="dnmsn">${i}</span><span><b>${esc(dnT('ms'+i+'t'))}</b><span class="dnmsd">${esc(dnT('ms'+i+'d'))}</span></span></li>`).join('');
+  const words=s.words.map(w=>{ const i=WI[w.strong]; const where=refs.filter((r,k)=>{ let hit=false; s.lessons.forEach(L=>L.verses.forEach(v=>{ if(v.ref===r&&(v.s||[]).includes(w.strong)) hit=true; })); return hit; });
+    return `<div class="sgword"><div class="sgwh"><span class="sglemma ${i.L==='H'?'sgheb':'sgel'}" dir="${i.L==='H'?'rtl':'ltr'}">${esc(i.lemma)}</span><span class="sgtr">${esc(i.tr)}</span><span class="sgst">${esc(plainStrong(w.strong))}</span></div>
+      <div class="sggloss">${esc(i.gloss)}</div><p class="sgprose">${esc(w.note)}</p>
+      <div class="sgwhere"><span class="label">${esc(T('sg.appears'))}</span> ${where.map(r=>`<button type="button" class="sgref2" data-cr-go="crv-${idx[r]}">${esc(sgShort(r))}</button>`).join('')}</div>
+      <div class="btnrow"><button type="button" class="btn slink" data-conc="${esc(i.key)}">${esc(T('sg.openLex'))}</button></div></div>`; }).join('');
+  const K=s.kids, n=(p.completed||[]).length;
+  $('#studyBody').innerHTML=`<div class="study-wrap sg-wrap dn-course">
+    <button type="button" class="textnav" id="studyBack">${esc(dnT('back'))}</button>
+    <div class="sghead"><span class="sgico big">${dnIcon()}</span><div><h2>${esc(es&&s.es_title?s.es_title:s.title)}</h2><div class="study-meta">${esc(s.subtitle||'')}</div></div></div>
+    ${es?`<p class="study-disc">${esc(dnT('esNote'))}</p>`:''}
+    <p class="study-meta">${esc(s.author)} · ${esc(s.publisher)}, ${s.year}. ${esc(s.viewpoint||'')}</p>
+    <div class="sgintro">${s.intro.map(t=>`<p class="sgprose">${esc(t)}</p>`).join('')}</div>
+    <section class="dntl" id="crtimeline"><h3>${esc(dnT('tlTitle'))}</h3>
+      ${dnTimelineSVG()}
+      <p class="note">${esc(dnT('tlCap'))}</p>
+      <ol class="dnms">${ms}</ol></section>
+    <div class="label">${esc(dnT('inStudy'))}</div><div class="sgtocwrap">${toc}</div>
+    <div class="study-prog">${esc(dnT('prog',{n,m:s.lessons.length}))}</div>
+    <div class="btnrow">
+      <button type="button" class="btn" data-exp-study="md">${esc(dnT('expMd'))}</button>
+      <button type="button" class="btn" data-exp-study="json">${esc(dnT('expJson'))}</button>
+      <button type="button" class="btn" data-exp-study="print">${esc(dnT('expPrint'))}</button>
+    </div>
+    ${lessons}
+    <section class="lesson sgsec" id="crwords"><h3>${esc(dnT('words'))}</h3><p class="study-meta">${esc(dnT('wordsIntro'))}</p>${words}</section>
+    <section class="lesson sgsec dnkids" id="crkids"><div class="chlab">${esc(dnT('kidsTag'))}</div><h3>${esc(dnT('kidsTitle'))}</h3>
+      ${K.text.map(t=>`<p class="sgprose">${esc(t)}</p>`).join('')}
+      <ol class="qlist">${K.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+      <p class="note">${esc(K.tip)}</p></section>
+    <section class="lesson sgsec" id="crq"><h3>${esc(dnT('questions'))}</h3><ol class="qlist">${s.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></section>
+    <p class="study-disc">${esc(s.disclaimer)}</p>
+    <p class="note dncredit">${esc(s.credit.text)} · <a href="${esc(s.credit.url)}" target="_blank" rel="noopener noreferrer">${esc(dnT('watch'))}</a></p>
+    <p class="note">${esc(dnT('foot'))}</p>
+    <button type="button" class="textnav" id="studyBack2">${esc(dnT('back'))}</button>
+  </div>`;
+}
+const dnIcon=()=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 4 6 4 9s-4 4-4 9M16 3c0 5-4 6-4 9s4 4 4 9"/></svg>';
 async function renderStudy(){
   const el=$('#studyBody'); if(!el) return;
   el.innerHTML='<div class="loading">Loading studies…</div>';
   try{
-    if(STUDY) renderStudyDetail(STUDY);
+    if(STUDY) await renderStudyDetail(STUDY);
     else renderStudyList(await loadStudyIndex());
   }catch(e){ el.innerHTML=`<div class="err">Studies are not available (${esc(e.message)}). In the single-file sample they need the full hosted app.</div>`; }
 }
@@ -3421,12 +3582,20 @@ async function openStudy(id, lessonId){
   if(lessonId) p.current=lessonId;
   if(!p.current) p.current=(STUDY.lessons[0]||{}).id;
   saveStudyProg();
-  showTab('study'); renderStudyDetail(STUDY);
-  const cur=document.getElementById('lesson-'+(lessonId||p.current||'')); if(cur) setTimeout(()=>cur.scrollIntoView({block:'start'}),40);
+  showTab('study'); await renderStudyDetail(STUDY);
+  const isC=STUDY&&STUDY.format==='course', tgt=lessonId||(isC&&!(p.completed||[]).length?'':p.current||'');
+  const cur=tgt?document.getElementById('lesson-'+tgt):null;
+  if(cur) setTimeout(()=>{ if(isC) sgScroll(cur,false); else cur.scrollIntoView({block:'start'}); },40);
+  else if(isC) scrollTo(0,0);
 }
 const openStudiesBtn=$('#openStudies'); if(openStudiesBtn) openStudiesBtn.onclick=()=>{ STUDY=null; showTab('study'); };
 $('#studyBody').addEventListener('click',e=>{
-  const back=e.target.closest('#studyBack'); if(back){ STUDY=null; renderStudy(); return; }
+  const back=e.target.closest('#studyBack,#studyBack2'); if(back){ STUDY=null; renderStudy().then(()=>{ if(back.id==='studyBack2') scrollTo(0,0); }); HSP.sync('push'); return; }
+  { const g=e.target.closest('[data-cr-go]'); if(g){ const t=document.getElementById(g.dataset.crGo); if(t){ sgScroll(t); if(t.classList.contains('sgv')){ t.classList.add('flash'); setTimeout(()=>t.classList.remove('flash'),1600); } } return; }
+    const rd=e.target.closest('[data-cr-read]'); if(rd){ const q=sgParse(rd.dataset.crRead); HSP.goRef({b:q.b,c:q.c,v:String(q.v1)}); return; }
+    const xr=e.target.closest('[data-cr-xref]'); if(xr){ const q=sgParse(xr.dataset.crXref); Promise.resolve(HSP.apply({tab:'conn',b:q.b,c:q.c,v:String(q.v1)})).then(()=>HSP.sync('push')); return; }
+    const wd=e.target.closest('[data-cr-word]'); if(wd){ const ref=wd.dataset.crWord, q=sgParse(ref); let hl=[]; (STUDY&&STUDY.lessons||[]).forEach(L=>L.verses.forEach(v=>{ if(v.ref===ref) hl=v.s||[]; }));
+      jumpTo(q.b,q.c,null,String(q.v1),null,{hl, preferWit:BOOK[q.b]&&BOOK[q.b].nt?'grk':'heb'}); return; } }
   const os=e.target.closest('[data-open-study]'); if(os){ openStudy(os.dataset.openStudy); return; }
   const vl=e.target.closest('.vlink'); if(vl){
     const r=parseStudyRef(vl.dataset.sref); const hl=(vl.dataset.shl||'').split(',').filter(Boolean);
@@ -3446,8 +3615,8 @@ $('#studyBody').addEventListener('click',e=>{
     const lid=dn.dataset.doneLesson, p=studyProg(STUDY.id);
     const i=(p.completed||[]).indexOf(lid);
     if(i>=0) p.completed.splice(i,1); else p.completed.push(lid);
-    p.current=lid; saveStudyProg(); renderStudyDetail(STUDY);
-    const el=document.getElementById('lesson-'+lid); if(el) el.scrollIntoView({block:'start'});
+    p.current=lid; saveStudyProg();
+    Promise.resolve(renderStudyDetail(STUDY)).then(()=>{ const el=document.getElementById('lesson-'+lid); if(el){ if(STUDY.format==='course') sgScroll(el,false); else el.scrollIntoView({block:'start'}); } });
   }
 });
 window.__studies={openStudy,renderStudy,prog:()=>STUDY_PROG};
@@ -4532,6 +4701,7 @@ window.hsAfterI18n=function(){
   if(typeof libRender==='function' && LIB_READY) libRender();
   if(typeof renderCovList==='function') renderCovList();
   if(typeof renderStruggles==='function' && state.tab==='struggles') renderStruggles();
+  if(typeof renderStudy==='function' && state.tab==='study' && (!STUDY || STUDY.format==='course')) renderStudy();
   if(typeof updateOfflineInfo==='function') updateOfflineInfo();
   if(typeof refreshBackupLast==='function') refreshBackupLast();
   if(typeof hlCount==='function') hlCount();

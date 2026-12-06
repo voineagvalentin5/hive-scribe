@@ -1,0 +1,1204 @@
+{
+ "id": "daniel-70-weeks",
+ "title": "Daniel’s 70 Weeks",
+ "es_title": "Las 70 semanas de Daniel",
+ "subtitle": "A guided study of Daniel 9:24–27, from the captivity in Babylon to the coming of the Lord",
+ "blurb": "From Daniel’s prayer in Babylon to Gabriel’s answer: seven weeks, sixty-two weeks, the Messiah, and what it means to watch.",
+ "es_blurb": "De la oración de Daniel en Babilonia a la respuesta de Gabriel: siete semanas, sesenta y dos semanas, el Mesías y lo que significa velar.",
+ "author": "Original lesson notes for Hive Scribe",
+ "work": "Daniel’s 70 Weeks",
+ "publisher": "Codex Hive Labs",
+ "year": 2026,
+ "viewpoint": "Apostolic / Oneness · KJV-centered · Scripture first",
+ "disclaimer": "This is a teaching study written in original words for this app. Scripture is the KJV from the app’s own data. Faithful Christians read Daniel 9:24–27 in more than one way, and the date calculations below are scholars’ reckonings that differ from one another. They are presented so you can see the work, not to settle it, and nothing here sets a date for any future event.",
+ "intro": [
+  "In Daniel 9 an old man in exile opens the Scriptures, reads that God promised to end the captivity after seventy years, and begins to pray. While he is still praying, the angel Gabriel arrives with an answer that reaches far beyond Daniel’s own day: “Seventy weeks are determined upon thy people and upon thy holy city.” Those few verses (Daniel 9:24–27) have held the attention of Bible readers for more than two thousand years. They are among the most debated and the most hopeful passages in the Old Testament, because they point to the Messiah.",
+  "This study follows the passage in the order the Bible gives it: who Daniel was, what Jeremiah promised, how Daniel prayed, what Gabriel said, how the weeks add up, what happened to the Messiah and to Jerusalem, what the last week might mean, and how all this speaks to us now. Where Bible teachers agree, the study says so plainly. Where they differ, it sets the views side by side and leaves the decision to you, your pastor and the Word. It is written for church members and for kids’ ministry leaders who want to teach this passage clearly and carefully."
+ ],
+ "format": "course",
+ "credit": {
+  "text": "Lesson outline drawn from a teaching by Truth Church (YouTube: Daniel's 70 Weeks)",
+  "url": "https://www.youtube.com/watch?v=PNBPj-PALs8&t=1100s"
+ },
+ "lessons": [
+  {
+   "id": "1",
+   "chapter": 1,
+   "era": "The captivity",
+   "title": "Daniel in Babylon",
+   "summary": "Daniel was taken as a young man from a defeated Jerusalem and served in Babylon through the whole exile, holding on to prayer.",
+   "prose": [
+    "Daniel’s story begins with a defeat. In the third year of King Jehoiakim, Nebuchadnezzar of Babylon came against Jerusalem, took part of the vessels of the house of God, and carried away young men from Judah’s royal and noble families to be trained for the king’s service. Daniel was one of them. He was given a Babylonian name, a Babylonian education and a place in a foreign court. But the Bible says that Daniel “purposed in his heart” that he would not defile himself. He decided before the pressure came.",
+    "He stayed in Babylon for the length of the exile. The book says he continued “even unto the first year of king Cyrus,” and we see him still kneeling in prayer three times a day with his windows open toward Jerusalem, a city he could not see. Chronicles gives God’s own explanation for the captivity: the people were carried away to Babylon, “to fulfil the word of the LORD by the mouth of Jeremiah,” and the land lay desolate for seventy years. That brings us to the number Daniel is about to read."
+   ],
+   "verses": [
+    {
+     "ref": "Dan.1.1-4",
+     "note": "Babylon takes the vessels of God’s house and the young nobles of Judah.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Dan.1.6-8",
+     "note": "Daniel is renamed and educated, yet “purposed in his heart.”",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Dan.1.17",
+     "note": "God gives Daniel understanding in visions and dreams.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Dan.1.21",
+     "note": "Daniel serves through the whole exile, to the first year of Cyrus.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Dan.6.10",
+     "note": "Daniel prays toward Jerusalem three times a day.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "2Chr.36.20-21",
+     "note": "The exile lasts seventy years, as spoken through Jeremiah.",
+     "s": [
+      "H8074"
+     ],
+     "highlight": [
+      {
+       "wit": "heb",
+       "strong": "H8074",
+       "label": "sha.mem"
+      }
+     ]
+    }
+   ],
+   "questions": [
+    "Daniel decided in his heart before the test came. What decisions could you settle ahead of time?",
+    "What does it say about Daniel that he kept praying toward Jerusalem for decades?"
+   ]
+  },
+  {
+   "id": "2",
+   "chapter": 2,
+   "era": "Jeremiah",
+   "title": "Seventy years, from Jeremiah",
+   "summary": "Jeremiah promised that Babylon’s power over Judah would last seventy years and that God would then bring His people home; Daniel read it and took it seriously.",
+   "prose": [
+    "Jeremiah spoke to Judah while Babylon was rising. He said the land would become a desolation and the nations would serve the king of Babylon seventy years, and that when the seventy years were accomplished God would punish Babylon. Later, in a letter to the exiles, he added a promise of hope: “after seventy years be accomplished at Babylon I will visit you, and perform my good word toward you.” God also told them what would happen in between: “Then shall ye call upon me, and ye shall go and pray unto me, and I will hearken unto you.”",
+    "Daniel 9 opens in “the first year of Darius.” Daniel says he “understood by books the number of the years.” He read the Scriptures and took the promise seriously. It did not make him wait passively; it sent him to prayer, which is exactly where Jeremiah said the promise would lead. God had also named the man who would let the exiles go: Isaiah spoke of Cyrus, and in Cyrus’s first year the LORD “stirred up the spirit” of the Persian king to send the people home to build."
+   ],
+   "verses": [
+    {
+     "ref": "Jer.25.11-12",
+     "note": "Seventy years of service to Babylon, then judgment on Babylon.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Jer.29.10-14",
+     "note": "After seventy years God will visit them; they will pray and He will hear.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Dan.9.1-2",
+     "note": "Daniel reads Jeremiah’s seventy years in the first year of Darius.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Isa.44.28",
+     "note": "Isaiah names Cyrus: “Thou shalt be built.”",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "2Chr.36.22-23",
+     "note": "In Cyrus’s first year the LORD stirs him to send Israel home.",
+     "s": [],
+     "highlight": []
+    }
+   ],
+   "questions": [
+    "Daniel responded to a promise by praying. How do God’s promises move you to pray?",
+    "What does it say about God that He named Cyrus long before Cyrus was born?"
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "title": "Counting the seventy years",
+     "cards": [
+      {
+       "head": "From the first captives to the return",
+       "lines": [
+        "Daniel was taken in the third year of Jehoiakim (about 605 BC, Dan 1:1). The first return under Cyrus came about 538–537 BC. That is roughly sixty-seven or sixty-eight years, “about seventy.”"
+       ]
+      },
+      {
+       "head": "From the temple’s fall to its rebuilding",
+       "lines": [
+        "Jerusalem and the temple fell about 586 BC. The second temple was finished about 516 BC (Ezra 6:15). That is a full seventy years."
+       ]
+      }
+     ],
+     "note": "Both counts are scholars’ reckonings, and both start from dates historians work out from other records. They agree on the main point: God said seventy years and the exile ended on God’s schedule."
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "chapter": 3,
+   "era": "Daniel’s prayer",
+   "title": "A prayer of confession",
+   "summary": "Daniel answers the promise with fasting and confession, appealing to God’s mercy and God’s name, and Gabriel arrives while he is still praying.",
+   "prose": [
+    "Notice what Daniel does with Jeremiah’s promise. He does not start calculating a calendar. He sets his face “unto the Lord God, to seek by prayer and supplications, with fasting, and sackcloth, and ashes.” He confesses sin: “We have sinned, and have committed iniquity.” He says we, though the book records no sin of his own. He gives no excuses and leans on God’s character: “To the Lord our God belong mercies and forgivenesses.”",
+    "His appeal is simple: “we do not present our supplications before thee for our righteousnesses, but for thy great mercies.” He asks for the city and the sanctuary “for the Lord’s sake,” because they are called by God’s name. This is the setting for the 70 weeks. They are God’s answer to a prayer of repentance and trust. Prophecy and prayer belong together, and the answer comes “whiles I was speaking.”"
+   ],
+   "verses": [
+    {
+     "ref": "Dan.9.3-6",
+     "note": "Daniel turns to prayer, fasting and confession.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Dan.9.9",
+     "note": "“To the Lord our God belong mercies and forgivenesses.”",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Dan.9.17-19",
+     "note": "He asks for mercy, not on his righteousness, but for God’s own sake.",
+     "s": [
+      "H8074"
+     ],
+     "highlight": [
+      {
+       "wit": "heb",
+       "strong": "H8074",
+       "label": "sha.mem"
+      }
+     ]
+    }
+   ],
+   "questions": [
+    "Daniel prays “we have sinned” even though the Bible records no sin of his own. What does that teach about praying for a people?",
+    "How would your study of prophecy change if it always began with prayer?"
+   ]
+  },
+  {
+   "id": "4",
+   "chapter": 4,
+   "era": "Gabriel’s answer",
+   "title": "Seventy weeks are determined",
+   "summary": "Gabriel tells Daniel that seventy weeks have been decreed for his people and the holy city, with six goals that centre on sin, righteousness and the anointing of the Most Holy.",
+   "prose": [
+    "Gabriel comes “being caused to fly swiftly” at about the time of the evening sacrifice. He says Daniel is “greatly beloved” and tells him to “understand the matter, and consider the vision.” The same Gabriel appears in the Gospel of Luke announcing the births of John and of Jesus. It is fitting that the one who brings the answer in Daniel 9 is the one who later announces the Messiah’s arrival.",
+    "Daniel 9:24 begins: “Seventy weeks are determined upon thy people and upon thy holy city.” The word translated weeks is “sevens” in Hebrew (shavua). In the context of seventy years of exile, “seventy sevens” naturally means seventy sets of seven years. The six goals come in two groups of three. The first three deal with sin: to finish the transgression, to make an end of sins, and to make reconciliation for iniquity. The last three bring completion: to bring in everlasting righteousness, to seal up the vision and prophecy, and to anoint the most Holy.",
+    "Christians have long seen the work of Christ in these goals. “God was in Christ, reconciling the world unto himself.” Hebrews says He appeared “to put away sin by the sacrifice of himself.” Jeremiah calls the coming King “THE LORD OUR RIGHTEOUSNESS,” which Apostolic teaching reads as the LORD Himself coming in flesh. Teachers do differ on two points: whether “the most Holy” is a person or a place (the Hebrew can mean either), and whether all six goals were completed at the cross or some await Christ’s return. Christian readers agree that all six are about the Messiah’s work."
+   ],
+   "verses": [
+    {
+     "ref": "Dan.9.20-23",
+     "note": "Gabriel arrives while Daniel is still praying.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Dan.9.24",
+     "note": "Seventy weeks decreed, with six goals.",
+     "s": [
+      "H7620",
+      "H2852"
+     ],
+     "highlight": [
+      {
+       "wit": "heb",
+       "strong": "H7620",
+       "label": "sha.vu.a"
+      },
+      {
+       "wit": "heb",
+       "strong": "H2852",
+       "label": "cha.takh"
+      }
+     ]
+    },
+    {
+     "ref": "Luke.1.19",
+     "note": "Gabriel, who “stands in the presence of God,” is sent with glad tidings.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Luke.1.31-33",
+     "note": "Gabriel announces Jesus and His everlasting kingdom.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Jer.23.5-6",
+     "note": "The righteous Branch is called THE LORD OUR RIGHTEOUSNESS.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "2Cor.5.19",
+     "note": "God was in Christ, reconciling the world to Himself.",
+     "s": [
+      "G5547"
+     ],
+     "highlight": [
+      {
+       "wit": "grk",
+       "strong": "G5547",
+       "label": "Christos"
+      }
+     ]
+    },
+    {
+     "ref": "Heb.9.26",
+     "note": "Christ appeared to put away sin by the sacrifice of Himself.",
+     "s": [],
+     "highlight": []
+    }
+   ],
+   "questions": [
+    "Which of the six goals in Daniel 9:24 speaks most to you, and where do you see it in the New Testament?",
+    "Why might it matter that Gabriel brings both Daniel’s answer and the announcement of Jesus’ birth?"
+   ]
+  },
+  {
+   "id": "5",
+   "chapter": 5,
+   "era": "The decree",
+   "title": "The commandment to restore and build Jerusalem",
+   "summary": "The seventy weeks are counted from “the going forth of the commandment to restore and to build Jerusalem,” and Scripture records more than one decree that might fit.",
+   "prose": [
+    "Daniel 9:25 gives the starting point: “from the going forth of the commandment to restore and to build Jerusalem.” The clock starts with a command, and it is about the city: the street and the wall, built again “even in troublous times.” The Bible records several royal decrees connected with the return, so teachers have chosen different starting points.",
+    "The first is Cyrus, in whose first year the exiles were sent home “to build the house of the LORD” (Ezra 1). That decree concerned the temple, and it comes so early that sixty-nine weeks would not reach the first century, so it is not usually used. The second is the decree of Artaxerxes to Ezra in his seventh year, which let the people of Israel go up to Jerusalem (Ezra 7). The third is Artaxerxes’ permission to Nehemiah in the twentieth year, in the month Nisan, when Nehemiah asked to be sent “unto the city of my fathers’ sepulchres, that I may build it,” and received letters and timber for “the wall of the city.” The wall was finished in fifty-two days, in troublous times.",
+    "Nehemiah’s account is the most direct about rebuilding the city, though it records a royal permission and letters rather than the word “decree.” Ezra 7 is explicitly called a decree. Both are respected starting points, and Lesson 7 shows where each leads."
+   ],
+   "verses": [
+    {
+     "ref": "Dan.9.25",
+     "note": "The weeks run from the commandment to restore and build Jerusalem to Messiah the Prince.",
+     "s": [
+      "H7620",
+      "H4899",
+      "H5057"
+     ],
+     "highlight": [
+      {
+       "wit": "heb",
+       "strong": "H7620",
+       "label": "sha.vu.a"
+      },
+      {
+       "wit": "heb",
+       "strong": "H4899",
+       "label": "ma.shi.ach"
+      },
+      {
+       "wit": "heb",
+       "strong": "H5057",
+       "label": "na.gid"
+      }
+     ]
+    },
+    {
+     "ref": "Ezra.1.1-3",
+     "note": "Cyrus’s proclamation to rebuild the house of the LORD.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Ezra.7.7-8",
+     "note": "Ezra goes up to Jerusalem in the seventh year of Artaxerxes.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Ezra.7.12-13",
+     "note": "Artaxerxes’ decree allowing Israel to go up with Ezra.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Neh.2.1-8",
+     "note": "In the twentieth year Nehemiah asks to rebuild the city and receives the king’s support.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Neh.6.15",
+     "note": "The wall is finished in fifty-two days.",
+     "s": [],
+     "highlight": []
+    }
+   ],
+   "questions": [
+    "Why do you think God’s word kept its focus on the city and its wall?",
+    "How does it affect your reading to know that teachers choose different starting points in good faith?"
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "title": "Three decrees at a glance",
+     "cards": [
+      {
+       "head": "Cyrus · first year (about 538 BC)",
+       "lines": [
+        "Ezra 1:1–3. Concerned with rebuilding the temple. Normally not used for the 69 weeks."
+       ]
+      },
+      {
+       "head": "Artaxerxes to Ezra · seventh year (458/457 BC)",
+       "lines": [
+        "Ezra 7:7–13. Authorizes the return and the restored community in Jerusalem. Used by many teachers."
+       ]
+      },
+      {
+       "head": "Artaxerxes to Nehemiah · twentieth year (445/444 BC)",
+       "lines": [
+        "Nehemiah 2:1–8. Permission and letters to rebuild the city and its wall. Used by many teachers."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "chapter": 6,
+   "era": "Messiah the Prince",
+   "title": "Seven weeks, sixty-two weeks, Messiah the Prince",
+   "summary": "Sixty-nine weeks lead “unto Messiah the Prince,” the anointed leader whom the Gospels identify as Jesus; teachers differ on which event marks the arrival.",
+   "prose": [
+    "Gabriel says: “from the going forth of the commandment … unto the Messiah the Prince shall be seven weeks, and threescore and two weeks.” Two Hebrew words matter here. Mashiach means “anointed one,” the word behind Messiah and Christ. Nagid means “leader” or “prince.” In the New Testament the disciples say, “We have found the Messias, which is, being interpreted, the Christ.” In the Old Testament Isaiah describes a son who is “The mighty God, The everlasting Father, The Prince of Peace,” and speaks of one given as “a leader and commander to the people.”",
+    "The old Hebrew punctuation puts a pause after the seven weeks, and some read it as seven weeks (49 years) of rebuilding “in troublous times” followed by sixty-two more. The KJV simply lists both. Either way, the total to Messiah is sixty-nine weeks.",
+    "Which moment is “unto Messiah”? Two answers are common. One looks to His anointing: when He was baptized and “God anointed Jesus of Nazareth with the Holy Ghost and with power,” and began preaching that “the time is fulfilled.” The other looks to Jerusalem: Jesus rode into the city as the King of Zechariah 9:9 and the crowds cried “Hosanna to the Son of David.” Paul looked back and said that “when the fulness of the time was come, God sent forth his Son.”"
+   ],
+   "verses": [
+    {
+     "ref": "Isa.9.6-7",
+     "note": "A child born, a son given: the mighty God, the Prince of Peace.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Isa.55.4",
+     "note": "A leader and commander to the people.",
+     "s": [
+      "H5057"
+     ],
+     "highlight": [
+      {
+       "wit": "heb",
+       "strong": "H5057",
+       "label": "na.gid"
+      }
+     ]
+    },
+    {
+     "ref": "Zech.9.9",
+     "note": "The King comes to Jerusalem, lowly and riding on a donkey.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "John.1.41",
+     "note": "“We have found the Messias, which is, being interpreted, the Christ.”",
+     "s": [
+      "G5547",
+      "G3323"
+     ],
+     "highlight": [
+      {
+       "wit": "grk",
+       "strong": "G5547",
+       "label": "Christos"
+      },
+      {
+       "wit": "grk",
+       "strong": "G3323",
+       "label": "Messias"
+      }
+     ]
+    },
+    {
+     "ref": "Matt.21.4-9",
+     "note": "Jesus rides into Jerusalem and is hailed as the Son of David.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Mark.1.14-15",
+     "note": "“The time is fulfilled, and the kingdom of God is at hand.”",
+     "s": [
+      "G2540"
+     ],
+     "highlight": [
+      {
+       "wit": "grk",
+       "strong": "G2540",
+       "label": "kairos"
+      }
+     ]
+    },
+    {
+     "ref": "Luke.3.21-23",
+     "note": "Jesus is baptized and the Spirit descends.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Acts.10.38",
+     "note": "God anointed Jesus of Nazareth with the Holy Ghost and with power.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Gal.4.4",
+     "note": "“When the fulness of the time was come, God sent forth his Son.”",
+     "s": [],
+     "highlight": []
+    }
+   ],
+   "questions": [
+    "Mashiach means “anointed.” What does it mean to you that Jesus is God’s Anointed?",
+    "Do you see Jesus’ baptism or His entry into Jerusalem as the bigger sign that “the time is fulfilled”? Why?"
+   ]
+  },
+  {
+   "id": "7",
+   "chapter": 7,
+   "era": "The arithmetic",
+   "title": "The arithmetic, laid out honestly",
+   "summary": "Seventy weeks of years is 490 years and sixty-nine weeks is 483; the main calculations differ in starting point and in year length, and every one of them lands in the first century.",
+   "prose": [
+    "Step one is the length of a “week.” The Bible already uses weeks of years. Laban said to Jacob, “Fulfil her week,” and the service that followed was seven years. The law counted “seven sabbaths of years, seven times seven years,” and twice God said a day stood for a year. So seventy weeks is 70 × 7 = 490 years, sixty-nine weeks is 69 × 7 = 483 years, and the final week is 7 years.",
+    "Step two is the length of a year. Some teachers use ordinary solar years of about 365¼ days. Others, following Sir Robert Anderson, use “prophetic years” of 360 days. They point to Noah’s flood, where 150 days are counted from the seventeenth day of the second month to the seventeenth day of the seventh month, which is five months of 30 days, and to Revelation, where forty-two months and 1,260 days describe the same period. The Hebrew calendar actually follows the moon, so this is a convenient prophetic measure, and not something the Bible states as a rule.",
+    "Step three is the starting point, and here the calculations part. They are the work of scholars, they use different dates, and they do not agree with one another, so they are set out below as what they are. A few teachers claim one of them works “to the very day.” Others point out disputes about which day was the first of Nisan, whether Nehemiah 2 records a decree, and what year the crucifixion was. This study does not claim any of them as proven."
+   ],
+   "verses": [
+    {
+     "ref": "Gen.29.27-28",
+     "note": "“Fulfil her week”: a week of seven years of service.",
+     "s": [
+      "H7620"
+     ],
+     "highlight": [
+      {
+       "wit": "heb",
+       "strong": "H7620",
+       "label": "sha.vu.a"
+      }
+     ]
+    },
+    {
+     "ref": "Lev.25.8",
+     "note": "Seven sabbaths of years, forty-nine years.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Num.14.34",
+     "note": "Each day for a year.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Ezek.4.6",
+     "note": "Each day for a year.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Gen.7.11",
+     "note": "The flood begins on the seventeenth day of the second month.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Gen.8.3-4",
+     "note": "After 150 days the ark rests on the seventeenth day of the seventh month.",
+     "s": [],
+     "highlight": []
+    }
+   ],
+   "questions": [
+    "Which parts of the arithmetic are stated in Scripture, and which parts depend on a scholar’s choice?",
+    "Why is it good for a teacher to say “this is a reckoning” and not “this is proven”?"
+   ],
+   "blocks": [
+    {
+     "type": "formula",
+     "rows": [
+      [
+       "7 + 62 = 69 weeks",
+       "69 × 7 = 483 years"
+      ],
+      [
+       "70 weeks",
+       "70 × 7 = 490 years"
+      ],
+      [
+       "483 years × 360 days",
+       "173,880 days ≈ 476 solar years"
+      ]
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Two main ways to count",
+     "cards": [
+      {
+       "head": "A · From Nehemiah 2 · prophetic years",
+       "tag": "Anderson · Hoehner",
+       "lines": [
+        "Start: the twentieth year of Artaxerxes, month Nisan: 445 BC (Anderson) or 444 BC (Hoehner).",
+        "Length: 483 × 360 = 173,880 days, about 476 solar years.",
+        "Anderson counted from 14 March 445 BC to 6 April AD 32. Hoehner counted from 5 March 444 BC to 30 March AD 33. Both aimed at the days when Jesus entered Jerusalem.",
+        "Honest note: some teachers say this works to the exact day. Other scholars challenge the dates used and the arithmetic, so it is best held as a respected reckoning."
+       ]
+      },
+      {
+       "head": "B · From Ezra 7 · solar years",
+       "tag": "458/457 BC",
+       "lines": [
+        "Start: the seventh year of Artaxerxes: 458/457 BC.",
+        "Length: 483 solar years from 457 BC reaches about AD 27, the time of Jesus’ baptism and the start of His ministry (Luke 3:1–3 places it near the fifteenth year of Tiberius).",
+        "Half-way through the seventieth week, about three and a half years later, falls near AD 30–31. The full 490 years reaches about AD 34.",
+        "Honest note: the year of Ezra’s journey and of the crucifixion are both debated, so these dates are approximate."
+       ]
+      }
+     ],
+     "note": "Some Jewish and other interpreters identify “Messiah the Prince” with someone else, such as Cyrus or a high priest, and start the count elsewhere. This study follows the long Christian reading in which the Messiah is Jesus."
+    },
+    {
+     "type": "callout",
+     "text": "What the reckonings share: each one lands in the days of Jesus. We do not need to prove the exact day to see Galatians 4:4, that the time was right when God sent His Son. And none of it gives a date for anything still ahead."
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "chapter": 8,
+   "era": "Messiah cut off",
+   "title": "Messiah cut off; the city and sanctuary destroyed",
+   "summary": "After the sixty-two weeks the Messiah is cut off “but not for himself,” and the people of a coming prince destroy the city and the sanctuary, as Jesus Himself foretold.",
+   "prose": [
+    "Daniel 9:26 says: “after threescore and two weeks shall Messiah be cut off, but not for himself.” The Hebrew word karath is the word for cutting off, and it is often used for death. The phrase “not for himself” has been read as “for others,” which fits Isaiah 53: “he was cut off out of the land of the living: for the transgression of my people was he stricken.” Some translations read “and shall have nothing.” In both readings He is rejected. At the cross the veil of the temple was torn from top to bottom, and Hebrews tells us that He offered one sacrifice for sins for ever.",
+    "The same verse says that “the people of the prince that shall come shall destroy the city and the sanctuary.” Most readers think of the Roman armies that destroyed Jerusalem and the temple in AD 70, and Jesus foretold it. He wept over the city, saying that its enemies would “lay thee even with the ground … because thou knewest not the time of thy visitation.” He told His disciples that not one stone of the temple would be left upon another, and said, “when ye shall see Jerusalem compassed with armies, then know that the desolation thereof is nigh.”",
+    "Readers differ on who “the prince that shall come” is. Some say Titus, the Roman commander, and some say a future ruler who arises from the same empire. The Hebrew uses the same word, nagid, as for “Messiah the Prince” earlier in the passage. Lesson 9 returns to this."
+   ],
+   "verses": [
+    {
+     "ref": "Dan.9.26",
+     "note": "Messiah cut off; city and sanctuary destroyed.",
+     "s": [
+      "H7620",
+      "H4899",
+      "H5057",
+      "H3772",
+      "H8074"
+     ],
+     "highlight": [
+      {
+       "wit": "heb",
+       "strong": "H7620",
+       "label": "sha.vu.a"
+      },
+      {
+       "wit": "heb",
+       "strong": "H4899",
+       "label": "ma.shi.ach"
+      },
+      {
+       "wit": "heb",
+       "strong": "H5057",
+       "label": "na.gid"
+      },
+      {
+       "wit": "heb",
+       "strong": "H3772",
+       "label": "ka.rat"
+      },
+      {
+       "wit": "heb",
+       "strong": "H8074",
+       "label": "sha.mem"
+      }
+     ]
+    },
+    {
+     "ref": "Isa.53.8",
+     "note": "“Cut off out of the land of the living … for the transgression of my people.”",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Matt.27.50-51",
+     "note": "At His death the veil of the temple is torn in two.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Heb.10.11-14",
+     "note": "One sacrifice for sins for ever.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Matt.23.37-38",
+     "note": "“Your house is left unto you desolate.”",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Matt.24.1-2",
+     "note": "Not one stone left upon another.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Luke.19.41-44",
+     "note": "Jesus weeps over Jerusalem and foretells its fall.",
+     "s": [
+      "G2540"
+     ],
+     "highlight": [
+      {
+       "wit": "grk",
+       "strong": "G2540",
+       "label": "kairos"
+      }
+     ]
+    },
+    {
+     "ref": "Luke.21.20-24",
+     "note": "Jerusalem compassed with armies; the desolation is near.",
+     "s": [
+      "G2050",
+      "G2540"
+     ],
+     "highlight": [
+      {
+       "wit": "grk",
+       "strong": "G2050",
+       "label": "erēmōsis"
+      },
+      {
+       "wit": "grk",
+       "strong": "G2540",
+       "label": "kairos"
+      }
+     ]
+    }
+   ],
+   "questions": [
+    "What does “but not for himself” add to the way you see the cross?",
+    "Jesus wept over Jerusalem because it did not know the time of its visitation. How can we recognize the time God is at work?"
+   ]
+  },
+  {
+   "id": "9",
+   "chapter": 9,
+   "era": "The 70th week",
+   "title": "The seventieth week (Daniel 9:27)",
+   "summary": "Daniel 9:27 describes a covenant, a half-way turning point, the end of sacrifice and a desolator; Christians read it as a future seven years, as fulfilled in Christ, or as a pattern with more than one fulfilment.",
+   "prose": [
+    "Daniel 9:27 is the hardest verse in the passage: “And he shall confirm the covenant with many for one week: and in the midst of the week he shall cause the sacrifice and the oblation to cease, and for the overspreading of abominations he shall make it desolate, even until the consummation, and that determined shall be poured upon the desolate.” The Hebrew words for “abominations” (shiqquts) and “desolate” (shamem) recur in Daniel 11:31 and 12:11, where an abomination that maketh desolate is set up. And Jesus Himself points to Daniel: “When ye therefore shall see the abomination of desolation, spoken of by Daniel the prophet, stand in the holy place, (whoso readeth, let him understand).”",
+    "Everyone agrees on the outline: a covenant, a week of seven years, a turning point in the middle, an end to the sacrifice, and a desolation. They disagree about who “he” is and when the week falls. Here are the main views, set out fairly. This study does not pronounce one of them settled."
+   ],
+   "verses": [
+    {
+     "ref": "Dan.9.27",
+     "note": "The covenant, the middle of the week, the abominations and the desolate.",
+     "s": [
+      "H7620",
+      "H1396",
+      "H8251",
+      "H8074"
+     ],
+     "highlight": [
+      {
+       "wit": "heb",
+       "strong": "H7620",
+       "label": "sha.vu.a"
+      },
+      {
+       "wit": "heb",
+       "strong": "H1396",
+       "label": "ga.var"
+      },
+      {
+       "wit": "heb",
+       "strong": "H8251",
+       "label": "shiq.quts"
+      },
+      {
+       "wit": "heb",
+       "strong": "H8074",
+       "label": "sha.mem"
+      }
+     ]
+    },
+    {
+     "ref": "Dan.7.25",
+     "note": "“A time and times and the dividing of time.”",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Dan.11.31",
+     "note": "An earlier abomination that maketh desolate.",
+     "s": [
+      "H8251",
+      "H8074"
+     ],
+     "highlight": [
+      {
+       "wit": "heb",
+       "strong": "H8251",
+       "label": "shiq.quts"
+      },
+      {
+       "wit": "heb",
+       "strong": "H8074",
+       "label": "sha.mem"
+      }
+     ]
+    },
+    {
+     "ref": "Dan.12.11",
+     "note": "The daily sacrifice taken away and the abomination set up.",
+     "s": [
+      "H8251",
+      "H8074"
+     ],
+     "highlight": [
+      {
+       "wit": "heb",
+       "strong": "H8251",
+       "label": "shiq.quts"
+      },
+      {
+       "wit": "heb",
+       "strong": "H8074",
+       "label": "sha.mem"
+      }
+     ]
+    },
+    {
+     "ref": "Matt.24.15-16",
+     "note": "Jesus points to “the abomination of desolation, spoken of by Daniel the prophet.”",
+     "s": [
+      "G946",
+      "G2050"
+     ],
+     "highlight": [
+      {
+       "wit": "grk",
+       "strong": "G946",
+       "label": "bdelugma"
+      },
+      {
+       "wit": "grk",
+       "strong": "G2050",
+       "label": "erēmōsis"
+      }
+     ]
+    },
+    {
+     "ref": "Mark.13.14",
+     "note": "The same words in Mark.",
+     "s": [
+      "G946",
+      "G2050"
+     ],
+     "highlight": [
+      {
+       "wit": "grk",
+       "strong": "G946",
+       "label": "bdelugma"
+      },
+      {
+       "wit": "grk",
+       "strong": "G2050",
+       "label": "erēmōsis"
+      }
+     ]
+    },
+    {
+     "ref": "Matt.26.28",
+     "note": "“My blood of the new testament, which is shed for many.”",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Jer.31.31-34",
+     "note": "The new covenant promised to Israel and Judah.",
+     "s": [
+      "H3772"
+     ],
+     "highlight": [
+      {
+       "wit": "heb",
+       "strong": "H3772",
+       "label": "ka.rat"
+      }
+     ]
+    },
+    {
+     "ref": "Rom.15.8",
+     "note": "Jesus came “to confirm the promises made unto the fathers.”",
+     "s": [
+      "G5547"
+     ],
+     "highlight": [
+      {
+       "wit": "grk",
+       "strong": "G5547",
+       "label": "Christos"
+      }
+     ]
+    },
+    {
+     "ref": "2Thess.2.3-4",
+     "note": "The man of sin sits in the temple of God.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Rev.11.2-3",
+     "note": "Forty-two months and 1,260 days.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Rev.12.6",
+     "note": "1,260 days in the wilderness.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Rev.13.5",
+     "note": "Forty-two months of the beast’s authority.",
+     "s": [],
+     "highlight": []
+    }
+   ],
+   "questions": [
+    "Which parts of Daniel 9:27 do all the views share? Where do they split?",
+    "How should we treat a believer who reads this verse differently than we do?",
+    "Jesus told His hearers “whoso readeth, let him understand.” What does that ask of us?"
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "title": "Two main readings of the seventieth week",
+     "cards": [
+      {
+       "head": "View 1 · A future seventieth week",
+       "tag": "Gap view",
+       "diagram": "gap",
+       "lines": [
+        "The sixty-nine weeks ended when the Messiah came and was cut off. A pause follows (Jesus spoke of “the times of the Gentiles,” Luke 21:24), and the seventieth week is still ahead.",
+        "“He” is the “prince that shall come” (v. 26), a ruler who makes a covenant with many for seven years and breaks it in the middle, after three and a half years, setting up the abomination of desolation (see 2 Thessalonians 2:3–4).",
+        "Supporting verses: Daniel 7:25 (“a time and times and the dividing of time”), Revelation 11:2–3, 12:6 and 13:5 (forty-two months, 1,260 days), and Matthew 24:15, where Jesus speaks of the abomination as still to come."
+       ]
+      },
+      {
+       "head": "View 2 · Fulfilled in Christ",
+       "tag": "Continuous view",
+       "diagram": "continuous",
+       "lines": [
+        "The seventy weeks run one after the other. “He” is the Messiah, the main person in the passage. He “confirmed the covenant with many”: through three and a half years of ministry and then His blood, “shed for many” (Matthew 26:28), the new covenant promised in Jeremiah 31. Paul says Jesus came “to confirm the promises made unto the fathers” (Romans 15:8).",
+        "In the middle of the week His death caused sacrifice and offering to cease in meaning (Hebrews 10:11–14). The last half-week was the gospel going first to Israel in Acts, until about AD 34, as some teachers date it.",
+        "The “overspreading of abominations” and the desolation then belong to the Roman destruction of AD 70. Luke’s version of Jesus’ words, “Jerusalem compassed with armies … the desolation thereof is nigh,” is read as the same event as Matthew’s “abomination of desolation.”"
+       ]
+      }
+     ],
+     "note": "A third approach sees a pattern. Daniel 11:31 describes an earlier desecration of the sanctuary (by Antiochus Epiphanes about 167 BC), Jesus pointed to Daniel again in Matthew 24:15, Rome acted in AD 70, and some teachers expect a final fulfilment still to come. Faithful, Bible-loving believers hold each of these views. Compare the verses, pray over them and ask your pastor."
+    },
+    {
+     "type": "callout",
+     "text": "Where all the views agree: Jesus is the center of Daniel 9, the covenant He confirmed is real, and the end belongs to God. They differ on whether the seventieth week is behind us or ahead of us."
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "chapter": 10,
+   "era": "First coming to the end",
+   "title": "From the first coming to the end",
+   "summary": "Daniel 9 ties the Messiah’s first coming to the fall of Jerusalem and to the end, and the same Lord who came in flesh will appear again; the times are held by the Father.",
+   "prose": [
+    "Daniel 9 puts three things in one frame: the coming of the Messiah, the fall of the city, and “the end thereof” with the “consummation.” Daniel 12 then says the words are “closed up and sealed till the time of the end,” with a resurrection, a time of trouble and a promise that the wise shall shine. The prophecy is precise about what it says and silent about much that we would like to know.",
+    "The disciples were curious too. They asked Jesus on the Mount of Olives, “what shall be the sign of thy coming, and of the end of the world?” and Jesus first warned, “Take heed that no man deceive you.” After the resurrection they asked, “wilt thou at this time restore again the kingdom to Israel?” He answered, “It is not for you to know the times or the seasons, which the Father hath put in his own power.” Then He gave them a job: the gospel preached in all the world.",
+    "The first coming gives confidence in the second. Daniel was told that the Messiah would come, and He came. The apostles tell us that He will come again, and they describe it in terms that Apostolic believers treasure: “God was manifest in the flesh,” and we look for “the glorious appearing of the great God and our Saviour Jesus Christ.” The One who came as a baby in Bethlehem is the One who will appear. Peter ties the “times of refreshing” to repentance and conversion."
+   ],
+   "verses": [
+    {
+     "ref": "Dan.12.1-4",
+     "note": "Trouble, resurrection, and a sealed book until the time of the end.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Dan.12.9-10",
+     "note": "The words are closed and sealed; the wise shall understand.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Matt.24.3-5",
+     "note": "The disciples ask for a sign; Jesus warns about deception.",
+     "s": [
+      "G5547"
+     ],
+     "highlight": [
+      {
+       "wit": "grk",
+       "strong": "G5547",
+       "label": "Christos"
+      }
+     ]
+    },
+    {
+     "ref": "Matt.24.14",
+     "note": "The gospel preached in all the world, and then the end.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Acts.1.6-7",
+     "note": "“It is not for you to know the times or the seasons.”",
+     "s": [
+      "G2540"
+     ],
+     "highlight": [
+      {
+       "wit": "grk",
+       "strong": "G2540",
+       "label": "kairos"
+      }
+     ]
+    },
+    {
+     "ref": "Acts.3.19-21",
+     "note": "Repent; times of refreshing; Jesus sent at the restitution of all things.",
+     "s": [
+      "G5547"
+     ],
+     "highlight": [
+      {
+       "wit": "grk",
+       "strong": "G5547",
+       "label": "Christos"
+      }
+     ]
+    },
+    {
+     "ref": "1Tim.3.16",
+     "note": "God was manifest in the flesh.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Titus.2.13",
+     "note": "The blessed hope and glorious appearing of the great God and our Saviour Jesus Christ.",
+     "s": [
+      "G5547"
+     ],
+     "highlight": [
+      {
+       "wit": "grk",
+       "strong": "G5547",
+       "label": "Christos"
+      }
+     ]
+    }
+   ],
+   "questions": [
+    "Why do you think Jesus answered the question about times with a call to witness?",
+    "How does Daniel’s accuracy about the first coming strengthen your trust in the promise of the second?"
+   ]
+  },
+  {
+   "id": "11",
+   "chapter": 11,
+   "era": "Where we are now",
+   "title": "Where we are now: watch and be ready",
+   "summary": "Jesus does not give a countdown; He gives a call to watch, pray and be ready, because no one knows the day or the hour.",
+   "prose": [
+    "In Matthew 24 Jesus says there will be wars and rumours of wars, nations rising against nations, famines, pestilences and earthquakes, and then He adds, “see that ye be not troubled: for all these things must come to pass, but the end is not yet.” These are “the beginning of sorrows.” Every generation has seen wars and earthquakes. Jesus gives them not as a countdown, but as a reason not to panic and not to be deceived. This study names no current events and no dates on purpose.",
+    "He then says, “of that day and hour knoweth no man, no, not the angels of heaven, but my Father only.” Apostolic teaching understands this kind of language as God speaking through the humanity He took on (1 Timothy 3:16; see the Oneness of God study). The instruction is clear in either case: life will be going on as in the days of Noah, so “Watch therefore: for ye know not what hour your Lord doth come … be ye also ready.” Luke adds a pastor’s warning: take heed “lest at any time your hearts be overcharged with surfeiting, and drunkenness, and cares of this life,” and “Watch ye therefore, and pray always, that ye may be accounted worthy to escape all these things … and to stand before the Son of man.”",
+    "The apostles agree. Paul says the day will not overtake those who are “children of light.” Peter says the Lord’s delay is mercy, “not willing that any should perish, but that all should come to repentance.” Readiness starts with obeying the gospel, as Peter preached on the day of Pentecost, and continues in prayer, faithfulness and love. The Bible ends with the church’s prayer: “Even so, come, Lord Jesus.”"
+   ],
+   "verses": [
+    {
+     "ref": "Matt.24.6-8",
+     "note": "Wars, famines and earthquakes: “the end is not yet.”",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Matt.24.36-44",
+     "note": "No one knows the day and hour; watch, and be ready.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Matt.25.13",
+     "note": "“Watch therefore, for ye know neither the day nor the hour.”",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Luke.21.34-36",
+     "note": "Take heed; watch and pray always.",
+     "s": [
+      "G2540"
+     ],
+     "highlight": [
+      {
+       "wit": "grk",
+       "strong": "G2540",
+       "label": "kairos"
+      }
+     ]
+    },
+    {
+     "ref": "1Thess.5.1-6",
+     "note": "Children of light are not overtaken; watch and be sober.",
+     "s": [
+      "G2540"
+     ],
+     "highlight": [
+      {
+       "wit": "grk",
+       "strong": "G2540",
+       "label": "kairos"
+      }
+     ]
+    },
+    {
+     "ref": "2Pet.3.9-10",
+     "note": "The Lord’s patience: not willing that any should perish.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Acts.2.38",
+     "note": "Repent, be baptized in the name of Jesus Christ, and receive the gift of the Holy Ghost.",
+     "s": [
+      "G5547"
+     ],
+     "highlight": [
+      {
+       "wit": "grk",
+       "strong": "G5547",
+       "label": "Christos"
+      }
+     ]
+    },
+    {
+     "ref": "Rev.22.20",
+     "note": "“Surely I come quickly. Amen. Even so, come, Lord Jesus.”",
+     "s": [],
+     "highlight": []
+    }
+   ],
+   "questions": [
+    "How do you tell the difference between watching and worrying?",
+    "Luke 21:34 lists what can weigh a heart down. Which of those is hardest for you, and what helps?",
+    "What does being ready look like in your home and in your church this week?"
+   ]
+  }
+ ],
+ "words": [
+  {
+   "strong": "H7620",
+   "note": "Shavua: “seven” or “a period of seven” (a heptad). It appears as “weeks” in Daniel 9:24–27 and as “one week” in verse 27. The same word is used for a week of days, so the context of seventy years makes it a week of years."
+  },
+  {
+   "strong": "H2852",
+   "note": "Chathak: “to determine, to decree” (“to divide, determine”). It is used only once in the Hebrew Old Testament, in Daniel 9:24, where the seventy weeks are “determined” upon Daniel’s people and city. The lexicon lists a single use."
+  },
+  {
+   "strong": "H4899",
+   "note": "Mashiach: “anointed one.” It is the root of the word Messiah. Daniel 9:25–26 uses it twice. The Greek Old Testament and the New Testament render it as Christos."
+  },
+  {
+   "strong": "H5057",
+   "note": "Nagid: “leader, ruler, prince.” It describes “Messiah the Prince” in Daniel 9:25 and “the prince that shall come” in verse 26, which is why readers differ on who the second prince is."
+  },
+  {
+   "strong": "H3772",
+   "note": "Karath: literally “to cut.” It is used of cutting off a life, a person from the people, and also of cutting a covenant. In Daniel 9:26 Messiah “shall be cut off.” It is also the usual verb for making a covenant, as in Jeremiah 31:31, “I will make a new covenant.”"
+  },
+  {
+   "strong": "H1396",
+   "note": "Gabar: “to prevail, be strong.” In Daniel 9:27 “he shall confirm the covenant” literally reads “he will make strong,” or cause to prevail, the covenant."
+  },
+  {
+   "strong": "H8251",
+   "note": "Shiqquts: “detestable thing, abomination,” often an idol. In Daniel 9:27 it appears as “abominations,” and in Daniel 11:31 and 12:11 as “the abomination that maketh desolate.”"
+  },
+  {
+   "strong": "H8074",
+   "note": "Shamem: “to be desolate, appalled.” It supplies “desolate” and “desolation” in Daniel 9:26–27 and in the phrase “the abomination that maketh desolate” in Daniel 11:31 and 12:11."
+  },
+  {
+   "strong": "G5547",
+   "note": "Christos: “anointed,” the Greek for Messiah. The lexicon notes that it translates the Hebrew mashiach in the Greek Old Testament. It is used of Jesus in verses such as 2 Corinthians 5:19 (“God was in Christ”) and Romans 15:8."
+  },
+  {
+   "strong": "G3323",
+   "note": "Messias: the Greek form of the Aramaic and Hebrew word for Messiah. The lexicon lists only two uses in the New Testament. John 1:41 gives it with its translation: “the Messias, which is, being interpreted, the Christ.”"
+  },
+  {
+   "strong": "G946",
+   "note": "Bdelugma: “abomination, detestable thing.” It is in Matthew 24:15 and Mark 13:14 in “the abomination of desolation,” the Greek form of the phrase in Daniel."
+  },
+  {
+   "strong": "G2050",
+   "note": "Eremosis: “desolation, devastation.” It appears in “the abomination of desolation” (Matthew 24:15; Mark 13:14) and in Luke 21:20: “the desolation thereof is nigh.” The lexicon says the Greek Old Testament uses it for the Hebrew shamem."
+  },
+  {
+   "strong": "G2540",
+   "note": "Kairos: “a fitting, appointed time.” It is the word in Luke 19:44 (“the time of thy visitation”) and Mark 1:15 (“the time is fulfilled”). In both, the question is whether people recognize God’s time. It also appears in “times and seasons” (Acts 1:7; 1 Thessalonians 5:1)."
+  }
+ ],
+ "kids": {
+  "title": "Kids’ corner",
+  "text": [
+   "Long ago a man named Daniel was taken far away from home to a country called Babylon. He loved God and prayed every day, even when it was hard. One day Daniel read in God’s Book that God had promised to bring His people home after seventy years. So Daniel prayed!",
+   "God sent an angel named Gabriel with an answer, and it was a big one. God told Daniel about a special King, the Messiah, who would come and fix the biggest problem of all, which is sin. Hundreds of years later, Jesus came, just like God said. God keeps His promises, and He keeps them right on time.",
+   "Jesus also told us He will come again. Nobody knows the day, so we don’t try to guess. We just love Jesus, pray, obey Him and are ready!"
+  ],
+  "questions": [
+   "Why did Daniel pray after he read God’s promise?",
+   "What does it mean to “be ready” for Jesus?"
+  ],
+  "tip": "Leader’s tip: lay out seven blocks, then a long row of sixty-two, then one last block, and let the children count them out loud to see the shape of the seventy weeks. Keep the focus on the promise-keeping God, not on dates."
+ },
+ "questions": [
+  "Daniel 9 began with a man reading Scripture and ended with a prophecy about the Messiah. What does that teach about how to read prophecy?",
+  "Why is it important to separate what the Bible says from what scholars calculate?",
+  "What do the different views of Daniel 9:27 agree on, and what do they leave open?",
+  "How does the Messiah being cut off “but not for himself” connect Daniel 9 to Isaiah 53 and the cross?",
+  "Matthew 24 and Luke 21 give warnings, not a timetable. What practical changes would watching and praying bring to your week?",
+  "How would you explain the heart of Daniel 9 to a child in three sentences?"
+ ]
+}

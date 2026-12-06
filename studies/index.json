@@ -1,14 +1,28 @@
 {
-  "studies": [
-    {
-      "id": "oneness-of-god",
-      "title": "The Oneness of God",
-      "author": "David K. Bernard",
-      "work": "The Oneness of God",
-      "publisher": "Word Aflame Press",
-      "year": 1983,
-      "lessons": 13,
-      "file": "oneness-of-god.json"
-    }
-  ]
+ "studies": [
+  {
+   "id": "oneness-of-god",
+   "title": "The Oneness of God",
+   "author": "David K. Bernard",
+   "work": "The Oneness of God",
+   "publisher": "Word Aflame Press",
+   "year": 1983,
+   "lessons": 13,
+   "file": "oneness-of-god.json"
+  },
+  {
+   "id": "daniel-70-weeks",
+   "title": "Daniel’s 70 Weeks",
+   "es_title": "Las 70 semanas de Daniel",
+   "author": "Original lesson notes for Hive Scribe",
+   "work": "Daniel’s 70 Weeks",
+   "publisher": "Codex Hive Labs",
+   "year": 2026,
+   "lessons": 11,
+   "format": "course",
+   "blurb": "From Daniel’s prayer in Babylon to Gabriel’s answer: seven weeks, sixty-two weeks, the Messiah, and what it means to watch.",
+   "es_blurb": "De la oración de Daniel en Babilonia a la respuesta de Gabriel: siete semanas, sesenta y dos semanas, el Mesías y lo que significa velar.",
+   "file": "daniel-70-weeks.json"
+  }
+ ]
 }
