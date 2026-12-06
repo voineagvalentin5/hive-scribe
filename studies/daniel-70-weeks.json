@@ -81,7 +81,9 @@
    "questions": [
     "Daniel decided in his heart before the test came. What decisions could you settle ahead of time?",
     "What does it say about Daniel that he kept praying toward Jerusalem for decades?"
-   ]
+   ],
+   "visual": "exile-map",
+   "quote": "Daniel “purposed in his heart” that he would not defile himself."
   },
   {
    "id": "2",
@@ -149,7 +151,9 @@
      ],
      "note": "Both counts are scholars’ reckonings, and both start from dates historians work out from other records. They agree on the main point: God said seventy years and the exile ended on God’s schedule."
     }
-   ]
+   ],
+   "visual": "captivity-bar",
+   "quote": "“After seventy years be accomplished at Babylon I will visit you.”"
   },
   {
    "id": "3",
@@ -192,7 +196,9 @@
    "questions": [
     "Daniel prays “we have sinned” even though the Bible records no sin of his own. What does that teach about praying for a people?",
     "How would your study of prophecy change if it always began with prayer?"
-   ]
+   ],
+   "visual": "pray-window",
+   "quote": "“To the Lord our God belong mercies and forgivenesses.”"
   },
   {
    "id": "4",
@@ -203,7 +209,7 @@
    "prose": [
     "Gabriel comes “being caused to fly swiftly” at about the time of the evening sacrifice. He says Daniel is “greatly beloved” and tells him to “understand the matter, and consider the vision.” The same Gabriel appears in the Gospel of Luke announcing the births of John and of Jesus. It is fitting that the one who brings the answer in Daniel 9 is the one who later announces the Messiah’s arrival.",
     "Daniel 9:24 begins: “Seventy weeks are determined upon thy people and upon thy holy city.” The word translated weeks is “sevens” in Hebrew (shavua). In the context of seventy years of exile, “seventy sevens” naturally means seventy sets of seven years. The six goals come in two groups of three. The first three deal with sin: to finish the transgression, to make an end of sins, and to make reconciliation for iniquity. The last three bring completion: to bring in everlasting righteousness, to seal up the vision and prophecy, and to anoint the most Holy.",
-    "Christians have long seen the work of Christ in these goals. “God was in Christ, reconciling the world unto himself.” Hebrews says He appeared “to put away sin by the sacrifice of himself.” Jeremiah calls the coming King “THE LORD OUR RIGHTEOUSNESS,” which Apostolic teaching reads as the LORD Himself coming in flesh. Teachers do differ on two points: whether “the most Holy” is a person or a place (the Hebrew can mean either), and whether all six goals were completed at the cross or some await Christ’s return. Christian readers agree that all six are about the Messiah’s work."
+    "Christians have long seen the work of Christ in these goals. “God was in Christ, reconciling the world unto himself.” Hebrews says He appeared “to put away sin by the sacrifice of himself.” Jeremiah calls the coming King “THE LORD OUR RIGHTEOUSNESS,” which Apostolic teaching reads as the LORD Himself coming in flesh."
    ],
    "verses": [
     {
@@ -274,6 +280,11 @@
    "questions": [
     "Which of the six goals in Daniel 9:24 speaks most to you, and where do you see it in the New Testament?",
     "Why might it matter that Gabriel brings both Daniel’s answer and the announcement of Jesus’ birth?"
+   ],
+   "visual": "purposes",
+   "quote": "“Seventy weeks are determined upon thy people and upon thy holy city.”",
+   "more": [
+    "Teachers do differ on two points: whether “the most Holy” is a person or a place (the Hebrew can mean either), and whether all six goals were completed at the cross or some await Christ’s return. Christian readers agree that all six are about the Messiah’s work. Tap each of the six purposes below to open a New Testament passage that this study connects with it."
    ]
   },
   {
@@ -284,8 +295,9 @@
    "summary": "The seventy weeks are counted from “the going forth of the commandment to restore and to build Jerusalem.” This teaching starts the count with Nehemiah 2, because that is the decree about the city and its wall.",
    "prose": [
     "Daniel 9:25 gives the starting point: “from the going forth of the commandment to restore and to build Jerusalem.” The same verse says what is to be rebuilt: “the street shall be built again, and the wall, even in troublous times.” So the clock does not start with just any good news about the exiles. It starts with a command about the city and its wall, and the Bible records more than one royal decree connected with the return, so teachers have chosen different starting points.",
-    "Cyrus came first: in his first year the exiles were sent home “to build the house of the LORD” (Ezra 1). That decree was about the temple, and counting 483 years from it would not reach the first century, so it is not used for this prophecy. Next came Artaxerxes’ decree to Ezra in his seventh year, which allowed Israel to go up to Jerusalem (Ezra 7). Last came Artaxerxes’ permission to Nehemiah in the twentieth year, in the month Nisan, when Nehemiah asked to be sent “unto the city of my fathers’ sepulchres, that I may build it,” and received letters and timber for “the wall of the city.” The wall was finished in fifty-two days, in troublous times.",
-    "The teaching this study follows begins with Nehemiah 2. Its reason is simple: Nehemiah’s request is about the city and the wall, which is exactly what Daniel 9:25 names, and the king’s answer opens the way to rebuild them. This is the preferred starting point here, and Lesson 7 shows where it leads. The Ezra 7 decree is a respected alternative, and the same lesson shows that count too. One honest note: Nehemiah 2 records the king’s permission and his letters, and does not use the word “decree,” while Ezra 7 does."
+    "Cyrus came first: in his first year the exiles were sent home “to build the house of the LORD” (Ezra 1). That decree was about the temple, and counting 483 years from it would not reach the first century.",
+    "In the days of Darius the work on the temple was taken up again (about 520 BC) and the house was finished (Ezra 6). Then came Artaxerxes’ decree to Ezra in his seventh year, which allowed Israel to go up to Jerusalem (Ezra 7). Last came Artaxerxes’ permission to Nehemiah in the twentieth year, when Nehemiah asked to be sent “unto the city of my fathers’ sepulchres, that I may build it,” and received letters and timber for “the wall of the city.” The wall was finished in fifty-two days, in troublous times.",
+    "The teaching this study follows begins with Nehemiah 2, because that request is about the city and the wall, which is exactly what Daniel 9:25 names. Lesson 7 shows where that count leads, and also shows the Ezra 7 count as a respected alternative."
    ],
    "verses": [
     {
@@ -339,6 +351,12 @@
      "highlight": []
     },
     {
+     "ref": "Ezra.6.14-15",
+     "note": "Under Darius the house is finished, according to the commandment of the God of Israel and of the Persian kings.",
+     "s": [],
+     "highlight": []
+    },
+    {
      "ref": "Ezra.1.1-3",
      "note": "Cyrus’s proclamation to rebuild the house of the LORD.",
      "s": [],
@@ -377,6 +395,11 @@
       }
      ]
     }
+   ],
+   "visual": "decree-tl",
+   "quote": "“The street shall be built again, and the wall, even in troublous times.”",
+   "more": [
+    "One honest note: Nehemiah 2 records the king’s permission and his letters, and does not use the word “decree,” while Ezra 7 does. Darius’s decree, like Cyrus’s, concerned the temple, not the city wall, so this teaching does not start the 69 weeks there. The chronology lab in Lesson 7 lets you try each starting year as a model."
    ]
   },
   {
@@ -479,7 +502,9 @@
    "questions": [
     "Mashiach means “anointed.” What does it mean to you that Jesus is God’s Anointed?",
     "Do you see Jesus’ baptism or His entry into Jerusalem as the bigger sign that “the time is fulfilled”? Why?"
-   ]
+   ],
+   "visual": "messiah-path",
+   "quote": "“Unto the Messiah the Prince shall be seven weeks, and threescore and two weeks.”"
   },
   {
    "id": "7",
@@ -595,7 +620,9 @@
      "type": "callout",
      "text": "What the reckonings share: each one lands in the days of Jesus. We do not need to prove the exact day to see Galatians 4:4, that the time was right when God sent His Son. And none of it gives a date for anything still ahead."
     }
-   ]
+   ],
+   "visual": "week-grid",
+   "quote": "69 weeks × 7 = 483 years. The rest is a model, not a verse."
   },
   {
    "id": "8",
@@ -606,7 +633,7 @@
    "prose": [
     "Daniel 9:26 says: “after threescore and two weeks shall Messiah be cut off, but not for himself.” The Hebrew word karath is the word for cutting off, and it is often used for death. Then comes a surprise. The KJV says “but not for himself,” and some modern translations say “and shall have nothing.” The Hebrew is brief and can carry either thought. Put side by side, they show how it looked: a Messiah cut off, with no throne, no army and no visible kingdom. To the eye He had accomplished nothing.",
     "The cross shows what was really happening. Isaiah says “he was cut off out of the land of the living: for the transgression of my people was he stricken.” At His death the veil of the temple was torn from top to bottom, and Hebrews tells us that He offered one sacrifice for sins for ever. What looked like failure was the work the passage had named in Daniel 9:24.",
-    "The same verse says that “the people of the prince that shall come shall destroy the city and the sanctuary.” This teaching reads it as the Roman armies, who destroyed Jerusalem and the temple in AD 70, and Jesus foretold it. He wept over the city, saying that its enemies would “lay thee even with the ground … because thou knewest not the time of thy visitation.” He told His disciples that not one stone of the temple would be left upon another, and said, “when ye shall see Jerusalem compassed with armies, then know that the desolation thereof is nigh.” The Hebrew uses the word nagid for “the prince,” the same word as in “Messiah the Prince,” so the verse sets two princes side by side, the Messiah who is cut off and the prince whose people destroy. Readers differ on who the second prince is. The Roman commander is the reading followed here, and a future ruler is another, mentioned in Lesson 9."
+    "The same verse says that “the people of the prince that shall come shall destroy the city and the sanctuary.” This teaching reads it as the Roman armies, who destroyed Jerusalem and the temple in AD 70. Jesus foretold it: He wept over the city, said that not one stone of the temple would be left upon another, and warned, “when ye shall see Jerusalem compassed with armies, then know that the desolation thereof is nigh.”"
    ],
    "verses": [
     {
@@ -715,6 +742,11 @@
    "questions": [
     "How does reading “and shall have nothing” beside “not for himself” change the way you see the cross?",
     "Jesus wept over Jerusalem because it did not know the time of its visitation. How can we recognize the time God is at work?"
+   ],
+   "visual": "cutoff-icons",
+   "quote": "“After threescore and two weeks shall Messiah be cut off, but not for himself.”",
+   "more": [
+    "The Hebrew uses the word nagid for “the prince,” the same word as in “Messiah the Prince,” so the verse sets two princes side by side: the Messiah who is cut off, and the prince whose people destroy. Readers differ on who the second prince is. The Roman commander is the reading followed here. A future ruler is another reading; see the short note in Lesson 9."
    ]
   },
   {
@@ -726,8 +758,7 @@
    "prose": [
     "Daniel 9:27 begins: “And he shall confirm the covenant with many for one week: and in the midst of the week he shall cause the sacrifice and the oblation to cease.” Who is “he”? The passage has been speaking of the Messiah since verse 25. The teaching this study follows reads the verse plainly: the seventieth week is about Jesus, and “he” is the Messiah. (Verse 26 also names “the prince that shall come,” whose people destroy the city, so the pronoun can be argued both ways in the grammar. This teaching ties it to the Messiah, the person the whole passage is about.)",
     "He confirmed the covenant. The Hebrew word, gabar, means to make strong, and Jesus made strong the promises God had given: Paul says He came “to confirm the promises made unto the fathers.” At the table He said of the cup, “this is my blood of the new testament, which is shed for many,” which is the new covenant promised in Jeremiah 31, and which is “with many,” as Daniel says.",
-    "Then comes the middle of the week. The teaching places three and a half years from Jesus’ baptism to the cross, and so the cross falls “in the midst of the week.” The Gospels do not state the length of Jesus’ ministry in so many words. Students infer about three and a half years from the feasts that John names, and this teaching reads that as the first half of the week. At the cross Jesus said, “It is finished.” The veil of the temple was torn (Lesson 8), and Hebrews says that He “needeth not daily, as those high priests, to offer up sacrifice … for this he did once, when he offered up himself.” Sacrifice “ceased” in the sense that the final sacrifice was made. The temple’s offerings continued in the temple until AD 70, but they no longer carried the meaning they pointed toward.",
-    "A word of care about fit. Lesson 7 showed two counts. If the 69 weeks end at His entry into Jerusalem, the cross comes within days of that. If they end at His baptism, the three and a half years from baptism to the cross fit the first half of the week neatly. The teaching presents both the Nehemiah count and this baptism-to-cross picture, and this study leaves the two side by side without claiming that they are one calculation."
+    "Then comes the middle of the week. The teaching places three and a half years from Jesus’ baptism to the cross, and so the cross falls “in the midst of the week.” The Gospels do not state the length of Jesus’ ministry in so many words. Students infer about three and a half years from the feasts that John names, and this teaching reads that as the first half of the week. At the cross Jesus said, “It is finished.” The veil of the temple was torn (Lesson 8), and Hebrews says that He “needeth not daily, as those high priests, to offer up sacrifice … for this he did once, when he offered up himself.” Sacrifice “ceased” in the sense that the final sacrifice was made. The temple’s offerings continued in the temple until AD 70, but they no longer carried the meaning they pointed toward."
    ],
    "verses": [
     {
@@ -840,6 +871,11 @@
       }
      ]
     }
+   ],
+   "visual": "week70-split",
+   "quote": "“In the midst of the week he shall cause the sacrifice and the oblation to cease.”",
+   "more": [
+    "A word of care about fit. Lesson 7 showed two counts. If the 69 weeks end at His entry into Jerusalem, the cross comes within days of that. If they end at His baptism, the three and a half years from baptism to the cross fit the first half of the week neatly. The teaching presents both the Nehemiah count and this baptism-to-cross picture, and this study leaves the two side by side without claiming that they are one calculation."
    ]
   },
   {
@@ -851,7 +887,6 @@
    "prose": [
     "After the cross came the resurrection. Jesus showed Himself alive “by many infallible proofs, being seen of them forty days,” and then He went up into heaven. He told the disciples to wait for power, and that they would be witnesses “both in Jerusalem, and in all Judæa, and in Samaria, and unto the uttermost part of the earth.” Pentecost was a feast counted fifty days from the offering of the firstfruits (Leviticus 23), so it came about fifty days after the resurrection, which is about ten days after the ascension. In Acts 2 the Holy Ghost fell, and Peter told the crowd to “repent, and be baptized every one of you in the name of Jesus Christ for the remission of sins.” The church was born in Jerusalem.",
     "This teaching places the second three and a half years of the seventieth week between Pentecost and the stoning of Stephen. In Acts 7 Stephen tells the council, “Ye do always resist the Holy Ghost,” and they stone him. In this reading the leaders’ rejection is now complete, and the message moves outward. Persecution scatters the church “throughout the regions of Judæa and Samaria.” Saul, the young man at whose feet the witnesses laid their clothes and who was “consenting unto his death,” meets the Lord on the road to Damascus, and the Lord says he is “a chosen vessel unto me, to bear my name before the Gentiles.” Later Paul and Barnabas say, “lo, we turn to the Gentiles.” In this teaching, the “times of the Gentiles” that Jesus spoke of (Luke 21:24) is the age of the church that follows.",
-    "Please hold this carefully. Acts gives no dates for Jesus’ baptism, the cross, Pentecost or Stephen’s death, and it does not say that the seventieth week ended with Stephen. The seven years from baptism to Stephen are what this teaching places there, a reconstruction rather than a statement of Scripture. Historians usually put Stephen’s death and Paul’s conversion in the early to middle AD 30s, and the details are debated. Nor does this study say that God has finished with Israel: Paul wrestles with that very question in Romans 9–11, and Christians read it in different ways. What the study says is narrower, that the city and the temple as Daniel knew them were left desolate (Matthew 23:38) while the church went out to the nations.",
     "Stephen’s vision belongs here. Just before he died he “saw the glory of God, and Jesus standing on the right hand of God.” Apostolic teaching does not read this as two persons side by side. The right hand is the language of power and authority (“Thy right hand, O LORD, is become glorious in power”). Jesus said, “All power is given unto me in heaven and in earth,” and Paul says that in Him “dwelleth all the fulness of the Godhead bodily.” Stephen sees the one God made known in the risen Jesus, in full authority, a martyr’s Lord. Scripture does not explain why He is “standing” here, and many think of Him rising to receive His servant. The Oneness of God study in this app goes further into this question."
    ],
    "verses": [
@@ -970,6 +1005,12 @@
      "type": "callout",
      "text": "Care: Acts does not give the year of the baptism, the cross, Pentecost or Stephen’s death. The placement of the “second half-week” is how this teaching reconstructs the seven years, and it is held as a reading."
     }
+   ],
+   "visual": "acts-map",
+   "quote": "“Ye shall be witnesses unto me both in Jerusalem, and in all Judæa, and in Samaria, and unto the uttermost part of the earth.”",
+   "more": [
+    "Please hold this carefully. Acts gives no dates for Jesus’ baptism, the cross, Pentecost or Stephen’s death, and it does not say that the seventieth week ended with Stephen. The seven years from baptism to Stephen are what this teaching places there, a reconstruction rather than a statement of Scripture. Historians usually put Stephen’s death and Paul’s conversion in the early to middle AD 30s, and the details are debated.",
+    "Nor does this study say that God has finished with Israel: Paul wrestles with that very question in Romans 9–11, and Christians read it in different ways. What the study says is narrower, that the city and the temple as Daniel knew them were left desolate (Matthew 23:38) while the church went out to the nations."
    ]
   },
   {
@@ -981,8 +1022,7 @@
    "prose": [
     "Daniel 9:26–27 speaks of desolations “unto the end of the war” and a determined end “poured upon the desolate.” The Hebrew words are shamem (desolate) and shiqquts (abomination), and they return in Daniel 11:31 and 12:11, where an abomination that maketh desolate is set up. Jesus points to Daniel: “When ye therefore shall see the abomination of desolation, spoken of by Daniel the prophet, stand in the holy place, (whoso readeth, let him understand).” Luke records the same warning in terms of armies around Jerusalem.",
     "The teaching this study follows reads the desolation as something that does not end in AD 70. The Roman army destroyed the temple that year. A little later, after another revolt in the AD 130s, Hadrian refounded the city as Aelia Capitolina, and ancient historians report a pagan temple on or near the old temple site; the exact spot is discussed by scholars. In the late 600s the Dome of the Rock was built on the platform, a Muslim shrine that is revered by Muslims to this day. The teaching sees these as steps in a long desolation of the place where God’s house stood, from the Roman destruction to what stands there today.",
-    "Please hold that with care. These are three separate events, centuries apart, with long gaps. They are not one unbroken object from AD 70, and Daniel does not name any of them. It is a reading of the pattern, offered with humility, and the facts above can be stated plainly and respectfully without making any more claim than that. Other believers read Matthew 24:15 as fulfilled by Rome in AD 70, and some also look for a final fulfilment still to come.",
-    "Where the teaching ends is the part to keep. Daniel 9:27 closes with an end decreed: “that determined shall be poured upon the desolate.” Many modern translations read it as the decreed end poured out on the desolator, the one who defiles. The history of desolation is not the last word. God has decreed an end for the defiler, and that end is still ahead. The study sets no date for it. Paul also speaks of a lawless one who sits “in the temple of God,” and believers differ on how his words relate to Daniel."
+    "Where the teaching ends is the part to keep. Daniel 9:27 closes with an end decreed: “that determined shall be poured upon the desolate.” Many modern translations read it as the decreed end poured out on the desolator, the one who defiles. The history of desolation is not the last word. God has decreed an end for the defiler, and that end is still ahead. The study sets no date for it."
    ],
    "verses": [
     {
@@ -1106,6 +1146,11 @@
      ],
      "note": "These are separate events with long gaps between them, and Daniel does not name any of them. They show a pattern that this teaching reads as ongoing desolation, and it is held as a reading."
     }
+   ],
+   "visual": "mount-tl",
+   "quote": "“That determined shall be poured upon the desolate.”",
+   "more": [
+    "Please hold the Temple Mount history with care. AD 70, Hadrian’s city in the AD 130s, and the Dome of the Rock in the late 600s are three separate events, centuries apart, with long gaps. They are not one unbroken object from AD 70, and Daniel does not name any of them. It is a reading of the pattern, offered with humility. Other believers read Matthew 24:15 as fulfilled by Rome in AD 70, and some also look for a final fulfilment still to come. Paul also speaks of a lawless one who sits “in the temple of God,” and believers differ on how his words relate to Daniel."
    ]
   },
   {
@@ -1115,10 +1160,10 @@
    "title": "Where we are now: watch and be ready",
    "summary": "Jesus does not give a countdown. He gives a call to watch, pray and be ready, because no one knows the day or the hour.",
    "prose": [
-    "Daniel 12 says the words were “closed up and sealed till the time of the end,” with a resurrection, a time of trouble, and a promise that the wise shall shine. The disciples were curious too. They asked Jesus, “what shall be the sign of thy coming, and of the end of the world?” and Jesus first warned, “Take heed that no man deceive you.” After the resurrection they asked, “wilt thou at this time restore again the kingdom to Israel?” He answered, “It is not for you to know the times or the seasons, which the Father hath put in his own power.” Then He gave them work to do: the gospel preached in all the world. Peter ties the “times of refreshing” to repentance, and the apostles look for “the glorious appearing of the great God and our Saviour Jesus Christ.”",
-    "In Matthew 24 Jesus says there will be wars and rumours of wars, famines and earthquakes, and then He adds, “see that ye be not troubled: for all these things must come to pass, but the end is not yet.” These are the beginning of sorrows. Every generation has seen wars and earthquakes. Jesus gives them not as a countdown but as a reason not to panic and not to be deceived. This study names no current events and no dates, on purpose.",
-    "He then says, “of that day and hour knoweth no man, no, not the angels of heaven, but my Father only.” Apostolic teaching understands this kind of language as God speaking through the humanity He took on (1 Timothy 3:16; see the Oneness of God study). The instruction is clear in either case: life will be going on as in the days of Noah, so “Watch therefore: for ye know not what hour your Lord doth come … be ye also ready.” Luke adds a pastor’s warning: take heed “lest at any time your hearts be overcharged with surfeiting, and drunkenness, and cares of this life,” and “Watch ye therefore, and pray always.”",
-    "The apostles agree. Paul says the day will not overtake those who are “children of light.” Peter says the Lord’s delay is mercy, “not willing that any should perish, but that all should come to repentance.” Readiness starts with obeying the gospel, as Peter preached at Pentecost (Lesson 10), and continues in prayer, faithfulness and love. The Bible ends with the church’s prayer: “Even so, come, Lord Jesus.”"
+    "Daniel 12 says the words were “closed up and sealed till the time of the end.” The disciples were curious too. They asked Jesus for a sign of His coming, and He first warned, “Take heed that no man deceive you.” After the resurrection they asked about restoring the kingdom to Israel. He answered, “It is not for you to know the times or the seasons, which the Father hath put in his own power.” Then He gave them work: the gospel in all the world.",
+    "In Matthew 24 Jesus says there will be wars and rumours of wars, famines and earthquakes, and then He adds, “see that ye be not troubled: for all these things must come to pass, but the end is not yet.” These are the beginning of sorrows, not a countdown. This study names no current events and no dates, on purpose.",
+    "He then says, “of that day and hour knoweth no man, no, not the angels of heaven, but my Father only.” The instruction is clear: “Watch therefore: for ye know not what hour your Lord doth come … be ye also ready.” Luke adds, take heed “lest at any time your hearts be overcharged with surfeiting, and drunkenness, and cares of this life,” and “Watch ye therefore, and pray always.”",
+    "Readiness starts with obeying the gospel, as Peter preached at Pentecost (Lesson 10), and continues in prayer, faithfulness and love. The Bible ends with the church’s prayer: “Even so, come, Lord Jesus.”"
    ],
    "verses": [
     {
@@ -1258,6 +1303,11 @@
     "How do you tell the difference between watching and worrying?",
     "Luke 21:34 lists what can weigh a heart down. Which of those is hardest for you, and what helps?",
     "What does being ready look like in your home and in your church this week?"
+   ],
+   "visual": "lamp",
+   "quote": "“Watch therefore: for ye know not what hour your Lord doth come.”",
+   "more": [
+    "Apostolic teaching understands “but my Father only” as God speaking through the humanity He took on (1 Timothy 3:16; see the Oneness of God study). The apostles agree: Paul says the day will not overtake those who are “children of light,” and Peter says the Lord’s delay is mercy, “not willing that any should perish, but that all should come to repentance.”"
    ]
   }
  ],
@@ -1336,5 +1386,236 @@
   "What does Stephen’s vision, and Saul’s conversion that followed, show about how the gospel moved to the Gentiles?",
   "Matthew 24 and Luke 21 give warnings, not a timetable. What practical changes would watching and praying bring to your week?",
   "How would you explain the heart of Daniel 9 to a child in three sentences?"
+ ],
+ "purposes": [
+  {
+   "phrase": "to finish the transgression",
+   "es_phrase": "para acabar la prevaricación",
+   "note": "Isaiah says He was wounded for our transgressions. This study reads the first purpose as begun and answered at the cross.",
+   "verses": [
+    {
+     "ref": "Isa.53.5",
+     "note": "“Wounded for our transgressions… bruised for our iniquities.”",
+     "s": [],
+     "highlight": []
+    }
+   ]
+  },
+  {
+   "phrase": "to make an end of sins",
+   "es_phrase": "concluir el pecado",
+   "note": "Hebrews says He appeared to put away sin by the sacrifice of Himself.",
+   "verses": [
+    {
+     "ref": "Heb.9.26",
+     "note": "Christ appeared to put away sin by the sacrifice of Himself.",
+     "s": [],
+     "highlight": []
+    }
+   ]
+  },
+  {
+   "phrase": "to make reconciliation for iniquity",
+   "es_phrase": "expiar la iniquidad",
+   "note": "God was in Christ, reconciling the world to Himself. We were reconciled by the death of His Son.",
+   "verses": [
+    {
+     "ref": "2Cor.5.19",
+     "note": "God was in Christ, reconciling the world to Himself.",
+     "s": [
+      "G5547"
+     ],
+     "highlight": [
+      {
+       "wit": "grk",
+       "strong": "G5547",
+       "label": "Christos"
+      }
+     ]
+    },
+    {
+     "ref": "Rom.5.10",
+     "note": "Reconciled to God by the death of His Son.",
+     "s": [],
+     "highlight": []
+    }
+   ]
+  },
+  {
+   "phrase": "to bring in everlasting righteousness",
+   "es_phrase": "traer la justicia de los siglos",
+   "note": "The righteousness of God is revealed by faith of Jesus Christ. Jeremiah names the coming King THE LORD OUR RIGHTEOUSNESS, which Apostolic teaching reads as the LORD Himself come in flesh.",
+   "verses": [
+    {
+     "ref": "Rom.3.21-22",
+     "note": "The righteousness of God is manifested, by faith of Jesus Christ.",
+     "s": [
+      "G5547"
+     ],
+     "highlight": [
+      {
+       "wit": "grk",
+       "strong": "G5547",
+       "label": "Christos"
+      }
+     ]
+    },
+    {
+     "ref": "Jer.23.5-6",
+     "note": "The Branch is called THE LORD OUR RIGHTEOUSNESS.",
+     "s": [],
+     "highlight": []
+    }
+   ]
+  },
+  {
+   "phrase": "to seal up the vision and prophecy",
+   "es_phrase": "sellar la visión y la profecía",
+   "note": "Jesus said that all things written in the Law, the Prophets and the Psalms must be fulfilled, and that He came not to destroy but to fulfil.",
+   "verses": [
+    {
+     "ref": "Luke.24.44",
+     "note": "All things written in the Law, the Prophets and the Psalms must be fulfilled.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Matt.5.17",
+     "note": "“I am not come to destroy, but to fulfil.”",
+     "s": [],
+     "highlight": []
+    }
+   ]
+  },
+  {
+   "phrase": "to anoint the most Holy",
+   "es_phrase": "ungir al Santo de los santos",
+   "note": "This teaching connects the phrase with Jesus, whom God anointed with the Holy Ghost and with power. Other readers take “the most Holy” as a place. The Hebrew can mean either.",
+   "verses": [
+    {
+     "ref": "Acts.10.38",
+     "note": "God anointed Jesus of Nazareth with the Holy Ghost and with power.",
+     "s": [],
+     "highlight": []
+    },
+    {
+     "ref": "Luke.4.18-21",
+     "note": "“The Spirit of the Lord is upon me, because he hath anointed me.”",
+     "s": [],
+     "highlight": []
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "In this study’s model, how many years do the first 69 weeks represent?",
+   "choices": [
+    "490 years",
+    "483 years",
+    "434 years"
+   ],
+   "answer": 1,
+   "why": "7 + 62 = 69 weeks, and 69 × 7 = 483 years. The full seventy weeks would be 490 years, and the 62 weeks alone are 434.",
+   "ref": "Dan.9.25"
+  },
+  {
+   "q": "Which starting point does this teaching prefer, and why?",
+   "choices": [
+    "Cyrus in Ezra 1, because it names the temple",
+    "Darius in Ezra 6, because the temple was finished then",
+    "Nehemiah 2, because it is about the city and its wall"
+   ],
+   "answer": 2,
+   "why": "Daniel 9:25 names the street and the wall. This teaching therefore starts the count with Nehemiah’s request to rebuild the city, not with a temple-only decree.",
+   "ref": "Neh.2.1-8"
+  },
+  {
+   "q": "How many days are 483 years of 360 days each?",
+   "choices": [
+    "173,880 days",
+    "176,415.75 days",
+    "490,000 days"
+   ],
+   "answer": 0,
+   "why": "483 × 360 = 173,880. That is the prophetic-year figure used in the Anderson-style count. 176,415.75 is 483 × 365.25, a solar-year figure.",
+   "ref": "Dan.9.25"
+  },
+  {
+   "q": "In this teaching, who is the “he” who confirms the covenant in Daniel 9:27?",
+   "choices": [
+    "A future prince who makes a seven-year treaty",
+    "The Messiah, Jesus",
+    "Darius the Persian"
+   ],
+   "answer": 1,
+   "why": "This study follows the teaching that “he” is the Messiah, who confirms the covenant with many and, at the cross, causes sacrifice to cease. Other readings are noted, but they are not this study’s conclusion.",
+   "ref": "Dan.9.27"
+  },
+  {
+   "q": "Where does this teaching place the middle of the seventieth week?",
+   "choices": [
+    "Pentecost",
+    "The crucifixion",
+    "The destruction of Jerusalem in AD 70"
+   ],
+   "answer": 1,
+   "why": "“In the midst of the week he shall cause the sacrifice and the oblation to cease.” This teaching places three and a half years from the baptism to the cross, so the cross is the midpoint. Pentecost belongs to the second half.",
+   "ref": "John.19.30"
+  },
+  {
+   "q": "Does the book of Acts give the year of Stephen’s death?",
+   "choices": [
+    "Yes: it was exactly 3½ years after the cross",
+    "No: Acts gives the events, but not that date"
+   ],
+   "answer": 1,
+   "why": "Acts does not state the year of the baptism, the cross, Pentecost or Stephen’s death. The baptism-to-Stephen “seven years” is what this teaching places there, a reconstruction, not a date Acts records.",
+   "ref": "Acts.7.57-60"
+  },
+  {
+   "q": "How does this teaching read the first seven weeks?",
+   "choices": [
+    "As seven days of creation",
+    "As 49 years of rebuilding the city",
+    "As the church age"
+   ],
+   "answer": 1,
+   "why": "Seven weeks of years are 49 years, read here as the time of rebuilding “even in troublous times,” before the 62 weeks (434 years) that run to Messiah the Prince.",
+   "ref": "Dan.9.25"
+  },
+  {
+   "q": "Which of these is a historical fact, and which is this teaching’s reading?",
+   "choices": [
+    "Daniel 9 names the Dome of the Rock",
+    "The Dome of the Rock is a 7th-century shrine; seeing it as part of a long desolation is this teaching’s reading",
+    "Titus built the Dome of the Rock in AD 70"
+   ],
+   "answer": 1,
+   "why": "The shrine was completed around AD 691–692, centuries after Rome destroyed the temple in AD 70. Daniel does not name it. This teaching reads a pattern of desolation across separate events; that is interpretation, not a verse.",
+   "ref": "Dan.9.26"
+  },
+  {
+   "q": "According to Jesus in Matthew 24, who knows the day and the hour?",
+   "choices": [
+    "The angels of heaven",
+    "The students of Daniel 9 who finish the arithmetic",
+    "No one: “not the angels of heaven, but my Father only”"
+   ],
+   "answer": 2,
+   "why": "Jesus said, “of that day and hour knoweth no man, no, not the angels of heaven, but my Father only.” This study sets no date for anything still ahead.",
+   "ref": "Matt.24.36-44"
+  },
+  {
+   "q": "When does Pentecost come, in the record of Acts and the Law?",
+   "choices": [
+    "Forty days after the ascension",
+    "About fifty days after the resurrection, which is about ten days after the ascension",
+    "On the day of the crucifixion"
+   ],
+   "answer": 1,
+   "why": "Jesus was seen forty days after His passion, then ascended. Leviticus 23 counts fifty days from the firstfruits to the feast that Acts 2 calls Pentecost, so about ten days after the ascension.",
+   "ref": "Acts.1.3"
+  }
  ]
 }

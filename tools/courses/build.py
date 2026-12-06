@@ -49,13 +49,43 @@ for mod in mods:
             wit='grk' if b in NT else 'heb'
             vs.append({'ref':ref,'note':note,'s':hl,'highlight':[{'wit':wit,'strong':w,'label':(lexentry(w)[1][1] or '')} for w in hl]})
         d=dict(id=L['id'],chapter=L['chapter'],era=L['era'],title=L['title'],summary=L['summary'],prose=L['prose'],verses=vs,questions=L['questions'])
-        if L.get('blocks'): d['blocks']=L['blocks']
+        for k in ('blocks','visual','quote','more'):
+            if L.get(k): d[k]=L[k]
         lessons.append(d)
+    def pack_ref(ref,note,track=False):
+        try: kt=kjv.text(ref); rt=kjv.text(ref,'rvr1909')
+        except Exception as e:
+            errs.append(f'{ref} unresolved {e!r}'); return None
+        if not kt.strip(): errs.append(f'{ref} empty KJV')
+        if not rt.strip(): warns.append(f'{ref} empty RVR')
+        b,c,v1,v2=kjv.parse(ref); st=set()
+        for v in range(v1,v2+1): st|=strongs_in(b,int(c),v)
+        hl=[w for w in words if w[0]+str(base(w)) in st]
+        if track:
+            for w in hl: hits[w].append(ref)
+        wit='grk' if b in NT else 'heb'
+        return {'ref':ref,'note':note,'s':hl,'highlight':[{'wit':wit,'strong':w,'label':(lexentry(w)[1][1] or '')} for w in hl]}
+    purposes=[]
+    for P in C.get('purposes') or []:
+        vs=[]
+        for ref,note in P['verses']:
+            o=pack_ref(ref,note,track=ref not in used)
+            if o: vs.append(o)
+        purposes.append({k:P[k] for k in P if k!='verses'}|{'verses':vs})
+    quiz=[]
+    for Q in C.get('quiz') or []:
+        if not (0<=Q['answer']<len(Q['choices'])): errs.append('quiz answer oob: '+Q['q'][:40])
+        if Q.get('ref'):
+            try: kjv.text(Q['ref']); kjv.text(Q['ref'],'rvr1909')
+            except Exception as e: errs.append(f"quiz ref {Q['ref']} {e!r}")
+        quiz.append(Q)
     for w,h in hits.items():
         if not h: warns.append(f'word {w} never appears in the verses')
     out={k:C[k] for k in ['id','title','es_title','subtitle','blurb','es_blurb','author','work','publisher','year','viewpoint','disclaimer','intro']}
     out['format']='course'; out['credit']={'text':C['credit_text'],'url':C['credit_url']}
     out['lessons']=lessons; out['words']=C['words']; out['kids']=C['kids']; out['questions']=C['questions']
+    if purposes: out['purposes']=purposes
+    if quiz: out['quiz']=quiz
     json.dump(out,open(f"{R}/studies/{C['id']}.json",'w'),ensure_ascii=False,indent=1)
     # index entry
     ixp=R+'/studies/index.json'; sx=json.load(open(ixp)); e={'id':C['id'],'title':C['title'],'es_title':C['es_title'],'author':C['author'],'work':C['work'],'publisher':C['publisher'],'year':C['year'],'lessons':len(lessons),'format':'course','blurb':C['blurb'],'es_blurb':C['es_blurb'],'file':C['id']+'.json'}

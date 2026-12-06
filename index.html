@@ -1043,6 +1043,169 @@ body.cmdk-on{overflow:hidden}
 .dncallout{margin:10px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--gold) 10%,var(--paper));border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));font-size:14.5px;line-height:1.55}
 .dnkids{padding:12px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--gold) 6%,var(--paper))}
 .dncredit a{color:var(--accent);font-weight:600}
+
+.dnquote{margin:10px 0;padding:8px 12px 8px 14px;border-left:3px solid var(--gold);color:var(--ink);font:italic 16px/1.45 'Noto Serif',Georgia,serif;background:color-mix(in srgb,var(--gold) 7%,transparent);border-radius:0 12px 12px 0}
+.dnfig{margin:10px 0 12px}
+.dnvis{max-width:100%;height:auto}
+.dnmore{margin:8px 0 12px;border:1px solid var(--line);border-radius:12px;padding:2px 12px;background:var(--paper)}
+.dnmore summary{cursor:pointer;font:600 14px var(--ui);color:var(--accent);min-height:40px;display:flex;align-items:center}
+.dnyears{display:grid;grid-template-columns:repeat(70,minmax(0,1fr));gap:1px;width:100%;max-width:520px}
+.dnyears i{display:block;aspect-ratio:1;border-radius:1px;min-width:0}
+.dnyears i.w7,.dnlegend i.w7{background:var(--gold)}
+.dnyears i.w62,.dnlegend i.w62{background:var(--accent)}
+.dnyears i.w1,.dnlegend i.w1{background:var(--warn)}
+.dnlegend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0 0;font-size:12px;color:var(--ink2)}
+.dnlegend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.dnirow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.dnicell{text-align:center;padding:8px 4px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.dnicell b{display:block;font-size:13px;margin-top:2px}
+.dnicell span{display:block;font-size:11.5px;color:var(--ink2);line-height:1.3}
+.dniconsvg svg{width:64px;height:48px;margin:0 auto;display:block}
+.dnlab{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.dnlabctl{display:grid;gap:10px;margin:8px 0}
+@media (min-width:560px){.dnlabctl{grid-template-columns:1fr 1fr}}
+.dnlabell{display:flex;flex-direction:column;gap:4px;font:600 12.5px var(--ui);color:var(--ink2)}
+.dnlabell select{min-height:44px;font:600 14px var(--ui);padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.dnmetrics{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0}
+@media (min-width:520px){.dnmetrics{grid-template-columns:1fr 1fr 1fr}}
+.dnmet{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--gold) 6%,var(--paper))}
+.dnmet span{display:block;font-size:11.5px;color:var(--ink2)}
+.dnmet b{display:block;font-size:20px;color:var(--accent);margin-top:2px;line-height:1.2;word-break:break-word}
+.dnpurrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.dnpurb{text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:8px 10px;min-height:52px;cursor:pointer;font:600 13px/1.25 var(--ui)}
+.dnpurb small{display:block;color:var(--gold);font-size:10.5px;letter-spacing:.06em}
+.dnpurb[aria-pressed=true]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--paper))}
+.dnqchoices{display:grid;gap:8px;margin:8px 0}
+.dnqchoice{text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer;font:600 14.5px/1.35 var(--ui)}
+.dnqchoice.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--paper))}
+.dnqchoice.bad{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--paper))}
+.dnqfeed{margin:8px 0;font-size:14.5px;line-height:1.5}
+.dnpbar{display:none}
+.dnwhere{font:600 13px var(--ui);color:var(--ink2);text-align:center;flex:1}
+body.dn-present .bc,
+body.dn-present header.noselect,
+body.dn-present nav.tabs,
+body.dn-present #hint{display:none!important}
+body.dn-present{overflow:hidden}
+body.dn-present #view-study{position:fixed;inset:0;z-index:80;background:var(--bg);padding:8px 0 0;overflow:hidden}
+body.dn-present .dn-course{height:100%;max-width:40rem;margin:0 auto;padding:0 16px;display:flex;flex-direction:column}
+body.dn-present .dn-course>:not(.dnslide):not(.dnpbar){display:none}
+body.dn-present .dnslide{display:none!important}
+body.dn-present .dnslide.dnshow{display:block!important;flex:1;overflow:auto;padding:8px 0 80px;-webkit-overflow-scrolling:touch}
+body.dn-present .sgprose{font-size:1.15em;line-height:1.55}
+body.dn-present .sgvt{font-size:1.12em}
+body.dn-present h2,body.dn-present h3{font-size:clamp(22px,6vw,34px)}
+body.dn-present .dnpbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;gap:6px;align-items:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
+body.dn-present .dnpbar .btn{min-height:44px;flex:0 1 auto;min-width:4.2em;padding:8px 10px;white-space:nowrap}
+body.dn-present .dnpbar #dnpExit{min-width:4.6em}
+body.dn-present .dnwhere{min-width:0;font-size:12px}
+@media (max-width:759px){body.dn-present .dnpbar #dnpExit{padding:8px 8px}}
+body.dn-present .dnpshort{display:none}
+@media (max-width:759px){body.dn-present .dnpfull{display:none}body.dn-present .dnpshort{display:inline}}
+
+/* Dark navy + gold dashboard for Daniel's 70 Weeks */
+.study-wrap.dn-course{max-width:1100px}
+.dn-course{--dn-navy:#07111f;--dn-card:#101c30;--dn-card2:#162238;--dn-gold:#d4a017;--dn-gold2:#f3d27a;--dn-line:rgba(212,160,23,.28);--dn-blue:#2c5d8f;--dn-brown:#8a5a2b;--dn-green:#2f6e4e;--dn-ink:#f3efe4;--dn-muted:#c4bba8;background:var(--dn-navy);color:var(--dn-ink);padding:12px 14px 48px;border-radius:0 0 18px 18px;max-width:1100px}
+.dn-course .textnav,.dn-course .study-meta,.dn-course .study-disc,.dn-course .note,.dn-course .label{color:var(--dn-muted)}
+.dn-course h2,.dn-course h3{color:var(--dn-gold2)}
+.dn-course .sgprose{color:var(--dn-ink)}
+.dn-course .sgv,.dn-course .dncard,.dn-course .dnlab,.dn-course .dntl,.dn-course .dnword, .dn-course .sgword{background:var(--dn-card);border-color:var(--dn-line)}
+.dn-course .sgv{background:#fbf6ea;color:#1c1810}
+.dn-course .sgv .sgprose,.dn-course .sgvt,.dn-course .dnnote{color:#1c1810}
+.dn-course .sgref{color:#2f5d8a}
+.dn-course .btn{border-color:var(--dn-line);color:var(--dn-ink);background:transparent}
+.dn-course .btn.primary,.dn-course .btn.primary:hover{background:var(--dn-gold);border-color:var(--dn-gold);color:#07111f}
+.dn-course .dnquote{background:color-mix(in srgb,var(--dn-gold) 10%,transparent);color:var(--dn-ink);border-left-color:var(--dn-gold)}
+.dn-course .dncallout{background:color-mix(in srgb,var(--dn-gold) 12%,var(--dn-card));border-color:var(--dn-line);color:var(--dn-ink)}
+.dn-course .dnfig .note, .dn-course figcaption{color:var(--dn-muted)}
+.dhero{position:relative;margin:0 -6px 16px;border-radius:18px;overflow:hidden;min-height:240px;background:#07111f}
+.dheroimg{display:block;width:100%;height:auto;max-height:min(70vw,460px);object-fit:cover;object-position:center 28%}
+.dhero .dnheb{bottom:auto;top:10px}
+.dherotxt{position:absolute;inset:auto 0 0 0;padding:18px 16px 16px;background:linear-gradient(transparent,rgba(7,17,31,.92) 55%); }
+.dherotxt h2{margin:0;font:700 clamp(28px,8vw,58px)/1.05 'Noto Serif',Georgia,serif;color:var(--dn-gold2);text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.dsub{margin:4px 0 8px;font:italic 16px/1.35 'Noto Serif',Georgia,serif;color:#f3efe4}
+.dquote{margin:0;font:italic 15px/1.45 'Noto Serif',Georgia,serif;color:#f3d27a;max-width:36em}
+.dquote cite{display:block;font-style:normal;font-size:12px;color:var(--dn-muted);margin-top:4px}
+.dnart{position:relative}
+.dnart .dnpic,.dnpic{display:block;width:100%;height:auto;border-radius:12px}
+.dnpic-cover{max-height:160px;object-fit:cover}
+.dnheb{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 10px;border-radius:999px;border:1px solid var(--dn-gold);background:rgba(7,17,31,.82);color:var(--dn-gold2);font:600 12px var(--ui);cursor:pointer}
+.dnheb .sgheb{font-size:15px;line-height:1}
+.dnheb i{font-style:normal;font-weight:500;color:#f3efe4}
+
+.dn-dash,.dn-dashwrap,.dn-side,.dn-cards,.dncard,.dn-sidelist,.dnjourney,.dhero{min-width:0;max-width:100%}
+.dn-course{overflow-x:hidden}
+.dn-dashwrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:start}
+.dn-side{position:sticky;top:calc(var(--chl-nav-h,52px) + 64px);background:var(--dn-card);border:1px solid var(--dn-line);border-radius:16px;padding:12px}
+.dn-progress{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.dnring{width:56px;height:56px;flex:none}
+.dn-sidelist{display:flex;flex-direction:column;gap:4px;max-height:min(60vh,520px);overflow:auto}
+.dnpill{text-align:left;border:0;background:transparent;color:var(--dn-muted);font:600 13px/1.3 var(--ui);padding:8px 8px;border-radius:8px;cursor:pointer;min-height:40px}
+.dnpill:hover,.dnpill:focus-visible{background:color-mix(in srgb,var(--dn-gold) 14%,transparent);color:var(--dn-gold2)}
+.dn-cards{display:grid;grid-template-columns:1fr;gap:14px}
+.dn-cards{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.dncard-wide,.dnfinal,.dnhist,.dnglance,#crtlbar{grid-column:1/-1}
+@media (min-width:800px){.dn-cards{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}}
+.dncard{padding:14px;border:1px solid var(--dn-line);border-radius:16px;background:var(--dn-card);min-width:0}
+.dncardh h3{margin:0 0 8px;font:650 clamp(18px,4.4vw,24px)/1.2 'Noto Serif',Georgia,serif;color:var(--dn-gold2)}
+.dnglance-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0 12px;text-align:center}
+.dnglance-row b{display:block;font:700 clamp(18px,5vw,32px)/1.1 'Noto Serif',Georgia,serif;color:var(--dn-gold);overflow-wrap:anywhere}
+.dnglance-row span,.dnglance-row small{display:block;color:var(--dn-muted);font-size:12px}
+.dntlbar{display:flex;width:100%;min-height:64px;border-radius:10px;overflow:hidden;margin:8px 0}
+.dntlbar .seg{display:flex;flex-direction:column;justify-content:center;padding:6px 8px;color:#fff;min-width:4.8em}
+.dntlbar .s7{flex:7 1 5.5em;background:var(--dn-blue)}
+.dntlbar .s62{flex:20 1 8em;background:var(--dn-brown)}
+.dntlbar .s1{flex:5 1 4.8em;background:var(--dn-green)}
+.dntlbar b{font:700 13px var(--ui)}.dntlbar span{font-size:10.5px;opacity:.9;white-space:normal;line-height:1.25}
+.dntlmarks{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--dn-muted);margin:6px 2px 0}
+.dntlmarks span{flex:1;min-width:0}.dntlmarks span:first-child{text-align:left}.dntlmarks span:nth-child(2){text-align:center}.dntlmarks span:last-child{text-align:right}
+.dnweeks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:10px 0}
+.dnw{aspect-ratio:1;border:0;border-radius:8px;font:700 12px var(--ui);color:#fff;cursor:pointer;min-height:32px}
+.dnw.w7{background:var(--dn-blue)}.dnw.w62{background:var(--dn-brown)}.dnw.w1{background:var(--dn-green);box-shadow:0 0 0 2px var(--dn-gold)}
+.dnw.on{outline:2px solid var(--dn-gold2);outline-offset:1px}
+.dnweekinfo{margin-top:10px}
+.dnw70split{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;margin:10px 0;align-items:stretch}
+.dnw70split>div{padding:8px;border-radius:10px;background:var(--dn-card2);border:1px solid var(--dn-line)}
+.dnw70split .mid{background:color-mix(in srgb,var(--dn-gold) 16%,var(--dn-card));text-align:center}
+.dnw70split span{display:block;font-size:12px;color:var(--dn-muted)}
+.dnscroll{background:linear-gradient(#f4e6c4,#e7d3a1);color:#1c1810;border-radius:12px;padding:10px 12px;margin:10px 0;border:1px solid #c9ae6a}
+.dnscroll .dnmet{background:transparent;border:0;padding:4px 0}
+.dnscroll .dnmet span{color:#5a4a28}.dnscroll .dnmet b{color:#6a3c08}
+.dnsplit{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:640px){.dnsplit{grid-template-columns:1fr 1fr 1fr}.dnsplit.two{grid-template-columns:1fr 1fr}}
+.dnsplit span{display:block;text-align:center;font:600 12.5px var(--ui);color:var(--dn-gold2);margin-top:4px}
+.dntabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.dntab{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--dn-line);background:transparent;color:var(--dn-muted);font:600 13px var(--ui);cursor:pointer}
+.dntab[aria-selected=true]{background:var(--dn-gold);color:#07111f;border-color:var(--dn-gold)}
+.dntabpanel{font-size:14.5px;line-height:1.5;color:var(--dn-ink)}
+.dnjourney{position:relative;margin:28px 0;padding:8px 0 8px 8px}
+.dnjtrack{position:relative;padding-left:22px}
+.dnjline{position:absolute;left:8px;top:8px;bottom:8px;width:3px;background:rgba(212,160,23,.2);border-radius:2px}
+.dnjfill{display:block;width:3px;height:0;background:var(--dn-gold);border-radius:2px;transition:height .5s ease}
+@media (prefers-reduced-motion:reduce){.dnjfill{transition:none}}
+.dnjstop{position:relative;margin:0 0 22px;opacity:.35;transform:translateY(12px);transition:opacity .5s,transform .5s}
+.dnjstop.in{opacity:1;transform:none}
+.dnjdot{position:absolute;left:-18px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--dn-gold);box-shadow:0 0 0 3px var(--dn-navy)}
+.dnjbody h3{margin:0 0 8px}
+.dnjpic{max-height:200px;object-fit:cover;margin-bottom:8px}
+@media (max-width:759px){
+  .dn-dashwrap{grid-template-columns:1fr}
+  .dn-side{position:sticky;top:calc(var(--chl-nav-h,52px) + 58px);z-index:6;padding:8px 10px}
+  .dn-sidelist{display:flex;flex-direction:row;flex-wrap:nowrap;max-height:none;overflow-x:auto;width:100%;max-width:100%;gap:6px;-webkit-overflow-scrolling:touch}
+  .dnpill{flex:none;white-space:nowrap;border:1px solid var(--dn-line);border-radius:999px;padding:8px 12px}
+  .dnglance-row{grid-template-columns:1fr 1fr; }
+  .dnglance-row>div:last-child{grid-column:1/-1}
+  .dntlbar{height:72px}
+  .dntlbar span{white-space:normal}
+  .dnw70split{grid-template-columns:1fr}
+  .dnsplit{grid-template-columns:1fr}
+  .dherotxt h2{font-size:clamp(26px,9vw,40px)}
+  .dquote{font-size:13px;line-height:1.35}
+  .dhero .dnheb{top:8px}
+  .dnheb{min-height:36px;padding:3px 8px}
+}
+body.dn-present .dn-course{max-width:46rem;background:var(--dn-navy)}
+@media print{ body.dn-present .dnpbar{display:none!important} }
 </style>
 
 
@@ -2290,6 +2453,7 @@ function showTab(name, init){
   if(name==='conn') renderConn();
   if(name==='lex'){ renderLex(); renderNotebook(); }
   if(name==='about') renderCovList();
+  if(name!=='study' && typeof dnTogglePresent==='function' && DN_P && DN_P.on) dnTogglePresent(false);
   if(name==='study') renderStudy();
   if(name==='struggles') renderStruggles();
   if(window.chordsGL) chordsGL.setActive(name==='conn');
@@ -3450,6 +3614,524 @@ function renderStudyDetail(s){
 // ---------- Courses: guided teaching studies with live verse cards (studies/<id>.json with format:'course') ----------
 // Verse text is never stored in the course file: it is read from the app's own KJV (or RVR 1909 in Español) data.
 const dnT=(k,v)=>T('dn.'+k,v);
+// --- Daniel's 70 Weeks: visuals, chronology lab, six purposes, quiz, presenter ---
+function dnCalcEnd(startBc, yearLen){
+  const days=483*yearLen, solar=days/365.25, ast=1-startBc+solar, integer=Math.floor(ast+1e-9);
+  return {days, solar, label: integer<=0 ? (1-integer)+' BC' : 'AD '+integer};
+}
+function dnFig(svg, cap, aria){
+  return `<figure class="dnfig">${svg.replace('<svg ',`<svg class="dnsvg dnvis" `).replace('<svg class="dnsvg dnvis" ',`<svg class="dnsvg dnvis" role="img" aria-label="${esc(aria)}" `)}<figcaption class="note">${esc(cap)}</figcaption></figure>`;
+}
+function dnVisual(kind){
+  const cap=s=>dnT('cap.'+s), aria=dnT('aria.'+kind);
+  const t=(x,y,s,cls,anc,fs)=>`<text x="${x}" y="${y}" class="${cls||'dnt'}"${anc?` text-anchor="${anc}"`:''}${fs?` font-size="${fs}"`:''}>${esc(s)}</text>`;
+  if(kind==='exile-map'){
+    const svg=`<svg viewBox="0 0 360 200">
+      <rect x="0" y="0" width="70" height="200" fill="color-mix(in srgb, var(--accent) 18%, var(--paper))"/>
+      ${t(8,16,dnT('vis.sea'),'dnbs','start')}
+      <path d="M80 140 C 140 120, 200 90, 280 72" fill="none" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="6 5" marker-end=""/>
+      <polygon points="278,66 300,72 278,78" fill="var(--gold)"/>
+      <circle cx="86" cy="142" r="7" fill="var(--gold)" stroke="var(--ink)" stroke-width=".6"/>
+      ${t(86,168,dnT('vis.jeru'),'dnt','middle')}
+      ${t(86,182,dnT('vis.judah'),'dnbs','middle')}
+      <path d="M292 48c18 8 24 22 10 38M312 44c16 10 20 28 4 42" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+      <circle cx="292" cy="70" r="7" fill="var(--accent)"/>
+      ${t(292,28,dnT('vis.bab'),'dnt','middle')}
+      ${t(292,118,dnT('vis.iraq'),'dnbs','middle')}
+    </svg>`;
+    return dnFig(svg, cap('schematic'), aria);
+  }
+  if(kind==='captivity-bar'){
+    // 70-year scale. Two counts: 605-537 (~68) and 586-516 (70)
+    const x0=36,W=300;
+    const bar=(y,from,len,lab1,lab2)=> {
+      const x=x0+(from/70)*W, w=(len/70)*W;
+      return `<rect x="${x}" y="${y}" width="${w}" height="22" rx="4" class="dnb62"/>${t(x+4,y-6,lab1,'dnbs','start')}${t(x+w-4,y-6,lab2,'dnbs','end')}`;
+    };
+    const svg=`<svg viewBox="0 0 360 148">
+      <line x1="${x0}" y1="28" x2="${x0+W}" y2="28" class="dnln"/>
+      ${t(x0,20,'605 BC','dnbs','start')}${t(x0+W,20,'516 BC','dnbs','end')}
+      ${bar(44,0,68,'605','538/537')}
+      ${t(x0+W/2,80,dnT('vis.capA'),'dnt','middle')}
+      ${bar(96,19,70,'586','516')}
+      ${t(x0+W/2,136,dnT('vis.capB'),'dnt','middle')}
+    </svg>`;
+    return dnFig(svg, cap('seventy'), aria);
+  }
+  if(kind==='pray-window'){
+    const svg=`<svg viewBox="0 0 360 180">
+      <rect x="118" y="18" width="124" height="150" rx="6" fill="none" stroke="var(--ink2)" stroke-width="3"/>
+      <rect x="128" y="28" width="104" height="96" fill="color-mix(in srgb, var(--accent) 12%, var(--paper))"/>
+      <path d="M140 110h80v14H140z" fill="color-mix(in srgb, var(--ink) 20%, var(--paper))"/>
+      <path d="M155 110v-28c0-10 10-16 25-16s25 6 25 16v28" fill="color-mix(in srgb, var(--ink) 45%, var(--paper))" stroke="var(--ink2)" stroke-width="1.2"/>
+      <circle cx="180" cy="70" r="8" fill="color-mix(in srgb, var(--ink) 45%, var(--paper))" stroke="var(--ink2)" stroke-width="1.2"/>
+      ${t(180,16,dnT('vis.toward'),'dnt','middle')}
+      ${t(42,70,'←','dnt','middle')}
+      ${t(42,86,dnT('vis.jeru'),'dnbs','middle')}
+      ${t(300,70,dnT('vis.times'),'dnbs','middle')}
+      <circle cx="286" cy="88" r="4" fill="var(--gold)"/><circle cx="300" cy="88" r="4" fill="var(--gold)"/><circle cx="314" cy="88" r="4" fill="var(--gold)"/>
+    </svg>`;
+    return dnFig(svg, cap('pray'), aria);
+  }
+  if(kind==='decree-tl'){
+    const pts=[[22,'538',dnT('vis.cyrus'),dnT('vis.temple')],[108,'520',dnT('vis.darius'),dnT('vis.temple')],[200,'458/7',dnT('vis.ezra'),dnT('vis.return')],[292,'445/4',dnT('vis.neh'),dnT('vis.wall')]];
+    const dots=pts.map((p,i)=>`<circle cx="${p[0]+24}" cy="40" r="7" fill="${i===3?'var(--gold)':'var(--accent)'}"/>${t(p[0]+24,24,p[1]+' BC','dnt','middle')}${t(p[0]+24,64,p[2],'dnt','middle')}${t(p[0]+24,78,p[3],'dnbs','middle')}`).join('');
+    const svg=`<svg viewBox="0 0 360 96"><line x1="40" y1="40" x2="320" y2="40" class="dnln"/>${dots}</svg>`;
+    return dnFig(svg, cap('decrees'), aria);
+  }
+  if(kind==='messiah-path'){
+    const svg=`<svg viewBox="0 0 360 130">
+      <rect x="10" y="20" width="150" height="36" rx="8" class="dnb62"/>${t(85,43,dnT('d69'),'dnbt3','middle')}
+      <path d="M160 38 H190" class="dnln"/>
+      <path d="M190 38 L220 20 H350" fill="none" stroke="var(--gold)" stroke-width="1.6"/>
+      <path d="M190 38 L220 70 H350" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+      ${t(230,16,dnT('vis.entry'),'dnt','start')}${t(230,30,dnT('vis.entryN'),'dnbs','start')}
+      ${t(230,66,dnT('vis.bapt'),'dnt','start')}${t(230,80,dnT('vis.baptN'),'dnbs','start')}
+      ${t(180,118,dnT('vis.twoCounts'),'dnbs','middle')}
+    </svg>`;
+    return dnFig(svg, cap('messiah'), aria);
+  }
+  if(kind==='week-grid'){
+    const cells=[];
+    for(let r=0;r<7;r++) for(let c=0;c<70;c++){ const wk=c+1; const cls=wk<=7?'w7':wk<=69?'w62':'w1'; cells.push(`<i class="${cls}"></i>`); }
+    return `<figure class="dnfig" id="crgrid"><div class="dnyears" role="img" aria-label="${esc(aria)}">${cells.join('')}</div>
+      <div class="dnlegend"><span><i class="w7"></i> ${esc(dnT('vis.leg7'))}</span><span><i class="w62"></i> ${esc(dnT('vis.leg62'))}</span><span><i class="w1"></i> ${esc(dnT('vis.leg1'))}</span></div>
+      <figcaption class="note">${esc(cap('grid'))}</figcaption></figure>`;
+  }
+  if(kind==='cutoff-icons'){
+    const cell=(icon,title,sub)=>`<div class="dnicell"><div class="dniconsvg">${icon}</div><b>${esc(title)}</b><span>${esc(sub)}</span></div>`;
+    const cut=`<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 24h18M38 24h18" stroke="var(--warn)" stroke-width="3" stroke-linecap="round"/><path d="M26 18l6 6-6 6M38 18l-6 6 6 6" fill="none" stroke="var(--warn)" stroke-width="2.2"/></svg>`;
+    const veil=`<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M18 8v32M46 8v32" stroke="var(--ink2)" stroke-width="2"/><path d="M18 8c8 4 10 28 14 32M46 8c-8 4-10 28-14 32" fill="none" stroke="var(--gold)" stroke-width="2.2"/><path d="M32 8v32" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="3 2"/></svg>`;
+    const fall=`<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M10 36h44M16 36V18l8-6 8 6v18M40 36V22l8 4v10" fill="none" stroke="var(--ink2)" stroke-width="2"/><path d="M14 14l8 4M50 12l-8 6" stroke="var(--warn)" stroke-width="1.6"/></svg>`;
+    return `<figure class="dnfig"><div class="dnirow" role="img" aria-label="${esc(aria)}">${cell(cut,dnT('vis.cut'),dnT('vis.cutS'))}${cell(veil,dnT('vis.veil'),dnT('vis.veilS'))}${cell(fall,dnT('vis.ad70'),dnT('vis.ad70S'))}</div><figcaption class="note">${esc(cap('cutoff'))}</figcaption></figure>`;
+  }
+  if(kind==='week70-split'){
+    const svg=`<svg viewBox="0 0 360 120">
+      <rect x="10" y="28" width="150" height="44" rx="6" fill="color-mix(in srgb, var(--accent) 14%, var(--paper))" stroke="var(--accent)" stroke-width="1.4"/>
+      <rect x="200" y="28" width="150" height="44" rx="6" fill="color-mix(in srgb, var(--gold) 12%, var(--paper))" stroke="var(--gold)" stroke-width="1.4"/>
+      <rect x="150" y="22" width="60" height="56" rx="6" fill="var(--paper)" stroke="var(--warn)" stroke-width="2"/>
+      ${t(85,48,dnT('vis.baptShort'),'dnt','middle')}${t(85,62,'3½','dnbs','middle')}
+      ${t(180,46,dnT('vis.cross'),'dnt','middle')}${t(180,62,dnT('vis.midst'),'dnbs','middle')}
+      ${t(275,48,dnT('vis.stephen'),'dnt','middle')}${t(275,62,'3½','dnbs','middle')}
+      ${t(180,100,dnT('vis.week70lab'),'dnbs','middle')}
+    </svg>`;
+    return dnFig(svg, cap('week70'), aria);
+  }
+  if(kind==='acts-map'){
+    const cities=[['Rome',48,62],['Corinth',118,96],['Athens',138,80],['Philippi',150,52],['Ephesus',190,86],['Antioch',248,70],['Jerusalem',270,112]];
+    const dots=cities.map(([n,x,y])=>`<circle cx="${x}" cy="${y}" r="3.2" fill="var(--gold)"/>${t(x,y-7,n,'dnbs','middle')}`).join('');
+    const svg=`<svg viewBox="0 0 360 168">
+      <ellipse cx="270" cy="112" rx="18" ry="14" fill="none" stroke="var(--gold)" stroke-width="1.2"/>
+      <ellipse cx="270" cy="112" rx="40" ry="28" fill="none" stroke="var(--accent)" stroke-width="1.1"/>
+      <ellipse cx="270" cy="112" rx="68" ry="46" fill="none" stroke="var(--ink3)" stroke-width="1" stroke-dasharray="3 3"/>
+      ${t(270,154,dnT('vis.rings'),'dnbs','middle')}
+      <path d="M20 40 C 80 20, 160 30, 250 50 S 330 90, 340 130" fill="none" stroke="color-mix(in srgb, var(--accent) 35%, transparent)" stroke-width="10"/>
+      ${dots}
+    </svg>`;
+    return dnFig(svg, cap('acts'), aria);
+  }
+  if(kind==='mount-tl'){
+    const stages=[[30,dnT('vis.t2'),dnT('vis.t2d')],[116,dnT('vis.t70'),'AD 70'],[202,dnT('vis.thad'),'AD 130s'],[288,dnT('vis.tdome'),'AD 691']];
+    const icons=[
+      `<path d="M8 28V14l12-8 12 8v14H8z" fill="none" stroke="var(--accent)" stroke-width="1.8"/>`,
+      `<path d="M8 28l6-16 8 6 10-10 8 20H8z" fill="none" stroke="var(--warn)" stroke-width="1.8"/>`,
+      `<path d="M10 28V16h8v-6h12v6h8v12H10z" fill="none" stroke="var(--ink2)" stroke-width="1.8"/>`,
+      `<path d="M8 28h32v-6H8zM24 8c8 0 14 6 14 12H10c0-6 6-12 14-12z" fill="none" stroke="var(--gold)" stroke-width="1.8"/>`
+    ];
+    const g=stages.map((p,i)=>`<g transform="translate(${p[0]},20)">${icons[i]}${t(24,44,p[1],'dnt','middle')}${t(24,58,p[2],'dnbs','middle')}</g>`).join('');
+    const svg=`<svg viewBox="0 0 360 92"><line x1="54" y1="40" x2="312" y2="40" class="dnln"/>${g}</svg>`;
+    return dnFig(svg, cap('mount'), aria);
+  }
+  if(kind==='lamp'){
+    const svg=`<svg viewBox="0 0 360 160">
+      <ellipse cx="180" cy="118" rx="70" ry="14" fill="color-mix(in srgb, var(--gold) 18%, var(--paper))"/>
+      <path d="M120 108c0-16 20-24 44-24h20c30 0 48 8 70 4 4 8-8 16-24 18H140c-12 0-20-4-20 2z" fill="color-mix(in srgb, var(--gold) 55%, var(--paper))" stroke="var(--gold)" stroke-width="1.6"/>
+      <path d="M176 84c0-18 8-28 8-40 14 10 18 26 10 40" fill="var(--gold)" stroke="var(--warn)" stroke-width="1"/>
+      <path d="M184 50 l8 -16M184 50 l-8 -16M184 50 l0 -20" stroke="var(--gold)" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+      ${t(180,24,dnT('vis.watch'),'dnt','middle')}
+    </svg>`;
+    return dnFig(svg, cap('lamp'), aria);
+  }
+  return '';
+}
+function dnPic(name, alt, opt){
+  opt=opt||{};
+  const base='studies/daniel-70-weeks/'+name, ar=opt.ar||'16:9', w=1280, h=ar==='4:3'?960:720;
+  const eager=!!opt.eager, sizes=opt.sizes||'(max-width:700px) 100vw, 720px';
+  return `<img class="${opt.cls||'dnpic'}" alt="${esc(alt)}" width="${w}" height="${h}" ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async" src="${base}-640.webp" srcset="${base}-640.webp 640w, ${base}-1280.webp 1280w" sizes="${sizes}">`;
+}
+function dnHebBtn(w, style, latin){
+  if(!w) return '';
+  const tr=latin||String(w.tr||'').replace(/\./g,'');
+  return `<button type="button" class="dnheb slink" style="${style||''}" data-conc="${esc(w.key)}" title="${esc(dnT('heb.open'))}"><span class="sgheb" lang="he" dir="rtl">${esc(w.lemma)}</span><i>${esc(tr)}</i></button>`;
+}
+function dnArt(name, alt, tags, opt){
+  return `<div class="dnart">${dnPic(name,alt,opt)}${(tags||[]).join('')}</div>`;
+}
+function dnCalcSpan(startBc, yearLen, years){
+  const days=years*yearLen, solar=days/365.25, ast=1-startBc+solar, integer=Math.floor(ast+1e-9);
+  return {days, solar, label: integer<=0 ? (1-integer)+' BC' : 'AD '+integer};
+}
+function dnFillLab(root){
+  if(!root) return;
+  const y=+root.querySelector('.dn-start').value, L=+root.querySelector('.dn-cal').value;
+  const a=dnCalcSpan(y,L,483), b=dnCalcSpan(y,L,490);
+  const fmt=n=>Number.isInteger(n)?n.toLocaleString('en-US'):n.toLocaleString('en-US',{maximumFractionDigits:2});
+  const d=root.querySelector('.dn-days'), so=root.querySelector('.dn-solar'), e=root.querySelector('.dn-end'), e70=root.querySelector('.dn-end70'), note=root.querySelector('.dn-calc-note');
+  if(d) d.textContent=fmt(a.days); if(so) so.textContent=a.solar.toFixed(2); if(e) e.textContent=a.label;
+  if(e70) e70.textContent=b.label;
+  let key='lab.noteOther';
+  if(L===360&&(y===445||y===444)) key='lab.noteAnd';
+  else if(L===365.25&&(y===457||y===458)) key='lab.noteCont';
+  if(note) note.textContent=dnT(key);
+}
+function dnUpdateCalc(from){
+  const labs=[...document.querySelectorAll('.dnlab')];
+  if(!labs.length) return;
+  const src=from||labs[0];
+  const y=src.querySelector('.dn-start')&&src.querySelector('.dn-start').value;
+  const L=src.querySelector('.dn-cal')&&src.querySelector('.dn-cal').value;
+  labs.forEach(lab=>{
+    const st=lab.querySelector('.dn-start'), ca=lab.querySelector('.dn-cal');
+    if(st&&y) st.value=y; if(ca&&L) ca.value=L;
+    dnFillLab(lab);
+  });
+}
+function dnLabInner(id){
+  const decrees=[[538,dnT('lab.cyrus')],[520,dnT('lab.darius')],[458,dnT('lab.ezra458')],[457,dnT('lab.ezra457')],[445,dnT('lab.neh445')],[444,dnT('lab.neh444')]];
+  return `<div class="dnlabctl">
+      <label class="dnlabell">${esc(dnT('lab.decree'))}
+        <select class="dn-start">${decrees.map(([y,l])=>`<option value="${y}"${y===445?' selected':''}>${esc(l)}</option>`).join('')}</select>
+      </label>
+      <label class="dnlabell">${esc(dnT('lab.cal'))}
+        <select class="dn-cal">
+          <option value="360" selected>${esc(dnT('lab.cal360'))}</option>
+          <option value="365.25">${esc(dnT('lab.cal365'))}</option>
+        </select>
+      </label>
+    </div>
+    <div class="dnscroll">
+      <div class="dnmetrics">
+        <div class="dnmet"><span>${esc(dnT('lab.days'))}</span><b class="dn-days">—</b></div>
+        <div class="dnmet"><span>${esc(dnT('lab.solar'))}</span><b class="dn-solar">—</b></div>
+        <div class="dnmet"><span>${esc(dnT('lab.end'))}</span><b class="dn-end">—</b></div>
+      </div>
+      <div class="dnmet dnmet70"><span>${esc(dnT('lab.end70'))}</span><b class="dn-end70">—</b></div>
+    </div>
+    <div class="btnrow">
+      <button type="button" class="btn" data-dn-preset="anderson">${esc(dnT('lab.anderson'))}</button>
+      <button type="button" class="btn" data-dn-preset="continuous">${esc(dnT('lab.continuous'))}</button>
+    </div>
+    <p class="note dn-calc-note"></p>
+    <div class="dncallout">${esc(dnT('lab.nocombine'))}</div>`;
+}
+function dnLabHTML(){ return `<section class="dnlab" id="crlab"><div class="label">${esc(dnT('lab.title'))}</div><p class="note">${esc(dnT('lab.intro'))}</p>${dnLabInner()}</section>`; }
+function dnWeekGridHTML(){
+  const cells=[];
+  for(let n=1;n<=70;n++){
+    const band=n<=7?'w7':n<=69?'w62':'w1';
+    cells.push(`<button type="button" class="dnw ${band}" data-dn-week="${n}" aria-label="${esc('Week '+n)}">${n}</button>`);
+  }
+  return `<section class="dngridcard" id="crweekgrid">
+    <div class="label">${esc(dnT('grid.title'))}</div>
+    <p class="note">${esc(dnT('grid.intro'))}</p>
+    <div class="dnweeks" role="list">${cells.join('')}</div>
+    <div class="dnlegend"><span><i class="w7"></i> ${esc(dnT('vis.leg7'))}</span><span><i class="w62"></i> ${esc(dnT('vis.leg62'))}</span><span><i class="w1"></i> ${esc(dnT('vis.leg1'))}</span></div>
+    <div class="dnweekinfo" id="dnWeekInfo" aria-live="polite"></div>
+  </section>`;
+}
+function dnShowWeek(n, verseCard){
+  const info=document.getElementById('dnWeekInfo'); if(!info) return;
+  document.querySelectorAll('.dnw').forEach(b=>b.classList.toggle('on', +b.dataset.dnWeek===n));
+  const a=(n-1)*7+1, b=n*7, years=dnT('grid.y',{a,b});
+  let body='', ref='Dan.9.25', split='';
+  if(n<=7) body=dnT('grid.band7');
+  else if(n<=69) body=dnT('grid.band62');
+  else {
+    ref='Dan.9.27';
+    body=dnT('grid.band70')+' '+dnT('grid.expand');
+    split=`<div class="dnw70split">
+      <div><b>${esc(dnT('grid.h1'))}</b><span>${esc(dnT('grid.h1s'))}</span></div>
+      <div class="mid"><b>${esc(dnT('grid.hMid'))}</b></div>
+      <div><b>${esc(dnT('grid.h2'))}</b><span>${esc(dnT('grid.h2s'))}</span></div>
+    </div>`;
+  }
+  const v=window.__dnVerseCard ? window.__dnVerseCard({ref, note:'', s: n<=69?['H7620','H4899']:['H7620','H1396']}) : '';
+  info.innerHTML=`<div class="dnwhead"><strong>Week ${n}</strong> · ${esc(years)}</div><p class="sgprose">${body}</p>${split}${v||''}`;
+}
+function dnViewsHTML(){
+  const tabs=[['mes',dnT('view.mes')],['fut',dnT('view.fut')],['his',dnT('view.his')]];
+  return `<section class="dncard dnviewcard" id="crviews">
+    <div class="dncardh"><h3>${esc(dnT('view.title'))}</h3></div>
+    ${dnPic('books',dnT('img.books'),{ar:'4:3',cls:'dnpic dnpic-cover',sizes:'(max-width:700px) 100vw, 420px'})}
+    <p class="note">${esc(dnT('view.lead'))}</p>
+    <div class="dntabs" role="tablist">${tabs.map(([id,lab],i)=>`<button type="button" class="dntab" data-dn-view="${id}" role="tab" aria-selected="${i===0?'true':'false'}">${esc(lab)}</button>`).join('')}</div>
+    <div class="dntabpanel" id="dnViewPanel" role="tabpanel">${esc(dnT('view.mesT'))}</div>
+  </section>`;
+}
+function dnDashHTML(s,p,verseCard,WI){
+  const n=(p.completed||[]).length, m=s.lessons.length, pct=m?Math.round(n/m*100):0;
+  const next=(s.lessons.find(L=>!(p.completed||[]).includes(L.id))||s.lessons[0]||{}).id;
+  const heb={};
+  ['H7620','H4899','H5057','H3772'].forEach(k=>{ if(WI[k]) heb[k]=WI[k]; });
+  const nav=[
+    ['crdash',dnT('dash.overview')],
+    ['crjourney',dnT('dash.journey')],
+    ['crweekgrid',dnT('grid.title')],
+    ['crlab-dash',dnT('lab.title')],
+    ['lesson-9',dnT('final.title')],
+    ['crviews',dnT('view.title')],
+    ['crquiz',dnT('quiz.title')]
+  ].concat(s.lessons.map(L=>['lesson-'+L.id, L.chapter+'. '+L.title]));
+  const ring=`<svg class="dnring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="28" fill="none" stroke="rgba(212,160,23,.2)" stroke-width="6"/><circle cx="36" cy="36" r="28" fill="none" stroke="var(--dn-gold)" stroke-width="6" stroke-linecap="round" transform="rotate(-90 36 36)" stroke-dasharray="${(pct/100)*176} 176"/></svg>`;
+  const pills=nav.map(([id,lab],i)=>`<button type="button" class="dnpill" data-cr-go="${esc(id)}">${esc(lab)}</button>`).join('');
+  const heroTags=[
+    dnHebBtn(heb.H7620,'left:3%;top:10%','shavua'),
+    dnHebBtn(heb.H4899,'right:3%;top:12%','mashiach')
+  ];
+  const cutTags=[dnHebBtn(heb.H3772,'left:8%;bottom:12%','karath'), dnHebBtn(heb.H4899,'right:8%;bottom:12%','mashiach')];
+  return `<section class="dn-dash dnslide" id="crdash">
+    <div class="dhero">
+      ${dnArt('hero', dnT('img.hero'), heroTags, {eager:true, sizes:'100vw', cls:'dnpic dheroimg'})}
+      <div class="dherotxt">
+        <h2>${esc(sgLang()==='es'&&s.es_title?s.es_title:s.title)}</h2>
+        <p class="dsub">${esc(dnT('dash.sub'))}</p>
+        <blockquote class="dquote">“${esc(dnT('dash.quote'))}” <cite>${esc(dnT('dash.quoteAttr'))}</cite></blockquote>
+      </div>
+    </div>
+    <div class="dn-dashwrap">
+      <aside class="dn-side">
+        <div class="dn-progress">${ring}<div><b class="study-prog">${esc(dnT('dash.prog',{n,m}))}</b>
+          <button type="button" class="btn primary" data-cr-go="lesson-${esc(next||'1')}">${esc(dnT('dash.continue'))}</button></div></div>
+        <div class="label">${esc(dnT('dash.sections'))}</div>
+        <nav class="dn-sidelist" aria-label="${esc(dnT('dash.sections'))}">${pills}</nav>
+      </aside>
+      <div class="dn-cards">
+        <article class="dncard dnglance dncard-wide">
+          <div class="dncardh"><h3>${esc(dnT('glance.title'))}</h3></div>
+          ${dnArt('cutoff',dnT('img.cutoff'),cutTags,{ar:'4:3',cls:'dnpic dnpic-cover',sizes:'(max-width:700px) 100vw, 420px'})}
+          <div class="dnglance-row">
+            <div><b>490</b><span>${esc(dnT('glance.years'))}</span></div>
+            <div><b>70</b><span>${esc(dnT('glance.weeks'))}</span><small>${esc(dnT('glance.weeksEq'))}</small></div>
+            <div><b>7 + 62 + 1</b><span>${esc(dnT('glance.split'))}</span></div>
+          </div>
+          <button type="button" class="btn" data-cr-go="lesson-7">${esc(dnT('glance.open'))}</button>
+        </article>
+        <article class="dncard dncard-wide" id="crtlbar">
+          <div class="dncardh"><h3>${esc(dnT('tlBar.title'))}</h3></div>
+          <div class="dntlbar" role="img" aria-label="${esc(dnT('tlBar.title'))}">
+            <div class="seg s7"><b>${esc(dnT('tlBar.49'))}</b><span>${esc(dnT('tlBar.49s'))}</span></div>
+            <div class="seg s62"><b>${esc(dnT('tlBar.434'))}</b><span>${esc(dnT('tlBar.434s'))}</span></div>
+            <div class="seg s1"><b>${esc(dnT('tlBar.7'))}</b><span>${esc(dnT('tlBar.7s'))}</span></div>
+          </div>
+          <div class="dntlmarks"><span>${esc(dnT('tlBar.dec'))}</span><span>${esc(dnT('tlBar.mes'))}</span><span>${esc(dnT('tlBar.ch'))}</span></div>
+        </article>
+        <div class="dncard dncard-wide">${dnWeekGridHTML()}</div>
+        <article class="dncard dnlab" id="crlab-dash">
+          <div class="dncardh"><h3>${esc(dnT('lab.title'))}</h3></div>
+          <p class="note">${esc(dnT('lab.intro'))}</p>
+          ${dnLabInner()}
+        </article>
+        <article class="dncard dnfinal">
+          <div class="dncardh"><h3>${esc(dnT('final.title'))}</h3></div>
+          <p class="note">${esc(dnT('final.lead'))}</p>
+          <div class="dnsplit">
+            <div>${dnArt('baptism',dnT('img.baptism'),[dnHebBtn(heb.H4899,'left:6%;bottom:10%','mashiach')])}<span>${esc(dnT('final.bap'))}</span></div>
+            <div class="dnmid">${dnArt('jesus-cross',dnT('img.jesus'),[dnHebBtn(heb.H5057,'right:6%;bottom:10%','nagid')])}<span>${esc(dnT('final.cross'))}</span></div>
+            <div>${dnArt('church',dnT('img.church'))}<span>${esc(dnT('final.step'))}</span></div>
+          </div>
+          <button type="button" class="btn" data-cr-go="lesson-9">${esc(dnT('final.open'))}</button>
+        </article>
+        <article class="dncard dnhist">
+          <div class="dncardh"><h3>${esc(dnT('hist.title'))}</h3></div>
+          <p class="note">${esc(dnT('hist.lead'))}</p>
+          <div class="dnsplit two">
+            <div>${dnArt('jerusalem',dnT('img.jerusalem'))}<span>${esc(dnT('hist.jer'))}</span></div>
+            <div>${dnArt('nations',dnT('img.nations'))}<span>${esc(dnT('hist.nat'))}</span></div>
+          </div>
+          <button type="button" class="btn" data-cr-go="lesson-11">${esc(dnT('hist.open'))}</button>
+        </article>
+        ${dnViewsHTML()}
+        <article class="dncard dnqc">
+          <div class="dncardh"><h3>${esc(dnT('qc.title'))}</h3></div>
+          ${dnPic('quiz',dnT('img.quiz'),{ar:'4:3',cls:'dnpic dnpic-cover',sizes:'(max-width:700px) 100vw, 420px'})}
+          <p class="note">${esc(dnT('qc.lead'))}</p>
+          <button type="button" class="btn primary" data-cr-go="crquiz">${esc(dnT('qc.start'))}</button>
+        </article>
+        <article class="dncard">
+          <div class="dncardh"><h3>${esc(dnT('pres.card'))}</h3></div>
+          ${dnPic('cross',dnT('img.cross'),{ar:'4:3',cls:'dnpic dnpic-cover',sizes:'(max-width:700px) 100vw, 420px'})}
+          <p class="note">${esc(dnT('pres.lead'))}</p>
+          <button type="button" class="btn" id="dnPresent" aria-pressed="false">${esc(dnT('pres.enter'))}</button>
+        </article>
+      </div>
+    </div>
+  </section>`;
+}
+function dnJourneyHTML(s, verseCard, WI){
+  const stops=[
+    ['exile','hero',dnT('j.exile'),'Dan.1.6-8',dnT('img.hero')],
+    ['years','',dnT('j.years'),'Jer.29.10-14',''],
+    ['decree','jerusalem',dnT('j.decree'),'Neh.2.1-8',dnT('img.jerusalem')],
+    ['w7','',dnT('j.w7'),'Dan.9.25',''],
+    ['w62','',dnT('j.w62'),'Dan.9.25',''],
+    ['bap','baptism',dnT('j.bap'),'Luke.3.21-23',dnT('img.baptism')],
+    ['cross','jesus-cross',dnT('j.cross'),'John.19.30',dnT('img.jesus')],
+    ['pent','church',dnT('j.pent'),'Acts.2.1-4',dnT('img.church')],
+    ['step','church',dnT('j.step'),'Acts.7.55-56',dnT('img.church')],
+    ['nat','nations',dnT('j.nat'),'Acts.1.8-11',dnT('img.nations')]
+  ];
+  // years shouldn't use cutoff image - use no image or jerusalem. I'll use no special for years - actually leftover. Use empty for years - wait I set cutoff wrongly. Keep a simple icon for years/w7/w62.
+  const items=stops.map(([id,img,title,ref,alt],i)=>{
+    const v=verseCard({ref,note:'',s:[]});
+    const pic=img?dnPic(img,alt,{cls:'dnpic dnjpic',sizes:'(max-width:700px) 100vw, 360px'}):'';
+    return `<article class="dnjstop" id="dnj-${id}" data-stop="${i}">
+      <div class="dnjdot"></div>
+      <div class="dnjbody"><h3>${esc(title)}</h3>${pic}${v}</div>
+    </article>`;
+  }).join('');
+  return `<section class="dnjourney dnslide" id="crjourney">
+    <h3>${esc(dnT('j.title'))}</h3>
+    <p class="note">${esc(dnT('j.lead'))}</p>
+    <div class="dnjtrack"><div class="dnjline" aria-hidden="true"><i class="dnjfill"></i></div>${items}</div>
+  </section>`;
+}
+let DN_IO=null;
+function dnInitJourney(){
+  if(DN_IO){ try{DN_IO.disconnect();}catch(e){} DN_IO=null; }
+  const root=document.getElementById('crjourney'); if(!root) return;
+  const stops=[...root.querySelectorAll('.dnjstop')], fill=root.querySelector('.dnjfill');
+  const reduced=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show=el=>{ el.classList.add('in'); if(fill){ const last=[...stops].reverse().find(s=>s.classList.contains('in'))||el;
+    const track=root.querySelector('.dnjtrack'), r=track.getBoundingClientRect(), lr=last.getBoundingClientRect();
+    fill.style.height=Math.max(0,(lr.top+lr.height/2)-r.top)+'px'; } };
+  if(reduced){ stops.forEach(show); return; }
+  DN_IO=new IntersectionObserver(ents=>{ ents.forEach(en=>{ if(en.isIntersecting) show(en.target); }); }, {threshold:0.28, rootMargin:'0px 0px -8% 0px'});
+  stops.forEach(el=>DN_IO.observe(el));
+}
+function dnShowView(id){
+  const keys={mes:'view.mesT',fut:'view.futT',his:'view.hisT'};
+  document.querySelectorAll('.dntab').forEach(b=>b.setAttribute('aria-selected', b.dataset.dnView===id?'true':'false'));
+  const p=document.getElementById('dnViewPanel'); if(p) p.textContent=dnT(keys[id]||'view.mesT');
+}
+
+function dnPurposeHTML(s, verseCard){
+  const es=sgLang()==='es';
+  const btns=(s.purposes||[]).map((P,i)=>`<button type="button" class="dnpurb" data-dn-purpose="${i}" aria-pressed="${i===0?'true':'false'}">
+    <small>0${i+1}</small><span>${esc(es&&P.es_phrase?P.es_phrase:P.phrase)}</span></button>`).join('');
+  return `<section class="dnpur" id="crpurposes">
+    <div class="label">${esc(dnT('pur.title'))}</div>
+    <p class="note">${esc(dnT('pur.intro'))}</p>
+    <div class="dnpurrow">${btns}</div>
+    <div id="dnpurPanel"></div>
+  </section>`;
+}
+function dnShowPurpose(i, s, verseCard){
+  if(!s||!s.purposes||!s.purposes[i]) return;
+  const P=s.purposes[i];
+  document.querySelectorAll('.dnpurb').forEach((b,j)=>b.setAttribute('aria-pressed', j===i?'true':'false'));
+  const panel=document.getElementById('dnpurPanel'); if(!panel) return;
+  panel.innerHTML=`<p class="sgprose">${esc(P.note)}</p>${(P.verses||[]).map(v=>verseCard(v,true)).join('')}`;
+}
+let DN_Q={i:0, score:0, answered:false};
+function dnQuizHTML(s){
+  const p=studyProg(s.id), last=p.quiz;
+  const lastLine=last&&last.total? `<p class="note" id="dnQuizLast">${esc(dnT('quiz.last',{n:last.score,m:last.total}))}</p>`:'<p class="note" id="dnQuizLast" hidden></p>';
+  return `<section class="lesson sgsec dnslide" id="crquiz">
+    <div class="chlab">${esc(dnT('quiz.tag'))}</div>
+    <h3>${esc(dnT('quiz.title'))}</h3>
+    <p class="study-meta">${esc(dnT('quiz.intro'))}</p>
+    ${lastLine}
+    <div class="dnquiz">
+      <div class="label" id="dnQuizCount"></div>
+      <h4 id="dnQuizQ"></h4>
+      <div id="dnQuizChoices" class="dnqchoices"></div>
+      <div class="dnqfeed" id="dnQuizFeed" aria-live="polite"></div>
+      <div class="btnrow">
+        <button type="button" class="btn primary" id="dnQuizNext" disabled>${esc(dnT('quiz.next'))}</button>
+        <button type="button" class="btn" id="dnQuizRetry" hidden>${esc(dnT('quiz.retry'))}</button>
+      </div>
+    </div>
+  </section>`;
+}
+function dnQuizDraw(s){
+  const qs=s.quiz||[]; if(!qs.length) return;
+  const next=document.getElementById('dnQuizNext'), retry=document.getElementById('dnQuizRetry');
+  const count=document.getElementById('dnQuizCount'), qel=document.getElementById('dnQuizQ');
+  const box=document.getElementById('dnQuizChoices'), feed=document.getElementById('dnQuizFeed');
+  if(!qel||!box) return;
+  if(DN_Q.i>=qs.length){
+    count.textContent=dnT('quiz.done');
+    qel.textContent=dnT('quiz.score',{n:DN_Q.score,m:qs.length});
+    box.innerHTML='';
+    feed.textContent=dnT('quiz.review');
+    if(next) next.hidden=true;
+    if(retry) retry.hidden=false;
+    const p=studyProg(s.id); p.quiz={score:DN_Q.score,total:qs.length,at:Date.now(),done:true}; saveStudyProg();
+    const last=document.getElementById('dnQuizLast'); if(last){ last.hidden=false; last.textContent=dnT('quiz.last',{n:DN_Q.score,m:qs.length}); }
+    return;
+  }
+  const Q=qs[DN_Q.i]; DN_Q.answered=false;
+  count.textContent=dnT('quiz.count',{n:DN_Q.i+1,m:qs.length});
+  qel.textContent=Q.q;
+  box.innerHTML=Q.choices.map((c,i)=>`<button type="button" class="dnqchoice" data-dn-ans="${i}">${esc(c)}</button>`).join('');
+  feed.innerHTML='';
+  if(next){ next.hidden=false; next.disabled=true; next.textContent= DN_Q.i===qs.length-1 ? dnT('quiz.results') : dnT('quiz.next'); }
+  if(retry) retry.hidden=true;
+}
+function dnQuizAnswer(i,s,verseCard){
+  if(DN_Q.answered) return;
+  const qs=s.quiz||[], Q=qs[DN_Q.i]; if(!Q) return;
+  DN_Q.answered=true;
+  if(i===Q.answer) DN_Q.score++;
+  document.querySelectorAll('.dnqchoice').forEach((b,j)=>{
+    b.disabled=true;
+    if(j===Q.answer) b.classList.add('ok');
+    if(j===i && i!==Q.answer) b.classList.add('bad');
+  });
+  const feed=document.getElementById('dnQuizFeed');
+  const head=i===Q.answer?dnT('quiz.yes'):dnT('quiz.no');
+  const vlink=Q.ref?` <button type="button" class="sgref2" data-cr-read="${esc(Q.ref)}">${esc(sgLabel(Q.ref))}</button>`:'';
+  if(feed) feed.innerHTML=`<b>${esc(head)}</b> ${esc(Q.why)}${vlink}`;
+  const next=document.getElementById('dnQuizNext'); if(next) next.disabled=false;
+}
+let DN_P={on:false,i:0};
+function dnCollectSlides(){ return [...document.querySelectorAll('.dn-course .dnslide')]; }
+function dnApplyPresent(){
+  const slides=dnCollectSlides();
+  document.body.classList.toggle('dn-present', !!DN_P.on);
+  const btn=document.getElementById('dnPresent');
+  if(btn){ btn.setAttribute('aria-pressed', DN_P.on?'true':'false'); btn.textContent=DN_P.on?dnT('pres.exit'):dnT('pres.enter'); }
+  if(!DN_P.on){ slides.forEach(el=>{ el.classList.remove('dnshow'); el.removeAttribute('hidden'); }); const bar=document.getElementById('dnpbar'); if(bar) bar.hidden=true; return; }
+  if(!slides.length) return;
+  DN_P.i=Math.max(0, Math.min(slides.length-1, DN_P.i));
+  slides.forEach((el,j)=>{ const on=j===DN_P.i; el.classList.toggle('dnshow', on); el.toggleAttribute('hidden', !on); });
+  const bar=document.getElementById('dnpbar'); if(bar) bar.hidden=false;
+  const lab=document.getElementById('dnpwhere'); if(lab) lab.textContent=dnT('pres.where',{n:DN_P.i+1,m:slides.length});
+  const prev=document.getElementById('dnpPrev'), next=document.getElementById('dnpNext');
+  if(prev) prev.disabled=DN_P.i===0;
+  if(next) next.disabled=DN_P.i===slides.length-1;
+  const cur=slides[DN_P.i]; if(cur) cur.scrollTop=0;
+  window.scrollTo(0,0);
+}
+function dnTogglePresent(on){
+  DN_P.on = on==null ? !DN_P.on : !!on;
+  if(DN_P.on){
+    const slides=dnCollectSlides();
+    const here=slides.findIndex(el=>{ const r=el.getBoundingClientRect(); return r.bottom>160 && r.top<innerHeight*0.55; });
+    if(here>=0) DN_P.i=here;
+  }
+  dnApplyPresent();
+}
+function dnPresKey(e){
+  if(!DN_P.on) return;
+  if(/INPUT|SELECT|TEXTAREA/.test((e.target&&e.target.tagName)||'')) return;
+  if(e.key==='ArrowRight'){ e.preventDefault(); DN_P.i++; dnApplyPresent(); }
+  else if(e.key==='ArrowLeft'){ e.preventDefault(); DN_P.i--; dnApplyPresent(); }
+  else if(e.key==='Escape'){ e.preventDefault(); dnTogglePresent(false); }
+}
+if(!window.__dnPresKey){ document.addEventListener('keydown', dnPresKey); window.__dnPresKey=true; }
+
 function dnTimelineSVG(){
   const x0=10, W=340, a=W*7/70, b=W*62/70, c=W/70, xa=x0+a, xb=x0+a+b, xe=x0+W;
   const t=(x,y,s,cls,anc)=>`<text x="${x}" y="${y}" class="${cls||'dnt'}"${anc?` text-anchor="${anc}"`:''}>${esc(s)}</text>`;
@@ -3497,14 +4179,15 @@ function dnBlock(bl){
 async function renderCourse(s){
   const p=studyProg(s.id), es=sgLang()==='es', tok=s;
   const refs=[]; s.lessons.forEach(L=>L.verses.forEach(v=>refs.push(v.ref)));
+  (s.purposes||[]).forEach(P=>(P.verses||[]).forEach(v=>{ if(!refs.includes(v.ref)) refs.push(v.ref); }));
   await Promise.all([lexFile('H').catch(()=>{}),lexFile('G').catch(()=>{})]);
   const [texts,wis]=await Promise.all([Promise.all(refs.map(r=>sgText(r))), Promise.all(s.words.map(w=>sgWordInfo(w.strong)))]);
   if(STUDY!==tok || state.tab!=='study') return;
   const WI={}; wis.forEach(w=>WI[w.strong]=w);
   const idx={}; refs.forEach((r,i)=>idx[r]=i);
-  const verseCard=v=>{ const i=idx[v.ref], x=texts[i];
+  const verseCard=(v,extra)=>{ extra=extra===true; const i=idx[v.ref], x=texts[i]; if(!x) return '';
     const chips=(v.s||[]).map(sn=>{ const w=WI[sn]; if(!w) return ''; return `<button type="button" class="slink sgchip" data-conc="${esc(w.key)}" title="${esc(T('sg.wordOpen'))}"><span class="${w.L==='H'?'sgheb':'sgel'}">${esc(w.lemma)}</span> ${esc(plainStrong(sn))}</button>`; }).join('');
-    return `<div class="sgv" id="crv-${i}"><div class="sgvh"><span class="sgref">${esc(sgLabel(v.ref))}</span><span class="sgdir">${x.dir==='rvr1909'?'RVR 1909':'KJV'}</span></div>
+    return `<div class="sgv${extra?' dnpv':''}" id="${extra?'crpv':'crv'}-${i}"><div class="sgvh"><span class="sgref">${esc(sgLabel(v.ref))}</span><span class="sgdir">${x.dir==='rvr1909'?'RVR 1909':'KJV'}</span></div>
       <div class="dnnote">${esc(v.note)}</div>
       <div class="sgvt" lang="${x.dir==='rvr1909'?'es':'en'}">${sgHTML(x.text)}</div>
       ${chips?`<div class="sgchips">${chips}</div>`:''}
@@ -3512,11 +4195,17 @@ async function renderCourse(s){
   const lessons=s.lessons.map(L=>{
     const done=(p.completed||[]).includes(L.id);
     const note=(p.notes&&p.notes[L.id])|| (NOTES[`s|${s.id}|${L.id}`]||{}).text||'';
-    return `<article class="lesson sgsec" id="lesson-${esc(L.id)}">
+    const more=L.more&&L.more.length?`<details class="dnmore"><summary>${esc(dnT('readMore'))}</summary>${L.more.map(t=>`<p class="sgprose">${esc(t)}</p>`).join('')}</details>`:'';
+    return `<article class="lesson sgsec dnslide" id="lesson-${esc(L.id)}">
       <div class="chlab">${esc(dnT('part',{n:L.chapter}))} · ${esc(L.era)}${done?`<span class="done"> · ${esc(dnT('completed'))}</span>`:''}</div>
       <h3>${esc(L.title)}</h3>
       <p class="study-meta">${esc(L.summary)}</p>
+      ${L.quote?`<blockquote class="dnquote">${esc(L.quote)}</blockquote>`:''}
+      ${L.visual?dnVisual(L.visual):''}
+      ${L.visual==='purposes'?dnPurposeHTML(s,verseCard):''}
       ${L.prose.map(t=>`<p class="sgprose">${esc(t)}</p>`).join('')}
+      ${more}
+      ${L.visual==='week-grid'?dnLabHTML():''}
       ${(L.blocks||[]).map(dnBlock).join('')}
       <div class="label">${esc(dnT('passages'))}</div>
       ${L.verses.map(verseCard).join('')}
@@ -3530,7 +4219,11 @@ async function renderCourse(s){
     </article>`; }).join('');
   const toc=`<button type="button" class="sgtoc" data-cr-go="crtimeline"><b>◷</b> ${esc(dnT('tlTitle'))}</button>`+
     s.lessons.map(L=>`<button type="button" class="sgtoc" data-cr-go="lesson-${esc(L.id)}"><b>${L.chapter}</b> ${esc(L.title)}</button>`).join('')+
-    `<button type="button" class="sgtoc" data-cr-go="crwords">${esc(dnT('words'))}</button><button type="button" class="sgtoc" data-cr-go="crkids">${esc(dnT('kidsTitle'))}</button><button type="button" class="sgtoc" data-cr-go="crq">${esc(dnT('questions'))}</button>`;
+    `<button type="button" class="sgtoc" data-cr-go="crpurposes">${esc(dnT('pur.title'))}</button>`+
+    `<button type="button" class="sgtoc" data-cr-go="crlab">${esc(dnT('lab.title'))}</button>`+
+    `<button type="button" class="sgtoc" data-cr-go="crwords">${esc(dnT('words'))}</button><button type="button" class="sgtoc" data-cr-go="crkids">${esc(dnT('kidsTitle'))}</button>`+
+    (s.quiz?`<button type="button" class="sgtoc" data-cr-go="crquiz">${esc(dnT('quiz.title'))}</button>`:'')+
+    `<button type="button" class="sgtoc" data-cr-go="crq">${esc(dnT('questions'))}</button>`;
   const ms=[1,2,3,4,5,6,7].map(i=>`<li><span class="dnmsn">${i}</span><span><b>${esc(dnT('ms'+i+'t'))}</b><span class="dnmsd">${esc(dnT('ms'+i+'d'))}</span></span></li>`).join('');
   const words=s.words.map(w=>{ const i=WI[w.strong]; const where=refs.filter((r,k)=>{ let hit=false; s.lessons.forEach(L=>L.verses.forEach(v=>{ if(v.ref===r&&(v.s||[]).includes(w.strong)) hit=true; })); return hit; });
     return `<div class="sgword"><div class="sgwh"><span class="sglemma ${i.L==='H'?'sgheb':'sgel'}" dir="${i.L==='H'?'rtl':'ltr'}">${esc(i.lemma)}</span><span class="sgtr">${esc(i.tr)}</span><span class="sgst">${esc(plainStrong(w.strong))}</span></div>
@@ -3540,33 +4233,44 @@ async function renderCourse(s){
   const K=s.kids, n=(p.completed||[]).length;
   $('#studyBody').innerHTML=`<div class="study-wrap sg-wrap dn-course">
     <button type="button" class="textnav" id="studyBack">${esc(dnT('back'))}</button>
-    <div class="sghead"><span class="sgico big">${dnIcon()}</span><div><h2>${esc(es&&s.es_title?s.es_title:s.title)}</h2><div class="study-meta">${esc(s.subtitle||'')}</div></div></div>
     ${es?`<p class="study-disc">${esc(dnT('esNote'))}</p>`:''}
-    <p class="study-meta">${esc(s.author)} · ${esc(s.publisher)}, ${s.year}. ${esc(s.viewpoint||'')}</p>
-    <div class="sgintro">${s.intro.map(t=>`<p class="sgprose">${esc(t)}</p>`).join('')}</div>
-    <section class="dntl" id="crtimeline"><h3>${esc(dnT('tlTitle'))}</h3>
-      ${dnTimelineSVG()}
-      <p class="note">${esc(dnT('tlCap'))}</p>
-      <ol class="dnms">${ms}</ol></section>
-    <div class="label">${esc(dnT('inStudy'))}</div><div class="sgtocwrap">${toc}</div>
-    <div class="study-prog">${esc(dnT('prog',{n,m:s.lessons.length}))}</div>
-    <div class="btnrow">
+    ${dnDashHTML(s,p,verseCard,WI)}
+    ${dnJourneyHTML(s,verseCard,WI)}
+    <details class="dnmore dnslide" id="crintro"><summary>${esc(dnT('about'))}</summary>
+      <p class="study-meta">${esc(s.author)} · ${esc(s.publisher)}, ${s.year}. ${esc(s.viewpoint||'')}</p>
+      ${s.intro.map(t=>`<p class="sgprose">${esc(t)}</p>`).join('')}
+    </details>
+    ${lessons}
+    <section class="lesson sgsec dnslide" id="crwords"><h3>${esc(dnT('words'))}</h3><p class="study-meta">${esc(dnT('wordsIntro'))}</p>${words}</section>
+    <section class="lesson sgsec dnkids dnslide" id="crkids"><div class="chlab">${esc(dnT('kidsTag'))}</div><h3>${esc(dnT('kidsTitle'))}</h3>
+      ${K.text.map(t=>`<p class="sgprose">${esc(t)}</p>`).join('')}
+      <ol class="qlist">${K.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+      <p class="note">${esc(K.tip)}</p></section>
+    ${s.quiz?dnQuizHTML(s):''}
+    <section class="lesson sgsec dnslide" id="crq"><h3>${esc(dnT('questions'))}</h3><ol class="qlist">${s.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></section>
+    <p class="study-disc">${esc(s.disclaimer)}</p>
+    <p class="note dncredit">${esc(s.credit.text)} · <a href="${esc(s.credit.url)}" target="_blank" rel="noopener noreferrer">${esc(dnT('watch'))}</a></p>
+    <p class="note">${esc(dnT('foot'))}</p>
+    <div class="btnrow dn-exports">
       <button type="button" class="btn" data-exp-study="md">${esc(dnT('expMd'))}</button>
       <button type="button" class="btn" data-exp-study="json">${esc(dnT('expJson'))}</button>
       <button type="button" class="btn" data-exp-study="print">${esc(dnT('expPrint'))}</button>
     </div>
-    ${lessons}
-    <section class="lesson sgsec" id="crwords"><h3>${esc(dnT('words'))}</h3><p class="study-meta">${esc(dnT('wordsIntro'))}</p>${words}</section>
-    <section class="lesson sgsec dnkids" id="crkids"><div class="chlab">${esc(dnT('kidsTag'))}</div><h3>${esc(dnT('kidsTitle'))}</h3>
-      ${K.text.map(t=>`<p class="sgprose">${esc(t)}</p>`).join('')}
-      <ol class="qlist">${K.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
-      <p class="note">${esc(K.tip)}</p></section>
-    <section class="lesson sgsec" id="crq"><h3>${esc(dnT('questions'))}</h3><ol class="qlist">${s.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></section>
-    <p class="study-disc">${esc(s.disclaimer)}</p>
-    <p class="note dncredit">${esc(s.credit.text)} · <a href="${esc(s.credit.url)}" target="_blank" rel="noopener noreferrer">${esc(dnT('watch'))}</a></p>
-    <p class="note">${esc(dnT('foot'))}</p>
     <button type="button" class="textnav" id="studyBack2">${esc(dnT('back'))}</button>
+    <div class="dnpbar" id="dnpbar" hidden>
+      <button type="button" class="btn" id="dnpPrev">${esc(dnT('pres.prev'))}</button>
+      <span id="dnpwhere" class="dnwhere"></span>
+      <button type="button" class="btn primary" id="dnpNext">${esc(dnT('pres.next'))}</button>
+      <button type="button" class="btn" id="dnpExit"><span class="dnpfull">${esc(dnT('pres.exit'))}</span><span class="dnpshort">${esc(dnT('pres.exitShort'))}</span></button>
+    </div>
   </div>`;
+  window.__dnVerseCard=verseCard;
+  dnUpdateCalc();
+  if(s.purposes) dnShowPurpose(0,s,verseCard);
+  if(!DN_Q.study || DN_Q.study!==s.id) DN_Q={i:0,score:0,answered:false,study:s.id};
+  if(s.quiz) dnQuizDraw(s);
+  dnInitJourney();
+  dnApplyPresent();
 }
 const dnIcon=()=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 4 6 4 9s-4 4-4 9M16 3c0 5-4 6-4 9s4 4 4 9"/></svg>';
 async function renderStudy(){
@@ -3589,9 +4293,23 @@ async function openStudy(id, lessonId){
   else if(isC) scrollTo(0,0);
 }
 const openStudiesBtn=$('#openStudies'); if(openStudiesBtn) openStudiesBtn.onclick=()=>{ STUDY=null; showTab('study'); };
+$('#studyBody').addEventListener('change',e=>{ if(e.target&&(e.target.classList.contains('dn-start')||e.target.classList.contains('dn-cal'))){ dnUpdateCalc(e.target.closest('.dnlab')); } });
 $('#studyBody').addEventListener('click',e=>{
-  const back=e.target.closest('#studyBack,#studyBack2'); if(back){ STUDY=null; renderStudy().then(()=>{ if(back.id==='studyBack2') scrollTo(0,0); }); HSP.sync('push'); return; }
-  { const g=e.target.closest('[data-cr-go]'); if(g){ const t=document.getElementById(g.dataset.crGo); if(t){ sgScroll(t); if(t.classList.contains('sgv')){ t.classList.add('flash'); setTimeout(()=>t.classList.remove('flash'),1600); } } return; }
+  const back=e.target.closest('#studyBack,#studyBack2'); if(back){ if(typeof dnTogglePresent==='function') dnTogglePresent(false); STUDY=null; renderStudy().then(()=>{ if(back.id==='studyBack2') scrollTo(0,0); }); HSP.sync('push'); return; }
+  if(e.target.closest('#dnPresent')||e.target.closest('#dnPresentCard')){ dnTogglePresent(); return; }
+  { const w=e.target.closest('[data-dn-week]'); if(w){ dnShowWeek(+w.dataset.dnWeek, window.__dnVerseCard); return; }
+    const vw=e.target.closest('[data-dn-view]'); if(vw){ dnShowView(vw.dataset.dnView); return; } }
+
+  if(e.target.closest('#dnpExit')){ dnTogglePresent(false); return; }
+  if(e.target.closest('#dnpPrev')){ DN_P.i--; dnApplyPresent(); return; }
+  if(e.target.closest('#dnpNext')){ DN_P.i++; dnApplyPresent(); return; }
+  { const pr=e.target.closest('[data-dn-preset]'); if(pr){ const a=pr.dataset.dnPreset==='anderson'; const lab=pr.closest('.dnlab')||document.querySelector('.dnlab'); if(lab){ const st=lab.querySelector('.dn-start'), ca=lab.querySelector('.dn-cal'); if(st) st.value=a?'445':'457'; if(ca) ca.value=a?'360':'365.25'; dnUpdateCalc(lab);} return; }
+    const pb=e.target.closest('[data-dn-purpose]'); if(pb && STUDY && window.__dnVerseCard){ dnShowPurpose(+pb.dataset.dnPurpose, STUDY, window.__dnVerseCard); return; }
+  }
+  if(e.target.closest('#dnQuizNext') && STUDY){ if(!DN_Q.answered) return; DN_Q.i++; dnQuizDraw(STUDY); return; }
+  if(e.target.closest('#dnQuizRetry') && STUDY){ DN_Q={i:0,score:0,answered:false,study:STUDY.id}; dnQuizDraw(STUDY); return; }
+  { const ans=e.target.closest('[data-dn-ans]'); if(ans && STUDY){ dnQuizAnswer(+ans.dataset.dnAns, STUDY); return; } }
+  { const g=e.target.closest('[data-cr-go]'); if(g){ const t=document.getElementById(g.dataset.crGo); if(t){ if(DN_P.on){ const slides=dnCollectSlides(); const i=slides.findIndex(el=>el===t||el.contains(t)); if(i>=0){ DN_P.i=i; dnApplyPresent(); if(t.classList.contains('sgv')){ t.classList.add('flash'); setTimeout(()=>t.classList.remove('flash'),1600);} return; } } sgScroll(t); if(t.classList.contains('sgv')){ t.classList.add('flash'); setTimeout(()=>t.classList.remove('flash'),1600); } } return; }
     const rd=e.target.closest('[data-cr-read]'); if(rd){ const q=sgParse(rd.dataset.crRead); HSP.goRef({b:q.b,c:q.c,v:String(q.v1)}); return; }
     const xr=e.target.closest('[data-cr-xref]'); if(xr){ const q=sgParse(xr.dataset.crXref); Promise.resolve(HSP.apply({tab:'conn',b:q.b,c:q.c,v:String(q.v1)})).then(()=>HSP.sync('push')); return; }
     const wd=e.target.closest('[data-cr-word]'); if(wd){ const ref=wd.dataset.crWord, q=sgParse(ref); let hl=[]; (STUDY&&STUDY.lessons||[]).forEach(L=>L.verses.forEach(v=>{ if(v.ref===ref) hl=v.s||[]; }));
