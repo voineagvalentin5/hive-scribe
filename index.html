@@ -38,7 +38,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="kids/kids.css?v=20261205-r6">
+<link rel="stylesheet" href="kids/kids.css?v=20261205-r7">
 <style>
 :root{
   --bg:#f3ead6; --paper:#fbf6ea; --ink:#1c1810; --ink2:#5a5246; --ink3:#7a7266; --line:#e0d2b4;
@@ -1113,16 +1113,29 @@ body.dn-present .dnwhere{min-width:0;font-size:12px}
 body.dn-present .dnpshort{display:none}
 @media (max-width:759px){body.dn-present .dnpfull{display:none}body.dn-present .dnpshort{display:inline}}
 
-/* Dark navy + gold dashboard for Daniel's 70 Weeks */
+/* Daniel's 70 Weeks: theme-aware surfaces. Dark theme keeps navy/gold; light theme
+   uses the app parchment and dark ink so the study column and passage cards flip
+   with the theme instead of staying locked to one palette. */
 .study-wrap.dn-course{max-width:1100px}
-.dn-course{--dn-navy:#07111f;--dn-card:#101c30;--dn-card2:#162238;--dn-gold:#d4a017;--dn-gold2:#f3d27a;--dn-line:rgba(212,160,23,.28);--dn-blue:#2c5d8f;--dn-brown:#8a5a2b;--dn-green:#2f6e4e;--dn-ink:#f3efe4;--dn-muted:#c4bba8;background:var(--dn-navy);color:var(--dn-ink);padding:12px 14px 48px;border-radius:0 0 18px 18px;max-width:1100px}
+.dn-course{
+  --dn-navy:#07111f;--dn-card:#101c30;--dn-card2:#162238;--dn-gold:#d4a017;--dn-gold2:#f3d27a;
+  --dn-line:rgba(212,160,23,.28);--dn-blue:#2c5d8f;--dn-brown:#8a5a2b;--dn-green:#2f6e4e;
+  --dn-ink:#f3efe4;--dn-muted:#c4bba8;--dn-ref:#9ec4ea;--dn-on-gold:#07111f;
+  background:var(--dn-navy);color:var(--dn-ink);padding:12px 14px 48px;border-radius:0 0 18px 18px;max-width:1100px
+}
+:root[data-theme=light] .dn-course{
+  --dn-navy:var(--bg);--dn-card:var(--paper);--dn-card2:#f3ead6;
+  --dn-gold:#a8740a;--dn-gold2:#6b4a08;
+  --dn-line:color-mix(in srgb,var(--gold) 42%,var(--line));
+  --dn-ink:var(--ink);--dn-muted:var(--ink2);--dn-ref:var(--accent);--dn-on-gold:#1c1810;
+  background:var(--dn-navy);color:var(--dn-ink)
+}
 .dn-course .textnav,.dn-course .study-meta,.dn-course .study-disc,.dn-course .note,.dn-course .label{color:var(--dn-muted)}
 .dn-course h2,.dn-course h3{color:var(--dn-gold2)}
-.dn-course .sgprose{color:var(--dn-ink)}
-.dn-course .sgv,.dn-course .dncard,.dn-course .dnlab,.dn-course .dntl,.dn-course .dnword, .dn-course .sgword{background:var(--dn-card);border-color:var(--dn-line)}
-/* Verse cards follow the navy study surface in both app themes, so body text and
-   Read / Cross-references / Word study buttons stay light-on-dark (or, in any
-   future light study chrome, inherit the same tokens). */
+.dn-course .sgprose,.dn-course .qlist{color:var(--dn-ink)}
+.dn-course .sgv,.dn-course .dncard,.dn-course .dnlab,.dn-course .dntl,.dn-course .dnword,.dn-course .sgword,.dn-course .dnmore,.dn-course .dnformula,.dn-course .dnfr,.dn-course .dnicell{background:var(--dn-card);border-color:var(--dn-line);color:var(--dn-ink)}
+/* Verse / passage cards inherit the active theme: dark surface + light text in
+   dark mode, cream surface + dark text in light mode, including button labels. */
 .dn-course .sgv{
   background:var(--dn-card);
   color:var(--dn-ink);
@@ -1131,16 +1144,18 @@ body.dn-present .dnpshort{display:none}
   --ink3:var(--dn-muted);
   --line:var(--dn-line);
   --paper:var(--dn-card);
-  --accent:#9ec4ea;
+  --accent:var(--dn-ref);
+  --gold:var(--dn-gold);
 }
 .dn-course .sgv .sgprose,.dn-course .sgv .sgvt,.dn-course .sgv .dnnote{color:var(--dn-ink)}
-.dn-course .sgv .sgref{color:#9ec4ea}
+.dn-course .sgv .sgref{color:var(--dn-ref)}
 .dn-course .sgv .sgbtn{color:var(--dn-ink);border-color:var(--dn-line);background:transparent}
 .dn-course .sgv .sgbtn:hover,.dn-course .sgv .sgbtn:focus-visible{border-color:var(--dn-gold);color:var(--dn-gold2)}
 .dn-course .sgv .sgchip{color:var(--dn-muted);border-color:var(--dn-line)}
-.dn-course .sgref{color:#9ec4ea}
+.dn-course .sgref{color:var(--dn-ref)}
 .dn-course .btn{border-color:var(--dn-line);color:var(--dn-ink);background:transparent}
-.dn-course .btn.primary,.dn-course .btn.primary:hover{background:var(--dn-gold);border-color:var(--dn-gold);color:#07111f}
+.dn-course .btn.primary,.dn-course .btn.primary:hover{background:var(--dn-gold);border-color:var(--dn-gold);color:var(--dn-on-gold)}
+.dn-course .dnmore summary{color:var(--dn-ref)}
 .dn-course .dnquote{background:color-mix(in srgb,var(--dn-gold) 10%,transparent);color:var(--dn-ink);border-left-color:var(--dn-gold)}
 .dn-course .dncallout{background:color-mix(in srgb,var(--dn-gold) 12%,var(--dn-card));border-color:var(--dn-line);color:var(--dn-ink)}
 .dn-course .dnfig .note, .dn-course figcaption{color:var(--dn-muted)}
@@ -1155,7 +1170,9 @@ body.dn-present .dnpshort{display:none}
 .dnart{position:relative}
 .dnart .dnpic,.dnpic{display:block;width:100%;height:auto;border-radius:12px}
 .dnpic-cover{max-height:160px;object-fit:cover}
-.dnheb{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 10px;border-radius:999px;border:1px solid var(--dn-gold);background:rgba(7,17,31,.82);color:var(--dn-gold2);font:600 12px var(--ui);cursor:pointer}
+.dnheb{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 10px;border-radius:999px;border:1px solid var(--dn-gold);background:rgba(7,17,31,.82);color:#f3d27a;font:600 12px var(--ui);cursor:pointer}
+:root[data-theme=light] .dnheb{background:rgba(251,246,234,.92);color:var(--dn-gold2);border-color:var(--dn-gold)}
+:root[data-theme=light] .dnheb i{color:var(--dn-ink)}
 .dnheb .sgheb{font-size:15px;line-height:1}
 .dnheb i{font-style:normal;font-weight:500;color:#f3efe4}
 
@@ -1202,7 +1219,7 @@ body.dn-present .dnpshort{display:none}
 .dnsplit span{display:block;text-align:center;font:600 12.5px var(--ui);color:var(--dn-gold2);margin-top:4px}
 .dntabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .dntab{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--dn-line);background:transparent;color:var(--dn-muted);font:600 13px var(--ui);cursor:pointer}
-.dntab[aria-selected=true]{background:var(--dn-gold);color:#07111f;border-color:var(--dn-gold)}
+.dntab[aria-selected=true]{background:var(--dn-gold);color:var(--dn-on-gold);border-color:var(--dn-gold)}
 .dntabpanel{font-size:14.5px;line-height:1.5;color:var(--dn-ink)}
 .dnjourney{position:relative;margin:28px 0;padding:8px 0 8px 8px}
 .dnjtrack{position:relative;padding-left:22px}
@@ -1672,11 +1689,11 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <div id="lift" aria-hidden="true"><span class="o"></span><span class="g"></span></div>
 <div class="arm" id="arm"></div>
 <div class="callout" id="callout" role="dialog" aria-modal="true"></div>
-<script src="js/i18n.js?v=20261205-r6"></script>
-<script src="js/apibible.config.js?v=20261205-r6"></script>
-<script src="js/plus.js?v=20261205-r6"></script>
-<script src="kids/stories.js?v=20261205-r6"></script>
-<script src="kids/kids.js?v=20261205-r6"></script>
+<script src="js/i18n.js?v=20261205-r7"></script>
+<script src="js/apibible.config.js?v=20261205-r7"></script>
+<script src="js/plus.js?v=20261205-r7"></script>
+<script src="kids/stories.js?v=20261205-r7"></script>
+<script src="kids/kids.js?v=20261205-r7"></script>
 <script>
 // ===================== Hive Scribe: full-Bible app =====================
 // Data: data/index.json + per-book English (data/en/*.json.gz) + per-chapter originals (data/ch/*.json.gz),

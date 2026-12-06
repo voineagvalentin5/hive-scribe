@@ -1,9 +1,9 @@
 // Hive Scribe service worker.
 // App shell (HTML, fonts, icons) is precached. Bible data (data/...) goes to a separate cache ("hsdata")
 // as chapters are visited, or all at once via "Download entire canon for offline".
-const CACHE = 'hive-scribe-20261205-daniel-r6';
+const CACHE = 'hive-scribe-20261205-daniel-r7';
 const DATA = 'hsdata';
-const PRECACHE = ["./", "index.html", "js/i18n.js?v=20261205-r6", "js/apibible.config.js?v=20261205-r6", "js/plus.js?v=20261205-r6", "kids/kids.css?v=20261205-r6", "kids/kids.js?v=20261205-r6", "kids/stories.js?v=20261205-r6", "kids/scribelets-icon-64.png", "kids/scribelets-icon-128.png", "kids/scribelets-icon-256.png", "manifest.webmanifest", "fonts/fonts.css", "fonts/NotoSerif-italic-latin.woff2", "fonts/NotoSerif-normal-greek-ext.woff2", "fonts/NotoSerif-normal-greek.woff2", "fonts/NotoSerif-normal-latin.woff2", "fonts/NotoSerifHebrew-normal-hebrew.woff2", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-192.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/favicon-16.png", "brand/logo-dark-64.png", "brand/logo-light-64.png", "brand/brand-full-640.webp", "vendor/three.module.min.js", "studies/index.json", "studies/oneness-of-god.json", "studies/daniel-70-weeks.json", "struggles/index.json", "struggles/fear.json", "struggles/anxiety.json", "struggles/grief.json", "struggles/forgiveness.json", "struggles/anger.json", "struggles/loneliness.json", "struggles/money.json", "struggles/marriage.json", "struggles/temptation.json", "struggles/doubt.json"];
+const PRECACHE = ["./", "index.html", "js/i18n.js?v=20261205-r7", "js/apibible.config.js?v=20261205-r7", "js/plus.js?v=20261205-r7", "kids/kids.css?v=20261205-r7", "kids/kids.js?v=20261205-r7", "kids/stories.js?v=20261205-r7", "kids/scribelets-icon-64.png", "kids/scribelets-icon-128.png", "kids/scribelets-icon-256.png", "manifest.webmanifest", "fonts/fonts.css", "fonts/NotoSerif-italic-latin.woff2", "fonts/NotoSerif-normal-greek-ext.woff2", "fonts/NotoSerif-normal-greek.woff2", "fonts/NotoSerif-normal-latin.woff2", "fonts/NotoSerifHebrew-normal-hebrew.woff2", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-192.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/favicon-16.png", "brand/logo-dark-64.png", "brand/logo-light-64.png", "brand/brand-full-640.webp", "vendor/three.module.min.js", "studies/index.json", "studies/oneness-of-god.json", "studies/daniel-70-weeks.json", "struggles/index.json", "struggles/fear.json", "struggles/anxiety.json", "struggles/grief.json", "struggles/forgiveness.json", "struggles/anger.json", "struggles/loneliness.json", "struggles/money.json", "struggles/marriage.json", "struggles/temptation.json", "struggles/doubt.json"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE.map(path => new Request(path, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
@@ -16,7 +16,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('index.html', copy)); return r; })
+    // Bypass the 10-minute GitHub Pages / Fastly cache so theme and CSS fixes show up on reload.
+    e.respondWith(fetch(req, {cache: 'reload'}).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('index.html', copy)); return r; })
       .catch(() => caches.match('index.html', {ignoreSearch: true})));
     return;
   }
