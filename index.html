@@ -38,7 +38,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="kids/kids.css?v=20261205-r13">
+<link rel="stylesheet" href="kids/kids.css?v=20261205-r14">
 <style>
 :root{
   --bg:#f3ead6; --paper:#fbf6ea; --ink:#1c1810; --ink2:#5a5246; --ink3:#7a7266; --line:#e0d2b4;
@@ -1283,6 +1283,20 @@ body.dn-present .dnpshort{display:none}
   .l1map{padding:8px}
 }
 @media (min-width:760px){ .l1map{padding:14px} }
+/* Lessons 3–12: style-only chrome. Reuses .l2hero typography; art is a banner (not under the text). Existing diagrams stay in a gold panel. */
+.l1art{margin:14px 0 0;border:1.5px solid var(--dn-gold);border-radius:14px;overflow:hidden;background:var(--l2-panel);box-shadow:0 0 0 1px color-mix(in srgb,var(--dn-gold) 22%,transparent),0 0 22px color-mix(in srgb,var(--dn-gold) 18%,transparent)}
+.l1art img,.l1art .dnpic{display:block;width:100%;height:200px;max-height:200px;object-fit:cover;border-radius:0}
+@media (min-width:760px){.l1art img,.l1art .dnpic{height:260px;max-height:260px}}
+.l1panel{margin:16px 0;padding:10px 10px 8px;border:1.5px solid var(--dn-gold);border-radius:14px;background:var(--l2-panel);box-shadow:0 0 0 1px color-mix(in srgb,var(--dn-gold) 22%,transparent),0 0 22px color-mix(in srgb,var(--dn-gold) 18%,transparent)}
+.l1panel .dnfig{margin:0}
+.l1panel .note, .l1panel figcaption{color:var(--dn-muted)}
+.dn-course .l1panel .dnicell,.dn-course .l1panel .dnyears{background:transparent}
+.dn-course .dncard{border-radius:12px;border-width:1.5px;padding:14px 16px}
+.dn-course .dnch b{color:var(--dn-gold2);font:700 13px/1.25 var(--ui);letter-spacing:.06em;text-transform:uppercase}
+.dn-course .dntag{border-color:var(--dn-gold);color:var(--dn-gold2)}
+.dn-course .dnformula{border:1.5px solid var(--dn-line);border-radius:12px;padding:8px}
+.dn-course .dncallout{border-radius:12px}
+
 
 
 .dnheb{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 10px;border-radius:999px;border:1px solid var(--dn-gold);background:rgba(7,17,31,.82);color:#f3d27a;font:600 12px var(--ui);cursor:pointer}
@@ -1807,11 +1821,11 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <div id="lift" aria-hidden="true"><span class="o"></span><span class="g"></span></div>
 <div class="arm" id="arm"></div>
 <div class="callout" id="callout" role="dialog" aria-modal="true"></div>
-<script src="js/i18n.js?v=20261205-r13"></script>
-<script src="js/apibible.config.js?v=20261205-r13"></script>
-<script src="js/plus.js?v=20261205-r13"></script>
-<script src="kids/stories.js?v=20261205-r13"></script>
-<script src="kids/kids.js?v=20261205-r13"></script>
+<script src="js/i18n.js?v=20261205-r14"></script>
+<script src="js/apibible.config.js?v=20261205-r14"></script>
+<script src="js/plus.js?v=20261205-r14"></script>
+<script src="kids/stories.js?v=20261205-r14"></script>
+<script src="kids/kids.js?v=20261205-r14"></script>
 <script>
 // ===================== Hive Scribe: full-Bible app =====================
 // Data: data/index.json + per-book English (data/en/*.json.gz) + per-chapter originals (data/ch/*.json.gz),
@@ -3957,7 +3971,7 @@ function dnVisual(kind){
   }
   return '';
 }
-const DN_IMGV='20261205-r13';   // bump with the other ?v= on every release so repainted images skip the 10-minute Pages cache
+const DN_IMGV='20261205-r14';   // bump with the other ?v= on every release so repainted images skip the 10-minute Pages cache
 let DN_ART={};
 // Focal points (tools/courses/art_focal.json, via studies/daniel-70-weeks.json "art"): fx,fy is where the faces are.
 // dnFocus() turns that into object-position for whatever box the picture is shown in, so faces stay centred, never cut.
@@ -4408,6 +4422,37 @@ function dnBlock(bl){
 // ---- Lesson 2 (Jeremiah) rich layout: hero, proportional timeline, range cards, count cards ----
 const DN_L2={y0:605,mid:586,cyrus:537,y1:516};
 
+
+const DN_LESSON_ART={
+  '3':{art:'hero', quoteRef:'Dan.9.9'},
+  '4':{art:'books', quoteRef:'Dan.9.24'},
+  '5':{art:'jerusalem', quoteRef:'Dan.9.25'},
+  '6':{art:'baptism'},
+  '7':{art:'books'},
+  '8':{art:'cutoff', quoteRef:'Dan.9.26'},
+  '9':{art:'jesus-cross', quoteRef:'Dan.9.27'},
+  '10':{art:'church', quoteRef:'Acts.1.8'},
+  '11':{art:'jerusalem'},
+  '12':{art:'cross', quoteRef:'Matt.24.42'}
+};
+function dnImgAlt(name){
+  const k={hero:'hero',baptism:'baptism',cross:'cross','jesus-cross':'jesus',church:'church',nations:'nations',jerusalem:'jerusalem',cutoff:'cutoff',books:'books',quiz:'quiz','babylon-map':'babylonMap',stephen:'stephen'}[name];
+  return k?dnT('img.'+k):'';
+}
+function dnRichHero(L,done,cfg){
+  const cite=cfg.quoteRef?`<cite>${esc(sgLabel(cfg.quoteRef))}</cite>`:'';
+  const art=cfg.art?`<figure class="l1art">${dnPic(cfg.art,dnImgAlt(cfg.art),{eager:true,sizes:'(max-width:759px) 100vw, 1060px'})}</figure>`:'';
+  const keep=L.visual && L.visual!=='purposes';
+  const vis=keep?`<div class="l1panel">${dnVisual(L.visual)}</div>`:'';
+  return `<div class="l2hero noart">
+      <div class="l2hero-txt">
+        <div class="l2eyebrow">${esc(dnT('part',{n:L.chapter}))} · ${esc(L.era)}${done?`<span class="done"> · ${esc(dnT('completed'))}</span>`:''}</div>
+        <h3>${esc(L.title)}</h3>
+        <p class="l2dek">${esc(L.summary)}</p>
+        ${L.quote?`<blockquote class="l2quote"><q>${esc(L.quote)}</q>${cite}</blockquote>`:''}
+      </div>
+    </div>${art}${vis}`;
+}
 function dnL1Hero(L,done){
   // Style-only Lesson 1 chrome: existing title, summary, quote, and the uncropped Road to Babylon map.
   return `<div class="l2hero noart">
@@ -4483,9 +4528,9 @@ async function renderCourse(s){
     const done=(p.completed||[]).includes(L.id);
     const note=(p.notes&&p.notes[L.id])|| (NOTES[`s|${s.id}|${L.id}`]||{}).text||'';
     const more=L.more&&L.more.length?`<details class="dnmore"><summary>${esc(dnT('readMore'))}</summary>${L.more.map(t=>`<p class="sgprose">${esc(t)}</p>`).join('')}</details>`:'';
-    const rich=L.visual==='captivity-bar'||L.visual==='exile-map';
+    const rich=!!(L.visual==='captivity-bar'||L.visual==='exile-map'||DN_LESSON_ART[L.id]);
     return `<article class="lesson sgsec dnslide${rich?' dnl2':''}" id="lesson-${esc(L.id)}">
-      ${L.visual==='captivity-bar'?dnL2Hero(L,done,es):L.visual==='exile-map'?dnL1Hero(L,done):`<div class="chlab">${esc(dnT('part',{n:L.chapter}))} · ${esc(L.era)}${done?`<span class="done"> · ${esc(dnT('completed'))}</span>`:''}</div>
+      ${L.visual==='captivity-bar'?dnL2Hero(L,done,es):L.visual==='exile-map'?dnL1Hero(L,done):DN_LESSON_ART[L.id]?dnRichHero(L,done,DN_LESSON_ART[L.id]):`<div class="chlab">${esc(dnT('part',{n:L.chapter}))} · ${esc(L.era)}${done?`<span class="done"> · ${esc(dnT('completed'))}</span>`:''}</div>
       <h3>${esc(L.title)}</h3>
       <p class="study-meta">${esc(L.summary)}</p>
       ${L.quote?`<blockquote class="dnquote">${esc(L.quote)}</blockquote>`:''}
