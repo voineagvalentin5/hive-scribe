@@ -21,7 +21,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); R=os.path.abspath(os.path.join(
 OUT=R+'/studies/daniel-70-weeks'; SRC=HERE+'/art-src'
 NAMES=['hero','baptism','cross','jesus-cross','church','nations','jerusalem','cutoff','books','quiz']
 # images where no face exists: the subject centre (x,y as 0..1), set by eye
-FOCUS_MANUAL={'cross':(0.62,0.46),'nations':(0.52,0.50),'jerusalem':(0.58,0.52),'cutoff':(0.46,0.60),'books':(0.48,0.58),'quiz':(0.50,0.45)}
+FOCUS_MANUAL={'cross':(0.62,0.46),'jerusalem':(0.58,0.52),'cutoff':(0.46,0.60),'books':(0.48,0.58),'quiz':(0.50,0.45)}
 MODEL=HERE+'/models/yunet.onnx'
 MODEL_URL='https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx'
 def detector(w,h,th):
