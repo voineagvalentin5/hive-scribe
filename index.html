@@ -3842,6 +3842,7 @@ function dnVisual(kind){
   }
   return '';
 }
+const DN_IMGV='20261205-r8';   // bump with the other ?v= on every release so repainted images skip the 10-minute Pages cache
 let DN_ART={};
 // Focal points (tools/courses/art_focal.json, via studies/daniel-70-weeks.json "art"): fx,fy is where the faces are.
 // dnFocus() turns that into object-position for whatever box the picture is shown in, so faces stay centred, never cut.
@@ -3851,7 +3852,7 @@ function dnPic(name, alt, opt){
   const w=a.w||1280, h=a.h||(ar==='4:3'?960:720);
   const fx=a.fx!=null?a.fx:0.5, fy=a.fy!=null?a.fy:0.5;
   const eager=!!opt.eager, sizes=opt.sizes||'(max-width:700px) 100vw, 720px';
-  return `<img class="${opt.cls||'dnpic'}" alt="${esc(alt)}" width="${w}" height="${h}" data-fx="${fx}" data-fy="${fy}" style="object-position:${(fx*100).toFixed(1)}% ${(fy*100).toFixed(1)}%" ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async" src="${base}-640.webp" srcset="${base}-640.webp 640w, ${base}-1280.webp 1280w" sizes="${sizes}">`;
+  return `<img class="${opt.cls||'dnpic'}" alt="${esc(alt)}" width="${w}" height="${h}" data-fx="${fx}" data-fy="${fy}" style="object-position:${(fx*100).toFixed(1)}% ${(fy*100).toFixed(1)}%" ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async" src="${base}-640.webp?v=${DN_IMGV}" srcset="${base}-640.webp?v=${DN_IMGV} 640w, ${base}-1280.webp?v=${DN_IMGV} 1280w" sizes="${sizes}">`;
 }
 function dnFocusImg(img){
   const fx=parseFloat(img.dataset.fx), fy=parseFloat(img.dataset.fy);
