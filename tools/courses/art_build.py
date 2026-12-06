@@ -19,9 +19,11 @@ import cv2
 from PIL import Image
 HERE=os.path.dirname(os.path.abspath(__file__)); R=os.path.abspath(os.path.join(HERE,'..','..'))
 OUT=R+'/studies/daniel-70-weeks'; SRC=HERE+'/art-src'
-NAMES=['hero','baptism','cross','jesus-cross','church','nations','jerusalem','cutoff','books','quiz']
+NAMES=['hero','baptism','cross','jesus-cross','church','nations','jerusalem','cutoff','books','quiz','babylon-map','stephen']
 # images where no face exists: the subject centre (x,y as 0..1), set by eye
-FOCUS_MANUAL={'cross':(0.62,0.46),'jerusalem':(0.58,0.52),'cutoff':(0.46,0.60),'books':(0.48,0.58),'quiz':(0.50,0.45)}
+FOCUS_MANUAL={'cross':(0.62,0.46),'jerusalem':(0.58,0.52),'cutoff':(0.46,0.60),'books':(0.48,0.58),'quiz':(0.50,0.45),'babylon-map':(0.5,0.5)}
+# Maps with labels must never be cropped (object-fit:contain in the app).
+FIT_CONTAIN={'babylon-map'}
 MODEL=HERE+'/models/yunet.onnx'
 MODEL_URL='https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx'
 def detector(w,h,th):
@@ -56,6 +58,8 @@ for n in NAMES:
         fx,fy=(x0+x1)/2,(y0+y1)/2
     else:
         fx,fy=FOCUS_MANUAL.get(n,(0.5,0.5))
-    art[n]={'w':w,'h':h,'fx':round(fx,4),'fy':round(fy,4),'faces':fc}
+    rec={'w':w,'h':h,'fx':round(fx,4),'fy':round(fy,4),'faces':fc}
+    if n in FIT_CONTAIN: rec['fit']='contain'
+    art[n]=rec
     print(n,w,h,'focal',round(fx,3),round(fy,3),'faces',len(fc))
 json.dump(art,open(HERE+'/art_focal.json','w'),indent=1)

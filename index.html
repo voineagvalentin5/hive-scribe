@@ -38,7 +38,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="kids/kids.css?v=20261205-r10">
+<link rel="stylesheet" href="kids/kids.css?v=20261205-r11">
 <style>
 :root{
   --bg:#f3ead6; --paper:#fbf6ea; --ink:#1c1810; --ink2:#5a5246; --ink3:#7a7266; --line:#e0d2b4;
@@ -1233,6 +1233,8 @@ body.dn-present .dnpshort{display:none}
 .dnjdot{position:absolute;left:-18px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--dn-gold);box-shadow:0 0 0 3px var(--dn-navy)}
 .dnjbody h3{margin:0 0 8px}
 .dnjpic{max-height:200px;object-fit:cover;margin-bottom:8px}
+/* Maps with title/labels: never crop, even on a 390px phone */
+.dnpic-contain,.dnjpic.dnpic-contain{object-fit:contain;max-height:none;height:auto;width:100%;background:transparent}
 @media (min-width:760px){.dnjpic{max-height:none;max-width:640px}}   /* tablet/desktop: show the whole painting, no crop */
 @media (max-width:759px){
   .dn-dashwrap{grid-template-columns:1fr}
@@ -1692,11 +1694,11 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <div id="lift" aria-hidden="true"><span class="o"></span><span class="g"></span></div>
 <div class="arm" id="arm"></div>
 <div class="callout" id="callout" role="dialog" aria-modal="true"></div>
-<script src="js/i18n.js?v=20261205-r10"></script>
-<script src="js/apibible.config.js?v=20261205-r10"></script>
-<script src="js/plus.js?v=20261205-r10"></script>
-<script src="kids/stories.js?v=20261205-r10"></script>
-<script src="kids/kids.js?v=20261205-r10"></script>
+<script src="js/i18n.js?v=20261205-r11"></script>
+<script src="js/apibible.config.js?v=20261205-r11"></script>
+<script src="js/plus.js?v=20261205-r11"></script>
+<script src="kids/stories.js?v=20261205-r11"></script>
+<script src="kids/kids.js?v=20261205-r11"></script>
 <script>
 // ===================== Hive Scribe: full-Bible app =====================
 // Data: data/index.json + per-book English (data/en/*.json.gz) + per-chapter originals (data/ch/*.json.gz),
@@ -3842,7 +3844,7 @@ function dnVisual(kind){
   }
   return '';
 }
-const DN_IMGV='20261205-r10';   // bump with the other ?v= on every release so repainted images skip the 10-minute Pages cache
+const DN_IMGV='20261205-r11';   // bump with the other ?v= on every release so repainted images skip the 10-minute Pages cache
 let DN_ART={};
 // Focal points (tools/courses/art_focal.json, via studies/daniel-70-weeks.json "art"): fx,fy is where the faces are.
 // dnFocus() turns that into object-position for whatever box the picture is shown in, so faces stay centred, never cut.
@@ -3852,9 +3854,14 @@ function dnPic(name, alt, opt){
   const w=a.w||1280, h=a.h||(ar==='4:3'?960:720);
   const fx=a.fx!=null?a.fx:0.5, fy=a.fy!=null?a.fy:0.5;
   const eager=!!opt.eager, sizes=opt.sizes||'(max-width:700px) 100vw, 720px';
-  return `<img class="${opt.cls||'dnpic'}" alt="${esc(alt)}" width="${w}" height="${h}" data-fx="${fx}" data-fy="${fy}" style="object-position:${(fx*100).toFixed(1)}% ${(fy*100).toFixed(1)}%" ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async" src="${base}-640.webp?v=${DN_IMGV}" srcset="${base}-640.webp?v=${DN_IMGV} 640w, ${base}-1280.webp?v=${DN_IMGV} 1280w" sizes="${sizes}">`;
+  const fit=a.fit||opt.fit||'';
+  const cls=(opt.cls||'dnpic')+(fit==='contain'?' dnpic-contain':'');
+  return `<img class="${cls}" alt="${esc(alt)}" width="${w}" height="${h}" data-fx="${fx}" data-fy="${fy}" data-fit="${esc(fit||'cover')}" style="object-position:${(fx*100).toFixed(1)}% ${(fy*100).toFixed(1)}%" ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async" src="${base}-640.webp?v=${DN_IMGV}" srcset="${base}-640.webp?v=${DN_IMGV} 640w, ${base}-1280.webp?v=${DN_IMGV} 1280w" sizes="${sizes}">`;
 }
 function dnFocusImg(img){
+  if(img.dataset.fit==='contain' || img.classList.contains('dnpic-contain')){
+    img.style.objectPosition='50% 50%'; img.style.objectFit='contain'; return;
+  }
   const fx=parseFloat(img.dataset.fx), fy=parseFloat(img.dataset.fy);
   const bw=img.clientWidth, bh=img.clientHeight;
   if(!(bw>0&&bh>0)||isNaN(fx)||isNaN(fy)) return;
@@ -4079,7 +4086,7 @@ function dnDashHTML(s,p,verseCard,WI){
 }
 function dnJourneyHTML(s, verseCard, WI){
   const stops=[
-    ['exile','hero',dnT('j.exile'),'Dan.1.6-8',dnT('img.hero')],
+    ['exile','babylon-map',dnT('j.exile'),'Dan.1.6-8',dnT('img.babylonMap')],
     ['years','',dnT('j.years'),'Jer.29.10-14',''],
     ['decree','jerusalem',dnT('j.decree'),'Neh.2.1-8',dnT('img.jerusalem')],
     ['w7','',dnT('j.w7'),'Dan.9.25',''],
@@ -4087,7 +4094,7 @@ function dnJourneyHTML(s, verseCard, WI){
     ['bap','baptism',dnT('j.bap'),'Luke.3.21-23',dnT('img.baptism')],
     ['cross','jesus-cross',dnT('j.cross'),'John.19.30',dnT('img.jesus')],
     ['pent','church',dnT('j.pent'),'Acts.2.1-4',dnT('img.church')],
-    ['step','',dnT('j.step'),'Acts.7.55-56',''],
+    ['step','stephen',dnT('j.step'),'Acts.7.55-56',dnT('img.stephen')],
     ['nat','nations',dnT('j.nat'),'Acts.1.8-11',dnT('img.nations')]
   ];
   // years shouldn't use cutoff image - use no image or jerusalem. I'll use no special for years - actually leftover. Use empty for years - wait I set cutoff wrongly. Keep a simple icon for years/w7/w62.
