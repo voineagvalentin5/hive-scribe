@@ -3531,7 +3531,7 @@ async function renderCourse(s){
   const toc=`<button type="button" class="sgtoc" data-cr-go="crtimeline"><b>◷</b> ${esc(dnT('tlTitle'))}</button>`+
     s.lessons.map(L=>`<button type="button" class="sgtoc" data-cr-go="lesson-${esc(L.id)}"><b>${L.chapter}</b> ${esc(L.title)}</button>`).join('')+
     `<button type="button" class="sgtoc" data-cr-go="crwords">${esc(dnT('words'))}</button><button type="button" class="sgtoc" data-cr-go="crkids">${esc(dnT('kidsTitle'))}</button><button type="button" class="sgtoc" data-cr-go="crq">${esc(dnT('questions'))}</button>`;
-  const ms=[1,2,3,4,5,6].map(i=>`<li><span class="dnmsn">${i}</span><span><b>${esc(dnT('ms'+i+'t'))}</b><span class="dnmsd">${esc(dnT('ms'+i+'d'))}</span></span></li>`).join('');
+  const ms=[1,2,3,4,5,6,7].map(i=>`<li><span class="dnmsn">${i}</span><span><b>${esc(dnT('ms'+i+'t'))}</b><span class="dnmsd">${esc(dnT('ms'+i+'d'))}</span></span></li>`).join('');
   const words=s.words.map(w=>{ const i=WI[w.strong]; const where=refs.filter((r,k)=>{ let hit=false; s.lessons.forEach(L=>L.verses.forEach(v=>{ if(v.ref===r&&(v.s||[]).includes(w.strong)) hit=true; })); return hit; });
     return `<div class="sgword"><div class="sgwh"><span class="sglemma ${i.L==='H'?'sgheb':'sgel'}" dir="${i.L==='H'?'rtl':'ltr'}">${esc(i.lemma)}</span><span class="sgtr">${esc(i.tr)}</span><span class="sgst">${esc(plainStrong(w.strong))}</span></div>
       <div class="sggloss">${esc(i.gloss)}</div><p class="sgprose">${esc(w.note)}</p>
