@@ -12,6 +12,15 @@
     }
     document.documentElement.lang=s==='es'?'es':'en';
   }catch(e){}
+  try{
+    var theme='dark';
+    var raw=localStorage.getItem('hiveScribe.v2');
+    if(raw){
+      var o=JSON.parse(raw);
+      if(o&&(o.theme==='light'||o.theme==='dark')) theme=o.theme;
+    }
+    document.documentElement.dataset.theme=theme;
+  }catch(e){ document.documentElement.dataset.theme='dark'; }
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -19,8 +28,9 @@
 <meta name="application-name" content="Hive Scribe">
 <meta name="apple-mobile-web-app-title" content="Hive Scribe">
 <meta name="description" content="Hive Scribe: compare Bible verses in Hebrew, Greek and Aramaic, word by word.">
-<meta name="theme-color" content="#f3ead6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f12">
 <meta name="theme-color" content="#0e0f12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3ead6" media="(prefers-color-scheme: light)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -1149,7 +1159,7 @@ body.dn-present .dnpshort{display:none}
 .dncard{padding:14px;border:1px solid var(--dn-line);border-radius:16px;background:var(--dn-card);min-width:0}
 .dncardh h3{margin:0 0 8px;font:650 clamp(18px,4.4vw,24px)/1.2 'Noto Serif',Georgia,serif;color:var(--dn-gold2)}
 .dnglance-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0 12px;text-align:center}
-.dnglance-row b{display:block;font:700 clamp(18px,5vw,32px)/1.1 'Noto Serif',Georgia,serif;color:var(--dn-gold);overflow-wrap:anywhere}
+.dnglance-row b{display:block;font:700 clamp(15px,2.2vw,32px)/1.15 'Noto Serif',Georgia,serif;color:var(--dn-gold);white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
 .dnglance-row span,.dnglance-row small{display:block;color:var(--dn-muted);font-size:12px}
 .dntlbar{display:flex;width:100%;min-height:64px;border-radius:10px;overflow:hidden;margin:8px 0}
 .dntlbar .seg{display:flex;flex-direction:column;justify-content:center;padding:6px 8px;color:#fff;min-width:4.8em}
@@ -1203,6 +1213,40 @@ body.dn-present .dnpshort{display:none}
   .dquote{font-size:13px;line-height:1.35}
   .dhero .dnheb{top:8px}
   .dnheb{min-height:36px;padding:3px 8px}
+}
+
+/* This study only: wide desktop dashboard. Other studies and the reader stay in the narrow column. */
+@media (min-width:1024px){
+  body[data-tab=study]:has(.dn-course) main{
+    max-width:1260px;
+    padding-left:20px;
+    padding-right:20px;
+  }
+  .study-wrap.dn-course,
+  .dn-course{max-width:1200px;width:100%;margin-left:auto;margin-right:auto}
+  .dn-dash{
+    display:grid;
+    grid-template-columns:240px minmax(0,1fr);
+    grid-template-areas:
+      "side hero"
+      "side cards";
+    gap:16px 18px;
+    align-items:start;
+  }
+  .dn-dashwrap{display:contents}
+  .dhero{grid-area:hero;margin:0;min-height:280px}
+  .dheroimg{max-height:min(32vw,360px)}
+  .dn-side{grid-area:side;position:sticky;top:calc(var(--chl-nav-h,52px) + 64px)}
+  .dn-cards{grid-area:cards;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .dncard-wide,.dnfinal,.dnhist,.dnglance,#crtlbar{grid-column:auto}
+  .dn-cards>.dncard-wide:has(#crweekgrid){grid-column:1/-1}
+}
+@media (min-width:1280px){
+  body[data-tab=study]:has(.dn-course) main{max-width:1280px}
+  .dn-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dnglance{grid-column:span 2}
+  .dn-cards>.dncard-wide:has(#crweekgrid){grid-column:1/-1}
+  .dnhist{grid-column:span 2}
 }
 body.dn-present .dn-course{max-width:46rem;background:var(--dn-navy)}
 @media print{ body.dn-present .dnpbar{display:none!important} }
@@ -1749,7 +1793,8 @@ const state = {
   scroll: (saved.scroll && typeof saved.scroll==='object')?saved.scroll:{},
   popup: (saved.popup && typeof saved.popup==='object' && saved.popup.ch)?saved.popup:null
 };
-if(state.theme) document.documentElement.dataset.theme = state.theme;
+document.documentElement.dataset.theme = (state.theme==='light'||state.theme==='dark')?state.theme:'dark';
+if(typeof syncThemeColor==='function') syncThemeColor();
 const scrollKey = ()=> state.tab==='read' ? `read:${state.book}.${state.ch}` : state.tab;
 function saveScroll(){ if(!popupOpen) state.scroll[scrollKey()] = Math.round(scrollY); }
 function restoreScroll(){ const y = state.scroll[scrollKey()]||0; scrollTo(0, Math.min(y, document.documentElement.scrollHeight)); }
@@ -2864,8 +2909,15 @@ $('#dlClear').onclick=async()=>{ DL.run++; DL.state='idle'; dlRunning=false; if(
 window.__downloadAll=downloadAll; window.__DL=DL;
 
 // ---------- theme ----------
-$('#themeBtn').onclick=()=>{ const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-  state.theme=cur==='dark'?'light':'dark'; document.documentElement.dataset.theme=state.theme; persist(); if(state.tab==='conn'){ drawChord(); if(window.chordsGL) chordsGL.theme(); } };
+function syncThemeColor(){
+  const c=(document.documentElement.dataset.theme||'dark')==='light'?'#f3ead6':'#0e0f12';
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{ if(!m.media || (m.media.includes('dark') && c==='#0e0f12') || (m.media.includes('light') && c==='#f3ead6') || !m.media){ if(!m.media) m.content=c; } });
+  const plain=[...document.querySelectorAll('meta[name="theme-color"]')].find(m=>!m.media);
+  if(plain) plain.content=c;
+}
+$('#themeBtn').onclick=()=>{ const cur=document.documentElement.dataset.theme||'dark';
+  state.theme=cur==='dark'?'light':'dark'; document.documentElement.dataset.theme=state.theme; persist(); syncThemeColor(); if(state.tab==='conn'){ drawChord(); if(window.chordsGL) chordsGL.theme(); } };
+syncThemeColor();
 
 function renderCovList(){
   if(!INDEX) return; const ot=BOOKS.filter(b=>!b.nt), dc=ot.filter(b=>b.dc===1);

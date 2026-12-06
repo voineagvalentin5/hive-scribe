@@ -168,3 +168,19 @@ body.kids-open{overflow:hidden}
   .k-sec{break-inside:avoid}
   .k-verse{background:#fff;border:1px solid #999;border-left:6px solid #666}
 }
+
+
+/* Follow Hive Scribe dark mode: kids stay colorful, on a dark surface. */
+html[data-theme=dark] .kids{
+  --k-bg:#16141c;--k-paper:#241f2c;--k-ink:#f3efe8;--k-ink2:#c9c2d0;--k-line:#3d3748;
+}
+html[data-theme=dark] .k-big{background:color-mix(in srgb,var(--c,var(--k-leaf)) 22%,var(--k-paper))}
+html[data-theme=dark] .k-tip{background:#3a3118;color:var(--k-ink)}
+html[data-theme=dark] .k-bands [aria-checked=true]{background:#3a3118;box-shadow:0 0 0 3px #c9a227 inset}
+html[data-theme=dark] .k-card{border-color:color-mix(in srgb,var(--c) 45%,var(--k-line));box-shadow:0 4px 0 color-mix(in srgb,var(--c) 30%,#000)}
+html[data-theme=dark] .k-sticker{background:#2a2530;border-color:#4a4554}
+html[data-theme=dark] .k-sticker.got{background:#3a3118}
+html[data-theme=dark] .k-s.on{background:#3a3118;box-shadow:0 0 0 3px #3a3118}
+html[data-theme=dark] .k-act{border-color:color-mix(in srgb,var(--c) 40%,var(--k-line))}
+html[data-theme=dark] .k-scene{background:#1c2836}
+html[data-theme=dark] .k-brand b,html[data-theme=dark] .k-h2 small{color:#e8b23a}
