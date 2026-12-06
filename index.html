@@ -38,7 +38,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="kids/kids.css?v=20261205-r11">
+<link rel="stylesheet" href="kids/kids.css?v=20261205-r12">
 <style>
 :root{
   --bg:#f3ead6; --paper:#fbf6ea; --ink:#1c1810; --ink2:#5a5246; --ink3:#7a7266; --line:#e0d2b4;
@@ -1172,6 +1172,101 @@ body.dn-present .dnpshort{display:none}
 .dnfinal .dnheb{position:static;margin:6px auto 0;display:flex;width:max-content;max-width:100%}
 .dnart .dnpic,.dnpic{display:block;width:100%;height:auto;border-radius:12px}
 .dnpic-cover{max-height:160px;object-fit:cover}
+/* ===== Lesson 2 (Jeremiah): illustrated hero, proportional timeline, range + count cards.
+   All colours come from the --dn-* theme tokens (plus the two --l2-* accents below), so dark and light both work. ===== */
+.dn-course{--l2-blue:#6db1f5;--l2-bluebg:#0f3868;--l2-bluebg2:#164a85;--l2-goldbg:#4a3407;--l2-goldbg2:#5f450a;--l2-panel:#0a1627}
+:root[data-theme=light] .dn-course{--l2-blue:#1f5f9e;--l2-bluebg:#dcebfb;--l2-bluebg2:#c5dcf6;--l2-goldbg:#f7e9bd;--l2-goldbg2:#eed68f;--l2-panel:var(--dn-card)}
+.l2hero{position:relative;margin:0 0 16px;border-radius:14px;overflow:hidden;isolation:isolate;background:var(--dn-navy)}
+.l2hero-art{position:relative;width:100%;aspect-ratio:16/9;z-index:0}
+.l2hero-art img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0}
+.l2hero-art::after{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(to top,var(--dn-navy) 0,transparent 55%)}
+.l2hero-txt{position:relative;z-index:1;margin-top:-6px;padding:0 4px 2px}
+.dn-course .l2eyebrow{color:var(--dn-gold2);font:700 12px/1.2 var(--ui);letter-spacing:.16em;text-transform:uppercase}
+.l2eyebrow .done{color:var(--dn-muted);letter-spacing:.04em;text-transform:none;font-weight:600}
+.dn-course .l2hero h3{margin:8px 0 10px;color:var(--dn-ink);font:600 clamp(30px,8.6vw,46px)/1.08 'Noto Serif',Georgia,serif}
+.l2dek{margin:0;color:var(--dn-ink);font:italic 16px/1.5 'Noto Serif',Georgia,serif}
+.l2quote{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin:16px 0 0;padding:12px 16px;border:1px solid var(--dn-line);border-left:4px solid var(--dn-gold);border-radius:6px;background:color-mix(in srgb,var(--dn-card) 92%,transparent);color:var(--dn-ink)}
+.l2quote q{quotes:none;font:italic 17px/1.4 'Noto Serif',Georgia,serif}
+.l2quote cite{font:600 13px/1.3 var(--ui);font-style:normal;color:var(--dn-gold2);white-space:nowrap}
+@media (min-width:760px){
+  .l2hero{min-height:392px}
+  .l2hero-art{position:absolute;top:0;right:0;bottom:0;width:66%;aspect-ratio:auto}
+  .l2hero-art::after{background:linear-gradient(to right,var(--dn-navy) 0,color-mix(in srgb,var(--dn-navy) 72%,transparent) 24%,transparent 66%),linear-gradient(to top,var(--dn-navy) 0,transparent 24%)}
+  .l2hero-txt{margin-top:0;padding:46px 0 34px 4px}
+  .l2hero-txt .l2eyebrow,.l2hero-txt h3,.l2hero-txt .l2dek{max-width:48%}
+  .l2quote{max-width:72%}
+  .l2dek{font-size:17px}
+}
+/* timeline panel */
+.l2tl{margin:16px 0;padding:14px 12px 16px;border:1.5px solid var(--dn-gold);border-radius:14px;background:var(--l2-panel);box-shadow:0 0 0 1px color-mix(in srgb,var(--dn-gold) 22%,transparent),0 0 26px color-mix(in srgb,var(--dn-gold) 24%,transparent);overflow:hidden}
+.l2sc{position:relative;padding-top:120px;--ax:12px}
+.l2pic{position:relative}
+.l2pic img{display:block;width:100%;height:auto;max-height:none;border-radius:8px}
+.l2pic::after{content:"";position:absolute;inset:0;border-radius:8px;pointer-events:none;background:linear-gradient(to bottom,var(--l2-panel) 0,transparent 46%)}
+.l2ax{position:absolute;left:0;right:0;bottom:calc(var(--ax) + 7px);height:2px;background:var(--dn-gold);box-shadow:0 0 8px var(--dn-gold);z-index:2}
+.l2ax i{position:absolute;bottom:-4px;width:1px;height:10px;background:var(--dn-gold2);opacity:.7}
+.l2ms{list-style:none;margin:0;padding:0}
+.l2m{position:absolute;top:0;bottom:var(--ax);width:0;z-index:3}
+.l2m::before{content:"";position:absolute;left:-1px;top:var(--lt,0);bottom:0;width:2px;background:linear-gradient(to bottom,transparent,var(--dn-gold) 70%);opacity:.8}
+.l2m .dot{position:absolute;left:-9px;bottom:-1px;width:18px;height:18px;border-radius:50%;background:var(--dn-gold);border:3px solid var(--dn-navy);box-shadow:0 0 0 2px var(--dn-gold),0 0 12px var(--dn-gold)}
+.l2lab{position:absolute;top:var(--lt,0);display:block;width:max-content;padding:0 8px;max-width:calc(50vw - 20px)}
+.l2m.last .l2lab{max-width:34vw}
+.l2m.first .l2lab{left:0;text-align:left}
+.l2m.last .l2lab{right:0;text-align:right}
+.l2m.mid .l2lab{left:0;text-align:left}
+.l2lab b{display:block;white-space:nowrap;color:var(--dn-gold2);font:600 26px/1.1 'Noto Serif',Georgia,serif}
+.l2lab span{display:block;margin-top:3px;color:var(--dn-ink);font:600 11px/1.3 var(--ui);letter-spacing:.09em;text-transform:uppercase}
+.l2m.mid{--lt:66px}
+.l2bars{position:relative;display:grid;gap:10px;margin-top:18px}
+.l2vl{position:absolute;top:-18px;bottom:0;width:0;border-left:1.5px dashed color-mix(in srgb,var(--dn-gold) 70%,transparent);z-index:0}
+.l2bar{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .35em;min-height:48px;padding:6px 24px;margin-left:var(--l);width:var(--w);box-sizing:border-box;text-align:center;border:1.5px solid var(--c);border-radius:8px;color:var(--dn-ink);font:500 15px/1.25 'Noto Serif',Georgia,serif}
+.l2bar.b{--c:var(--l2-blue);background:linear-gradient(90deg,var(--l2-bluebg),var(--l2-bluebg2) 50%,var(--l2-bluebg));box-shadow:0 0 14px color-mix(in srgb,var(--l2-blue) 30%,transparent)}
+.l2bar.g{--c:var(--dn-gold);background:linear-gradient(90deg,var(--l2-goldbg),var(--l2-goldbg2) 50%,var(--l2-goldbg));box-shadow:0 0 14px color-mix(in srgb,var(--dn-gold) 30%,transparent)}
+.l2bar em{font-style:normal;font-weight:700;color:var(--dn-gold2);white-space:nowrap}
+.l2bar::before,.l2bar::after{content:"";position:absolute;top:50%;margin-top:-5px;border:5px solid transparent}
+.l2bar::before{left:6px;border-right:8px solid var(--c);border-left-width:0}
+.l2bar::after{right:6px;border-left:8px solid var(--c);border-right-width:0}
+@media (max-width:759px){
+  .l2m.last .l2lab{--lt:0px}
+  .l2m.first .l2lab{--lt:0px}
+}
+@media (min-width:760px){
+  .l2tl{padding:18px 18px 20px}
+  .l2sc{padding-top:138px}
+  .l2m.mid{--lt:74px}
+  .l2m.last .l2lab{max-width:none}
+  .l2lab b{font-size:34px}
+  .l2lab span{font-size:12px}
+  .l2bar{font-size:20px;min-height:54px}
+}
+@media (min-width:1000px){ .l2lab span{font-size:13px} .l2sc{padding-top:104px} .l2m.mid{--lt:0px} .l2m.first .l2lab{max-width:190px} }
+/* range cards */
+.l2ranges,.l2counts{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0}
+@media (min-width:760px){.l2ranges,.l2counts{grid-template-columns:1fr 1fr}}
+.l2rc{position:relative;display:grid;grid-template-columns:minmax(96px,34%) 1fr;min-height:104px;border:1.5px solid var(--c);border-radius:12px;overflow:hidden;color:var(--dn-ink)}
+.l2rc.b{--c:var(--l2-blue);background:linear-gradient(90deg,var(--l2-bluebg),var(--dn-card))}
+.l2rc.g{--c:var(--dn-gold);grid-template-columns:1fr minmax(96px,34%);background:linear-gradient(270deg,var(--l2-goldbg),var(--dn-card))}
+.l2rc.g .l2rc-art{order:2}
+.l2rc-art{position:relative;min-height:100%}
+.l2rc-art img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0}
+.l2rc-art::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,transparent 55%,var(--l2-bluebg) 100%)}
+.l2rc.g .l2rc-art::after{background:linear-gradient(to left,transparent 55%,var(--l2-goldbg) 100%)}
+.l2rc-body{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:12px 14px}
+.l2rc-body b{font:600 clamp(22px,5.8vw,28px)/1.1 'Noto Serif',Georgia,serif;white-space:nowrap}
+.l2rc.b .l2rc-body b{color:var(--dn-gold2)}
+.l2rc.g .l2rc-body b{color:var(--dn-ink)}
+.l2rc-body span{flex:1 1 140px;font:14px/1.35 var(--ui);color:var(--dn-ink)}
+.l2cap{margin:6px 0 12px;color:var(--dn-muted);font:15px/1.5 'Noto Serif',Georgia,serif}
+/* count cards */
+.l2cc{border:1.5px solid var(--c);border-radius:12px;padding:14px 16px 16px;color:var(--dn-ink);box-shadow:inset 0 0 22px color-mix(in srgb,var(--c) 14%,transparent)}
+.l2cc.b{--c:var(--l2-blue);background:linear-gradient(160deg,var(--l2-bluebg),var(--dn-card) 70%)}
+.l2cc.g{--c:var(--dn-gold);background:linear-gradient(160deg,var(--l2-goldbg),var(--dn-card) 70%)}
+.l2cc h4{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--dn-line);color:var(--dn-gold2);font:700 13px/1.25 var(--ui);letter-spacing:.07em;text-transform:uppercase}
+.l2cc h4 svg{flex:none;width:28px;height:28px;color:var(--dn-gold2)}
+.l2cc ul{margin:0;padding-left:20px}
+.l2cc li{font:16px/1.55 'Noto Serif',Georgia,serif}
+.l2cc li::marker{color:var(--dn-gold2)}
+
 .dnheb{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 10px;border-radius:999px;border:1px solid var(--dn-gold);background:rgba(7,17,31,.82);color:#f3d27a;font:600 12px var(--ui);cursor:pointer}
 :root[data-theme=light] .dnheb{background:rgba(251,246,234,.92);color:var(--dn-gold2);border-color:var(--dn-gold)}
 :root[data-theme=light] .dnheb i{color:var(--dn-ink)}
@@ -1694,11 +1789,11 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <div id="lift" aria-hidden="true"><span class="o"></span><span class="g"></span></div>
 <div class="arm" id="arm"></div>
 <div class="callout" id="callout" role="dialog" aria-modal="true"></div>
-<script src="js/i18n.js?v=20261205-r11"></script>
-<script src="js/apibible.config.js?v=20261205-r11"></script>
-<script src="js/plus.js?v=20261205-r11"></script>
-<script src="kids/stories.js?v=20261205-r11"></script>
-<script src="kids/kids.js?v=20261205-r11"></script>
+<script src="js/i18n.js?v=20261205-r12"></script>
+<script src="js/apibible.config.js?v=20261205-r12"></script>
+<script src="js/plus.js?v=20261205-r12"></script>
+<script src="kids/stories.js?v=20261205-r12"></script>
+<script src="kids/kids.js?v=20261205-r12"></script>
 <script>
 // ===================== Hive Scribe: full-Bible app =====================
 // Data: data/index.json + per-book English (data/en/*.json.gz) + per-chapter originals (data/ch/*.json.gz),
@@ -3844,7 +3939,7 @@ function dnVisual(kind){
   }
   return '';
 }
-const DN_IMGV='20261205-r11';   // bump with the other ?v= on every release so repainted images skip the 10-minute Pages cache
+const DN_IMGV='20261205-r12';   // bump with the other ?v= on every release so repainted images skip the 10-minute Pages cache
 let DN_ART={};
 // Focal points (tools/courses/art_focal.json, via studies/daniel-70-weeks.json "art"): fx,fy is where the faces are.
 // dnFocus() turns that into object-position for whatever box the picture is shown in, so faces stay centred, never cut.
@@ -4292,6 +4387,48 @@ function dnBlock(bl){
   if(bl.type==='callout') return `<div class="dncallout">${esc(bl.text)}</div>`;
   return '';
 }
+// ---- Lesson 2 (Jeremiah) rich layout: hero, proportional timeline, range cards, count cards ----
+const DN_L2={y0:605,mid:586,cyrus:537,y1:516};
+function dnL2Hero(L,done,es){
+  const R=DN_L2, span=R.y0-R.y1, pc=y=>+(((R.y0-y)/span)*100).toFixed(2);
+  const xm=pc(R.mid), xc=pc(R.cyrus);
+  const frag=(L.quoteFrag||[])[es?1:0]||'';
+  const quote=frag?('“'+frag.charAt(0).toUpperCase()+frag.slice(1)+'.”'):L.quote;
+  const ticks=[600,590,580,570,560,550,540,530,520].map(y=>`<i style="left:${pc(y)}%"></i>`).join('');
+  const mk=(cls,x,yk,lk)=>`<li class="l2m ${cls}" style="left:${x}%"><span class="l2lab"><b>${esc(dnT('l2.'+yk))}</b><span>${esc(dnT('l2.'+lk))}</span></span><i class="dot"></i></li>`;
+  const bar=(cls,l,w,a,n)=>`<div class="l2bar ${cls}" style="--l:${l}%;--w:${w}%"><span>${esc(dnT('l2.'+a))}</span> <em>${esc(dnT('l2.'+n))}</em></div>`;
+  return `<div class="l2hero">
+      <div class="l2hero-art">${dnPic('l2-hero',dnT('l2.alt.hero'),{eager:true,sizes:'(max-width:759px) 100vw, 720px'})}</div>
+      <div class="l2hero-txt">
+        <div class="l2eyebrow">${esc(dnT('part',{n:L.chapter}))} · ${esc(L.era)}${done?`<span class="done"> · ${esc(dnT('completed'))}</span>`:''}</div>
+        <h3>${esc(dnT('l2.title'))}</h3>
+        <p class="l2dek">${esc(dnT('l2.dek'))}</p>
+        <blockquote class="l2quote"><q>${esc(quote)}</q><cite>${esc(sgLabel(L.quoteRef||'Jer.29.10'))} · ${es?'RVR 1909':'KJV'}</cite></blockquote>
+      </div>
+    </div>
+    <figure class="l2tl" role="group" aria-label="${esc(dnT('l2.aria'))}">
+      <div class="l2sc">
+        <div class="l2pic">${dnPic('l2-strip','',{sizes:'(max-width:759px) 100vw, 1060px',cls:'dnpic l2strip'})}</div>
+        <div class="l2ax" aria-hidden="true">${ticks}</div>
+        <ol class="l2ms">${mk('first',0,'m1y','m1')}${mk('mid',xm,'m2y','m2')}${mk('last',100,'m3y','m3')}</ol>
+      </div>
+      <div class="l2bars">
+        <i class="l2vl" style="left:0" aria-hidden="true"></i><i class="l2vl" style="left:${xm}%" aria-hidden="true"></i><i class="l2vl" style="left:100%" aria-hidden="true"></i>
+        ${bar('b',0,xc,'barA','barAn')}${bar('g',xm,+(100-xm).toFixed(2),'barB','barBn')}
+      </div>
+    </figure>
+    <div class="l2ranges">
+      <div class="l2rc b"><div class="l2rc-art">${dnPic('l2-lamassu','',{ar:'4:3',sizes:'(max-width:759px) 40vw, 240px',cls:'dnpic l2vig'})}</div><div class="l2rc-body"><b>${esc(dnT('l2.rA'))}</b><span>${esc(dnT('l2.rAd'))}</span></div></div>
+      <div class="l2rc g"><div class="l2rc-art">${dnPic('l2-temple','',{ar:'4:3',sizes:'(max-width:759px) 40vw, 240px',cls:'dnpic l2vig'})}</div><div class="l2rc-body"><b>${esc(dnT('l2.rB'))}</b><span>${esc(dnT('l2.rBd'))}</span></div></div>
+    </div>
+    <p class="l2cap">${esc(dnT('l2.cap'))}</p>`;
+}
+function dnL2Counts(){
+  const ppl='<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><circle cx="16" cy="10" r="4.2"/><circle cx="6.5" cy="12.5" r="3.2"/><circle cx="25.5" cy="12.5" r="3.2"/><path d="M8.5 27c0-4.7 3.2-8 7.5-8s7.5 3.3 7.5 8z"/><path d="M1.5 25c0-3.6 2.3-6 5-6 .9 0 1.7.2 2.4.6-1.6 1.5-2.5 3.6-2.7 5.4z"/><path d="M30.5 25c0-3.6-2.3-6-5-6-.9 0-1.7.2-2.4.6 1.6 1.5 2.5 3.6 2.7 5.4z"/></svg>';
+  const tmp='<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3 2 10v2.5h28V10z"/><rect x="4" y="14.5" width="3.6" height="11"/><rect x="10.2" y="14.5" width="3.6" height="11"/><rect x="16.4" y="14.5" width="3.6" height="11"/><rect x="22.6" y="14.5" width="3.6" height="11"/><rect x="2" y="27" width="28" height="2.6"/></svg>';
+  const card=(cls,ic,h,b)=>`<div class="l2cc ${cls}"><h4>${ic}<span>${esc(dnT('l2.'+h))}</span></h4><ul><li>${esc(dnT('l2.'+b))}</li></ul></div>`;
+  return `<div class="l2counts">${card('b',ppl,'c1h','c1b')}${card('g',tmp,'c2h','c2b')}</div><p class="note">${esc(dnT('l2.note'))}</p>`;
+}
 async function renderCourse(s){
   const p=studyProg(s.id), es=sgLang()==='es', tok=s;
   const refs=[]; s.lessons.forEach(L=>L.verses.forEach(v=>refs.push(v.ref)));
@@ -4313,17 +4450,18 @@ async function renderCourse(s){
     const done=(p.completed||[]).includes(L.id);
     const note=(p.notes&&p.notes[L.id])|| (NOTES[`s|${s.id}|${L.id}`]||{}).text||'';
     const more=L.more&&L.more.length?`<details class="dnmore"><summary>${esc(dnT('readMore'))}</summary>${L.more.map(t=>`<p class="sgprose">${esc(t)}</p>`).join('')}</details>`:'';
-    return `<article class="lesson sgsec dnslide" id="lesson-${esc(L.id)}">
-      <div class="chlab">${esc(dnT('part',{n:L.chapter}))} · ${esc(L.era)}${done?`<span class="done"> · ${esc(dnT('completed'))}</span>`:''}</div>
+    const rich=L.visual==='captivity-bar';
+    return `<article class="lesson sgsec dnslide${rich?' dnl2':''}" id="lesson-${esc(L.id)}">
+      ${rich?dnL2Hero(L,done,es):`<div class="chlab">${esc(dnT('part',{n:L.chapter}))} · ${esc(L.era)}${done?`<span class="done"> · ${esc(dnT('completed'))}</span>`:''}</div>
       <h3>${esc(L.title)}</h3>
       <p class="study-meta">${esc(L.summary)}</p>
       ${L.quote?`<blockquote class="dnquote">${esc(L.quote)}</blockquote>`:''}
-      ${L.visual?dnVisual(L.visual):''}
+      ${L.visual?dnVisual(L.visual):''}`}
       ${L.visual==='purposes'?dnPurposeHTML(s,verseCard):''}
       ${L.prose.map(t=>`<p class="sgprose">${esc(t)}</p>`).join('')}
       ${more}
       ${L.visual==='week-grid'?dnLabHTML():''}
-      ${(L.blocks||[]).map(dnBlock).join('')}
+      ${rich?dnL2Counts():(L.blocks||[]).map(dnBlock).join('')}
       <div class="label">${esc(dnT('passages'))}</div>
       ${L.verses.map(verseCard).join('')}
       <div class="label">${esc(dnT('reflect'))}</div>

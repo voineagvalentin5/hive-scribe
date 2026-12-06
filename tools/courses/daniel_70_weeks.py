@@ -45,6 +45,7 @@ lessons=[
   summary='Jeremiah promised that Babylon’s power over Judah would last seventy years and that God would then bring His people home; Daniel read it and took it seriously.',
   visual='captivity-bar',
   quote='“After seventy years be accomplished at Babylon I will visit you.”',
+  quoteRef='Jer.29.10', quoteFrag=['After seventy years be accomplished at Babylon I will visit you','Cuando en Babilonia se cumplieren los setenta años, yo os visitaré'],
   prose=[
    "Jeremiah spoke to Judah while Babylon was rising. He said the land would become a desolation and the nations would serve the king of Babylon seventy years, and that when the seventy years were accomplished God would punish Babylon. Later, in a letter to the exiles, he added a promise of hope: “after seventy years be accomplished at Babylon I will visit you, and perform my good word toward you.” God also told them what would happen in between: “Then shall ye call upon me, and ye shall go and pray unto me, and I will hearken unto you.”",
    "Daniel 9 opens in “the first year of Darius.” Daniel says he “understood by books the number of the years.” He read the Scriptures and took the promise seriously. It did not make him wait passively; it sent him to prayer, which is exactly where Jeremiah said the promise would lead. God had also named the man who would let the exiles go: Isaiah spoke of Cyrus, and in Cyrus’s first year the LORD “stirred up the spirit” of the Persian king to send the people home to build.",
@@ -52,8 +53,8 @@ lessons=[
   blocks=[
    dict(type='cards', title='Counting the seventy years',
     cards=[
-     dict(head='From the first captives to the return', lines=["Daniel was taken in the third year of Jehoiakim (about 605 BC, Dan 1:1). The first return under Cyrus came about 538–537 BC. That is roughly sixty-seven or sixty-eight years, “about seventy.”"]),
-     dict(head='From the temple’s fall to its rebuilding', lines=["Jerusalem and the temple fell about 586 BC. The second temple was finished about 516 BC (Ezra 6:15). That is a full seventy years."]),
+     dict(head='From the first captives to the return', lines=["Daniel was taken in the third year of Jehoiakim (about 605 BC, Dan 1:1). The first return under Cyrus came about 538–537 BC. That is about sixty-eight years, close to Jeremiah’s round “seventy.”"]),
+     dict(head='From the temple’s fall to its rebuilding', lines=["Jerusalem and the temple fell about 586 BC. The second temple was finished about 516 BC (Ezra 6:15). That is seventy years."]),
     ],
     note="Both counts are scholars’ reckonings, and both start from dates historians work out from other records. They agree on the main point: God said seventy years and the exile ended on God’s schedule."),
   ],

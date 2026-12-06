@@ -49,8 +49,13 @@ for mod in mods:
             wit='grk' if b in NT else 'heb'
             vs.append({'ref':ref,'note':note,'s':hl,'highlight':[{'wit':wit,'strong':w,'label':(lexentry(w)[1][1] or '')} for w in hl]})
         d=dict(id=L['id'],chapter=L['chapter'],era=L['era'],title=L['title'],summary=L['summary'],prose=L['prose'],verses=vs,questions=L['questions'])
-        for k in ('blocks','visual','quote','more'):
+        for k in ('blocks','visual','quote','quoteRef','quoteFrag','more'):
             if L.get(k): d[k]=L[k]
+        if L.get('quoteRef'):
+            # the hero quote must be an exact excerpt of the bundled KJV (EN) and RVR 1909 (ES) text
+            for frag,ver in zip(L['quoteFrag'],(None,'rvr1909')):
+                full=kjv.text(L['quoteRef'],ver) if ver else kjv.text(L['quoteRef'])
+                if frag.lower() not in full.lower(): errs.append(f"quote excerpt not in {ver or 'kjv'} {L['quoteRef']}: {frag!r}")
         lessons.append(d)
     def pack_ref(ref,note,track=False):
         try: kt=kjv.text(ref); rt=kjv.text(ref,'rvr1909')

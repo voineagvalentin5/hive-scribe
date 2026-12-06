@@ -19,9 +19,9 @@ import cv2
 from PIL import Image
 HERE=os.path.dirname(os.path.abspath(__file__)); R=os.path.abspath(os.path.join(HERE,'..','..'))
 OUT=R+'/studies/daniel-70-weeks'; SRC=HERE+'/art-src'
-NAMES=['hero','baptism','cross','jesus-cross','church','nations','jerusalem','cutoff','books','quiz','babylon-map','stephen']
+NAMES=['hero','baptism','cross','jesus-cross','church','nations','jerusalem','cutoff','books','quiz','babylon-map','stephen','l2-hero','l2-strip','l2-lamassu','l2-temple']
 # images where no face exists: the subject centre (x,y as 0..1), set by eye
-FOCUS_MANUAL={'cross':(0.62,0.46),'jerusalem':(0.58,0.52),'cutoff':(0.46,0.60),'books':(0.48,0.58),'quiz':(0.50,0.45),'babylon-map':(0.5,0.5)}
+FOCUS_MANUAL={'cross':(0.62,0.46),'jerusalem':(0.58,0.52),'cutoff':(0.46,0.60),'books':(0.48,0.58),'quiz':(0.50,0.45),'babylon-map':(0.5,0.5),'l2-strip':(0.5,0.5),'l2-lamassu':(0.62,0.42),'l2-temple':(0.66,0.45)}
 # Maps with labels must never be cropped (object-fit:contain in the app).
 FIT_CONTAIN={'babylon-map'}
 MODEL=HERE+'/models/yunet.onnx'

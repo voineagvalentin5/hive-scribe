@@ -139,13 +139,13 @@
       {
        "head": "From the first captives to the return",
        "lines": [
-        "Daniel was taken in the third year of Jehoiakim (about 605 BC, Dan 1:1). The first return under Cyrus came about 538–537 BC. That is roughly sixty-seven or sixty-eight years, “about seventy.”"
+        "Daniel was taken in the third year of Jehoiakim (about 605 BC, Dan 1:1). The first return under Cyrus came about 538–537 BC. That is about sixty-eight years, close to Jeremiah’s round “seventy.”"
        ]
       },
       {
        "head": "From the temple’s fall to its rebuilding",
        "lines": [
-        "Jerusalem and the temple fell about 586 BC. The second temple was finished about 516 BC (Ezra 6:15). That is a full seventy years."
+        "Jerusalem and the temple fell about 586 BC. The second temple was finished about 516 BC (Ezra 6:15). That is seventy years."
        ]
       }
      ],
@@ -153,7 +153,12 @@
     }
    ],
    "visual": "captivity-bar",
-   "quote": "“After seventy years be accomplished at Babylon I will visit you.”"
+   "quote": "“After seventy years be accomplished at Babylon I will visit you.”",
+   "quoteRef": "Jer.29.10",
+   "quoteFrag": [
+    "After seventy years be accomplished at Babylon I will visit you",
+    "Cuando en Babilonia se cumplieren los setenta años, yo os visitaré"
+   ]
   },
   {
    "id": "3",
@@ -1871,6 +1876,41 @@
      0.1101
     ]
    ]
+  },
+  "l2-hero": {
+   "w": 1280,
+   "h": 720,
+   "fx": 0.7602,
+   "fy": 0.2196,
+   "faces": [
+    [
+     0.7067,
+     0.1398,
+     0.107,
+     0.2455
+    ]
+   ]
+  },
+  "l2-strip": {
+   "w": 1280,
+   "h": 324,
+   "fx": 0.5,
+   "fy": 0.5,
+   "faces": []
+  },
+  "l2-lamassu": {
+   "w": 1280,
+   "h": 960,
+   "fx": 0.62,
+   "fy": 0.42,
+   "faces": []
+  },
+  "l2-temple": {
+   "w": 1280,
+   "h": 960,
+   "fx": 0.66,
+   "fy": 0.45,
+   "faces": []
   }
  }
 }
