@@ -333,7 +333,7 @@ HSP.apply = async function(r, opts){
   opts=opts||{}; if(!r) return false; applying++;
   try{
     if(r.tab==='lex'){ if(r.key) await openConcordance(r.key); else showTab('lex'); return true; }
-    if(r.tab==='study'){ showTab('study'); if(r.study && typeof openStudy==='function'){ try{ await openStudy(r.study); }catch(e){} } return true; }
+    if(r.tab==='study'){ showTab('study'); if(r.study && typeof openStudy==='function'){ try{ await openStudy(String(r.study).split(/[/?#]/)[0]); }catch(e){} } return true; }
     if(r.tab==='struggles'){ if(r.struggle && typeof openStruggle==='function'){ try{ SG=null; await openStruggle(r.struggle); }catch(e){} } else { SG=null; showTab('struggles'); } return true; }
     if(r.tab==='about'){ showTab('about'); return true; }
     if(r.b && (r.b!==state.book||r.c!==state.ch||!CH)){ state.vf='all'; await gotoChapter(r.b,r.c,{keepScroll:!!opts.initial}); }

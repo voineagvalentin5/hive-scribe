@@ -22,7 +22,8 @@
       "format": "course",
       "blurb": "Daniel’s prayer in Babylon, Gabriel’s seventy weeks, the Messiah, the cross, the birth of the church, and what it means to watch.",
       "es_blurb": "La oración de Daniel en Babilonia, las setenta semanas de Gabriel, el Mesías, la cruz, el nacimiento de la iglesia y lo que significa velar.",
-      "file": "daniel-70-weeks.json"
+      "file": "daniel-70-weeks.json",
+      "comingSoon": true
     }
   ]
 }

@@ -38,7 +38,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="kids/kids.css?v=20261205-r14">
+<link rel="stylesheet" href="kids/kids.css?v=20261205-r15">
 <style>
 :root{
   --bg:#f3ead6; --paper:#fbf6ea; --ink:#1c1810; --ink2:#5a5246; --ink3:#7a7266; --line:#e0d2b4;
@@ -333,6 +333,18 @@ select.sel{min-height:44px;border:1px solid var(--line);border-radius:12px;backg
 .sgcard{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:16px;padding:14px;min-height:64px;cursor:pointer;font:inherit}
 .sgcard:hover,.sgcard:focus-visible{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,var(--paper))}
 .sgfeature{margin:12px 0 4px;border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+/* Coming soon: dimmed, not a control. No hover lift, default cursor. */
+.sgcard.sgsoon{opacity:.58;cursor:default;filter:grayscale(.2);box-shadow:none}
+.sgcard.sgsoon:hover,.sgcard.sgsoon:focus,.sgcard.sgsoon:focus-visible{
+  border-color:color-mix(in srgb,var(--gold) 55%,var(--line));
+  background:var(--paper);
+  outline:none
+}
+.sgsoon-badge{display:inline-block;margin-top:8px;padding:4px 9px;border:1px solid var(--gold);border-radius:999px;font:700 10.5px/1.2 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);width:fit-content}
+.dn-soonpanel{max-width:28rem;padding:28px 14px 56px}
+.dn-soonpanel h2{margin:0 0 10px;color:var(--ink)}
+.dn-soon-kicker{margin:0 0 20px;font:700 13px/1.3 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+
 .sgico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold)}
 .sgico svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sgico.big{width:52px;height:52px;border-radius:14px}.sgico.big svg{width:28px;height:28px}
@@ -1821,11 +1833,11 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <div id="lift" aria-hidden="true"><span class="o"></span><span class="g"></span></div>
 <div class="arm" id="arm"></div>
 <div class="callout" id="callout" role="dialog" aria-modal="true"></div>
-<script src="js/i18n.js?v=20261205-r14"></script>
-<script src="js/apibible.config.js?v=20261205-r14"></script>
-<script src="js/plus.js?v=20261205-r14"></script>
-<script src="kids/stories.js?v=20261205-r14"></script>
-<script src="kids/kids.js?v=20261205-r14"></script>
+<script src="js/i18n.js?v=20261205-r15"></script>
+<script src="js/apibible.config.js?v=20261205-r15"></script>
+<script src="js/plus.js?v=20261205-r15"></script>
+<script src="kids/stories.js?v=20261205-r15"></script>
+<script src="kids/kids.js?v=20261205-r15"></script>
 <script>
 // ===================== Hive Scribe: full-Bible app =====================
 // Data: data/index.json + per-book English (data/en/*.json.gz) + per-chapter originals (data/ch/*.json.gz),
@@ -3766,11 +3778,32 @@ async function loadStudy(id){
 function parseStudyRef(ref){ // "Deut.6.4" or "Deut.6.4-Deut.6.5"
   const a=ref.split('-')[0].split('.'); return {b:a[0], c:+a[1], v:a[2]};
 }
+function studyComingSoon(s){ return !!(s&&s.comingSoon); }
+function renderComingSoon(s){
+  const es=sgLang()==='es';
+  const title=es&&s.es_title?s.es_title:s.title;
+  const el=$('#studyBody'); if(!el) return;
+  el.innerHTML=`<div class="study-wrap dn-soonpanel">
+    <h2>${esc(title)}</h2>
+    <p class="dn-soon-kicker">${esc(T('comingSoon'))}</p>
+    <button type="button" class="textnav" id="studyBack">${esc(dnT('back'))}</button>
+  </div>`;
+}
 function renderStudyList(ix){
   const items=(ix.studies||[]).map(s=>{
     const p=studyProg(s.id); const n=(p.completed||[]).length;
-    if(s.format==='course'){ const es=sgLang()==='es';
-      return `<button type="button" class="sgcard sgfeature dncourse" data-open-study="${esc(s.id)}"><span class="sgico">${dnIcon()}</span><span class="sgtxt"><span class="sgt">${esc(es&&s.es_title?s.es_title:s.title)}</span><span class="sgs">${esc(es&&s.es_blurb?s.es_blurb:s.blurb)}</span><span class="sgm">${esc(dnT('cardMeta',{n:s.lessons}))}${n?' · '+esc(dnT('prog',{n,m:s.lessons})):''}</span></span></button>`; }
+    const es=sgLang()==='es';
+    const title=es&&s.es_title?s.es_title:s.title;
+    if(studyComingSoon(s)){
+      const blurb=s.format==='course'?(es&&s.es_blurb?s.es_blurb:s.blurb):(`${s.author}, ${s.work} (${s.publisher}, ${s.year}) · ${s.lessons} lessons`);
+      return `<div class="sgcard sgfeature${s.format==='course'?' dncourse':''} sgsoon" role="group" aria-disabled="true" aria-label="${esc(title)}. ${esc(T('comingSoon'))}">
+        <span class="sgico" aria-hidden="true">${dnIcon()}</span>
+        <span class="sgtxt"><span class="sgt">${esc(title)}</span>
+        <span class="sgs">${esc(blurb||'')}</span>
+        <span class="sgsoon-badge">${esc(T('comingSoon'))}</span></span></div>`;
+    }
+    if(s.format==='course'){
+      return `<button type="button" class="sgcard sgfeature dncourse" data-open-study="${esc(s.id)}"><span class="sgico">${dnIcon()}</span><span class="sgtxt"><span class="sgt">${esc(title)}</span><span class="sgs">${esc(es&&s.es_blurb?s.es_blurb:s.blurb)}</span><span class="sgm">${esc(dnT('cardMeta',{n:s.lessons}))}${n?' · '+esc(dnT('prog',{n,m:s.lessons})):''}</span></span></button>`; }
     return `<article class="lesson"><h3>${esc(s.title)}</h3>
       <div class="study-meta">${esc(s.author)}, <i>${esc(s.work)}</i> (${esc(s.publisher)}, ${s.year}) · ${s.lessons} lessons</div>
       <div class="study-prog">${n?`${n} lesson${n===1?'':'s'} completed`:''}</div>
@@ -3790,6 +3823,7 @@ function renderStudyList(ix){
     </div>`;
 }
 function renderStudyDetail(s){
+  if(studyComingSoon(s)) return renderComingSoon(s);
   if(s.format==='course') return renderCourse(s);
   const p=studyProg(s.id);
   const lessons=s.lessons.map(L=>{
@@ -3971,7 +4005,7 @@ function dnVisual(kind){
   }
   return '';
 }
-const DN_IMGV='20261205-r14';   // bump with the other ?v= on every release so repainted images skip the 10-minute Pages cache
+const DN_IMGV='20261205-r15';   // bump with the other ?v= on every release so repainted images skip the 10-minute Pages cache
 let DN_ART={};
 // Focal points (tools/courses/art_focal.json, via studies/daniel-70-weeks.json "art"): fx,fy is where the faces are.
 // dnFocus() turns that into object-position for whatever box the picture is shown in, so faces stay centred, never cut.
@@ -4616,6 +4650,14 @@ async function renderStudy(){
   }catch(e){ el.innerHTML=`<div class="err">Studies are not available (${esc(e.message)}). In the single-file sample they need the full hosted app.</div>`; }
 }
 async function openStudy(id, lessonId){
+  id=String(id||'').split(/[/?#]/)[0];
+  const ix=await loadStudyIndex();
+  const meta=(ix.studies||[]).find(s=>s.id===id);
+  if(studyComingSoon(meta)){
+    if(typeof dnTogglePresent==='function') dnTogglePresent(false);
+    STUDY={id:meta.id,title:meta.title,es_title:meta.es_title,comingSoon:true};
+    showTab('study'); renderComingSoon(STUDY); return;
+  }
   await loadStudy(id); const p=studyProg(id);
   if(lessonId) p.current=lessonId;
   if(!p.current) p.current=(STUDY.lessons[0]||{}).id;
@@ -4648,7 +4690,7 @@ $('#studyBody').addEventListener('click',e=>{
     const xr=e.target.closest('[data-cr-xref]'); if(xr){ const q=sgParse(xr.dataset.crXref); Promise.resolve(HSP.apply({tab:'conn',b:q.b,c:q.c,v:String(q.v1)})).then(()=>HSP.sync('push')); return; }
     const wd=e.target.closest('[data-cr-word]'); if(wd){ const ref=wd.dataset.crWord, q=sgParse(ref); let hl=[]; (STUDY&&STUDY.lessons||[]).forEach(L=>L.verses.forEach(v=>{ if(v.ref===ref) hl=v.s||[]; }));
       jumpTo(q.b,q.c,null,String(q.v1),null,{hl, preferWit:BOOK[q.b]&&BOOK[q.b].nt?'grk':'heb'}); return; } }
-  const os=e.target.closest('[data-open-study]'); if(os){ openStudy(os.dataset.openStudy); return; }
+  const os=e.target.closest('[data-open-study]'); if(os){ if(os.getAttribute('aria-disabled')==='true') return; openStudy(os.dataset.openStudy); return; }
   const vl=e.target.closest('.vlink'); if(vl){
     const r=parseStudyRef(vl.dataset.sref); const hl=(vl.dataset.shl||'').split(',').filter(Boolean);
     const prefer=vl.dataset.swit|| (r.b && BOOK[r.b] && BOOK[r.b].nt ? 'grk':'heb');
