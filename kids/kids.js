@@ -258,35 +258,13 @@ const REWARD = {
   big:   {kind:'medal',   my:'myMedals',   earned:'medalEarned',   notYet:'medalNotYet',   have1:'haveMedal',   haveN:'haveMedals',   earn:'earnMedal',   toast:'toastMedal',   grown2:'grown2.medal', reset:'reset.medal', resetConfirm:'resetConfirm.medal'}
 };
 const reward = ()=>REWARD[band()]||REWARD.little;
-const GEM = { // story -> [light, mid, dark] jewel tones
-  creation:['#a8f0b8','#3cc26a','#17703a'], noah:['#a9dcff','#3f9bf0','#1b4f9c'], david:['#ffd79a','#f09a2c','#9c4f0f'],
-  jonah:['#a6f2ea','#2cc2b4','#0f6e66'], birth:['#dcc4ff','#9a64ec','#55309a'], storm:['#b9c8ff','#5b76ee','#2a3c9c'] };
-function gemSVG(sid){
-  const [l,m,d]=GEM[sid]||GEM.noah; const g='gem'+sid+ (++gid);
-  return `<svg class="k-rw k-gem" viewBox="0 0 64 64" aria-hidden="true"><defs>
-    <linearGradient id="${g}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${l}"/><stop offset=".55" stop-color="${m}"/><stop offset="1" stop-color="${d}"/></linearGradient>
-    <linearGradient id="${g}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-    <path d="M19 9h26l13 15-26 33L6 24z" fill="url(#${g}a)" stroke="${d}" stroke-width="1.6" stroke-linejoin="round"/>
-    <path d="M6 24h52M19 9l7 15M45 9l-7 15M26 24l6 33M38 24l-6 33" fill="none" stroke="${d}" stroke-width="1.2" stroke-opacity=".55" stroke-linejoin="round"/>
-    <path d="M19 9h26l-7 15h-12z" fill="#fff" opacity=".22"/>
-    <path d="M20 12l6 11-7 0z" fill="url(#${g}b)"/></svg>`;
-}
-function medalSVG(sid, i){
-  const g='mdl'+sid+(++gid);
-  return `<svg class="k-rw k-medal" viewBox="0 0 64 72" aria-hidden="true"><defs>
-    <radialGradient id="${g}a" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e8b23a"/><stop offset="1" stop-color="#9a6a12"/></radialGradient>
-    <linearGradient id="${g}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f2f3a"/><stop offset="1" stop-color="#5c1b24"/></linearGradient></defs>
-    <path d="M18 2h11l7 14-8 6z" fill="url(#${g}b)"/><path d="M46 2H35l-7 14 8 6z" fill="#2d3f7a"/>
-    <path d="M18 2h11l3 6-8 2z" fill="#fff" opacity=".12"/>
-    <circle cx="32" cy="44" r="25" fill="url(#${g}a)" stroke="#7a5310" stroke-width="1.6"/>
-    <circle cx="32" cy="44" r="19.5" fill="none" stroke="#fff3c4" stroke-width="1.4" opacity=".8"/>
-    <circle cx="32" cy="44" r="16.5" fill="#f6dc8c" opacity=".28"/>
-    <path d="M32 34.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5-4.7-4.6 6.5-.9z" fill="#7a5310" opacity=".85"/></svg>`;
-}
-function rewardIcon(s, i){
+const RW_V = '20261209-r18';
+function rewardIcon(s, i, got){
   const r=reward();
-  if(r.kind==='gem') return gemSVG(s.id);
-  if(r.kind==='medal') return medalSVG(s.id, i);
+  if(r.kind==='gem' || r.kind==='medal'){
+    const [w,h] = r.kind==='gem' ? [200,200] : [240,480];
+    return `<img class="k-rw k-rwimg k-${r.kind}" src="kids/rewards/${r.kind}-${s.id}${got?'':'-grey'}.webp?v=${RW_V}" alt="" aria-hidden="true" width="${w}" height="${h}" decoding="async">`;
+  }
   return `<span class="k-rw k-stk" aria-hidden="true">${s.emoji}</span>`;
 }
 
@@ -302,7 +280,7 @@ function viewHome(){
     <h2 class="k-h2">${E(T('pickStory'))}</h2>
     <div class="k-grid">${K.stories.map(s=>`<a class="k-card" href="#kids/${s.id}" style="--c:${s.color}">${coverArt(s, '')}<span class="k-card-t"><b>${s.emoji} ${E(s.title)}</b><small>${E(s.ref.split(';')[0])}</small>${stars(s.id)}</span></a>`).join('')}</div>
     <h2 class="k-h2 k-rw-h" id="kRewards">${E(T(reward().my))} <small>${total} ★</small></h2>
-    <div class="k-stickers k-rewards" data-reward="${reward().kind}">${K.stories.map((s,i)=>{ const got=starCount(s.id)===STAR_ACTS.length; return `<span class="k-sticker k-reward${got?' got':''}" title="${E(s.title)}" aria-label="${E(T(got?reward().earned:reward().notYet,{title:s.title}))}">${rewardIcon(s,i)}</span>`; }).join('')}</div>
+    <div class="k-stickers k-rewards" data-reward="${reward().kind}">${K.stories.map((s,i)=>{ const got=starCount(s.id)===STAR_ACTS.length; return `<span class="k-sticker k-reward${got?' got':''}" title="${E(s.title)}" aria-label="${E(T(got?reward().earned:reward().notYet,{title:s.title}))}">${rewardIcon(s,i,got)}</span>`; }).join('')}</div>
     <p class="k-small">${stickers.length?E(T(stickers.length>1?reward().haveN:reward().have1,{n:stickers.length}))+' ':''}${E(T(reward().earn))}</p>
     <details class="k-grown"><summary>${E(T('grownups'))}</summary>
       <p>${T('grown1')}</p>

@@ -350,3 +350,28 @@ html[data-theme=dark] .kids{
 @keyframes kPop{from{transform:scale(.85)}to{transform:scale(1)}}
 @media (hover:hover){.kids .k-rewards:not([data-reward=sticker]) .k-reward.got:hover{transform:translateY(-3px)}}
 @media (max-width:380px){.kids .k-rewards:not([data-reward=sticker]) .k-reward{width:76px;height:76px}.kids .k-gem{width:48px;height:48px}.kids .k-medal{width:46px;height:54px}}
+
+/* =====================================================================================
+   r18 (2026-12-09) realistic reward art: photo-real faceted gems (Explorers) and gold medals with fabric ribbons (Scribes).
+   Unearned = a pre-rendered grey version of the same art (-grey.webp), so no CSS filter is needed.
+   ===================================================================================== */
+.kids .k-rwimg{object-fit:contain;filter:none}
+.kids .k-rewards[data-reward=gem] .k-reward,.kids .k-rewards[data-reward=medal] .k-reward{width:96px;height:96px;background:none;border:0;box-shadow:none;border-radius:24px;padding:0}
+.kids .k-rewards[data-reward=gem] .k-reward.got,.kids .k-rewards[data-reward=medal] .k-reward.got{border:0;box-shadow:none;background:none}
+.kids .k-rewards[data-reward=gem] .k-gem{width:84px;height:84px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.30))}
+.kids .k-rewards[data-reward=medal] .k-medal{width:46px;height:92px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.30))}
+.kids .k-rewards[data-reward=gem] .k-reward:not(.got),.kids .k-rewards[data-reward=medal] .k-reward:not(.got){filter:none;opacity:1;border:0;box-shadow:none;background:none}
+.kids .k-rewards[data-reward=gem] .k-reward:not(.got) .k-rwimg,.kids .k-rewards[data-reward=medal] .k-reward:not(.got) .k-rwimg{opacity:.72}
+@media (max-width:380px){
+  .kids .k-rewards[data-reward=gem] .k-reward,.kids .k-rewards[data-reward=medal] .k-reward{width:88px;height:88px}
+  .kids .k-rewards[data-reward=gem] .k-gem{width:76px;height:76px}
+  .kids .k-rewards[data-reward=medal] .k-medal{width:42px;height:84px}
+}
+/* r18b: medals are tall (ribbon + disc), so give their tiles more height and let the art fill it */
+.kids .k-rewards[data-reward=medal]{gap:16px 18px}
+.kids .k-rewards[data-reward=medal] .k-reward{width:100px;height:172px;border-radius:26px}
+.kids .k-rewards[data-reward=medal] .k-medal{width:82px;height:164px}
+@media (max-width:380px){
+  .kids .k-rewards[data-reward=medal] .k-reward{width:92px;height:158px}
+  .kids .k-rewards[data-reward=medal] .k-medal{width:75px;height:150px}
+}
