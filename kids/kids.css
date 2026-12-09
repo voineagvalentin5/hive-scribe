@@ -328,3 +328,25 @@ html[data-theme=dark] .kids{
 @media (prefers-reduced-motion:reduce){.kids *,.kids *::before{animation:none !important;transition:none !important}.kids .k-card:hover,.kids .k-act:hover,.kids .k-bands button:hover{transform:none}}
 @media print{.kids{background:#fff}.kids .k-sheet{box-shadow:none}}
 .kids [tabindex="-1"]:focus,.kids [tabindex="-1"]:focus-visible{outline:none}
+
+/* =====================================================================================
+   r17 (2026-12-09) age-specific rewards: Little Lambs = stickers (unchanged friendly style), Explorers = gems, Scribes = medals.
+   ===================================================================================== */
+.kids .k-rewards{gap:14px}
+.kids .k-reward{position:relative;}
+.kids .k-rewards:not([data-reward=sticker]) .k-reward{width:84px;height:84px;border-radius:24px;transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s,filter .2s}
+.kids .k-reward .k-rw{display:block}
+.kids .k-reward .k-stk{font-size:38px;line-height:1}
+.kids .k-gem{width:54px;height:54px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.22))}
+.kids .k-medal{width:52px;height:60px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.kids .k-rewards[data-reward=gem] .k-reward{border-radius:22px;background:linear-gradient(160deg,var(--k-paper),var(--k-paper2))}
+.kids .k-rewards[data-reward=medal] .k-reward{border-radius:20px;background:linear-gradient(160deg,var(--k-paper),var(--k-paper2))}
+/* not yet earned: soft, muted, but still clearly the same reward */
+.kids .k-rewards[data-reward=gem] .k-reward:not(.got),.kids .k-rewards[data-reward=medal] .k-reward:not(.got){filter:grayscale(.85);opacity:.42}
+.kids .k-rewards[data-reward=gem] .k-reward:not(.got),.kids .k-rewards[data-reward=medal] .k-reward:not(.got){border:1px dashed var(--k-line);box-shadow:none}
+.kids .k-rewards[data-reward=gem] .k-reward.got{border:1px solid color-mix(in srgb,#6f8cff 45%,var(--k-line));box-shadow:var(--k-sh),0 0 26px -8px rgba(110,140,255,.55)}
+.kids .k-rewards[data-reward=medal] .k-reward.got{border:1px solid color-mix(in srgb,var(--k-gold) 60%,var(--k-line));box-shadow:var(--k-sh),0 0 24px -8px color-mix(in srgb,var(--k-gold) 75%,transparent)}
+.kids .k-rewards:not([data-reward=sticker]) .k-reward.got{animation:kPop .45s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes kPop{from{transform:scale(.85)}to{transform:scale(1)}}
+@media (hover:hover){.kids .k-rewards:not([data-reward=sticker]) .k-reward.got:hover{transform:translateY(-3px)}}
+@media (max-width:380px){.kids .k-rewards:not([data-reward=sticker]) .k-reward{width:76px;height:76px}.kids .k-gem{width:48px;height:48px}.kids .k-medal{width:46px;height:54px}}

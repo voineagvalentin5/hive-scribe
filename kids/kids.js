@@ -216,7 +216,7 @@ function exit(){
 K.exit = exit;
 function stopAll(){ TTS.stop(); if(songTimer){ clearTimeout(songTimer); songTimer=null; } readState=null; }
 function toast(msg){ const t=root.querySelector('#kToast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('on'),2200); }
-function starToast(sid,a){ if(award(sid,a)){ const n=starCount(sid); toast(n===STAR_ACTS.length?T('toastSticker'):T('toastStar')); } }
+function starToast(sid,a){ if(award(sid,a)){ const n=starCount(sid); toast(n===STAR_ACTS.length?T(reward().toast):T('toastStar')); } }
 function storyById(id){ return K.stories.find(s=>s.id===id); }
 function stars(sid){ const n=starCount(sid); return `<span class="k-stars" aria-label="${E(T('starsAria',{n,total:STAR_ACTS.length}))}">${STAR_ACTS.map((a,i)=>`<span class="${i<n?'on':''}">★</span>`).join('')}</span>`; }
 
@@ -249,6 +249,47 @@ function render(){
 }
 function setTitle(t){ root.querySelector('#kTitle').textContent=t; const r=route(); root.classList.toggle('k-sub', !!(r&&r.sid)); }
 
+// ---------- rewards by age group (r17): Little Lambs = stickers, Explorers = gems, Scribes = medals ----------
+// Progress is stored as stars per activity (hiveScribe.kids.v1: done[story][activity]); a reward is simply
+// "all 4 stars in a story", so a reward earned in one age group still counts in the others. No storage change.
+const REWARD = {
+  little:{kind:'sticker', my:'myStickers', earned:'stickerEarned', notYet:'stickerNotYet', have1:'haveSticker', haveN:'haveStickers', earn:'earnSticker', toast:'toastSticker', grown2:'grown2', reset:'reset', resetConfirm:'resetConfirm'},
+  middle:{kind:'gem',     my:'myGems',     earned:'gemEarned',     notYet:'gemNotYet',     have1:'haveGem',     haveN:'haveGems',     earn:'earnGem',     toast:'toastGem',     grown2:'grown2.gem', reset:'reset.gem', resetConfirm:'resetConfirm.gem'},
+  big:   {kind:'medal',   my:'myMedals',   earned:'medalEarned',   notYet:'medalNotYet',   have1:'haveMedal',   haveN:'haveMedals',   earn:'earnMedal',   toast:'toastMedal',   grown2:'grown2.medal', reset:'reset.medal', resetConfirm:'resetConfirm.medal'}
+};
+const reward = ()=>REWARD[band()]||REWARD.little;
+const GEM = { // story -> [light, mid, dark] jewel tones
+  creation:['#a8f0b8','#3cc26a','#17703a'], noah:['#a9dcff','#3f9bf0','#1b4f9c'], david:['#ffd79a','#f09a2c','#9c4f0f'],
+  jonah:['#a6f2ea','#2cc2b4','#0f6e66'], birth:['#dcc4ff','#9a64ec','#55309a'], storm:['#b9c8ff','#5b76ee','#2a3c9c'] };
+function gemSVG(sid){
+  const [l,m,d]=GEM[sid]||GEM.noah; const g='gem'+sid+ (++gid);
+  return `<svg class="k-rw k-gem" viewBox="0 0 64 64" aria-hidden="true"><defs>
+    <linearGradient id="${g}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${l}"/><stop offset=".55" stop-color="${m}"/><stop offset="1" stop-color="${d}"/></linearGradient>
+    <linearGradient id="${g}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <path d="M19 9h26l13 15-26 33L6 24z" fill="url(#${g}a)" stroke="${d}" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M6 24h52M19 9l7 15M45 9l-7 15M26 24l6 33M38 24l-6 33" fill="none" stroke="${d}" stroke-width="1.2" stroke-opacity=".55" stroke-linejoin="round"/>
+    <path d="M19 9h26l-7 15h-12z" fill="#fff" opacity=".22"/>
+    <path d="M20 12l6 11-7 0z" fill="url(#${g}b)"/></svg>`;
+}
+function medalSVG(sid, i){
+  const g='mdl'+sid+(++gid);
+  return `<svg class="k-rw k-medal" viewBox="0 0 64 72" aria-hidden="true"><defs>
+    <radialGradient id="${g}a" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e8b23a"/><stop offset="1" stop-color="#9a6a12"/></radialGradient>
+    <linearGradient id="${g}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f2f3a"/><stop offset="1" stop-color="#5c1b24"/></linearGradient></defs>
+    <path d="M18 2h11l7 14-8 6z" fill="url(#${g}b)"/><path d="M46 2H35l-7 14 8 6z" fill="#2d3f7a"/>
+    <path d="M18 2h11l3 6-8 2z" fill="#fff" opacity=".12"/>
+    <circle cx="32" cy="44" r="25" fill="url(#${g}a)" stroke="#7a5310" stroke-width="1.6"/>
+    <circle cx="32" cy="44" r="19.5" fill="none" stroke="#fff3c4" stroke-width="1.4" opacity=".8"/>
+    <circle cx="32" cy="44" r="16.5" fill="#f6dc8c" opacity=".28"/>
+    <path d="M32 34.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5-4.7-4.6 6.5-.9z" fill="#7a5310" opacity=".85"/></svg>`;
+}
+function rewardIcon(s, i){
+  const r=reward();
+  if(r.kind==='gem') return gemSVG(s.id);
+  if(r.kind==='medal') return medalSVG(s.id, i);
+  return `<span class="k-rw k-stk" aria-hidden="true">${s.emoji}</span>`;
+}
+
 // ---------- home ----------
 function viewHome(){
   const total=K.stories.reduce((n,s)=>n+starCount(s.id),0);
@@ -260,13 +301,13 @@ function viewHome(){
     <div class="k-bands" role="radiogroup" aria-label="${E(T('ageGroup'))}">${K.bands.map(b=>`<button role="radio" aria-checked="${b.id===band()}" data-band="${b.id}"><span class="e">${b.emoji}</span><b>${E(bandName(b))}</b><small>${E(bandAges(b))}</small></button>`).join('')}</div>
     <h2 class="k-h2">${E(T('pickStory'))}</h2>
     <div class="k-grid">${K.stories.map(s=>`<a class="k-card" href="#kids/${s.id}" style="--c:${s.color}">${coverArt(s, '')}<span class="k-card-t"><b>${s.emoji} ${E(s.title)}</b><small>${E(s.ref.split(';')[0])}</small>${stars(s.id)}</span></a>`).join('')}</div>
-    <h2 class="k-h2">${E(T('myStickers'))} <small>${total} ★</small></h2>
-    <div class="k-stickers">${K.stories.map(s=>`<span class="k-sticker${starCount(s.id)===STAR_ACTS.length?' got':''}" title="${E(s.title)}" aria-label="${E(T(starCount(s.id)===STAR_ACTS.length?'stickerEarned':'stickerNotYet',{title:s.title}))}">${s.emoji}</span>`).join('')}</div>
-    <p class="k-small">${stickers.length?E(T(stickers.length>1?'haveStickers':'haveSticker',{n:stickers.length}))+' ':''}${E(T('earnSticker'))}</p>
+    <h2 class="k-h2 k-rw-h" id="kRewards">${E(T(reward().my))} <small>${total} ★</small></h2>
+    <div class="k-stickers k-rewards" data-reward="${reward().kind}">${K.stories.map((s,i)=>{ const got=starCount(s.id)===STAR_ACTS.length; return `<span class="k-sticker k-reward${got?' got':''}" title="${E(s.title)}" aria-label="${E(T(got?reward().earned:reward().notYet,{title:s.title}))}">${rewardIcon(s,i)}</span>`; }).join('')}</div>
+    <p class="k-small">${stickers.length?E(T(stickers.length>1?reward().haveN:reward().have1,{n:stickers.length}))+' ':''}${E(T(reward().earn))}</p>
     <details class="k-grown"><summary>${E(T('grownups'))}</summary>
       <p>${T('grown1')}</p>
-      <p>${E(T('grown2'))}</p>
-      <button class="k-btn ghost" data-reset>${E(T('reset'))}</button>
+      <p>${E(T(reward().grown2))}</p>
+      <button class="k-btn ghost" data-reset>${E(T(reward().reset))}</button>
     </details>
   </section>`;
 }
@@ -443,7 +484,7 @@ function onClick(e){
   if(t.id==='kBack'){ go(cur.act?`#kids/${cur.sid}`:'#kids'); return; }
   if(t.id==='kBandBtn'){ go('#kids'); setTimeout(()=>{ const b=root.querySelector('.k-bands [aria-checked=true]'); if(b) b.focus(); },50); return; }
   if(t.dataset.band){ P.band=t.dataset.band; save(); render(); const b=root.querySelector(`.k-bands [data-band="${P.band}"]`); if(b) b.focus(); return; }
-  if(t.hasAttribute('data-reset')){ if(confirm(T('resetConfirm'))){ P={band:P.band,done:{},quiz:{}}; save(); render(); } return; }
+  if(t.hasAttribute('data-reset')){ if(confirm(T(reward().resetConfirm))){ P={band:P.band,done:{},quiz:{}}; save(); render(); } return; }
   if(t.dataset.pg && readState){ const st=readState; const was=st.playing; st.playing=false; TTS.stop(); st.sent=0; st.pg=Math.max(0,Math.min(st.s.pages.length, st.pg+(+t.dataset.pg))); drawPage(); if(was && st.pg<st.s.pages.length) readPlay(); return; }
   if(t.id==='kPlay'){ readPlay(); return; }
   if(t.hasAttribute('data-finish') && s){ starToast(s.id,'read'); t.disabled=true; t.textContent='⭐ '+T('starSaved'); return; }
