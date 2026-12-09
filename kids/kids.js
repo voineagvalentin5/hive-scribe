@@ -97,7 +97,20 @@ function scene(spec, label){
     `<rect width="320" height="200" fill="url(#sky${id})"/>`+
     parts.map(p=>p[2]).join('').replace(/url\(#deep\)/g,`url(#sky${id})`)+`</svg>`;
 }
-function pageArt(p, label){ return p.img ? `<img class="k-scene" src="${E(p.img)}" alt="${E(label||'')}">` : scene(p.art, label); }
+// Illustrations: one painted image per story page AND per age group (kids/art/<story>-<c|1..5>-<little|middle|big>.webp),
+// so each age group sees its own picture style (little = bright & simple, middle = storybook, big = realistic).
+// A page may override with img:"path" (same for all ages) or img:{little:"..",middle:"..",big:".."}.
+// If an image is missing or fails to load, the inline SVG scene is drawn instead.
+const ART_V = '20261209-r16';
+const imgTag = (src, label, spec, eager)=>`<img class="k-scene k-img" src="${E(src)}" alt="${E(label||'')}" width="880" height="550" decoding="async"${eager?' fetchpriority="high"':' loading="lazy"'} data-art="${E(spec||'')}">`;
+function artSrc(s, i, b){ // i: page index, or 'c' for the cover
+  const p = i==='c' ? s : s.pages[i]; const o = p && p.img;
+  if(o) return typeof o==='string' ? o : (o[b]||o.middle||'');
+  return `kids/art/${s.id}-${i==='c'?'c':(i+1)}-${b}.webp?v=${ART_V}`;
+}
+function pageArt(p, label, s, i){ return s ? imgTag(artSrc(s,i,band()), label, p.art, i===0) : (p.img ? imgTag(typeof p.img==='string'?p.img:(p.img[band()]||p.img.middle), label, p.art) : scene(p.art, label)); }
+function coverArt(s, label, eager){ return imgTag(artSrc(s,'c',band()), label, s.cover||s.pages[0].art, eager); }
+function preloadArt(s, i){ if(!s.pages[i]) return; try{ const im=new Image(); im.src=artSrc(s,i,band()); }catch(e){} }
 K.scene = scene;
 
 // ===================== read-aloud (Web Speech API) =====================
@@ -150,6 +163,8 @@ function el(){
   root.innerHTML=`<div class="k-bar noprint"><button class="k-back" id="kBack" aria-label="${E(T('back'))}"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="k-title"><img class="k-title-ic" src="kids/scribelets-icon-64.png" srcset="kids/scribelets-icon-64.png 1x, kids/scribelets-icon-128.png 2x, kids/scribelets-icon-256.png 4x" width="28" height="28" alt="" decoding="async"><span id="kTitle">${E(T('title'))}</span></div><button class="k-band" id="kBandBtn" aria-label="${E(T('changeAge'))}"></button><button class="k-exit" id="kExit" aria-label="${E(T('exitAria'))}" aria-describedby="kExitHint"><span class="k-ring" aria-hidden="true"></span><span class="k-exit-x" aria-hidden="true">✕</span> <span class="k-exit-t">${E(T('exit'))}</span></button><div class="k-exit-hint" id="kExitHint" role="status" aria-live="polite">${E(T('exitHint'))}</div></div><div class="k-body" id="kBody"></div><div class="k-toast" id="kToast" role="status" aria-live="polite"></div>`;
   document.body.appendChild(root);
   root.addEventListener('click', onClick);
+  // If an illustration is missing/offline-uncached, fall back to the built-in SVG scene (never a broken picture).
+  root.addEventListener('error', e=>{ const t=e.target; if(t && t.tagName==='IMG' && t.classList.contains('k-img')){ const d=document.createElement('div'); d.innerHTML=scene(t.dataset.art, t.alt); t.replaceWith(d.firstChild); } }, true);
   bindHold();
   return root;
 }
@@ -244,7 +259,7 @@ function viewHome(){
     ${P.band?'':`<p class="k-tip">${E(T('pickAgeTip'))}</p>`}
     <div class="k-bands" role="radiogroup" aria-label="${E(T('ageGroup'))}">${K.bands.map(b=>`<button role="radio" aria-checked="${b.id===band()}" data-band="${b.id}"><span class="e">${b.emoji}</span><b>${E(bandName(b))}</b><small>${E(bandAges(b))}</small></button>`).join('')}</div>
     <h2 class="k-h2">${E(T('pickStory'))}</h2>
-    <div class="k-grid">${K.stories.map(s=>`<a class="k-card" href="#kids/${s.id}" style="--c:${s.color}">${scene(s.cover||s.pages[0].art, s.title)}<span class="k-card-t"><b>${s.emoji} ${E(s.title)}</b><small>${E(s.ref.split(';')[0])}</small>${stars(s.id)}</span></a>`).join('')}</div>
+    <div class="k-grid">${K.stories.map(s=>`<a class="k-card" href="#kids/${s.id}" style="--c:${s.color}">${coverArt(s, '')}<span class="k-card-t"><b>${s.emoji} ${E(s.title)}</b><small>${E(s.ref.split(';')[0])}</small>${stars(s.id)}</span></a>`).join('')}</div>
     <h2 class="k-h2">${E(T('myStickers'))} <small>${total} ★</small></h2>
     <div class="k-stickers">${K.stories.map(s=>`<span class="k-sticker${starCount(s.id)===STAR_ACTS.length?' got':''}" title="${E(s.title)}" aria-label="${E(T(starCount(s.id)===STAR_ACTS.length?'stickerEarned':'stickerNotYet',{title:s.title}))}">${s.emoji}</span>`).join('')}</div>
     <p class="k-small">${stickers.length?E(T(stickers.length>1?'haveStickers':'haveSticker',{n:stickers.length}))+' ':''}${E(T('earnSticker'))}</p>
@@ -258,7 +273,7 @@ function viewHome(){
 // ---------- story hub ----------
 function viewHub(s){
   return `<section class="k-hub" style="--c:${s.color}">
-    <div class="k-hero">${s.cover?scene(s.cover,s.title):pageArt(s.pages[0], s.title)}</div>
+    <div class="k-hero">${coverArt(s, s.title, true)}</div>
     <h1 class="k-h1">${s.emoji} ${E(s.title)}</h1>
     <p class="k-ref">${E(s.ref)}</p>
     <p class="k-big">${E(s.bigIdea[band()])}</p>
@@ -287,9 +302,10 @@ function drawPage(){
   } else {
     const p=s.pages[st.pg]; const sents=splitSentences(p.t[band()]);
     st.sents=sents;
-    body.innerHTML=`<div class="k-art">${pageArt(p, T('pageAlt',{title:s.title,n:st.pg+1}))}</div>
+    body.innerHTML=`<div class="k-art">${pageArt(p, T('pageAlt',{title:s.title,n:st.pg+1}), s, st.pg)}</div>
       <p class="k-label">${E(T('retelling',{ref:s.ref,n:st.pg+1,total:n}))}</p>
       <p class="k-text" id="kText">${sentenceHTML(sents)}</p>`;
+    preloadArt(s, st.pg+1);
   }
   root.querySelector('#kDots').innerHTML=[...Array(n+1)].map((_,i)=>`<span class="${i===st.pg?'on':''}${i===n?' end':''}"></span>`).join('');
   root.querySelectorAll('[data-pg]').forEach(b=>{ b.disabled = (+b.dataset.pg<0 && st.pg===0) || (+b.dataset.pg>0 && st.pg>=n); });

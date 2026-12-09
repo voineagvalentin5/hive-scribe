@@ -169,18 +169,162 @@ body.kids-open{overflow:hidden}
   .k-verse{background:#fff;border:1px solid #999;border-left:6px solid #666}
 }
 
-
-/* Follow Hive Scribe dark mode: kids stay colorful, on a dark surface. */
+/* =====================================================================================
+   r16 (2026-12-09) premium skin: warm paper + gold in light, near-black + gold in dark (same palette as Hive Scribe).
+   One variable set drives every kids surface so light and dark never mix. Dark follows the app theme
+   (data-theme=dark, or the system when the app theme is automatic).
+   ===================================================================================== */
+.kids{
+  --k-bg:#f6efdf;--k-paper:#fffdf7;--k-paper2:#f7f0df;--k-ink:#2a2233;--k-ink2:#5b5368;--k-line:#e6d8b8;
+  --k-gold:#e8b23a;--k-goldtx:#8f6200;--k-glow:rgba(232,178,58,.30);--k-sky:#2f6fb3;--k-skytx:#1f63b0;
+  --k-yes:#2f8048;--k-not:#b44a2f;--k-hl:#fff1b0;--k-hl2:#ffd23f;--k-dot:#e3d6b8;
+  --k-sh:0 1px 2px rgba(70,45,0,.08),0 12px 28px -12px rgba(90,60,0,.28);
+  --k-sh2:0 2px 4px rgba(70,45,0,.10),0 22px 40px -16px rgba(90,60,0,.38);
+  --k-r:26px;
+  background:radial-gradient(900px 420px at 50% -80px,var(--k-glow),transparent 70%),var(--k-bg);
+  letter-spacing:.005em}
 html[data-theme=dark] .kids{
-  --k-bg:#16141c;--k-paper:#241f2c;--k-ink:#f3efe8;--k-ink2:#c9c2d0;--k-line:#3d3748;
+  --k-bg:#0e0f12;--k-paper:#18191e;--k-paper2:#202228;--k-ink:#f2efe8;--k-ink2:#c5c0b6;--k-line:#2d2f37;
+  --k-gold:#e8b23a;--k-goldtx:#f0c35a;--k-glow:rgba(232,178,58,.16);--k-sky:#6fa6e0;--k-skytx:#9cc4f0;
+  --k-yes:#7fd196;--k-not:#f0937a;--k-hl:#4a3c12;--k-hl2:#8a6a12;--k-dot:#34363f;
+  --k-sh:0 1px 0 rgba(255,255,255,.04) inset,0 14px 30px -14px rgba(0,0,0,.8);
+  --k-sh2:0 1px 0 rgba(255,255,255,.06) inset,0 26px 44px -18px rgba(0,0,0,.9)}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) .kids{
+  --k-bg:#0e0f12;--k-paper:#18191e;--k-paper2:#202228;--k-ink:#f2efe8;--k-ink2:#c5c0b6;--k-line:#2d2f37;
+  --k-gold:#e8b23a;--k-goldtx:#f0c35a;--k-glow:rgba(232,178,58,.16);--k-sky:#6fa6e0;--k-skytx:#9cc4f0;
+  --k-yes:#7fd196;--k-not:#f0937a;--k-hl:#4a3c12;--k-hl2:#8a6a12;--k-dot:#34363f;
+  --k-sh:0 1px 0 rgba(255,255,255,.04) inset,0 14px 30px -14px rgba(0,0,0,.8);
+  --k-sh2:0 1px 0 rgba(255,255,255,.06) inset,0 26px 44px -18px rgba(0,0,0,.9)}}
+.kids :focus-visible{outline:3px solid var(--k-gold);outline-offset:3px;border-radius:14px}
+.kids h1,.kids h2,.kids h3{font-weight:800;letter-spacing:-.01em}
+/* layout widths */
+.kids .k-body{max-width:760px;padding:22px 18px calc(48px + env(safe-area-inset-bottom))}
+.kids .k-body:has(.k-home){max-width:1080px}
+.kids .k-body>section{animation:kRise .38s cubic-bezier(.2,.7,.2,1) both}
+@keyframes kRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes kFade{from{opacity:0}to{opacity:1}}
+/* top bar */
+.kids .k-bar{gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:color-mix(in srgb,var(--k-bg) 78%,transparent);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid var(--k-line)}
+.kids .k-back,.kids .k-exit,.kids .k-band{min-height:46px;border:1px solid var(--k-line);background:var(--k-paper);border-radius:15px;font-weight:700;box-shadow:var(--k-sh);transition:transform .15s,border-color .15s,background .15s}
+.kids .k-back:hover,.kids .k-exit:hover,.kids .k-band:hover{border-color:var(--k-gold)}
+.kids .k-back:active,.kids .k-band:active{transform:scale(.96)}
+.kids .k-band{background:color-mix(in srgb,var(--k-gold) 14%,var(--k-paper));padding:0 14px;color:var(--k-ink)}
+.kids .k-title{font-size:1.02rem;font-weight:800;letter-spacing:-.01em}
+.kids .k-exit{color:var(--k-ink2)}
+.kids .k-exit.holding{color:var(--k-ink)}
+/* home */
+.kids .k-brand{font-size:.62em;letter-spacing:.14em;color:var(--k-ink2)}
+.kids .k-brand b{color:var(--k-goldtx)}
+.kids .k-brand-ic{border-radius:10px;box-shadow:var(--k-sh)}
+.kids .k-hello{font-size:2.05em;line-height:1.08;margin:12px 0 18px;font-weight:900;letter-spacing:-.02em}
+.kids .k-hello span{display:block;margin-top:6px;font-size:.52em;font-weight:700;letter-spacing:0;color:var(--k-goldtx)}
+.kids .k-h2{font-size:1.18em;margin:30px 0 14px;font-weight:800}
+.kids .k-h2 small{color:var(--k-goldtx);font-weight:800}
+.kids .k-tip{background:color-mix(in srgb,var(--k-gold) 16%,var(--k-paper));color:var(--k-ink);border:1px solid color-mix(in srgb,var(--k-gold) 40%,var(--k-line));border-radius:16px;padding:12px 14px}
+/* age picker */
+.kids .k-bands{gap:10px;max-width:640px}
+.kids .k-bands button{position:relative;min-height:112px;border:1px solid var(--k-line);background:var(--k-paper);border-radius:24px;gap:3px;padding:10px 6px;box-shadow:var(--k-sh);transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
+.kids .k-bands button:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--k-gold) 60%,var(--k-line))}
+.kids .k-bands button:active{transform:scale(.97)}
+.kids .k-bands .e{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:27px;background:color-mix(in srgb,var(--k-gold) 14%,var(--k-paper2));margin-bottom:2px}
+.kids .k-bands b{font-size:15px;font-weight:800}
+.kids .k-bands small{font-size:12.5px;color:var(--k-ink2)}
+.kids .k-bands [aria-checked=true]{border:2px solid var(--k-gold);background:color-mix(in srgb,var(--k-gold) 13%,var(--k-paper));box-shadow:0 0 0 4px color-mix(in srgb,var(--k-gold) 22%,transparent),var(--k-sh)}
+.kids .k-bands [aria-checked=true]::after{content:"✓";position:absolute;top:8px;right:9px;width:22px;height:22px;border-radius:50%;background:var(--k-gold);color:#2a1d00;font-size:13px;font-weight:900;display:grid;place-items:center}
+.kids .k-bands [aria-checked=true] .e{background:color-mix(in srgb,var(--k-gold) 30%,var(--k-paper2))}
+/* image base */
+.kids .k-scene{border-radius:var(--k-r);background:var(--k-paper2)}
+.kids .k-img{object-fit:cover;animation:kFade .4s ease both}
+/* story cards */
+.kids .k-grid{gap:16px}
+@media (min-width:600px){.kids .k-grid{grid-template-columns:repeat(3,1fr);gap:20px}}
+.kids .k-card{position:relative;display:flex;flex-direction:column;border-radius:var(--k-r);border:1px solid var(--k-line);background:var(--k-paper);box-shadow:var(--k-sh);transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s,border-color .22s;overflow:hidden}
+.kids .k-card:hover{transform:translateY(-5px);box-shadow:var(--k-sh2);border-color:color-mix(in srgb,var(--c) 55%,var(--k-line))}
+.kids .k-card:active{transform:translateY(-1px) scale(.985)}
+.kids .k-card .k-scene{border-radius:0;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.kids .k-card:hover .k-scene{transform:scale(1.045)}
+.kids .k-card::before{content:"";position:absolute;left:0;right:0;top:0;height:0}
+.kids .k-card-t{position:relative;background:var(--k-paper);padding:12px 14px 14px;gap:3px;border-top:3px solid var(--c)}
+.kids .k-card-t b{font-size:15.5px;font-weight:800;line-height:1.2}
+.kids .k-card-t small{font-size:12px;color:var(--k-ink2);font-weight:600}
+.kids .k-stars{margin-top:4px;letter-spacing:2px}
+.kids .k-stars span{color:color-mix(in srgb,var(--k-ink) 22%,var(--k-paper));font-size:15px}
+.kids .k-stars span.on{color:var(--k-gold)}
+/* stickers */
+.kids .k-sticker{background:var(--k-paper2);border:2px dashed var(--k-line);box-shadow:none}
+.kids .k-sticker.got{background:color-mix(in srgb,var(--k-gold) 18%,var(--k-paper));border:2px solid var(--k-gold);box-shadow:0 6px 14px -6px color-mix(in srgb,var(--k-gold) 70%,transparent)}
+.kids .k-grown{background:var(--k-paper);border:1px solid var(--k-line);border-radius:20px;box-shadow:var(--k-sh)}
+/* story hub */
+.kids .k-hero{position:relative;border-radius:30px;overflow:hidden;box-shadow:var(--k-sh2)}
+.kids .k-hero .k-scene{border-radius:0;aspect-ratio:16/10}
+.kids .k-hero::after{content:"";position:absolute;inset:0;border-radius:30px;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.28));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);pointer-events:none}
+.kids .k-h1{font-size:1.6em;margin:20px 0 4px;font-weight:900;letter-spacing:-.02em}
+.kids .k-ref{color:var(--k-ink2);font-weight:700;letter-spacing:.02em}
+.kids .k-big{background:color-mix(in srgb,var(--c,var(--k-gold)) 11%,var(--k-paper));border:1px solid color-mix(in srgb,var(--c,var(--k-gold)) 28%,var(--k-line));border-left:6px solid var(--c,var(--k-gold));border-radius:20px;padding:14px 18px;font-weight:700;color:var(--k-ink)}
+.kids .k-acts{gap:14px}
+.kids .k-act{min-height:128px;padding:16px;border-radius:24px;border:1px solid var(--k-line);background:var(--k-paper);box-shadow:var(--k-sh);transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s,border-color .2s;gap:4px}
+.kids .k-act:hover{transform:translateY(-4px);box-shadow:var(--k-sh2);border-color:color-mix(in srgb,var(--c) 55%,var(--k-line))}
+.kids .k-act:active{transform:scale(.98)}
+.kids .k-act .e{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:27px;background:color-mix(in srgb,var(--c) 16%,var(--k-paper2));margin-bottom:6px}
+.kids .k-act b{font-size:17px;font-weight:800}
+.kids .k-act small{font-size:12.5px;color:var(--k-ink2);font-weight:600}
+.kids .k-act i{top:12px;right:14px;color:var(--k-dot);font-size:22px}
+.kids .k-act i.on{color:var(--k-gold);text-shadow:0 0 12px color-mix(in srgb,var(--k-gold) 60%,transparent)}
+/* buttons */
+.kids .k-btn{min-height:56px;border-radius:18px;background:var(--c,var(--k-sky));box-shadow:0 10px 22px -10px color-mix(in srgb,var(--c,var(--k-sky)) 80%,#000),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .15s,filter .15s}
+.kids .k-btn:hover{filter:brightness(1.08)}
+.kids .k-btn:active{transform:scale(.97);box-shadow:none}
+.kids .k-btn.ghost{background:var(--k-paper);border:1px solid var(--k-line);box-shadow:var(--k-sh);color:var(--k-ink) !important}
+.kids .k-btn.ghost:hover{border-color:var(--k-gold);filter:none}
+/* reader */
+.kids .k-art{position:relative}
+.kids .k-art .k-scene{border-radius:30px;box-shadow:var(--k-sh2);aspect-ratio:16/10}
+.kids .k-label{display:inline-block;margin:16px 0 8px;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--c,var(--k-gold)) 14%,var(--k-paper2));color:var(--k-ink2);font-size:.62em;letter-spacing:.07em;font-weight:800}
+.kids .k-text{font-size:1.2em;line-height:1.6;font-weight:600;margin:4px 0 12px}
+.kids[data-band=little] .k-text{font-size:1.38em}
+.kids .k-s.on{background:var(--k-hl);box-shadow:0 0 0 3px var(--k-hl)}
+.kids .k-w.on{background:var(--k-hl2);color:var(--k-ink)}
+.kids .k-ctrl{gap:12px;margin:14px 0 8px}
+.kids .k-round{width:60px;height:60px;border:1px solid var(--k-line);background:var(--k-paper);box-shadow:var(--k-sh);color:var(--k-ink);transition:transform .15s,border-color .15s}
+.kids .k-round:hover:not(:disabled){border-color:var(--k-gold)}
+.kids .k-round:active:not(:disabled){transform:scale(.93)}
+.kids .k-play{min-height:60px;border-radius:30px;background:var(--c,var(--k-sky));box-shadow:0 12px 24px -10px color-mix(in srgb,var(--c,var(--k-sky)) 85%,#000),inset 0 1px 0 rgba(255,255,255,.24);transition:transform .15s}
+.kids .k-play:active:not(:disabled){transform:scale(.97)}
+.kids .k-dots{gap:6px;margin:12px 0}
+.kids .k-dots span{width:22px;height:6px;border-radius:3px;background:var(--k-dot);transition:width .25s,background .25s;transform:none}
+.kids .k-dots span.on{width:40px;background:var(--c,var(--k-gold));transform:none}
+.kids .k-dots span.end{border-radius:3px}
+/* verse + panels + quiz + song */
+.kids .k-verse{background:color-mix(in srgb,var(--c,var(--k-sky)) 9%,var(--k-paper));border:1px solid var(--k-line);border-left:6px solid var(--c,var(--k-sky));border-radius:20px}
+.kids .k-verse figcaption{color:var(--k-goldtx)}
+.kids .k-panel,.kids .k-sheet{background:var(--k-paper);border:1px solid var(--k-line);border-radius:22px;box-shadow:var(--k-sh)}
+.kids .k-panel h3,.kids .k-sec h3{color:var(--k-goldtx)}
+.kids .k-sec{border-top:1px dashed var(--k-line)}
+.kids .k-opt{border:2px solid var(--k-line);background:var(--k-paper);border-radius:22px;color:var(--k-ink);box-shadow:var(--k-sh);transition:transform .15s,border-color .15s,background .15s}
+.kids .k-opt:hover:not(:disabled){border-color:var(--k-gold);transform:translateY(-2px)}
+.kids .k-opt.ok{border-color:var(--k-yes);background:color-mix(in srgb,var(--k-yes) 18%,var(--k-paper))}
+.kids .k-opt.no{border-color:var(--k-not);background:color-mix(in srgb,var(--k-not) 16%,var(--k-paper))}
+.kids .k-fb .yes{color:var(--k-yes)}
+.kids .k-fb .not{color:var(--k-not)}
+.kids .k-say{border:1px solid var(--k-line);background:var(--k-paper);color:var(--k-ink)}
+.kids .k-lyrics li{background:var(--k-paper);border:1px solid var(--k-line);color:var(--k-ink)}
+.kids .k-lyrics li.v{color:var(--k-skytx)}
+.kids .k-lyrics li.on{background:var(--k-hl);border-color:var(--k-gold)}
+.kids .k-beat span{background:var(--k-dot)}
+.kids .k-chk select{background:var(--k-paper);color:var(--k-ink);border:1px solid var(--k-line)}
+.kids .k-toast{background:var(--k-paper);color:var(--k-ink);border:1px solid var(--k-gold);box-shadow:var(--k-sh2)}
+.kids .k-exit-hint{background:var(--k-paper);color:var(--k-ink);border:1px solid var(--k-line);box-shadow:var(--k-sh2)}
+/* desktop / iPad */
+@media (min-width:900px){
+  .kids .k-hello{font-size:2.5em}
+  .kids .k-body{padding-top:34px}
+  .kids .k-body:has(.k-hub),.kids .k-body:has(.k-read){max-width:860px}
+  .kids .k-acts{grid-template-columns:repeat(3,1fr)}
+  .kids .k-act:last-child{grid-column:auto;min-height:128px}
+  .kids .k-card-t b{font-size:17px}
+  .kids .k-card-t{padding:14px 16px 16px}
 }
-html[data-theme=dark] .k-big{background:color-mix(in srgb,var(--c,var(--k-leaf)) 22%,var(--k-paper))}
-html[data-theme=dark] .k-tip{background:#3a3118;color:var(--k-ink)}
-html[data-theme=dark] .k-bands [aria-checked=true]{background:#3a3118;box-shadow:0 0 0 3px #c9a227 inset}
-html[data-theme=dark] .k-card{border-color:color-mix(in srgb,var(--c) 45%,var(--k-line));box-shadow:0 4px 0 color-mix(in srgb,var(--c) 30%,#000)}
-html[data-theme=dark] .k-sticker{background:#2a2530;border-color:#4a4554}
-html[data-theme=dark] .k-sticker.got{background:#3a3118}
-html[data-theme=dark] .k-s.on{background:#3a3118;box-shadow:0 0 0 3px #3a3118}
-html[data-theme=dark] .k-act{border-color:color-mix(in srgb,var(--c) 40%,var(--k-line))}
-html[data-theme=dark] .k-scene{background:#1c2836}
-html[data-theme=dark] .k-brand b,html[data-theme=dark] .k-h2 small{color:#e8b23a}
+@media (max-width:380px){.kids .k-hello{font-size:1.75em}.kids .k-bands button{min-height:104px}}
+@media (prefers-reduced-motion:reduce){.kids *,.kids *::before{animation:none !important;transition:none !important}.kids .k-card:hover,.kids .k-act:hover,.kids .k-bands button:hover{transform:none}}
+@media print{.kids{background:#fff}.kids .k-sheet{box-shadow:none}}
+.kids [tabindex="-1"]:focus,.kids [tabindex="-1"]:focus-visible{outline:none}
