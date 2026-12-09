@@ -434,19 +434,24 @@ html[data-theme=light] .kids .k-rewards[data-reward=medal] .k-reward.got{--rw-gl
     drop-shadow(0 0 2px color-mix(in srgb,var(--rw-glow,#e8b23a) calc(var(--rw-glow-o,.85) * var(--rw-k,1) * 60%),transparent))
     drop-shadow(0 0 3.5px color-mix(in srgb,var(--rw-glow,#e8b23a) calc(var(--rw-glow-o,.85) * var(--rw-k,1) * 30%),transparent))}
 
-/* --- medals: stacked drop-shadow on a copy masked to the disc (below the ribbon's suspension ring) --- */
+/* --- medals: stacked drop-shadow on a copy, masked to a circle around the disc (below the ribbon's suspension ring).
+   r21: the r20 copy was exactly the art's box with a top-down linear mask, and Chrome clipped the drop-shadow at that
+   box, leaving a visible rectangle behind the disc. The copy's box is now padded by 30px on every side (art centred,
+   same size) so the halo has room, and the mask is a soft-edged circle centred on the disc. --- */
+.kids .k-rewards[data-reward=medal] .k-reward{--rw-iw:82px;--rw-ih:164px}
 .kids .k-rewards[data-reward=medal] .k-reward.got::before{
-  content:"";position:absolute;left:50%;top:50%;width:82px;height:164px;transform:translate(-50%,-50%);
+  content:"";position:absolute;left:50%;top:50%;
+  width:calc(var(--rw-iw) + 60px);height:calc(var(--rw-ih) + 60px);transform:translate(-50%,-50%);
   pointer-events:none;z-index:0;
-  background:center/100% 100% no-repeat;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 47%,#000 52%);
-  mask-image:linear-gradient(to bottom,transparent 47%,#000 52%);
+  background:center/var(--rw-iw) var(--rw-ih) no-repeat;
+  -webkit-mask-image:radial-gradient(circle calc(var(--rw-iw) * .60) at 50% calc(50% + var(--rw-ih) * .25),#000 0 86%,transparent 100%);
+  mask-image:radial-gradient(circle calc(var(--rw-iw) * .60) at 50% calc(50% + var(--rw-ih) * .25),#000 0 86%,transparent 100%);
   filter:
     drop-shadow(0 0 1.5px color-mix(in srgb,var(--rw-glow,#e8b23a) calc(var(--rw-glow-o,.85) * var(--rw-k,1) * 95%),transparent))
     drop-shadow(0 0 3px color-mix(in srgb,var(--rw-glow,#e8b23a) calc(var(--rw-glow-o,.85) * var(--rw-k,1) * 75%),transparent))
     drop-shadow(0 0 6px color-mix(in srgb,var(--rw-glow,#e8b23a) calc(var(--rw-glow-o,.85) * var(--rw-k,1) * 45%),transparent))}
 .kids .k-rewards[data-reward=medal] .k-reward.got > *{position:relative;z-index:1}
-@media (max-width:380px){.kids .k-rewards[data-reward=medal] .k-reward.got::before{width:75px;height:150px}}
+@media (max-width:380px){.kids .k-rewards[data-reward=medal] .k-reward{--rw-iw:75px;--rw-ih:150px}}
 .kids .k-rewards[data-reward=medal] .k-reward[data-story=creation].got::before{background-image:url("rewards/medal-creation.webp?v=20261209-r18")}
 .kids .k-rewards[data-reward=medal] .k-reward[data-story=noah].got::before{background-image:url("rewards/medal-noah.webp?v=20261209-r18")}
 .kids .k-rewards[data-reward=medal] .k-reward[data-story=david].got::before{background-image:url("rewards/medal-david.webp?v=20261209-r18")}
