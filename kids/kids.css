@@ -375,3 +375,45 @@ html[data-theme=dark] .kids{
   .kids .k-rewards[data-reward=medal] .k-reward{width:92px;height:158px}
   .kids .k-rewards[data-reward=medal] .k-medal{width:75px;height:150px}
 }
+
+/* =====================================================================================
+   r19 (2026-12-09) soft glow behind EARNED rewards only (stickers, gems, medals), tinted to each reward's own color.
+   Drawn with ::before so it sits behind the art and never touches it. Unearned rewards get no glow.
+   ===================================================================================== */
+.kids .k-rewards .k-reward.got{overflow:visible}
+.kids .k-rewards .k-reward.got::before{
+  content:"";position:absolute;left:50%;top:50%;width:175%;height:175%;transform:translate(-50%,-50%);
+  border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--rw-glow,#e8b23a) 85%,transparent) 0%,color-mix(in srgb,var(--rw-glow,#e8b23a) 48%,transparent) 40%,color-mix(in srgb,var(--rw-glow,#e8b23a) 14%,transparent) 62%,transparent 78%);
+  opacity:var(--rw-glow-o,.8);
+  animation:kGlow 5.5s ease-in-out infinite}
+.kids .k-rewards .k-reward.got > *{position:relative;z-index:1}
+@keyframes kGlow{0%,100%{opacity:calc(var(--rw-glow-o,.8) * .8);transform:translate(-50%,-50%) scale(.96)}50%{opacity:var(--rw-glow-o,.8);transform:translate(-50%,-50%) scale(1.04)}}
+/* sticker tints (story color; warm gold for the gold star) */
+.kids .k-rewards[data-reward=sticker] .k-reward[data-story=creation]{--rw-glow:#3f9b5a}
+.kids .k-rewards[data-reward=sticker] .k-reward[data-story=noah]{--rw-glow:#2f7fc1}
+.kids .k-rewards[data-reward=sticker] .k-reward[data-story=david]{--rw-glow:#c26a2b}
+.kids .k-rewards[data-reward=sticker] .k-reward[data-story=jonah]{--rw-glow:#1f8a8a}
+.kids .k-rewards[data-reward=sticker] .k-reward[data-story=birth]{--rw-glow:#e0a81c}
+.kids .k-rewards[data-reward=sticker] .k-reward[data-story=storm]{--rw-glow:#3a5fa8}
+/* gem tints (jewel colors) */
+.kids .k-rewards[data-reward=gem] .k-reward[data-story=creation]{--rw-glow:#2fbf62}
+.kids .k-rewards[data-reward=gem] .k-reward[data-story=noah]{--rw-glow:#2f7ff0}
+.kids .k-rewards[data-reward=gem] .k-reward[data-story=david]{--rw-glow:#f0a12c}
+.kids .k-rewards[data-reward=gem] .k-reward[data-story=jonah]{--rw-glow:#2cc2b4}
+.kids .k-rewards[data-reward=gem] .k-reward[data-story=birth]{--rw-glow:#9a64ec}
+.kids .k-rewards[data-reward=gem] .k-reward[data-story=storm]{--rw-glow:#e0354a}
+/* medal tint: warm gold */
+.kids .k-rewards[data-reward=medal] .k-reward{--rw-glow:#e8b23a}
+/* medal glow centered on the disc (lower part), a touch wider */
+.kids .k-rewards[data-reward=medal] .k-reward.got::before{top:68%;width:190%;height:80%}
+/* dark theme: a little stronger so it reads on near-black */
+html[data-theme=dark] .kids .k-rewards .k-reward.got{--rw-glow-o:.85}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) .kids .k-rewards .k-reward.got{--rw-glow-o:.85}}
+/* light theme: softer, so it stays tasteful on cream */
+html[data-theme=light] .kids .k-rewards .k-reward.got{--rw-glow-o:.6}
+@media (prefers-color-scheme:light){html:not([data-theme=dark]) .kids .k-rewards .k-reward.got{--rw-glow-o:.6}}
+@media (prefers-reduced-motion:reduce){.kids .k-rewards .k-reward.got::before{animation:none !important}}
+
+.kids .k-rewards[data-reward=sticker] .k-reward.got::before{width:200%;height:200%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--rw-glow,#e8b23a) 80%,transparent) 0%,color-mix(in srgb,var(--rw-glow,#e8b23a) 70%,transparent) 44%,color-mix(in srgb,var(--rw-glow,#e8b23a) 26%,transparent) 66%,transparent 82%)}

@@ -280,7 +280,7 @@ function viewHome(){
     <h2 class="k-h2">${E(T('pickStory'))}</h2>
     <div class="k-grid">${K.stories.map(s=>`<a class="k-card" href="#kids/${s.id}" style="--c:${s.color}">${coverArt(s, '')}<span class="k-card-t"><b>${s.emoji} ${E(s.title)}</b><small>${E(s.ref.split(';')[0])}</small>${stars(s.id)}</span></a>`).join('')}</div>
     <h2 class="k-h2 k-rw-h" id="kRewards">${E(T(reward().my))} <small>${total} ★</small></h2>
-    <div class="k-stickers k-rewards" data-reward="${reward().kind}">${K.stories.map((s,i)=>{ const got=starCount(s.id)===STAR_ACTS.length; return `<span class="k-sticker k-reward${got?' got':''}" title="${E(s.title)}" aria-label="${E(T(got?reward().earned:reward().notYet,{title:s.title}))}">${rewardIcon(s,i,got)}</span>`; }).join('')}</div>
+    <div class="k-stickers k-rewards" data-reward="${reward().kind}">${K.stories.map((s,i)=>{ const got=starCount(s.id)===STAR_ACTS.length; return `<span class="k-sticker k-reward${got?' got':''}" data-story="${s.id}" title="${E(s.title)}" aria-label="${E(T(got?reward().earned:reward().notYet,{title:s.title}))}">${rewardIcon(s,i,got)}</span>`; }).join('')}</div>
     <p class="k-small">${stickers.length?E(T(stickers.length>1?reward().haveN:reward().have1,{n:stickers.length}))+' ':''}${E(T(reward().earn))}</p>
     <details class="k-grown"><summary>${E(T('grownups'))}</summary>
       <p>${T('grown1')}</p>
