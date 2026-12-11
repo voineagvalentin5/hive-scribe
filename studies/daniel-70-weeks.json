@@ -2,9 +2,11 @@
  "id": "daniel-70-weeks",
  "title": "Daniel’s 70 Weeks",
  "es_title": "Las 70 semanas de Daniel",
+ "fr_title": "Les 70 semaines de Daniel",
  "subtitle": "Following a teaching by Truth Church: from the captivity in Babylon to the cross, the birth of the church, and the coming of the Lord",
  "blurb": "Daniel’s prayer in Babylon, Gabriel’s seventy weeks, the Messiah, the cross, the birth of the church, and what it means to watch.",
  "es_blurb": "La oración de Daniel en Babilonia, las setenta semanas de Gabriel, el Mesías, la cruz, el nacimiento de la iglesia y lo que significa velar.",
+ "fr_blurb": "La prière de Daniel à Babylone, les soixante-dix semaines de Gabriel, le Messie, la croix, la naissance de l’Église, et ce que signifie veiller.",
  "author": "Original lesson notes for Hive Scribe",
  "work": "Daniel’s 70 Weeks",
  "publisher": "Codex Hive Labs",
@@ -157,7 +159,8 @@
    "quoteRef": "Jer.29.10",
    "quoteFrag": [
     "After seventy years be accomplished at Babylon I will visit you",
-    "Cuando en Babilonia se cumplieren los setenta años, yo os visitaré"
+    "Cuando en Babilonia se cumplieren los setenta años, yo os visitaré",
+    "dès que soixante-dix ans seront écoulés pour Babylone, je me souviendrai de vous"
    ]
   },
   {
@@ -1396,6 +1399,7 @@
   {
    "phrase": "to finish the transgression",
    "es_phrase": "para acabar la prevaricación",
+   "fr_phrase": "pour faire cesser les transgressions",
    "note": "Isaiah says He was wounded for our transgressions. This study reads the first purpose as begun and answered at the cross.",
    "verses": [
     {
@@ -1409,6 +1413,7 @@
   {
    "phrase": "to make an end of sins",
    "es_phrase": "concluir el pecado",
+   "fr_phrase": "mettre fin aux péchés",
    "note": "Hebrews says He appeared to put away sin by the sacrifice of Himself.",
    "verses": [
     {
@@ -1422,6 +1427,7 @@
   {
    "phrase": "to make reconciliation for iniquity",
    "es_phrase": "expiar la iniquidad",
+   "fr_phrase": "expier l’iniquité",
    "note": "God was in Christ, reconciling the world to Himself. We were reconciled by the death of His Son.",
    "verses": [
     {
@@ -1449,6 +1455,7 @@
   {
    "phrase": "to bring in everlasting righteousness",
    "es_phrase": "traer la justicia de los siglos",
+   "fr_phrase": "amener la justice éternelle",
    "note": "The righteousness of God is revealed by faith of Jesus Christ. Jeremiah names the coming King THE LORD OUR RIGHTEOUSNESS, which Apostolic teaching reads as the LORD Himself come in flesh.",
    "verses": [
     {
@@ -1476,6 +1483,7 @@
   {
    "phrase": "to seal up the vision and prophecy",
    "es_phrase": "sellar la visión y la profecía",
+   "fr_phrase": "sceller la vision et le prophète",
    "note": "Jesus said that all things written in the Law, the Prophets and the Psalms must be fulfilled, and that He came not to destroy but to fulfil.",
    "verses": [
     {
@@ -1495,6 +1503,7 @@
   {
    "phrase": "to anoint the most Holy",
    "es_phrase": "ungir al Santo de los santos",
+   "fr_phrase": "oindre le Saint des saints",
    "note": "This teaching connects the phrase with Jesus, whom God anointed with the Holy Ghost and with power. Other readers take “the most Holy” as a place. The Hebrew can mean either.",
    "verses": [
     {

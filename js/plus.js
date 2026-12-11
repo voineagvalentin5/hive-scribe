@@ -371,13 +371,14 @@ HSP.copyLink = function(){
 const ALIAS={gn:'Gen',ge:'Gen',ex:'Exod',exo:'Exod',lv:'Lev',le:'Lev',nm:'Num',nu:'Num',dt:'Deut',de:'Deut',jos:'Josh',jdg:'Judg',jg:'Judg',ru:'Ruth','1sa':'1Sam','2sa':'2Sam','1ki':'1Kgs','2ki':'2Kgs','1kg':'1Kgs','2kg':'2Kgs','1ch':'1Chr','2ch':'2Chr',ne:'Neh',es:'Esth',est:'Esth',jb:'Job',ps:'Ps',psa:'Ps',psalm:'Ps',psalms:'Ps',pss:'Ps',pr:'Prov',prv:'Prov',ec:'Eccl',ecc:'Eccl',qoh:'Eccl',so:'Song',sos:'Song',ss:'Song',cant:'Song',canticles:'Song',is:'Isa',jr:'Jer',la:'Lam',ez:'Ezek',eze:'Ezek',dn:'Dan',da:'Dan',ho:'Hos',jl:'Joel',am:'Amos',ob:'Obad',jon:'Jonah',mi:'Mic',na:'Nah',hb:'Hab',zp:'Zeph',hg:'Hag',zc:'Zech',ml:'Mal',
   mt:'Matt',mk:'Mark',mr:'Mark',lk:'Luke',lu:'Luke',jn:'John',jhn:'John',joh:'John',ac:'Acts',rm:'Rom',ro:'Rom','1co':'1Cor','2co':'2Cor',ga:'Gal',ep:'Eph',php:'Phil',pp:'Phil',phil:'Phil',col:'Col','1th':'1Thess','2th':'2Thess','1ti':'1Tim','2ti':'2Tim',ti:'Titus',tit:'Titus',phm:'Phlm',phlm:'Phlm',philemon:'Phlm',hb2:'Heb',jas:'Jas',jm:'Jas','1pe':'1Pet','2pe':'2Pet','1pt':'1Pet','2pt':'2Pet','1jn':'1John','2jn':'2John','3jn':'3John','1jo':'1John','2jo':'2John','3jo':'3John',jud:'Jude',jd:'Jude',re:'Rev',rv:'Rev',apoc:'Rev',revelations:'Rev',
   tb:'Tob',tob:'Tob',jdt:'Jdt',wis:'Wis',ws:'Wis',sir:'Sir',ecclus:'Sir',bar:'Bar','1mc':'1Macc','2mc':'2Macc','1ma':'1Macc','2ma':'2Macc'};
-const bkey = s => String(s||'').toLowerCase().replace(/[\s.]/g,'').replace(/^i{3}(?=[a-z])/,'3').replace(/^ii(?=[a-z])/,'2').replace(/^i(?=[a-z])/,'1').replace(/^(first|1st)/,'1').replace(/^(second|2nd)/,'2').replace(/^(third|3rd)/,'3');
+const bkey = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\s.]/g,'').replace(/^i{3}(?=[a-z])/,'3').replace(/^ii(?=[a-z])/,'2').replace(/^i(?=[a-z])/,'1').replace(/^(first|1st)/,'1').replace(/^(second|2nd)/,'2').replace(/^(third|3rd)/,'3');
 HSP.resolveBook = function(s){
   const k=bkey(s); if(!k) return null;
   if(ALIAS[k] && BOOK[ALIAS[k]]) return ALIAS[k];
   const esn=b=> (typeof HS_I18N!=='undefined' && HS_I18N.BOOKS.es[b.id]) || '';
-  const exact=BOOKS.find(b=>b.id.toLowerCase()===k||bkey(b.name)===k||bkey(esn(b))===k); if(exact) return exact.id;
-  if(k.length>=2){ const pre=BOOKS.find(b=>bkey(b.name).startsWith(k)||bkey(esn(b)).startsWith(k)||b.id.toLowerCase().startsWith(k)); if(pre) return pre.id; }
+  const frn=b=> (typeof HS_I18N!=='undefined' && HS_I18N.BOOKS.fr && HS_I18N.BOOKS.fr[b.id]) || '';
+  const exact=BOOKS.find(b=>b.id.toLowerCase()===k||bkey(b.name)===k||bkey(esn(b))===k||bkey(frn(b))===k); if(exact) return exact.id;
+  if(k.length>=2){ const pre=BOOKS.find(b=>bkey(b.name).startsWith(k)||bkey(esn(b)).startsWith(k)||bkey(frn(b)).startsWith(k)||b.id.toLowerCase().startsWith(k)); if(pre) return pre.id; }
   return null;
 };
 HSP.parseRef = function(q){
@@ -389,6 +390,7 @@ let PAL=null, palSeq=0, palSel=0, palItems=[], palEn='web';
 function palVer(id){
   if(id==='kjv') return {id:'kjv', dir:'kjv', abbr:'KJV', ok:b=>!!(b&&b.kjv)};
   if(id==='rvr1909') return {id:'rvr1909', dir:'rvr1909', abbr:'RVR 1909', ok:b=>!!(b&&b.rvr1909)};
+  if(id==='lsg') return {id:'lsg', dir:'lsg', abbr:'LSG', ok:b=>!!(b&&b.lsg)};
   return {id:'web', dir:'en', abbr:'WEB', ok:()=>true};
 }
 const T=(k,v)=> (typeof HS_I18N!=='undefined'?HS_I18N.t(k,v):k);
@@ -396,7 +398,7 @@ function palEl(){
   if(PAL) return PAL;
   const d=document.createElement('div'); d.id='cmdk'; d.className='cmdk'; d.hidden=true; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label',T('cmdk.aria'));
   d.innerHTML=`<div class="cmdk-bd" data-cmdk-close></div><div class="cmdk-pn"><div class="cmdk-top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="cmdkQ" type="search" autocomplete="off" spellcheck="false" placeholder="Gen 1:2 · jn 3 16 · H7363 · ברא · λόγος · “hovering”" aria-label="${T('cmdk.ariaInput')}" aria-controls="cmdkList" aria-autocomplete="list"><kbd class="cmdk-kbd">Esc</kbd></div>
-  <div class="cmdk-opts"><span class="cmdk-hint" id="cmdkHint">${T('cmdk.hintEmpty')}</span><span class="seg cmdk-en" role="group" aria-label="${T('cmdk.ariaText')}"><button type="button" data-en="web" aria-pressed="true">WEB</button><button type="button" data-en="kjv" aria-pressed="false">KJV</button><button type="button" data-en="rvr1909" aria-pressed="false">RVR 1909</button></span></div>
+  <div class="cmdk-opts"><span class="cmdk-hint" id="cmdkHint">${T('cmdk.hintEmpty')}</span><span class="seg cmdk-en" role="group" aria-label="${T('cmdk.ariaText')}"><button type="button" data-en="web" aria-pressed="true">WEB</button><button type="button" data-en="kjv" aria-pressed="false">KJV</button><button type="button" data-en="rvr1909" aria-pressed="false">RVR 1909</button><button type="button" data-en="lsg" aria-pressed="false">LSG</button></span></div>
   <div class="cmdk-list" id="cmdkList" role="listbox" aria-label="${T('cmdk.results')}"></div><div class="cmdk-foot"><span>${T('cmdk.foot')}</span><button type="button" class="linkbtn" id="cmdkCopy">${T('cmdk.copyView')}</button></div></div>`;
   document.body.appendChild(d); PAL=d;
   const q=d.querySelector('#cmdkQ'); let t=null;
@@ -481,12 +483,12 @@ async function palRun(raw){
     return;
   }
   // English phrase search across one English version, loaded book by book (and cached for offline)
-  if(q.length<3){ palRender([],`Type at least 3 letters to search the ${palVer(palEn).abbr}.`); return; }
-  const pv=palVer(palEn), dir=pv.dir, needle=q.toLowerCase().replace(/[“”"]/g,'').replace(/\s+/g,' ').trim();
+  if(q.length<3){ palRender([],T('cmdk.searchText',{abbr:palVer(palEn).abbr})); return; }
+  const pv=palVer(palEn), dir=pv.dir, needle=q.toLowerCase().replace(/[“”"«»]/g,'').replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
   const books=BOOKS.filter(b=>bookVisible(b.id) && pv.ok(b)); const items=[]; let done=0, total=0; const MAX=150;
-  const strip=t=>enPlain(t).replace(/\s+/g,' ');
-  const tick=()=>{ if(seq!==palSeq) return; palRender(items.slice(0,MAX), done<books.length?`Searching ${pv.abbr}… ${done}/${books.length} books · ${total} verse${total===1?'':'s'}`:`${total} verse${total===1?'':'s'} in the ${pv.abbr}${total>MAX?` (first ${MAX} shown)`:''}${total?'':' — try fewer words'}`); };
-  palRender([],'Searching…');
+  const strip=t=>enPlain(t).replace(/[’‘]/g,"'").replace(/\s+/g,' ');
+  const tick=()=>{ if(seq!==palSeq) return; palRender(items.slice(0,MAX), done<books.length?T('cmdk.searchingN',{abbr:pv.abbr,done,total:books.length,n:total}):(total>MAX?T('cmdk.foundFirst',{n:total,abbr:pv.abbr,max:MAX}):T(total===1?'cmdk.found':'cmdk.foundN',{n:total,abbr:pv.abbr}))+(total?'':T('cmdk.none'))); };
+  palRender([],T('cmdk.searching'));
   let idx=0;
   async function worker(){ while(idx<books.length){ const b=books[idx++]; let en; try{ en=await getJSON(`${dir}/${b.id}.json.gz`); }catch(e){ done++; continue; } if(seq!==palSeq) return;
     const res=[];
@@ -495,7 +497,7 @@ async function palRun(raw){
     res.sort((x,y)=>x.c-y.c||parseInt(x.v)-parseInt(y.v));
     b._res=res; done++; total+=res.length;
     items.length=0; for(const bb of books){ if(bb._res) for(const r of bb._res){ if(items.length>=MAX) break; const a=Math.max(0,r.p-50); const pre=(a?'…':'')+r.s.slice(a,r.p), hit=r.s.slice(r.p,r.p+needle.length), post=r.s.slice(r.p+needle.length,r.p+needle.length+70)+(r.p+needle.length+70<r.s.length?'…':'');
-      items.push({group:`${pv.abbr} text`,title:refName(r.b,r.c,r.v),sub:`${E(pre)}<mark>${E(hit)}</mark>${E(post)}`,subHtml:true,go:()=>HSP.goRef({b:r.b,c:r.c,v:r.v})}); } }
+      items.push({group:T('cmdk.group',{abbr:pv.abbr}),title:refName(r.b,r.c,r.v),sub:`${E(pre)}<mark>${E(hit)}</mark>${E(post)}`,subHtml:true,go:()=>HSP.goRef({b:r.b,c:r.c,v:r.v})}); } }
     tick(); } }
   await Promise.all(Array.from({length:6},worker));
   books.forEach(b=>delete b._res);

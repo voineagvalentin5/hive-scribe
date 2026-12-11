@@ -14,6 +14,7 @@
       "id": "daniel-70-weeks",
       "title": "Daniel’s 70 Weeks",
       "es_title": "Las 70 semanas de Daniel",
+      "fr_title": "Les 70 semaines de Daniel",
       "author": "Original lesson notes for Hive Scribe",
       "work": "Daniel’s 70 Weeks",
       "publisher": "Codex Hive Labs",
@@ -22,6 +23,7 @@
       "format": "course",
       "blurb": "Daniel’s prayer in Babylon, Gabriel’s seventy weeks, the Messiah, the cross, the birth of the church, and what it means to watch.",
       "es_blurb": "La oración de Daniel en Babilonia, las setenta semanas de Gabriel, el Mesías, la cruz, el nacimiento de la iglesia y lo que significa velar.",
+      "fr_blurb": "La prière de Daniel à Babylone, les soixante-dix semaines de Gabriel, le Messie, la croix, la naissance de l’Église, et ce que signifie veiller.",
       "file": "daniel-70-weeks.json",
       "comingSoon": true
     }

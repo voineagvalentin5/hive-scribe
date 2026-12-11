@@ -1,7 +1,8 @@
 TOPIC = dict(
-id='anger', title='Anger', es_title='Ira', icon='flame',
+id='anger', title='Anger', es_title='Ira', fr_title='Colère', icon='flame',
 tagline='What the Bible says to a hot heart: slow to anger, quick to listen, and leaving justice with God.',
 es_tagline='Lo que la Biblia dice a un corazón encendido: lento para la ira, pronto para oír, y dejando la justicia a Dios.',
+fr_tagline='Ce que la Bible dit à un cœur qui s’enflamme\xa0: lent à la colère, prompt à écouter, et laissant la justice à Dieu.',
 intro=[
  "Anger is one of the first emotions the Bible records in a human being, and it shows up in nearly every part of Scripture. Cain was angry. Moses was angry. David nearly acted on his anger. Jonah was angry at God’s mercy. Even Jesus looked around “with anger” at hard hearts. The Bible does not pretend anger away, and it does not treat every anger as the same.",
  "What it does is give a steady, repeated word: do not let anger rule you. Be slow to it, be honest about it, do not let it grow into bitterness, and do not take into your own hands what belongs to God. This study follows that word from Genesis to Revelation. It also shows that God Himself is “slow to anger,” and that this is the pattern He asks of His people.",

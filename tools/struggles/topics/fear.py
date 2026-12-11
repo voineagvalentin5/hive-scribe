@@ -1,7 +1,8 @@
 TOPIC = dict(
-id='fear', title='Fear', es_title='Miedo', icon='shield',
+id='fear', title='Fear', es_title='Miedo', fr_title='Peur', icon='shield',
 tagline='From “I was afraid” in the garden to “Fear not” in Revelation.',
 es_tagline='Del “tuve miedo” en el huerto al “No temas” del Apocalipsis.',
+fr_tagline='De «\xa0j’ai eu peur\xa0» dans le jardin à «\xa0Ne crains point\xa0» dans l’Apocalypse.',
 intro=[
  "Fear is the first feeling the Bible records after sin. Before Adam says anything else about what he felt, he says, “I was afraid.” From that day, fear has been one of the loudest things in human life: fear of enemies, of the future, of death, of what people think, of losing what we love.",
  "The Bible does not scold frightened people. Again and again it meets them in the very moment they are afraid, and the first thing God says is a short sentence: “Fear not.” But He never says it alone. Every “Fear not” comes with a reason, and the reason is almost always the same: I am with you. This study follows that promise from Genesis to Revelation, so that you can see it is one voice, speaking through the whole book.",

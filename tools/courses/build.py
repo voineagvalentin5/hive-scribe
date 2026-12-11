@@ -52,8 +52,8 @@ for mod in mods:
         for k in ('blocks','visual','quote','quoteRef','quoteFrag','more'):
             if L.get(k): d[k]=L[k]
         if L.get('quoteRef'):
-            # the hero quote must be an exact excerpt of the bundled KJV (EN) and RVR 1909 (ES) text
-            for frag,ver in zip(L['quoteFrag'],(None,'rvr1909')):
+            # the hero quote must be an exact excerpt of the bundled KJV (EN), RVR 1909 (ES) and Louis Segond 1910 (FR) text
+            for frag,ver in zip(L['quoteFrag'],(None,'rvr1909','lsg')):
                 full=kjv.text(L['quoteRef'],ver) if ver else kjv.text(L['quoteRef'])
                 if frag.lower() not in full.lower(): errs.append(f"quote excerpt not in {ver or 'kjv'} {L['quoteRef']}: {frag!r}")
         lessons.append(d)
@@ -86,7 +86,7 @@ for mod in mods:
         quiz.append(Q)
     for w,h in hits.items():
         if not h: warns.append(f'word {w} never appears in the verses')
-    out={k:C[k] for k in ['id','title','es_title','subtitle','blurb','es_blurb','author','work','publisher','year','viewpoint','disclaimer','intro']}
+    out={k:C[k] for k in ['id','title','es_title','fr_title','subtitle','blurb','es_blurb','fr_blurb','author','work','publisher','year','viewpoint','disclaimer','intro'] if k in C}
     out['format']='course'; out['credit']={'text':C['credit_text'],'url':C['credit_url']}
     out['lessons']=lessons; out['words']=C['words']; out['kids']=C['kids']; out['questions']=C['questions']
     if purposes: out['purposes']=purposes
@@ -95,7 +95,7 @@ for mod in mods:
     if os.path.exists(ap) and C['id']=='daniel-70-weeks': out['art']=json.load(open(ap))
     json.dump(out,open(f"{R}/studies/{C['id']}.json",'w'),ensure_ascii=False,indent=1)
     # index entry
-    ixp=R+'/studies/index.json'; sx=json.load(open(ixp)); e={'id':C['id'],'title':C['title'],'es_title':C['es_title'],'author':C['author'],'work':C['work'],'publisher':C['publisher'],'year':C['year'],'lessons':len(lessons),'format':'course','blurb':C['blurb'],'es_blurb':C['es_blurb'],'file':C['id']+'.json'}
+    ixp=R+'/studies/index.json'; sx=json.load(open(ixp)); e={'id':C['id'],'title':C['title'],'es_title':C['es_title'],'fr_title':C.get('fr_title',''),'author':C['author'],'work':C['work'],'publisher':C['publisher'],'year':C['year'],'lessons':len(lessons),'format':'course','blurb':C['blurb'],'es_blurb':C['es_blurb'],'fr_blurb':C.get('fr_blurb',''),'file':C['id']+'.json'}
     sx['studies']=[x for x in sx['studies'] if x['id']!=C['id']]+[e]; json.dump(sx,open(ixp,'w'),ensure_ascii=False,indent=2)
     nverses=sum(kjv.parse(r)[3]-kjv.parse(r)[2]+1 for r in used)
     print(f"{C['id']}: {len(lessons)} lessons, {len(used)} passages ({nverses} verses), {len(words)} words")

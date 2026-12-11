@@ -6,11 +6,11 @@
 (function(){
   try{
     var s=localStorage.getItem('hiveScribe.uiLang');
-    if(s!=='es'&&s!=='en'){
+    if(s!=='es'&&s!=='en'&&s!=='fr'){
       var n=String((navigator.language||navigator.userLanguage||'en')).toLowerCase();
-      s=n.indexOf('es')===0?'es':'en';
+      s=n.indexOf('es')===0?'es':n.indexOf('fr')===0?'fr':'en';
     }
-    document.documentElement.lang=s==='es'?'es':'en';
+    document.documentElement.lang=s;
   }catch(e){}
   try{
     var theme='dark';
@@ -38,7 +38,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="kids/kids.css?v=20261209-r21">
+<link rel="stylesheet" href="kids/kids.css?v=20261210-r22">
 <style>
 :root{
   --bg:#f3ead6; --paper:#fbf6ea; --ink:#1c1810; --ink2:#5a5246; --ink3:#7a7266; --line:#e0d2b4;
@@ -1442,7 +1442,7 @@ body.dn-present .dn-course{max-width:46rem;background:var(--dn-navy)}
 nav.tabs .tabtxt{display:flex;flex-direction:column;align-items:center;min-width:0}
 nav.tabs .tabdesc{display:none}
 @media (min-width:1024px){
-  nav.tabs .tab{min-height:50px}
+  nav.tabs .tab{min-height:50px;min-width:0}
   nav.tabs .tabtxt{align-items:flex-start;text-align:left}
   nav.tabs .tabdesc{display:block;max-width:100%;font:500 11px/1.25 var(--ui);color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
   nav.tabs .tab[aria-selected=true] .tabdesc{color:var(--ink2);text-shadow:none}
@@ -1576,6 +1576,8 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
       <button type="button" data-uilang="en" aria-pressed="true" title="English">EN</button>
       <span class="langtog-sep" aria-hidden="true">|</span>
       <button type="button" data-uilang="es" aria-pressed="false" title="Español">ES</button>
+      <span class="langtog-sep" aria-hidden="true">|</span>
+      <button type="button" data-uilang="fr" aria-pressed="false" title="Français">FR</button>
     </div></div>
   <nav class="tabs" role="tablist">
     <button data-i18n-title="tab.readTitle" title="Biblical philology: tap a verse to see its Hebrew, Aramaic, Greek or Latin, then tap a word for its form, Strong&#39;s number and lexicon entry." class="tab" role="tab" id="tab-read" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 5h7a3 3 0 0 1 2 1v13a3 3 0 0 0-2-1H3zM21 5h-7a3 3 0 0 0-2 1v13a3 3 0 0 1 2-1h7z"/></svg><span class="tabtxt"><span class="tabname" data-i18n="tab.read">Read &amp; Interlinear</span><small class="tabdesc" data-i18n="tab.readDesc">Biblical philology: the original words under each verse</small></span></button>
@@ -1733,6 +1735,7 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
     <li><b>English, default: King James Version (KJV), with the Apocrypha:</b> the Authorized Version in the standardized text of 1769, with the Apocrypha of the 1611 KJV (Tobit, Judith, the Rest of Esther, Wisdom, Sirach, Baruch with the Epistle of Jeremy, the Song of the Three Children, Susanna, Bel and the Dragon, the Prayer of Manasses, 1–2 Maccabees, 1–2 Esdras), from eBible.org “eng-kjv” (<a href="https://ebible.org/Scriptures/eng-kjv_vpl.zip">eng-kjv_vpl.zip</a>), courtesy of the Crosswire Bible Society and eBible.org. eBible.org marks it “Public Domain” and notes: “Letters patent issued by King James with no expiration date means that to print this translation in the United Kingdom or import printed copies into the UK, you need permission … This royal decree has no effect outside of the UK, where this work is firmly in the Public Domain.” Words the translators supplied (italic in printed KJVs, bracketed in the source) are shown in italics. The KJV text is placed on the app's verse numbers (see the WEB below) so the original-language layers stay aligned; where the KJV numbers a verse differently its own reference is shown beside the verse: Romans 16:25–27 (shown at 14:24–26, where the Greek has the doxology), Greek Esther (the Rest of Esther chapters 10–16 placed where the Greek has them), Daniel 3 (the Song of the Three Children) and 13–14 (Susanna, Bel), a few verses of Sirach, and 2 Esdras 7 (the KJV lacks verses 36–105 of the modern text). Placement in those books was done automatically by comparing the KJV with the WEB. 3 and 4 Maccabees and Psalm 151 are not in the KJV, so they are shown in the WEB. Choose the English version in Settings or the reading bar.</li>
     <li><b>English, alternative (all books):</b> World English Bible, 2020 stable text, with the deuterocanonical books (eBible.org “eng-web”), public domain. Esther uses the WEB's Greek Esther (with the additions) and Daniel the WEB's Greek Daniel (with the Prayer of Azariah and Song of the Three, Susanna, and Bel and the Dragon), as in Catholic Bibles. Baruch 6 is the Letter of Jeremiah. <b>Chapter and verse numbers in the app follow the WEB</b> (English tradition, essentially the same as the KJV's), so a few differ from the NABRE (e.g. Joel has 3 chapters and Malachi 4).</li>
     <li><b>Spanish: RVR 1909 (Español) — Reina-Valera 1909:</b> the classic Spanish Bible, public domain, from eBible.org “spaRV1909” (<a href="https://ebible.org/Scriptures/spaRV1909_vpl.zip">spaRV1909_vpl.zip</a>; source files dated 10 Aug 2015, packaged 30 Oct 2026). eBible.org marks it “Public Domain / Dominio Público,” translated by Reina y Valera, dialect Castellano 1909. The 66 Protestant books are built into the app and work offline, like the KJV. The text is placed on the app's verse numbers so the original-language layers stay aligned; where the RVR 1909 numbers a verse differently its own reference is shown beside the verse: Romans 16:25–27 (shown at 14:24–26, where the Greek has the doxology), Esther 4:5–6, 9:4–5 and 9:29–30 (combined as in the KJV/WEB grid), and Daniel 3:24–30 (shown at 3:91–97, after the Song of the Three Children). The RVR 1909 does not include the Greek additions to Esther and Daniel, or Daniel 13–14 (Susanna, Bel and the Dragon); those verses note that they are not in the RVR 1909, and deuterocanonical or Orthodox books are shown in the KJV or WEB. Choose it in Settings or the reading bar.</li>
+    <li><b>French: LSG (Français) — Louis Segond 1910:</b> the classic French Protestant Bible, public domain, from eBible.org “fraLSG” (<a href="https://ebible.org/Scriptures/fraLSG_vpl.zip">fraLSG_vpl.zip</a>; source files dated 7 Dec 2026, packaged 8 Dec 2026; copyright page <a href="https://ebible.org/fraLSG/copyright.htm">ebible.org/fraLSG/copyright.htm</a>). eBible.org marks it “Public Domain” (“Cette Bible est dans le domaine public. Il n’est pas protégé par copyright.”), translated by Louis Segond, first published in 1910. The 66 Protestant books are built into the app and work offline, like the KJV. The wording is unaltered. The text is placed on the app's verse numbers so the original-language layers stay aligned; where the LSG numbers a verse differently its own reference is shown beside the verse: psalm titles (numbered as verses in the LSG and joined to verse 1 here, as in the KJV), chapter breaks in Exodus 7–8, Leviticus 5–6, Numbers 29–30, 1 Samuel 23–24, 2 Chronicles 13–14, Job 38–41, Ecclesiastes 4–5, Song of Songs 6–7, Isaiah 8–9, Ezekiel 20–21, Hosea 1–2 and 11–12, Jonah 1–2, Micah 4–5 and Nahum 1–2, a few verses the LSG splits or joins (1 Samuel 20:42, 1 Kings 22:43, Job 34:36–37, Isaiah 63:19–64:1, Mark 9:50 and 10:52, Acts 19:40–41, 2 Corinthians 13:12–13, 3 John 14, Revelation 12:18–13:1), Romans 16:25–27 (shown at 14:24–26), Esther 4:5–6, 9:4–5 and 9:29–30 (combined as in the KJV/WEB grid) and Daniel 3:24–30 (shown at 3:91–97). The LSG does not include the Greek additions to Esther and Daniel, or Daniel 13–14; deuterocanonical or Orthodox books are shown in the KJV or WEB. It is the default Bible text when the interface is in Français. Choose it in Settings or the reading bar.</li>
     <li><b>Hebrew and Aramaic OT (39 books):</b> STEPBible TAHOT (Translators Amalgamated Hebrew OT), © Tyndale House Cambridge / STEPBible.org, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, from <a href="https://github.com/STEPBible/STEPBible-Data">STEPBible.github.io/STEPBible-Data</a>. Its Hebrew is the Westminster Leningrad Codex (WLC 4.20, public domain) via OpenScriptures, with Tyndale corrections toward the Leningrad Codex. Morphology is ETCBC parsing written in the OpenScriptures (OSHB) code format; lemmas are extended Strong's numbers; the small English under each word, the transliteration and the Qere/Ketiv marks are TAHOT's. Psalm titles (Hebrew verse 1, or 1–2) are shown with English verse 1, as the WEB prints them. Changes: words regrouped by WEB verse; slash separators removed for display.</li>
     <li><b>Greek NT (27 books):</b> SBL Greek New Testament text, © 2010 Society of Biblical Literature and Logos Bible Software, used under the <a href="https://sblgnt.com/license/">SBLGNT license</a>; morphology and lemmas from <a href="https://github.com/morphgnt/sblgnt">MorphGNT</a>, CC BY-SA 3.0. English word glosses, transliteration and Strong's numbers from STEPBible TAGNT (CC BY 4.0, Tyndale House / STEPBible.org), matched word by word to the SBLGNT text (words TAGNT lists for the SBL edition only). The WEB follows the Majority Text, so a few WEB verses (e.g. John 7:53–8:11, Acts 8:37) have no SBLGNT text.</li>
     <li><b>Greek NT, Byzantine Textform (27 books):</b> Maurice A. Robinson and William G. Pierpont, <i>The New Testament in the Original Greek: Byzantine Textform</i>, 2018 edition (RP2018), from the official repository <a href="https://github.com/byztxt/byzantine-majority-text">github.com/byztxt/byzantine-majority-text</a> (commit 788ffe7). Its license file states: “THIS REPOSITORY, INCLUDING CODE AND TEXTUAL CONTENTS, IS IN THE PUBLIC DOMAIN” (with the <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> dedication). The accented text (CCAT files, main text without the variant apparatus) is paired word for word with Dr. Robinson's Strong's numbers and parsing codes; parsing is shown in Robinson's code system. English word glosses and transliterations are borrowed from STEPBible TAGNT (CC BY 4.0) where the same word appears in the SBLGNT layer; otherwise the TBESG brief gloss and a computed transliteration are used. Where RP's Strong's number differs from TAGNT's tagging of the same word (e.g. κἀγώ, πρῶτον), RP's number is shown and the lexicon follows TAGNT. Verse numbers in RP match the WEB, including Romans 14:24–26 (the doxology). RP has no text at Luke 17:36, Acts 8:37, 15:34 and 24:7, and does not include 1 John 5:7b–8a (the Johannine Comma); it does include Mark 16:9–20 and John 7:53–8:11. <b>Variant marks:</b> when both Greek NT witnesses are turned on, words that differ between SBLGNT and RP are marked with a dotted underline and a symbol (+ only in this text, ≈ different form or word, ‸ the other text has extra words here). Accents, breathings, capitals and punctuation are not compared.</li>
@@ -1770,8 +1773,9 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
     <div class="seg langseg" role="group" data-i18n-aria="aria.lang" aria-label="Interface language">
       <button type="button" data-uilang="en" aria-pressed="true">English</button>
       <button type="button" data-uilang="es" aria-pressed="false">Español</button>
+      <button type="button" data-uilang="fr" aria-pressed="false">Français</button>
     </div>
-    <div class="desc" data-i18n="lang.desc">Menus, buttons and book names. The Bible text is chosen separately below; in Español the default is the Reina-Valera 1909.</div>
+    <div class="desc" data-i18n="lang.desc">Menus, buttons and book names. The Bible text is chosen separately below; in Español the default is the Reina-Valera 1909, and in Français the Louis Segond 1910.</div>
   </div>
   <div class="srow"><div class="lbl" data-i18n="set.size">Text size</div><div class="seg" id="fsSeg"><button data-fs="S">S</button><button data-fs="M">M</button><button data-fs="L">L</button><button data-fs="XL">XL</button></div></div>
   <div class="srow"><label class="toggle"><input type="checkbox" id="dysChk"> <span data-i18n="set.dyslexia">Dyslexia reading mode</span></label><div class="desc" data-i18n="set.dyslexiaDesc">Sans-serif, extra letter and word spacing, higher contrast, no italics.</div></div>
@@ -1833,11 +1837,11 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <div id="lift" aria-hidden="true"><span class="o"></span><span class="g"></span></div>
 <div class="arm" id="arm"></div>
 <div class="callout" id="callout" role="dialog" aria-modal="true"></div>
-<script src="js/i18n.js?v=20261209-r21"></script>
+<script src="js/i18n.js?v=20261210-r22"></script>
 <script src="js/apibible.config.js?v=20261205-r15"></script>
-<script src="js/plus.js?v=20261205-r15"></script>
-<script src="kids/stories.js?v=20261209-r21"></script>
-<script src="kids/kids.js?v=20261209-r21"></script>
+<script src="js/plus.js?v=20261210-r22"></script>
+<script src="kids/stories.js?v=20261210-r22"></script>
+<script src="kids/kids.js?v=20261210-r22"></script>
 <script>
 // ===================== Hive Scribe: full-Bible app =====================
 // Data: data/index.json + per-book English (data/en/*.json.gz) + per-chapter originals (data/ch/*.json.gz),
@@ -2088,8 +2092,13 @@ let CH=null, EN=null, ENR={}, ENN={}, ENV=null;     // current chapter originals
 const EN_VERSIONS=[
   {id:'kjv', abbr:'KJV', name:'King James Version', full:'King James Version (1769, with the Apocrypha)', dir:'kjv', need:true, lic:'public domain'},
   {id:'web', abbr:'WEB', name:'World English Bible', full:'World English Bible (2020, with the deuterocanon)', dir:'en', need:false, lic:'public domain'},
-  {id:'rvr1909', abbr:'RVR 1909', name:'RVR 1909 (Español)', full:'Reina-Valera 1909 (Español)', dir:'rvr1909', need:true, lic:'public domain', isNew:true}
+  {id:'rvr1909', abbr:'RVR 1909', name:'RVR 1909 (Español)', full:'Reina-Valera 1909 (Español)', dir:'rvr1909', need:true, lic:'public domain', isNew:true},
+  {id:'lsg', abbr:'LSG', name:'LSG (Français)', full:'Louis Segond 1910 (Français)', dir:'lsg', need:true, lic:'public domain', isNew:true}
 ];
+// Language of each bundled Bible text: used for labels and the lang attribute of verse text.
+const VER_LANG={rvr1909:'es', lsg:'fr'};
+const verLang=id=>VER_LANG[id]||'en';
+const verLangLabel=(id,pfx)=>T(pfx+({es:'spanish',fr:'french'}[verLang(id)]||'english'));
 function enPref(){ return EN_VERSIONS.find(x=>x.id===state.settings.enVer)||EN_VERSIONS[0]; }
 function enHas(ev,b){ if(ev.live) return liveHas(b); return !ev.need || !!(BOOK[b]&&BOOK[b][ev.id]); }
 function enFor(b){ const p=enPref(); return enHas(p,b) ? p : (EN_VERSIONS.find(x=>enHas(x,b))||EN_VERSIONS[EN_VERSIONS.length-1]); }
@@ -2235,7 +2244,7 @@ function renderCov(){
   const lfb=ENV&&ENV._fallbackFor&&ENV._b===state.book&&ENV._c===state.ch;
   const evShow=lfb?ENV:enFor(state.book);
   const vlab=n===1?T('cov.verses',{n}):T('cov.versesN',{n});
-  const lang=evShow.id==='rvr1909'?T('cov.spanish'):T('cov.english');
+  const lang=verLangLabel(evShow.id,'cov.');
   const fb=lfb?` <span class="enfb">· ${esc(T('cov.unavail',{pref:ENV._fallbackFor.abbr}))}</span>`:enFallbackNote(state.book)?` <span class="enfb">· ${esc(T('cov.lacksShort',{pref:enPref().abbr}))}</span>`:'';
   $('#covLine').innerHTML = `${esc(vlab)} · ${esc(lang)} (${esc(evShow.abbr)}${fb}) · ${parts.join(' · ')||esc(T('cov.noneOrig'))}${dcBadge(B)}`;
 }
@@ -2406,7 +2415,7 @@ function liveAboutHTML(){
   const L=EN_VERSIONS.filter(x=>x.live); if(!L.length) return '';
   return '<ul>'+L.map(x=>{ const body=/^\s*Scripture quotations/i.test(x.notice||'')?esc(x.notice):`Scripture quotations marked (${esc(x.abbr)}) are taken from the ${esc(x.notice)} Used by permission.`;
     return `<li>${body} <a href="${esc(x.ownerUrl)}" target="_blank" rel="noopener">${esc(x.ownerUrl.replace(/^https?:\/\//,''))}</a></li>`; }).join('')+
-    `<li>${(L.length>1?T('live.aboutHowN',{names:L.map(x=>esc(x.abbr)).join(' y ')}):T('live.aboutHow1',{names:esc(L[0].abbr)}))}</li></ul>`;
+    `<li>${(L.length>1?T('live.aboutHowN',{names:L.map(x=>esc(x.abbr)).join(({es:' y ',fr:' et '})[HS_I18N.getLang()]||' and ')}):T('live.aboutHow1',{names:esc(L[0].abbr)}))}</li></ul>`;
 }
 function liveAboutInit(){ const box=$('#liveCopyAbout'); if(!box) return; const h=liveAboutHTML(); box.innerHTML=h; const hd=$('#copyright'); if(hd) hd.hidden=!h; box.hidden=!h; }
 document.addEventListener('click',e=>{ const a=e.target.closest('[data-livecopy]'); if(!a) return; e.preventDefault(); showTab('about'); requestAnimationFrame(()=>{ const h=$('#copyright'); if(h) h.scrollIntoView({block:'start'}); }); });
@@ -2798,7 +2807,7 @@ function polyRows(ch, wits, v, hi={}){
   }
   return h;
 }
-const enRow=(t,extra='',ev=ENV||enPref(),html=null)=>`<div class="prow"><div class="plabel">${esc(ev.id==='rvr1909'?T('en.row.spanish'):T('en.row.english'))} · ${esc(ev.abbr)} <span class="badge ok mini">${esc(ev.lic)}</span>${extra}</div><div class="polytext en">${html!=null?html:enHTML(t)}</div></div>`;
+const enRow=(t,extra='',ev=ENV||enPref(),html=null)=>`<div class="prow"><div class="plabel">${esc(verLangLabel(ev.id,'en.row.'))} · ${esc(ev.abbr)} <span class="badge ok mini">${esc(ev.lic)}</span>${extra}</div><div class="polytext en">${html!=null?html:enHTML(t)}</div></div>`;
 function renderPoly(){
   document.querySelectorAll('#polySeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pm===state.pm));
   if(state.pm==='matrix'){
@@ -3104,6 +3113,7 @@ function renderCovList(){
   $('#covList').innerHTML=[
     T('inv.kjv',{have:BOOKS.filter(b=>b.kjv).length,total:BOOKS.length,missing}),
     T('inv.rvr',{have:BOOKS.filter(b=>b.rvr1909).length,total:BOOKS.length}),
+    T('inv.lsg',{have:BOOKS.filter(b=>b.lsg).length,total:BOOKS.length}),
     T('inv.web',{total:BOOKS.length,verses:nv(BOOKS).toLocaleString()}),
     T('inv.tahot',{books:ot.filter(b=>sum([b],'h')).length,verses:sum(ot,'h').toLocaleString()}),
     T('inv.sbl',{books:nt.length,have:sum(nt,'g').toLocaleString(),total:nv(nt).toLocaleString()}),
@@ -3780,8 +3790,8 @@ function parseStudyRef(ref){ // "Deut.6.4" or "Deut.6.4-Deut.6.5"
 }
 function studyComingSoon(s){ return !!(s&&s.comingSoon); }
 function renderComingSoon(s){
-  const es=sgLang()==='es';
-  const title=es&&s.es_title?s.es_title:s.title;
+  const es=sgLang()!=='en';
+  const title=sgF(s,'title');
   const el=$('#studyBody'); if(!el) return;
   el.innerHTML=`<div class="study-wrap dn-soonpanel">
     <h2>${esc(title)}</h2>
@@ -3792,10 +3802,10 @@ function renderComingSoon(s){
 function renderStudyList(ix){
   const items=(ix.studies||[]).map(s=>{
     const p=studyProg(s.id); const n=(p.completed||[]).length;
-    const es=sgLang()==='es';
-    const title=es&&s.es_title?s.es_title:s.title;
+    const es=sgLang()!=='en';
+    const title=sgF(s,'title');
     if(studyComingSoon(s)){
-      const blurb=s.format==='course'?(es&&s.es_blurb?s.es_blurb:s.blurb):(`${s.author}, ${s.work} (${s.publisher}, ${s.year}) · ${s.lessons} lessons`);
+      const blurb=s.format==='course'?sgF(s,'blurb'):(`${s.author}, ${s.work} (${s.publisher}, ${s.year}) · ${s.lessons} lessons`);
       return `<div class="sgcard sgfeature${s.format==='course'?' dncourse':''} sgsoon" role="group" aria-disabled="true" aria-label="${esc(title)}. ${esc(T('comingSoon'))}">
         <span class="sgico" aria-hidden="true">${dnIcon()}</span>
         <span class="sgtxt"><span class="sgt">${esc(title)}</span>
@@ -3803,7 +3813,7 @@ function renderStudyList(ix){
         <span class="sgsoon-badge">${esc(T('comingSoon'))}</span></span></div>`;
     }
     if(s.format==='course'){
-      return `<button type="button" class="sgcard sgfeature dncourse" data-open-study="${esc(s.id)}"><span class="sgico">${dnIcon()}</span><span class="sgtxt"><span class="sgt">${esc(title)}</span><span class="sgs">${esc(es&&s.es_blurb?s.es_blurb:s.blurb)}</span><span class="sgm">${esc(dnT('cardMeta',{n:s.lessons}))}${n?' · '+esc(dnT('prog',{n,m:s.lessons})):''}</span></span></button>`; }
+      return `<button type="button" class="sgcard sgfeature dncourse" data-open-study="${esc(s.id)}"><span class="sgico">${dnIcon()}</span><span class="sgtxt"><span class="sgt">${esc(title)}</span><span class="sgs">${escsgF(s,'blurb')}</span><span class="sgm">${esc(dnT('cardMeta',{n:s.lessons}))}${n?' · '+esc(dnT('prog',{n,m:s.lessons})):''}</span></span></button>`; }
     return `<article class="lesson"><h3>${esc(s.title)}</h3>
       <div class="study-meta">${esc(s.author)}, <i>${esc(s.work)}</i> (${esc(s.publisher)}, ${s.year}) · ${s.lessons} lessons</div>
       <div class="study-prog">${n?`${n} lesson${n===1?'':'s'} completed`:''}</div>
@@ -4171,7 +4181,7 @@ function dnDashHTML(s,p,verseCard,WI){
     <div class="dhero">
       ${dnArt('hero', dnT('img.hero'), heroTags, {eager:true, sizes:'100vw', cls:'dnpic dheroimg'})}
       <div class="dherotxt">
-        <h2>${esc(sgLang()==='es'&&s.es_title?s.es_title:s.title)}</h2>
+        <h2>${esc(sgF(s,'title'))}</h2>
         <p class="dsub">${esc(dnT('dash.sub'))}</p>
         <blockquote class="dquote">“${esc(dnT('dash.quote'))}” <cite>${esc(dnT('dash.quoteAttr'))}</cite></blockquote>
       </div>
@@ -4293,9 +4303,9 @@ function dnShowView(id){
 }
 
 function dnPurposeHTML(s, verseCard){
-  const es=sgLang()==='es';
+  const es=sgLang()!=='en';
   const btns=(s.purposes||[]).map((P,i)=>`<button type="button" class="dnpurb" data-dn-purpose="${i}" aria-pressed="${i===0?'true':'false'}">
-    <small>0${i+1}</small><span>${esc(es&&P.es_phrase?P.es_phrase:P.phrase)}</span></button>`).join('');
+    <small>0${i+1}</small><span>${esc(sgF(P,'phrase'))}</span></button>`).join('');
   return `<section class="dnpur" id="crpurposes">
     <div class="label">${esc(dnT('pur.title'))}</div>
     <p class="note">${esc(dnT('pur.intro'))}</p>
@@ -4504,7 +4514,7 @@ function dnL1Hero(L,done){
 function dnL2Hero(L,done,es){
   const R=DN_L2, span=R.y0-R.y1, pc=y=>+(((R.y0-y)/span)*100).toFixed(2);
   const xm=pc(R.mid), xc=pc(R.cyrus);
-  const frag=(L.quoteFrag||[])[es?1:0]||'';
+  const QI={es:1,fr:2}[sgLang()]||0, frag=(L.quoteFrag||[])[QI]||'';
   const quote=frag?('“'+frag.charAt(0).toUpperCase()+frag.slice(1)+'.”'):L.quote;
   const ticks=[600,590,580,570,560,550,540,530,520].map(y=>`<i style="left:${pc(y)}%"></i>`).join('');
   const mk=(cls,x,yk,lk)=>`<li class="l2m ${cls}" style="left:${x}%"><span class="l2lab"><b>${esc(dnT('l2.'+yk))}</b><span>${esc(dnT('l2.'+lk))}</span></span><i class="dot"></i></li>`;
@@ -4515,7 +4525,7 @@ function dnL2Hero(L,done,es){
         <div class="l2eyebrow">${esc(dnT('part',{n:L.chapter}))} · ${esc(L.era)}${done?`<span class="done"> · ${esc(dnT('completed'))}</span>`:''}</div>
         <h3>${esc(dnT('l2.title'))}</h3>
         <p class="l2dek">${esc(dnT('l2.dek'))}</p>
-        <blockquote class="l2quote"><q>${esc(quote)}</q><cite>${esc(sgLabel(L.quoteRef||'Jer.29.10'))} · ${es?'RVR 1909':'KJV'}</cite></blockquote>
+        <blockquote class="l2quote"><q>${esc(quote)}</q><cite>${esc(sgLabel(L.quoteRef||'Jer.29.10'))} · ${QI===1?'RVR 1909':QI===2?'LSG':'KJV'}</cite></blockquote>
       </div>
     </div>
     <figure class="l2tl" role="group" aria-label="${esc(dnT('l2.aria'))}">
@@ -4542,7 +4552,7 @@ function dnL2Counts(){
   return `<div class="l2counts">${card('b',ppl,'c1h','c1b')}${card('g',tmp,'c2h','c2b')}</div><p class="note">${esc(dnT('l2.note'))}</p>`;
 }
 async function renderCourse(s){
-  const p=studyProg(s.id), es=sgLang()==='es', tok=s;
+  const p=studyProg(s.id), es=sgLang()!=='en', tok=s;
   const refs=[]; s.lessons.forEach(L=>L.verses.forEach(v=>refs.push(v.ref)));
   (s.purposes||[]).forEach(P=>(P.verses||[]).forEach(v=>{ if(!refs.includes(v.ref)) refs.push(v.ref); }));
   await Promise.all([lexFile('H').catch(()=>{}),lexFile('G').catch(()=>{})]);
@@ -4553,9 +4563,9 @@ async function renderCourse(s){
   const idx={}; refs.forEach((r,i)=>idx[r]=i);
   const verseCard=(v,extra)=>{ extra=extra===true; const i=idx[v.ref], x=texts[i]; if(!x) return '';
     const chips=(v.s||[]).map(sn=>{ const w=WI[sn]; if(!w) return ''; return `<button type="button" class="slink sgchip" data-conc="${esc(w.key)}" title="${esc(T('sg.wordOpen'))}"><span class="${w.L==='H'?'sgheb':'sgel'}">${esc(w.lemma)}</span> ${esc(plainStrong(sn))}</button>`; }).join('');
-    return `<div class="sgv${extra?' dnpv':''}" id="${extra?'crpv':'crv'}-${i}"><div class="sgvh"><span class="sgref">${esc(sgLabel(v.ref))}</span><span class="sgdir">${x.dir==='rvr1909'?'RVR 1909':'KJV'}</span></div>
+    return `<div class="sgv${extra?' dnpv':''}" id="${extra?'crpv':'crv'}-${i}"><div class="sgvh"><span class="sgref">${esc(sgLabel(v.ref))}</span><span class="sgdir">${sgDirAbbr(x.dir)}</span></div>
       <div class="dnnote">${esc(v.note)}</div>
-      <div class="sgvt" lang="${x.dir==='rvr1909'?'es':'en'}">${sgHTML(x.text)}</div>
+      <div class="sgvt" lang="${verLang(x.dir)}">${sgHTML(x.text)}</div>
       ${chips?`<div class="sgchips">${chips}</div>`:''}
       <div class="sgacts"><button type="button" class="sgbtn" data-cr-read="${esc(v.ref)}">${esc(T('sg.read'))}</button><button type="button" class="sgbtn" data-cr-xref="${esc(v.ref)}">${esc(T('sg.xref'))}</button><button type="button" class="sgbtn" data-cr-word="${esc(v.ref)}">${esc(T('sg.wordStudy'))}</button></div></div>`; };
   const lessons=s.lessons.map(L=>{
@@ -4655,7 +4665,7 @@ async function openStudy(id, lessonId){
   const meta=(ix.studies||[]).find(s=>s.id===id);
   if(studyComingSoon(meta)){
     if(typeof dnTogglePresent==='function') dnTogglePresent(false);
-    STUDY={id:meta.id,title:meta.title,es_title:meta.es_title,comingSoon:true};
+    STUDY={id:meta.id,title:meta.title,es_title:meta.es_title,fr_title:meta.fr_title,comingSoon:true};
     showTab('study'); renderComingSoon(STUDY); return;
   }
   await loadStudy(id); const p=studyProg(id);
@@ -4731,10 +4741,15 @@ const SG_ICONS={
   door:'<path d="M6 20V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v15M4 20h16M13 12h.01"/>',
   question:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.400-1 .900-1 1.700M12 17v.01"/>'
 };
-const sgLang=()=> (typeof HS_I18N!=='undefined' && HS_I18N.getLang()==='es') ? 'es' : 'en';
+const sgLang=()=> (typeof HS_I18N!=='undefined') ? HS_I18N.getLang() : 'en';
+// Localized field of a study/struggle object (es_title, fr_tagline…), falling back to the English field.
+const sgF=(o,f)=>{ const L=sgLang(); return (L!=='en' && o && o[L+'_'+f]) ? o[L+'_'+f] : (o?o[f]:''); };
+// Bundled Bible text used for study verses in each interface language (KJV when that book is missing).
+const SG_DIR={es:'rvr1909', fr:'lsg'};
+const sgDirAbbr=d=>({rvr1909:'RVR 1909', lsg:'LSG'})[d]||'KJV';
 const sgIcon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${SG_ICONS[n]||SG_ICONS.question}</svg>`;
-const sgTitle=o=> sgLang()==='es' && o.es_title ? o.es_title : o.title;
-const sgTag=o=> sgLang()==='es' && o.es_tagline ? o.es_tagline : o.tagline;
+const sgTitle=o=> sgF(o,'title');
+const sgTag=o=> sgF(o,'tagline');
 async function loadSgIndex(){
   if(SG_IX) return SG_IX;
   const r=await fetch('struggles/index.json'); if(!r.ok) throw new Error('HTTP '+r.status);
@@ -4748,10 +4763,10 @@ function sgParse(ref){ const m=/^(\w+)\.(\d+)\.(\d+)(?:-(\d+))?$/.exec(ref); ret
 function sgLabel(ref){ const p=sgParse(ref); return `${bookLabel(p.b)} ${p.c}:${p.v1}${p.v2!==p.v1?'–'+p.v2:''}`; }
 function sgShort(ref){ const p=sgParse(ref); return `${p.b} ${p.c}:${p.v1}${p.v2!==p.v1?'–'+p.v2:''}`; }
 const sgBpos=b=>BOOKS.findIndex(x=>x.id===b);
-// Exact text of a passage from the bundled data: KJV, or RVR 1909 in Español when that book has it.
+// Exact text of a passage from the bundled data: KJV, or RVR 1909 in Español / Louis Segond 1910 in Français when that book has it.
 async function sgText(ref){
-  const p=sgParse(ref), es=sgLang()==='es';
-  const dir = es && BOOK[p.b] && BOOK[p.b].rvr1909 ? 'rvr1909' : 'kjv';
+  const p=sgParse(ref), want=SG_DIR[sgLang()];
+  const dir = want && BOOK[p.b] && BOOK[p.b][want] ? want : 'kjv';
   const key=dir+'|'+ref; if(SG_TX[key]) return SG_TX[key];
   const bk=await getJSON(`${dir}/${p.b}.json.gz`); const ch=bk[String(p.c)]||{}; const out=[];
   for(let v=p.v1; v<=p.v2; v++){ if(ch[String(v)]!=null) out.push(ch[String(v)]); }
@@ -4790,12 +4805,12 @@ async function renderSgTopic(t){
   if(SG!==tok || state.tab!=='struggles') return;
   const tx={}, idx={}; psg.forEach((p,i)=>{ tx[p.ref]=texts[i]; idx[p.ref]=i; });
   const WI={}; wis.forEach(w=>WI[w.strong]=w);
-  const es=sgLang()==='es';
+  const es=sgLang()!=='en';
   const verseCard=p=>{ const x=tx[p.ref], q=sgParse(p.ref);
     const chips=(p.s||[]).map(s=>{ const w=WI[s]; if(!w) return ''; return `<button type="button" class="slink sgchip" data-conc="${esc(w.key)}" title="${esc(T('sg.wordOpen'))}"><span class="${w.L==='H'?'sgheb':'sgel'}">${esc(w.lemma)}</span> ${esc(plainStrong(s))}</button>`; }).join('');
-    const note = es && x.dir!=='rvr1909' ? `<span class="sgdir">KJV</span>` : (x.dir==='rvr1909'?'<span class="sgdir">RVR 1909</span>':'<span class="sgdir">KJV</span>');
+    const note = `<span class="sgdir">${sgDirAbbr(x.dir)}</span>`;
     return `<div class="sgv" id="sgv-${idx[p.ref]}"><div class="sgvh"><span class="sgref">${esc(sgLabel(p.ref))}</span>${note}</div>
-      <div class="sgvt" lang="${x.dir==='rvr1909'?'es':'en'}">${sgHTML(x.text)}</div>
+      <div class="sgvt" lang="${verLang(x.dir)}">${sgHTML(x.text)}</div>
       ${chips?`<div class="sgchips">${chips}</div>`:''}
       <div class="sgacts"><button type="button" class="sgbtn" data-sg-read="${esc(p.ref)}">${esc(T('sg.read'))}</button><button type="button" class="sgbtn" data-sg-xref="${esc(p.ref)}">${esc(T('sg.xref'))}</button><button type="button" class="sgbtn" data-sg-word="${esc(p.ref)}">${esc(T('sg.wordStudy'))}</button></div></div>`; };
   const secs=t.sections.map((s,i)=>`<article class="lesson sgsec" id="sgsec-${i}"><div class="chlab">${esc(T('sg.part',{n:i+1}))} · ${esc(sgEra(s.era))}</div><h3>${esc(s.title)}</h3>
@@ -4877,7 +4892,7 @@ async function sgShowLinks(ks, title){
   const tx={}; await Promise.all(refs.map(async r=>tx[r]=await sgText(r)));
   p.innerHTML=`<h3>${esc(title)}</h3>`+ls.map(l=>`<div class="sglk"><div class="sglkh"><span class="badge ${l.kind==='e'?'warn':'ok'}">${esc(l.kind==='e'?T('sg.badgeE'):T('sg.badgeX'))}</span></div>
     ${l.note?`<p class="sgprose">${esc(l.note)}</p>`:''}
-    ${[l.a,l.b].map(r=>`<div class="sgmini"><button type="button" class="sgref2" data-sg-read="${esc(r)}">${esc(sgLabel(r))}</button> <span class="sgvt" lang="${tx[r].dir==='rvr1909'?'es':'en'}">${sgHTML(tx[r].text)}</span></div>`).join('')}</div>`).join('');
+    ${[l.a,l.b].map(r=>`<div class="sgmini"><button type="button" class="sgref2" data-sg-read="${esc(r)}">${esc(sgLabel(r))}</button> <span class="sgvt" lang="${verLang(tx[r].dir)}">${sgHTML(tx[r].text)}</span></div>`).join('')}</div>`).join('');
   { const r=p.getBoundingClientRect(), h=document.querySelector('header.noselect'), top=(h?h.getBoundingClientRect().bottom:0); if(r.top<top||r.top>innerHeight*.55) sgScroll(p); }
 }
 async function renderStruggles(){
@@ -5559,6 +5574,7 @@ function enUI(){
     +enSoon().map(x=>`<option value="soon:${x.id}" disabled>${esc(x.abbr)} · ${esc(T('soon'))}</option>`).join(''); sel.title=T('en.selTitle',{full:enPref().full}); }
   const d=$('#enDesc'); if(d && enPref().live){ const p=enPref(); d.innerHTML=T('enDesc.live',{full:esc(p.full),owner:esc(p.owner),abbr:esc(p.abbr)}); return; }
   if(d && cur==='rvr1909'){ const p=enPref(); d.innerHTML=T('enDesc.rvr',{full:esc(p.full),lic:esc(p.lic)}); return; }
+  if(d && cur==='lsg'){ const p=enPref(); d.innerHTML=T('enDesc.lsg',{full:esc(p.full),lic:esc(p.lic)}); return; }
   if(d){ const p=enPref(); d.innerHTML=cur==='kjv'?T('enDesc.kjv',{full:esc(p.full),lic:esc(p.lic)}):T('enDesc.other',{full:esc(p.full),lic:esc(p.lic)}); }
 }
 function applyImplicitTextVer(){

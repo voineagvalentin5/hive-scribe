@@ -102,12 +102,12 @@ for tid in ORDER:
             if r not in used: errs.append(f'{tid}: echo ref {r} not among topic verses')
         if refkey(a)>=refkey(b): errs.append(f'{tid}: echo {a} / {b} not canonical')
         ech.append({'a':a,'b':b,'note':note})
-    data={'id':tid,'title':T['title'],'es_title':T['es_title'],'tagline':T['tagline'],'es_tagline':T['es_tagline'],
+    data={'id':tid,'title':T['title'],'es_title':T['es_title'],'fr_title':T.get('fr_title',''),'tagline':T['tagline'],'es_tagline':T['es_tagline'],'fr_tagline':T.get('fr_tagline',''),
       'intro':T['intro'],'sections':secs,'words':T['words'],'echoes':ech,'links':L,'apply':T['apply'],'questions':T['questions']}
     json.dump(data,open(f'{OUT}/{tid}.json','w'),ensure_ascii=False,indent=1)
     nv=len(allrefs); nverses=sum(len(expand(r)) for r in allrefs)
     obt=sum(1 for r in allrefs if 'Gen'==r.split('.')[0] or r.split('.')[0] in NT)
-    index.append({'id':tid,'title':T['title'],'es_title':T['es_title'],'tagline':T['tagline'],'es_tagline':T['es_tagline'],'icon':T.get('icon',''),'parts':len(secs),'passages':nv,'words':len(words)})
+    index.append({'id':tid,'title':T['title'],'es_title':T['es_title'],'fr_title':T.get('fr_title',''),'tagline':T['tagline'],'es_tagline':T['es_tagline'],'fr_tagline':T.get('fr_tagline',''),'icon':T.get('icon',''),'parts':len(secs),'passages':nv,'words':len(words)})
     ot=sum(1 for r in allrefs if kjv.parse(r)[0] not in NT); nt=nv-ot
     print(f'{tid}: {len(secs)} parts, {nv} passages ({nverses} verses; OT {ot} / NT {nt}), {len(words)} words, {len(L)} openbible links, {len(ech)} echoes; deg: max links/node={max([sum(1 for l in L if r in (l["a"],l["b"])) for r in allrefs] or [0])}')
 SOON=[('anger','Anger','Ira'),('loneliness','Loneliness','Soledad'),('money','Money','Dinero'),('marriage','Marriage','Matrimonio'),('temptation','Temptation','Tentación'),('doubt','Doubt','Duda')]

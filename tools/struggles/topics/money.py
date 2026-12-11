@@ -1,7 +1,8 @@
 TOPIC = dict(
-id='money', title='Money', es_title='Dinero', icon='coin',
+id='money', title='Money', es_title='Dinero', fr_title='Argent', icon='coin',
 tagline='What Scripture says about wealth, want and enough, with Christ and the Kingdom at the center.',
 es_tagline='Lo que dice la Escritura sobre la riqueza, la necesidad y lo suficiente, con Cristo y el Reino en el centro.',
+fr_tagline='Ce que dit l’Écriture sur la richesse, le manque et le suffisant, avec Christ et le Royaume au centre.',
 intro=[
  "Money is on the Bible’s mind a great deal. Jesus spoke about it often, Proverbs is full of it, and the prophets and apostles all come back to it. It touches fear, pride, generosity, work, justice, and what we love. This study does not give financial advice. It does not tell you what to invest, how to budget or whether to borrow. It simply follows what the verses say about money and the heart from Genesis to Revelation.",
  "Three things keep coming up. Everything belongs to God: “The earth is the LORD’s, and the fulness thereof.” Money is not evil, but loving it is dangerous, and it makes a poor master. And God cares for the poor and calls His people to open-handed generosity. Under all of this is a promise: that God knows what we need, and that He Himself is better than all He gives.",

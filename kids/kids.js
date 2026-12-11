@@ -10,6 +10,11 @@ const E = s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const STORE = 'hiveScribe.kids.v1';
 // UI chrome strings live in js/i18n.js under "kids.*" (English + Español). Story content stays English for now.
 const T = (key, vars)=>{ const I=window.HS_I18N; return I ? I.t('kids.'+key, vars) : key; };
+// Story references are written with English book names; show them in the interface language (e.g. "Genesis 1" -> "Genèse 1").
+const R = ref=>{ const I=window.HS_I18N; if(!I || I.getLang()==='en' || !ref) return ref;
+  const en=I.BOOKS.en, ids=Object.keys(en).sort((a,b)=>en[b].length-en[a].length);
+  let out=String(ref); for(const id of ids){ const n=en[id]; if(out.indexOf(n)<0) continue; out=out.split(new RegExp('\\b'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?= \\d)','g')).join(I.bookName(id)); }
+  return out; };
 const bandName = b=>T('band.'+b.id), bandAges = b=>T('ages.'+b.id), bandShort = b=>T('agesShort.'+b.id);
 const ACTS = [
   {id:'read',   label:'Story',        emoji:'📖', sub:'Read to me'},
@@ -278,7 +283,7 @@ function viewHome(){
     ${P.band?'':`<p class="k-tip">${E(T('pickAgeTip'))}</p>`}
     <div class="k-bands" role="radiogroup" aria-label="${E(T('ageGroup'))}">${K.bands.map(b=>`<button role="radio" aria-checked="${b.id===band()}" data-band="${b.id}"><span class="e">${b.emoji}</span><b>${E(bandName(b))}</b><small>${E(bandAges(b))}</small></button>`).join('')}</div>
     <h2 class="k-h2">${E(T('pickStory'))}</h2>
-    <div class="k-grid">${K.stories.map(s=>`<a class="k-card" href="#kids/${s.id}" style="--c:${s.color}">${coverArt(s, '')}<span class="k-card-t"><b>${s.emoji} ${E(s.title)}</b><small>${E(s.ref.split(';')[0])}</small>${stars(s.id)}</span></a>`).join('')}</div>
+    <div class="k-grid">${K.stories.map(s=>`<a class="k-card" href="#kids/${s.id}" style="--c:${s.color}">${coverArt(s, '')}<span class="k-card-t"><b>${s.emoji} ${E(s.title)}</b><small>${E(R(s.ref.split(';')[0]))}</small>${stars(s.id)}</span></a>`).join('')}</div>
     <h2 class="k-h2 k-rw-h" id="kRewards">${E(T(reward().my))} <small>${total} ★</small></h2>
     <div class="k-stickers k-rewards" data-reward="${reward().kind}">${K.stories.map((s,i)=>{ const got=starCount(s.id)===STAR_ACTS.length; return `<span class="k-sticker k-reward${got?' got':''}" data-story="${s.id}" title="${E(s.title)}" aria-label="${E(T(got?reward().earned:reward().notYet,{title:s.title}))}">${rewardIcon(s,i,got)}</span>`; }).join('')}</div>
     <p class="k-small">${stickers.length?E(T(stickers.length>1?reward().haveN:reward().have1,{n:stickers.length}))+' ':''}${E(T(reward().earn))}</p>
@@ -294,7 +299,7 @@ function viewHub(s){
   return `<section class="k-hub" style="--c:${s.color}">
     <div class="k-hero">${coverArt(s, s.title, true)}</div>
     <h1 class="k-h1">${s.emoji} ${E(s.title)}</h1>
-    <p class="k-ref">${E(s.ref)}</p>
+    <p class="k-ref">${E(R(s.ref))}</p>
     <p class="k-big">${E(s.bigIdea[band()])}</p>
     <div class="k-acts">${ACTS.map(a=>`<a class="k-act" href="#kids/${s.id}/${a.id}"><span class="e">${a.emoji}</span><b>${E(T('act.'+a.id))}</b><small>${E(T('actSub.'+a.id))}</small>${STAR_ACTS.includes(a.id)?`<i class="${isDone(s.id,a.id)?'on':''}" aria-label="${E(T(isDone(s.id,a.id)?'starEarned':'noStar'))}">★</i>`:''}</a>`).join('')}</div>
   </section>`;
@@ -322,7 +327,7 @@ function drawPage(){
     const p=s.pages[st.pg]; const sents=splitSentences(p.t[band()]);
     st.sents=sents;
     body.innerHTML=`<div class="k-art">${pageArt(p, T('pageAlt',{title:s.title,n:st.pg+1}), s, st.pg)}</div>
-      <p class="k-label">${E(T('retelling',{ref:s.ref,n:st.pg+1,total:n}))}</p>
+      <p class="k-label">${E(T('retelling',{ref:R(s.ref),n:st.pg+1,total:n}))}</p>
       <p class="k-text" id="kText">${sentenceHTML(sents)}</p>`;
     preloadArt(s, st.pg+1);
   }
@@ -421,9 +426,9 @@ function viewFamily(s){
   const f=s.family;
   return `<section class="k-family" style="--c:${s.color}">
     <h1 class="k-h1">🏠 ${E(T('act.family'))}</h1>
-    <p class="k-ref">${E(s.title)} · ${E(s.ref)}</p>
-    <div class="k-panel"><h3>1. ${E(T('fam.read'))}</h3><p>${T('fam.readBody',{ref:E(s.ref)})}</p>
-      <div class="k-row"><a class="k-btn ghost" href="#kids/${s.id}/read">📖 ${E(T('openStory'))}</a><button class="k-btn ghost" data-open-bible="${s.open}">${E(T('openRef',{ref:s.ref.split(/[;,]/)[0]}))}</button></div></div>
+    <p class="k-ref">${E(s.title)} · ${E(R(s.ref))}</p>
+    <div class="k-panel"><h3>1. ${E(T('fam.read'))}</h3><p>${T('fam.readBody',{ref:E(R(s.ref))})}</p>
+      <div class="k-row"><a class="k-btn ghost" href="#kids/${s.id}/read">📖 ${E(T('openStory'))}</a><button class="k-btn ghost" data-open-bible="${s.open}">${E(T('openRef',{ref:R(s.ref.split(/[;,]/)[0])}))}</button></div></div>
     <div class="k-panel"><h3>2. ${E(T('bigIdea'))}</h3><p class="k-big">${E(s.bigIdea[band()])}</p></div>
     <div class="k-panel"><h3>3. ${E(T('fam.talk'))}</h3><ol class="k-list">${f.talk.map(t=>`<li>${E(t)}</li>`).join('')}</ol></div>
     <div class="k-panel"><h3>4. ${E(T('fam.do'))}</h3><p>${E(f.doIt)}</p></div>
