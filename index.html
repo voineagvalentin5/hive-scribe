@@ -38,7 +38,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="kids/kids.css?v=20261210-r22">
+<link rel="stylesheet" href="kids/kids.css?v=20261211-r23">
 <style>
 :root{
   --bg:#f3ead6; --paper:#fbf6ea; --ink:#1c1810; --ink2:#5a5246; --ink3:#7a7266; --line:#e0d2b4;
@@ -1837,11 +1837,11 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <div id="lift" aria-hidden="true"><span class="o"></span><span class="g"></span></div>
 <div class="arm" id="arm"></div>
 <div class="callout" id="callout" role="dialog" aria-modal="true"></div>
-<script src="js/i18n.js?v=20261210-r22"></script>
+<script src="js/i18n.js?v=20261211-r23"></script>
 <script src="js/apibible.config.js?v=20261205-r15"></script>
-<script src="js/plus.js?v=20261210-r22"></script>
-<script src="kids/stories.js?v=20261210-r22"></script>
-<script src="kids/kids.js?v=20261210-r22"></script>
+<script src="js/plus.js?v=20261211-r23"></script>
+<script src="kids/stories.js?v=20261211-r23"></script>
+<script src="kids/kids.js?v=20261211-r23"></script>
 <script>
 // ===================== Hive Scribe: full-Bible app =====================
 // Data: data/index.json + per-book English (data/en/*.json.gz) + per-chapter originals (data/ch/*.json.gz),
@@ -2161,11 +2161,13 @@ function verseWords(wit, v){
 function witRefNote(wit, v){
   const d = CH && CH[wit] && CH[wit][v]; if(!d) return '';
   if(wit==='lxx') return 'LXX '+d.r.join(', ');
-  if(wit==='heb' && d.r) return (state.book==='Esth'||state.book==='Dan'?'Hebrew Bible ':'Hebrew numbering ')+d.r;
-  if(wit==='tg' && d.r) return 'Hebrew numbering '+d.r;
+  if(wit==='heb' && d.r) return T(state.book==='Esth'||state.book==='Dan'?'ref.hebBible':'ref.hebNum',{r:d.r});
+  if(wit==='tg' && d.r) return T('ref.hebNum',{r:d.r});
   if(wit==='vul') return 'Vulgate '+(Array.isArray(d.r)?d.r.join(', '):'');
   return '';
 }
+// Source badges, in the interface language (badge.<id> / badge.<id>W in js/i18n.js).
+function badgeHTML(id){ const w=T('badge.'+id+'W'); return `<span class="badge ok">${esc(T('badge.'+id))}</span>`+(w&&w!=='badge.'+id+'W'?`<span class="badge warn">${esc(w)}</span>`:''); }
 const BADGE = {
   heb:'<span class="badge ok">Sourced: WLC text, ETCBC morphology, glosses &amp; Strong\'s via STEPBible TAHOT (CC BY 4.0)</span>',
   grk:'<span class="badge ok">Sourced: SBLGNT text + MorphGNT parsing; glosses &amp; Strong\'s from STEPBible TAGNT (CC BY 4.0)</span>',
@@ -2452,6 +2454,35 @@ function strongMatch(field, code){
   const src=String(field).toUpperCase();
   return [...src.matchAll(/[HG]0*(\d+)/g)].some(m => (m[0][0]+String(parseInt(m[1],10)))===want);
 }
+// ---------- French interlinear glosses (data/glossfr/H|G.json.gz: English STEPBible gloss -> French) ----------
+const GLOSS_FR={H:null,G:null}, GLOSS_FR_P={};
+function frGlossOn(){ const ev=enPref().id; if(ev==='rvr1909') return false; return ev==='lsg' || !!(window.HS_I18N&&HS_I18N.getLang()==='fr'); }
+function loadGlossFr(L){
+  if(!GLOSS_FR_P[L]) GLOSS_FR_P[L]=getJSON(`glossfr/${L}.json.gz`).then(d=>{ GLOSS_FR[L]=d; document.querySelectorAll(`.g[data-fr="${L}"]`).forEach(el=>{ el.textContent=frG(L,el.dataset.en,el.dataset.m); }); return d; }).catch(()=>{ delete GLOSS_FR_P[L]; memo.delete(`glossfr/${L}.json.gz`); return null; });
+  return GLOSS_FR_P[L];
+}
+function preloadGlossFr(){ if(frGlossOn()){ loadGlossFr('H'); loadGlossFr('G'); } }
+// Greek article: case and number from the parsing (MorphGNT "RA ----NSM-" or Robinson "T-NSM"). Greek gender often differs
+// from French (ὁ λόγος / la Parole), so singular articles stay neutral: le/la, du/de la, au/à la.
+function frArt(en,m){
+  const k=String(en||'').replace(/[,.;:·]+$/,''), tail=String(en||'').slice(k.length);
+  const base={'the':'','The':'','<the>':'<>','of the':'of','to the':'to'}[k]; if(base===undefined) return null;
+  m=String(m||''); let x=/^T-([NGDAV])([SP])([MFN])/.exec(m), c,n,g;
+  if(x){ [c,n,g]=[x[1],x[2],x[3]]; } else { x=/^RA (\S{8})/.exec(m); if(!x) return null; c=x[1][4]; n=x[1][5]; g=x[1][6]; }
+  const pl=n==='P';
+  let a = c==='G'||base==='of' ? (pl?'des':'du/de la') : c==='D'||base==='to' ? (pl?'aux':'au/à la') : (pl?'les':'le/la');
+  if(base==='<>') a='<'+a+'>';
+  if(k==='The') a=a[0].toUpperCase()+a.slice(1);
+  return a+(tail?tail.replace(/^([;:!?])/,'\u00a0$1'):'');
+}
+function frG(L,en,m){
+  if(!en||!frGlossOn()) return en;
+  if(L==='G'){ const a=frArt(en,m); if(a) return a; }
+  const d=GLOSS_FR[L]; return d&&Object.prototype.hasOwnProperty.call(d,en)?d[en]:en;
+}
+window.HS_FRG=(L,en)=>frG(L,en,'');
+window.HS_FRG_ON=()=>frGlossOn();
+window.HS_FRG_READY=L=>GLOSS_FR[L]?Promise.resolve(GLOSS_FR[L]):loadGlossFr(L);
 function interHTML(v){
   const wit=WITS.find(w=>w.id===state.wit);
   if(!wit) return `<div class="missing">${state.book==='2Esd'?'2 Esdras is English only here: it survives mainly in Latin, and neither Brenton’s Septuagint nor the Clementine Vulgate used here contains it.':'No original-language text is available for this verse with the witnesses you have turned on.'}</div>`;
@@ -2464,12 +2495,14 @@ function interHTML(v){
   const spanishGreek=wit.cls==='grk' && enPref().id==='rvr1909';
   const glossWitness=ws.fill==='tr'?'tr':wit.id;
   const lookupGloss=spanishGreek||['lxx','tg','vul','tr'].includes(glossWitness);
-  const glossAttrs=lookupGloss?` data-gloss-witness="${glossWitness}" data-gloss-lang="${spanishGreek?'es':'en'}"`:'';
-  const glossNote=spanishGreek?'<span class="badge warn" lang="es">Glosas aproximadas en español · vocabulario limitado</span>':'';
+  const gL=wit.cls==='grk'?'G':'H', french=!spanishGreek&&frGlossOn()&&wit.cls!=='lat';
+  if(french&&!GLOSS_FR[gL]) loadGlossFr(gL);
+  const glossAttrs=lookupGloss?` data-gloss-witness="${glossWitness}" data-gloss-lang="${spanishGreek?'es':french?'fr':'en'}"`:'';
+  const glossNote=spanishGreek?'<span class="badge warn" lang="es">Glosas aproximadas en español · vocabulario limitado</span>':french?`<span class="badge warn" lang="fr">${esc(T('gloss.frNote'))}</span>`:'';
   return fillNote+(rn?`<div class="lxxref">${esc(rn)}</div>`:'')+
     `<div class="inter ${wit.cls}"${glossAttrs} dir="${wit.rtl?'rtl':'ltr'}" lang="${lang}">`+
-    ws.map((w,i)=>{ const hit=state.hl&&String(state.hl.v)===String(v)&&state.hl.strongs&&w.raw&&state.hl.strongs.some(s=>strongMatch(w.raw[3],s)); const va=varWordAttrs(vd&&vd.markA&&vd.markA[i],vd&&vd.other); const key=spanishGreek&&wpKeyOf(w.raw,w.fill==='byz'?'byz':wit.id); return (gaps[i]?varGapHTML(gaps[i],vd.other):'')+`<div tabindex="0" role="button" aria-pressed="false" class="word${NOTES[`w|${state.book}|${state.ch}|${wit.id}|${v}|${i}`]?' noted':''}${hit?' hl':''}${va.cls}"${va.title} data-v="${v}" data-i="${i}"${key?` data-gloss-key="${esc(key)}"`:''}><span class="o">${esc(view(w.w,wit.cls))}</span>${w.g&&!spanishGreek?`<span class="g">${esc(w.g)}</span>`:''}${va.sr}</div>`; }).join('')+(gaps[ws.length]?varGapHTML(gaps[ws.length],vd.other):'')+
-    `</div>${vd?varLegendHTML(vd,wit.id):''}<div class="inter-foot">${HSP.sayBtn(sayTxt,HSP.kindOf(wit.cls),'Listen to this verse in '+(wit.cls==='grk'?'Greek':wit.cls==='lat'?'Latin':wit.cls==='arc'?'Aramaic':'Hebrew'))}</div><div>${ws.fill==='byz'?BADGE.byz:ws.fill==='tr'?BADGE.tr:BADGE[wit.id]}${glossNote}</div>`;
+    ws.map((w,i)=>{ const hit=state.hl&&String(state.hl.v)===String(v)&&state.hl.strongs&&w.raw&&state.hl.strongs.some(s=>strongMatch(w.raw[3],s)); const va=varWordAttrs(vd&&vd.markA&&vd.markA[i],vd&&vd.other); const key=spanishGreek&&wpKeyOf(w.raw,w.fill==='byz'?'byz':wit.id); return (gaps[i]?varGapHTML(gaps[i],vd.other):'')+`<div tabindex="0" role="button" aria-pressed="false" class="word${NOTES[`w|${state.book}|${state.ch}|${wit.id}|${v}|${i}`]?' noted':''}${hit?' hl':''}${va.cls}"${va.title} data-v="${v}" data-i="${i}"${key?` data-gloss-key="${esc(key)}"`:''}><span class="o">${esc(view(w.w,wit.cls))}</span>${w.g&&!spanishGreek?(french?`<span class="g" lang="fr" data-fr="${gL}" data-en="${esc(w.g)}" data-m="${esc(w.raw&&w.raw[4]||'')}">${esc(frG(gL,w.g,w.raw&&w.raw[4]))}</span>`:`<span class="g">${esc(w.g)}</span>`):''}${va.sr}</div>`; }).join('')+(gaps[ws.length]?varGapHTML(gaps[ws.length],vd.other):'')+
+    `</div>${vd?varLegendHTML(vd,wit.id):''}<div class="inter-foot">${HSP.sayBtn(sayTxt,HSP.kindOf(wit.cls),T('say.verse',{lang:T('say.l.'+(wit.cls==='grk'?'grk':wit.cls==='lat'?'lat':wit.cls==='arc'?'arc':'heb'))}))}</div><div>${badgeHTML(ws.fill==='byz'?'byz':ws.fill==='tr'?'tr':wit.id)}${glossNote}</div>`;
 }
 function renderVerses(){
   if(!CH){ return; }
@@ -2590,30 +2623,30 @@ function openPopup(wEl, animate){
   lift.querySelector('.o').textContent=view(d.w,wit.cls);
   lift.querySelector('.o').style.fontFamily=wit.cls==='grk'?'var(--grk)':'var(--heb)';
   lift.querySelector('.o').style.fontSize=getComputedStyle(wEl.querySelector('.o')).fontSize;
-  lift.querySelector('.g').textContent=d.g||'';
+  lift.querySelector('.g').textContent=d.g?frG(wit.cls==='grk'?'G':'H',d.g,d.raw&&d.raw[4]):'';
   const ref=refName(state.book,state.ch,v), raw=d.raw;
   const font=wit.cls==='grk'?'var(--grk)':'var(--heb)', dir=wit.rtl?'rtl':'ltr';
   let body='';
   if(wit.id==='heb'){
     const T={Q:'Qere (the form read aloud); the written Ketiv differs',X:'Not in the Leningrad Codex: restored from the Septuagint (BHS/BHK apparatus)',R:'Restored text (missing in the Leningrad Codex)',V:'Variant reading'}[raw[5]];
     body = `<div class="c-lex" style="font-family:${font}" dir="${dir}">${esc(view(d.w,'heb'))}</div>`+
-      `<div class="c-tr">${esc(raw[1])}</div><div class="c-gloss">${esc(raw[2])}</div>`+
+      `<div class="c-tr">${esc(raw[1])}</div><div class="c-gloss">${esc(frG('H',raw[2]))}</div>`+
       `<div class="c-row"><b>Grammar:</b> ${esc(decodeHeb(raw[4]))} <span style="color:var(--ink3)">[${esc(raw[4])}]</span></div>`+
       `<div class="c-row"><b>Strong's:</b> ${rootTag(raw[3])?strongLink(rootTag(raw[3]),plainStrong(rootTag(raw[3]))):''} <span style="color:var(--ink3)">(extended ${esc(rootTag(raw[3])||raw[3])}; STEPBible TAHOT)</span></div>`+
       (T?`<div class="c-row"><b>Text:</b> ${esc(T)}</div>`:'')+
       `<div class="c-lexinfo">${lexInfoHTML('heb',raw)}</div>`+valueRow(d.w,'heb')+
-      `<div>${BADGE.heb}</div>`;
+      `<div>${badgeHTML('heb')}</div>`;
   } else if(isGkWit(wit.id)){
     body = `<div class="c-lex" style="font-family:${font}">${esc(raw[5])}</div>`+
-      `<div class="c-tr">${esc(raw[1])}</div><div class="c-gloss">${esc(raw[2]||'')}</div>`+
+      `<div class="c-tr">${esc(raw[1])}</div><div class="c-gloss">${esc(frG('G',raw[2]||'',raw[4]))}</div>`+
       `<div class="c-row"><b>In this verse:</b> ${esc(d.w)}</div>`+
       `<div class="c-row"><b>Grammar:</b> ${esc(gkMorph(wit.id,raw[4]))} <span style="color:var(--ink3)">[${gkMorphSrc(wit.id)} ${esc(raw[4])}]</span></div>`+
       (raw[3]?`<div class="c-row"><b>Strong's:</b> ${strongLink(wpKeyOf(raw,wit.id)||(raw[6]?'G'+raw[6]:''), wit.id==='byz'&&raw[6]?'G'+raw[6]:plainStrong(raw[3]))} <span style="color:var(--ink3)">(${wit.id==='byz'?(raw[6]?'Robinson; lexicon via TAGNT '+esc(raw[3]):'Robinson'):'STEPBible TAGNT '+esc(raw[3])})</span></div>`:'<div class="c-row" style="color:var(--ink3)">No TAGNT match for this word, so no gloss or Strong\'s.</div>')+
-      `<div class="c-lexinfo">${lexInfoHTML('grk',raw)}</div>`+valueRow(d.w,'grk')+`<div>${BADGE[wit.id]}</div>`;
+      `<div class="c-lexinfo">${lexInfoHTML('grk',raw)}</div>`+valueRow(d.w,'grk')+`<div>${badgeHTML(wit.id)}</div>`;
   } else {
     body = `<div class="c-lex" style="font-family:${font}" dir="${dir}">${esc(view(d.w,wit.cls))}</div>`+
       `<div class="c-row">${wit.id==='lxx'?'Brenton Septuagint text. Inline English glosses are approximate lexicon matches.':'Aramaic Targum text from Sefaria. No sourced lemma, gloss or parsing is included.'}</div>`+
-      `<div class="c-row"><b>Where:</b> ${esc(witRefNote(wit.id,v)||ref)}</div>`+valueRow(d.w,wit.cls)+`<div>${BADGE[wit.id]}</div>`;
+      `<div class="c-row"><b>Where:</b> ${esc(witRefNote(wit.id,v)||ref)}</div>`+valueRow(d.w,wit.cls)+`<div>${badgeHTML(wit.id)}</div>`;
   }
   callout.innerHTML = body +
     `<div class="c-row" style="margin-top:10px"><b>${esc(T('callout.personal'))}</b> <span style="color:var(--ink3)">(${esc(ref)}, ${esc(wit.name)}; ${esc(T('callout.savedHere'))})</span></div>`+
@@ -2793,7 +2826,7 @@ function rowHTML(label, badge, cls, words, hi, vd){
     return (gaps[i]?varGapHTML(gaps[i],vd.other)+' ':'')+s; }).join(' ')+(gaps[words.length]?' '+varGapHTML(gaps[words.length],vd.other):'');
   return `<div class="prow"><div class="plabel">${label} ${badge}</div><div class="polytext ${cls}" dir="${dir}" lang="${lang}">${t}</div>${vd&&!vd.absent?varLegendHTML(vd):''}</div>`;
 }
-const MINI={heb:'<span class="badge ok mini">TAHOT · WLC</span>',grk:'<span class="badge ok mini">SBLGNT</span>',byz:'<span class="badge ok mini">RP2018 · public domain</span>',lxx:'<span class="badge ok mini">Brenton · public domain</span><span class="badge warn mini">auto-aligned</span>',tg:'<span class="badge ok mini">Sefaria · public domain</span>',vul:'<span class="badge ok mini">Clementine Vulgate · public domain</span><span class="badge warn mini">auto-aligned</span>'};
+const MINI_=()=>{ const pd=esc(T('mini.pd')), au=`<span class="badge warn mini">${esc(T('mini.auto'))}</span>`; return {heb:'<span class="badge ok mini">TAHOT · WLC</span>',grk:'<span class="badge ok mini">SBLGNT</span>',byz:`<span class="badge ok mini">RP2018 · ${pd}</span>`,lxx:`<span class="badge ok mini">Brenton · ${pd}</span>`+au,tg:`<span class="badge ok mini">Sefaria · ${pd}</span>`,vul:`<span class="badge ok mini">${esc(T('mini.vul'))} · ${pd}</span>`+au}; };
 function polyRows(ch, wits, v, hi={}){
   let h='';
   for(const w of wits){
@@ -2803,11 +2836,11 @@ function polyRows(ch, wits, v, hi={}){
     if(!ws){ h+=`<div class="prow"><div class="plabel">${esc(w.name)}</div><div class="missing">${esc(T('poly.noText'))}${w.id==='byz'?esc(T('poly.noByz')):w.id==='grk'?esc(T('poly.noGrk')):''}</div></div>`; continue; }
     const d=ch[w.id][v]; const rn = w.id==='lxx'?' · LXX '+d.r.join(', '):(d.r?' · Heb. '+d.r:'');
     const vd = isGkWit(w.id) && wits.some(x=>x.id===otherGk(w.id)) && ch[otherGk(w.id)] && ch[otherGk(w.id)][v] ? (()=>{ const r=gkDiff(d.w.map(a=>a[0]), ch[otherGk(w.id)][v].w.map(a=>a[0])); r.other=otherGk(w.id); return r; })() : null;
-    h+=rowHTML(esc(w.name)+esc(rn), MINI[w.id], w.cls, ws, hi[w.id], vd);
+    h+=rowHTML(esc(w.name)+esc(rn), MINI_()[w.id], w.cls, ws, hi[w.id], vd);
   }
   return h;
 }
-const enRow=(t,extra='',ev=ENV||enPref(),html=null)=>`<div class="prow"><div class="plabel">${esc(verLangLabel(ev.id,'en.row.'))} · ${esc(ev.abbr)} <span class="badge ok mini">${esc(ev.lic)}</span>${extra}</div><div class="polytext en">${html!=null?html:enHTML(t)}</div></div>`;
+const enRow=(t,extra='',ev=ENV||enPref(),html=null)=>`<div class="prow"><div class="plabel">${esc(verLangLabel(ev.id,'en.row.'))} · ${esc(ev.abbr)} <span class="badge ok mini">${esc(ev.lic==='public domain'?T('mini.pd'):ev.lic)}</span>${extra}</div><div class="polytext en">${html!=null?html:enHTML(t)}</div></div>`;
 function renderPoly(){
   document.querySelectorAll('#polySeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pm===state.pm));
   if(state.pm==='matrix'){
@@ -2825,17 +2858,17 @@ async function renderBridge(){
   if(state.pm!=='bridge'||state.tab!=='poly') return;
   const S = re => w=> w.raw && re.test(w.raw[3]||'');
   const N = list => w=> list.includes(String(w.w).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}]/gu,'').toLowerCase());
-  const W={heb:{id:'heb',name:'Hebrew (WLC)',cls:'heb'},lxx:{id:'lxx',name:'Greek (LXX, Brenton)',cls:'grk'},tg:{id:'tg',name:'Aramaic (Targum Onkelos)',cls:'arc'},grk:{id:'grk',name:'Greek NT (SBLGNT)',cls:'grk'}};
+  const W={heb:{id:'heb',name:T('wit.heb'),cls:'heb'},lxx:{id:'lxx',name:T('wit.lxx'),cls:'grk'},tg:{id:'tg',name:T('bridge.tgName'),cls:'arc'},grk:{id:'grk',name:T('wit.grk'),cls:'grk'}};
   const pairs=[
-    {t:'“In the beginning”', l:['Genesis 1:1', polyRows(G1,[W.heb,W.lxx],'1',{heb:S(/H7225/),lxx:N(['εν','αρχη'])})], r:['John 1:1', polyRows(J1,[W.grk],'1',{grk:S(/G0?746\b|G1722|G3056/)})],
-     n:'John opens with the same two Greek words as the Septuagint of Genesis 1:1, <b>Ἐν ἀρχῇ</b> (“in the beginning”). The Hebrew <b>בְּרֵאשִׁית</b> is the word the Septuagint renders this way. Where Genesis goes on to God creating, John goes on to the Word (<b>λόγος</b>) who “was in the beginning”.'},
-    {t:'Creation by speech, creation through the Word', l:['Genesis 1:3', polyRows(G1,[W.heb,W.lxx,W.tg],'3',{heb:S(/H0?559\b/),lxx:N(['ειπεν','εγενετο']),tg:N(['ואמר'])})], r:['John 1:3', polyRows(J1,[W.grk],'3',{grk:S(/G1223|G1096/)})],
-     n:'In Genesis each act of creation starts with speech: <b>וַיֹּאמֶר</b> / <b>εἶπεν</b>, “God said”. John 1:3 says all things came to be (<b>ἐγένετο</b>, the same verb as the Septuagint’s <b>ἐγένετο φῶς</b>) through the Word. The Septuagint does not use λόγος in Genesis 1:3; the link is thematic. Targum Onkelos has plain אֲמַר “said” here; its <i>memra</i> (“word”) expression does not occur in Genesis 1:1–3.'},
-    {t:'Light and darkness', l:['Genesis 1:2–3', polyRows(G1,[W.heb],'2',{heb:S(/H2822/)})+polyRows(G1,[W.heb,W.lxx],'3',{heb:S(/H0?216\b/),lxx:N(['φως'])})], r:['John 1:5', polyRows(J1,[W.grk],'5',{grk:S(/G5457|G4653/)})+enRow(EJ['1']['5'],'',enFor('John'))],
-     n:'Genesis moves from darkness (<b>חֹשֶׁךְ</b>) over the deep to God’s first word, “let there be light” (<b>אוֹר</b> / <b>φῶς</b>). John 1:4–5 picks up the same pair: the light (<b>φῶς</b>) shines in the darkness (<b>σκοτία</b>).'}
+    {t:esc(T('bridge.t1')), l:[esc(refName('Gen',1,1)), polyRows(G1,[W.heb,W.lxx],'1',{heb:S(/H7225/),lxx:N(['εν','αρχη'])})], r:[esc(refName('John',1,1)), polyRows(J1,[W.grk],'1',{grk:S(/G0?746\b|G1722|G3056/)})],
+     n:T('bridge.n1')},
+    {t:esc(T('bridge.t2')), l:[esc(refName('Gen',1,3)), polyRows(G1,[W.heb,W.lxx,W.tg],'3',{heb:S(/H0?559\b/),lxx:N(['ειπεν','εγενετο']),tg:N(['ואמר'])})], r:[esc(refName('John',1,3)), polyRows(J1,[W.grk],'3',{grk:S(/G1223|G1096/)})],
+     n:T('bridge.n2')},
+    {t:esc(T('bridge.t3')), l:[esc(refName('Gen',1,2))+'–3', polyRows(G1,[W.heb],'2',{heb:S(/H2822/)})+polyRows(G1,[W.heb,W.lxx],'3',{heb:S(/H0?216\b/),lxx:N(['φως'])})], r:[esc(refName('John',1,5)), polyRows(J1,[W.grk],'5',{grk:S(/G5457|G4653/)})+enRow(EJ['1']['5'],'',enFor('John'))],
+     n:T('bridge.n3')}
   ];
-  $('#polyBody').innerHTML=`<div class="note" style="margin-top:0">Logos Bridge: Genesis 1:1–3 read next to John 1:1–5. Highlighted words share a Strong’s number or a word. The notes are hand-written study notes, not sourced data.</div>`+
-    pairs.map((p,k)=>`<div class="pcard bridgecard" id="bridge-${k}"><h3 style="margin:0 0 6px;font-size:15px">${p.t}</h3><div class="bridge"><div class="bside"><div class="r">${p.l[0]}</div>${p.l[1]}</div><div class="bside"><div class="r">${p.r[0]}</div>${p.r[1]}</div></div><div class="bnote">${p.n}</div><span class="badge warn">Study note (hand-written)</span></div>`).join('');
+  $('#polyBody').innerHTML=`<div class="note" style="margin-top:0">${esc(T('bridge.intro'))}</div>`+
+    pairs.map((p,k)=>`<div class="pcard bridgecard" id="bridge-${k}"><h3 style="margin:0 0 6px;font-size:15px">${p.t}</h3><div class="bridge"><div class="bside"><div class="r">${p.l[0]}</div>${p.l[1]}</div><div class="bside"><div class="r">${p.r[0]}</div>${p.r[1]}</div></div><div class="bnote">${p.n}</div><span class="badge warn">${esc(T('poly.studyNote'))}</span></div>`).join('');
 }
 $('#polySeg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; state.pm=b.dataset.pm; persist(); renderPoly(); });
 $('#polyBody').addEventListener('click',e=>{ const b=e.target.closest('.jump'); if(!b) return; jumpTo(state.book,state.ch,null,b.dataset.v); });
@@ -5320,10 +5353,10 @@ async function wpFillConc(seq, witId, key){
 function wpBodyHTML(wit, d, v, i, n, noteWit){
   const raw=d.raw, cls=wit.cls, dir=wit.rtl?'rtl':'ltr', font=cls==='grk'?'var(--grk)':cls==='lat'?"'Noto Serif',Georgia,serif":'var(--heb)';
   const key=wkey(state.book,state.ch,(noteWit||wit).id,v,i), ref=refName(state.book,state.ch,v);
-  let h=`<div class="wp-word ${cls}" dir="${dir}" style="font-family:${font}">${esc(view(d.w,cls))}</div><div class="wp-say">${HSP.sayBtn(d.w,HSP.kindOf(cls),'Listen to this word')}</div>`;
+  let h=`<div class="wp-word ${cls}" dir="${dir}" style="font-family:${font}">${esc(view(d.w,cls))}</div><div class="wp-say">${HSP.sayBtn(d.w,HSP.kindOf(cls),T('say.word'))}</div>`;
   if(d.fill) h+=`<div class="varfill wp-varfill"><span class="badge varbadge">Textual Variant: ${d.fill==='byz'?'Byzantine':'TR'}</span> ${d.fill==='byz'?'This verse is not in the SBLGNT; the word is from the Byzantine text (RP2018).':"In neither the SBLGNT nor RP2018; from Scrivener's 1894 Textus Receptus."}</div>`;
   if(wit.id==='heb'||isGkWit(wit.id)){
-    h+=`<div class="wp-tr">${esc(raw[1]||'')}</div>`+(raw[2]?`<div class="wp-gloss">“${esc(raw[2])}”</div>`:'');
+    h+=`<div class="wp-tr">${esc(raw[1]||'')}</div>`+(raw[2]?`<div class="wp-gloss">${frGlossOn()?'«\u00a0'+esc(frG(wit.id==='heb'?'H':'G',raw[2],raw[4]))+'\u00a0»':'“'+esc(raw[2])+'”'}</div>`:'');
     const strong=wit.id==='heb'?plainStrong(rootTag(raw[3])||''):(wit.id==='byz'&&raw[6])?'G'+raw[6]:plainStrong(raw[3]||'');
     h+=`<div class="wp-grid">`+
       wpRow("Strong's", strong?`${strongLink(wpKeyOf(raw,wit.id)||strong, strong, 'wp-strong')} <span class="wp-src">${wit.id==='heb'?'extended '+esc(rootTag(raw[3])||raw[3]):wit.id==='byz'?(raw[6]?'Robinson · lexicon via TAGNT '+esc(raw[3]):'Robinson · '+esc(raw[3])):'TAGNT '+esc(raw[3])}</span>`:`<span class="wp-muted">No TAGNT match for this word, so no Strong's number or gloss.</span>`)+
@@ -5338,7 +5371,7 @@ function wpBodyHTML(wit, d, v, i, n, noteWit){
   const val=(cls==='grk'||cls==='heb'||cls==='arc')?valueRow(d.w,cls):''; if(val) h+=`<div class="wp-sec wp-val2">${val}</div>`;
   if(EN && EN[v]) h+=`<div class="wp-sec"><div class="wp-lbl">${esc(ref)} <span class="wp-src">${esc((ENV||enPref()).abbr)}</span></div><p class="wp-ctx">${enVerseHTML(v)}</p></div>`;
   h+=`<div class="wp-sec"><div class="wp-lbl">${esc(T('wp.personalNote'))} <span class="wp-src">${esc(T('wp.savedHere'))}</span></div><textarea class="notebox" id="wpNote" placeholder="${esc(T('pp.notePh',{ref:T('wp.kicker')}))}">${esc((NOTES[key]||{}).text||'')}</textarea><div class="btnrow"><button type="button" class="btn primary" id="wpNoteSave">${esc(T('note.save'))}</button><span class="saved" id="wpNoteMsg"></span></div>${backupNudgeHTML()}</div>`;
-  h+=`<div class="wp-badges">${BADGE[wit.id]||''}</div>`;
+  h+=`<div class="wp-badges">${BADGE[wit.id]?badgeHTML(wit.id):''}</div>`;
   h+=`<div class="btnrow wp-share"><button type="button" class="btn" data-copylink>Copy link to this word</button></div>`;
   return h;
 }
@@ -5805,6 +5838,7 @@ document.addEventListener('click',e=>{
 });
 window.hsAfterI18n=function(){
   const verChanged=applyImplicitTextVer();
+  preloadGlossFr();
   enUI();
   if(typeof liveAboutInit==='function') liveAboutInit();
   if(typeof canonUI==='function') canonUI();

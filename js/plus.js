@@ -85,13 +85,15 @@ const GLOSS_ES = {
 };
 const spanishGreekGloss = key => GLOSS_ES[Number(/^G(\d+)/.exec(key||'')?.[1])] || '';
 
-async function inlineMeaning(witness, spelling, key, spanish){
+async function inlineMeaning(witness, spelling, key, spanish, french){
   if(key) return spanishGreekGloss(key);
   const match=await HSP.approx(witness,spelling);
   if(!match || !['high','medium'].includes(match.conf)) return '';
   if(match.lat) return match.lat[0].mean.split(';')[0].trim();
   const entries=LEXF[witness==='tg'?'H':'G'];
-  const meanings=new Set(match.keys.map(k=>spanish?spanishGreekGloss(k):entries[k]?.[3]?.trim()));
+  if(french&&window.HS_FRG_READY) await window.HS_FRG_READY(witness==='tg'?'H':'G');
+  const fr=t=>french&&t&&window.HS_FRG?window.HS_FRG(witness==='tg'?'H':'G',t):t;
+  const meanings=new Set(match.keys.map(k=>spanish?spanishGreekGloss(k):fr(entries[k]?.[3]?.trim())));
   return meanings.size===1?meanings.values().next().value:'';
 }
 
@@ -101,18 +103,18 @@ HSP.fillInlineGlosses = async function(root){
   await Promise.all(Array.from(words,async word=>{
     if(word.querySelector('.g')) return;
     const inter=word.closest('.inter');
-    const witness=inter.dataset.glossWitness, spanish=inter.dataset.glossLang==='es';
+    const witness=inter.dataset.glossWitness, spanish=inter.dataset.glossLang==='es', french=inter.dataset.glossLang==='fr';
     const key=word.dataset.glossKey;
     const spelling=word.querySelector('.o').textContent;
-    const cacheKey=key||spelling;
+    const cacheKey=(french?'fr|':'')+(key||spelling);
     if(!glosses.has(cacheKey)){
-      glosses.set(cacheKey,inlineMeaning(witness,spelling,key,spanish).catch(()=> ''));
+      glosses.set(cacheKey,inlineMeaning(witness,spelling,key,spanish,french).catch(()=> ''));
     }
     const meaning=await glosses.get(cacheKey);
     if(!meaning || !word.isConnected || word.querySelector('.g')) return;
     const gloss=document.createElement('span');
     gloss.className='g';
-    gloss.lang=spanish?'es':'en';
+    gloss.lang=spanish?'es':french?'fr':'en';
     gloss.textContent=meaning;
     word.appendChild(gloss);
   }));
@@ -285,7 +287,8 @@ HSP.speak = function(text, kind, btn){
   };
   if(!(speechSynthesis.getVoices()||[]).length){ let done=false; const f=()=>{ if(done) return; done=true; go(); }; speechSynthesis.addEventListener('voiceschanged',f,{once:true}); setTimeout(f,700); } else go();
 };
-HSP.sayBtn = (text, kind, label) => HSP.ttsSupported() ? `<button type="button" class="saybtn" data-say="${E(text)}" data-kind="${kind}" aria-label="${E(label||'Listen')}" title="${E(label||'Listen')} (device voice: modern pronunciation, not cantillation)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Listen</span></button><span class="say-note" hidden></span>` : '';
+const tI = (k, vars, dflt) => { const I=window.HS_I18N; const v=I?I.t(k,vars):''; return v&&v!==k?v:dflt; };
+HSP.sayBtn = (text, kind, label) => { const L=label||tI('say.listen',null,'Listen'); return HSP.ttsSupported() ? `<button type="button" class="saybtn" data-say="${E(text)}" data-kind="${kind}" aria-label="${E(L)}" title="${E(tI('say.title',{label:L},L+' (device voice: modern pronunciation, not cantillation)'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>${E(tI('say.listen',null,'Listen'))}</span></button><span class="say-note" hidden></span>` : ''; };
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-say]'); if(!b) return; e.preventDefault(); e.stopPropagation(); HSP.speak(b.dataset.say, b.dataset.kind, b); }, true);
 HSP.kindOf = cls => cls==='grk'?'grc':cls==='lat'?'la':cls==='arc'?'arc':'he';
 

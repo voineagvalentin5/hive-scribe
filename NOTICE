@@ -357,5 +357,19 @@ Daniel 13-14. Those verses, and the deuterocanonical or Orthodox books, are
 noted as not in the LSG or shown in the KJV or WEB.
 
 -------------------------------------------------------------------------------
+20. French interlinear glosses (data/glossfr) — adapted from STEPBible data
+     CC BY 4.0
+-------------------------------------------------------------------------------
+
+The French word glosses shown under the Hebrew and Greek text in Français are
+translated from the English glosses of STEPBible TAHOT and TAGNT (Tyndale House,
+Cambridge / STEPBible.org, CC BY 4.0; credit "STEP Bible", www.STEPBible.org).
+Changes: about 1,000 frequent glosses and proper names were written by hand in
+French (Louis Segond 1910 vocabulary); the rest were machine-translated offline
+with the Helsinki-NLP opus-mt-en-fr model (CC BY 4.0) and reviewed by sample.
+They are approximate. The method and the hand-written tables are in
+tools/glossfr/.
+
+-------------------------------------------------------------------------------
 End of NOTICE
 
