@@ -1867,7 +1867,7 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <div id="lift" aria-hidden="true"><span class="o"></span><span class="g"></span></div>
 <div class="arm" id="arm"></div>
 <div class="callout" id="callout" role="dialog" aria-modal="true"></div>
-<script src="js/i18n.js?v=20261214-r33"></script>
+<script src="js/i18n.js?v=20261214-r34"></script>
 <script src="js/apibible.config.js?v=20261205-r15"></script>
 <script src="js/plus.js?v=20261213-r29"></script>
 <script src="kids/stories.js?v=20261214-r33"></script>
@@ -3926,7 +3926,11 @@ async function loadStudyIndex(){
 }
 async function loadStudy(id){
   const r=await fetch('studies/'+id+'.json'); if(!r.ok) throw new Error('HTTP '+r.status);
-  STUDY=await r.json(); return STUDY;
+  let s=await r.json(); const L=sgLang();
+  // Français / Español: studies/<lang>/<id>.json overlays the English strings (same format as struggles/<lang>/); anything missing stays English.
+  if(L!=='en'){ try{ s=trApply(s, await sgTrFile('studies',L,id)); }catch(e){} }
+  Object.defineProperty(s,'_L',{value:L,enumerable:false,configurable:true});
+  STUDY=s; return STUDY;
 }
 function parseStudyRef(ref){ // "Deut.6.4" or "Deut.6.4-Deut.6.5"
   const a=ref.split('-')[0].split('.'); return {b:a[0], c:+a[1], v:a[2]};
@@ -3959,22 +3963,22 @@ function renderStudyList(ix){
       return `<button type="button" class="sgcard sgfeature" data-open-study="${esc(s.id)}"><span class="sgico" aria-hidden="true">${gsIcon()}</span><span class="sgtxt"><span class="sgt">${esc(title)}</span><span class="sgs">${esc(sgF(s,'blurb')||'')}</span></span></button>`; }
     if(s.format==='course'){
       return `<button type="button" class="sgcard sgfeature dncourse" data-open-study="${esc(s.id)}"><span class="sgico">${dnIcon()}</span><span class="sgtxt"><span class="sgt">${esc(title)}</span><span class="sgs">${escsgF(s,'blurb')}</span><span class="sgm">${esc(dnT('cardMeta',{n:s.lessons}))}${n?' · '+esc(dnT('prog',{n,m:s.lessons})):''}</span></span></button>`; }
-    return `<article class="lesson"><h3>${esc(s.title)}</h3>
-      <div class="study-meta">${esc(s.author)}, <i>${esc(s.work)}</i> (${esc(s.publisher)}, ${s.year}) · ${s.lessons} lessons</div>
-      <div class="study-prog">${n?`${n} lesson${n===1?'':'s'} completed`:''}</div>
-      <button type="button" class="btn primary" data-open-study="${esc(s.id)}">Open study</button></article>`;
+    return `<article class="lesson"><h3>${esc(title)}</h3>
+      <div class="study-meta">${esc(s.author)}, <i>${esc(s.work)}</i> (${esc(s.publisher)}, ${s.year}) · ${esc(T('st.nLessons',{n:s.lessons}))}</div>
+      <div class="study-prog">${n?esc(dnT('prog',{n,m:s.lessons})):''}</div>
+      <button type="button" class="btn primary" data-open-study="${esc(s.id)}">${esc(T('st.open'))}</button></article>`;
   }).join('') || '<div class="note">No studies are bundled in this copy.</div>';
   const sgCard=`<button type="button" class="sgcard sgfeature" data-open-struggles="1"><span class="sgico">${sgIcon('shield')}</span><span class="sgtxt"><span class="sgt">${esc(T('sg.heading'))}</span><span class="sgs">${esc(T('sg.studiesCard'))}</span></span></button>`;
-  $('#studyBody').innerHTML=`<div class="study-wrap"><h2>Studies</h2>
+  $('#studyBody').innerHTML=`<div class="study-wrap"><h2>${esc(T('aria.studies'))}</h2>
     ${sgCard}
-    <p class="study-meta">Guided topical studies. Lesson notes are written for this app and labelled as presenting an author’s position; they do not reproduce copyrighted book text. Tapping a verse opens it in Read, flipped to the original language, with selected words highlighted. Your progress and study notes stay on this device and also appear in the Scribe Notebook.</p>
+    <p class="study-meta">${esc(T('st.listMeta'))}</p>
     ${items}
     <div class="btnrow" style="margin-top:16px">
-      <button type="button" class="btn" id="expAllMd2">Export everything (Markdown)</button>
-      <button type="button" class="btn" id="expAllJson2">Export everything (JSON)</button>
-      <button type="button" class="btn" id="expAllPrint2">Print / save PDF</button>
+      <button type="button" class="btn" id="expAllMd2">${esc(T('st.expAllMd'))}</button>
+      <button type="button" class="btn" id="expAllJson2">${esc(T('st.expAllJson'))}</button>
+      <button type="button" class="btn" id="expAllPrint2">${esc(dnT('expPrint'))}</button>
     </div>
-    <p class="note">Exports include your Scribe Notebook and every study’s progress and answers. Import is in Lexicon &amp; Notes. Nothing is uploaded.</p>
+    <p class="note">${esc(T('st.expNote'))}</p>
     </div>`;
 }
 function renderStudyDetail(s){
@@ -3986,34 +3990,34 @@ function renderStudyDetail(s){
     const done=(p.completed||[]).includes(L.id);
     const note=(p.notes&&p.notes[L.id])|| (NOTES[`s|${s.id}|${L.id}`]||{}).text||'';
     return `<article class="lesson" id="lesson-${esc(L.id)}">
-      <div class="chlab">Chapter ${L.chapter}${done?'<span class="done"> · completed</span>':''}</div>
+      <div class="chlab">${esc(T('st.chapter',{n:L.chapter??L.id}))}${done?`<span class="done"> · ${esc(dnT('completed'))}</span>`:''}</div>
       <h3>${esc(L.title)}</h3>
       <p class="study-meta">${esc(L.summary)}</p>
-      <div class="label">Key verses</div>
+      <div class="label">${esc(T('st.keyVerses'))}</div>
       ${L.verses.map(v=>`<button type="button" class="vlink" data-sref="${esc(v.ref)}" data-shl="${esc((v.highlight||[]).map(h=>h.strong).filter(Boolean).join(','))}" data-swit="${esc((v.highlight||[]).map(h=>h.wit).find(Boolean)||'')}">
-        <div class="r">${esc(v.ref.replace(/\./g,' '))}${v.highlight&&v.highlight.length?` · ${(v.highlight.map(h=>h.label||h.strong).join(', '))}`:''}</div>
+        <div class="r">${esc((()=>{ try{ return sgLabel(v.ref); }catch(e){ return v.ref.replace(/\./g,' '); } })())}${v.highlight&&v.highlight.length?` · ${(v.highlight.map(h=>h.label||h.strong).join(', '))}`:''}</div>
         <div class="n">${esc(v.note||'')}</div></button>${(v.highlight||[]).some(h=>h.strong)?`<div class="study-strongs">Strong's: ${(v.highlight||[]).filter(h=>h.strong).map(h=>strongLink(h.strong,plainStrong(h.strong))+(h.label?` <i>${esc(h.label)}</i>`:'')).join(' · ')}</div>`:''}`).join('')}
-      <div class="label">Reflection</div>
+      <div class="label">${esc(dnT('reflect'))}</div>
       <ol class="qlist">${L.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
-      ${L.furtherReading?`<div class="note">Further reading: ${esc(L.furtherReading)}</div>`:''}
-      <div class="lesson-notes"><label class="label" for="sn-${esc(L.id)}">Your notes on this lesson</label>
-        <textarea class="notebox" id="sn-${esc(L.id)}" data-snote="${esc(L.id)}" placeholder="Saved on this device…">${esc(note)}</textarea>
+      ${L.furtherReading?`<div class="note">${esc(T('st.further'))} ${esc(L.furtherReading)}</div>`:''}
+      <div class="lesson-notes"><label class="label" for="sn-${esc(L.id)}">${esc(dnT('notesFor'))}</label>
+        <textarea class="notebox" id="sn-${esc(L.id)}" data-snote="${esc(L.id)}" placeholder="${esc(dnT('ph'))}">${esc(note)}</textarea>
         <div class="btnrow"><button type="button" class="btn" data-save-snote="${esc(L.id)}">${esc(T('note.save'))}</button>
-          <button type="button" class="btn" data-done-lesson="${esc(L.id)}">${done?'Mark uncomplete':'Mark complete'}</button>
+          <button type="button" class="btn" data-done-lesson="${esc(L.id)}">${esc(dnT(done?'markUndone':'markDone'))}</button>
           <span class="saved" id="smsg-${esc(L.id)}"></span></div></div>
     </article>`;
   }).join('');
   const n=(p.completed||[]).length;
   $('#studyBody').innerHTML=`<div class="study-wrap">
-    <button type="button" class="textnav" id="studyBack">‹ All studies</button>
+    <button type="button" class="textnav" id="studyBack">${esc(dnT('back'))}</button>
     <h2>${esc(s.title)}</h2>
     <div class="study-meta">${esc(s.subtitle||'')}<br>${esc(s.author)}, <i>${esc(s.work)}</i> (${esc(s.publisher)}, ${s.year}). ${esc(s.viewpoint||'')}</div>
     <p class="study-disc">${esc(s.disclaimer)} ${esc(s.tocSource||'')}</p>
-    <div class="study-prog">${n} of ${s.lessons.length} lessons marked complete.</div>
+    <div class="study-prog">${esc(dnT('prog',{n,m:s.lessons.length}))}</div>
     <div class="btnrow">
-      <button type="button" class="btn" data-exp-study="md">Export this study (Markdown)</button>
-      <button type="button" class="btn" data-exp-study="json">Export this study (JSON)</button>
-      <button type="button" class="btn" data-exp-study="print">Print / save PDF</button>
+      <button type="button" class="btn" data-exp-study="md">${esc(dnT('expMd'))}</button>
+      <button type="button" class="btn" data-exp-study="json">${esc(dnT('expJson'))}</button>
+      <button type="button" class="btn" data-exp-study="print">${esc(dnT('expPrint'))}</button>
     </div>
     ${lessons}
   </div>`;
@@ -4756,7 +4760,7 @@ async function renderCourse(s){
   const K=s.kids, n=(p.completed||[]).length;
   $('#studyBody').innerHTML=`<div class="study-wrap sg-wrap dn-course">
     <button type="button" class="textnav" id="studyBack">${esc(dnT('back'))}</button>
-    ${es?`<p class="study-disc">${esc(dnT('esNote'))}</p>`:''}
+    ${es&&!s._tr?`<p class="study-disc">${esc(dnT('esNote'))}</p>`:''}
     ${dnDashHTML(s,p,verseCard,WI)}
     ${dnJourneyHTML(s,verseCard,WI)}
     <details class="dnmore dnslide" id="crintro"><summary>${esc(dnT('about'))}</summary>
@@ -4815,9 +4819,9 @@ function renderArticle(s){
     ${secs}
     ${tk}
     <div class="btnrow" style="margin-top:16px">
-      <button type="button" class="btn" data-exp-study="md">Export this study (Markdown)</button>
-      <button type="button" class="btn" data-exp-study="json">Export this study (JSON)</button>
-      <button type="button" class="btn" data-exp-study="print">Print / save PDF</button>
+      <button type="button" class="btn" data-exp-study="md">${esc(dnT('expMd'))}</button>
+      <button type="button" class="btn" data-exp-study="json">${esc(dnT('expJson'))}</button>
+      <button type="button" class="btn" data-exp-study="print">${esc(dnT('expPrint'))}</button>
     </div>
   </div>`;
 }
@@ -4826,7 +4830,7 @@ async function renderStudy(){
   const el=$('#studyBody'); if(!el) return;
   el.innerHTML='<div class="loading">Loading studies…</div>';
   try{
-    if(STUDY) await renderStudyDetail(STUDY);
+    if(STUDY){ if(!STUDY.comingSoon && STUDY._L!==sgLang()) await loadStudy(STUDY.id); await renderStudyDetail(STUDY); }
     else renderStudyList(await loadStudyIndex());
   }catch(e){ el.innerHTML=`<div class="err">Studies are not available (${esc(e.message)}). In the single-file sample they need the full hosted app.</div>`; }
 }
@@ -6007,7 +6011,7 @@ window.hsAfterI18n=function(){
   if(typeof libRender==='function' && LIB_READY) libRender();
   if(typeof renderCovList==='function') renderCovList();
   if(typeof renderStruggles==='function' && state.tab==='struggles') renderStruggles();
-  if(typeof renderStudy==='function' && state.tab==='study' && (!STUDY || STUDY.format==='course')) renderStudy();
+  if(typeof renderStudy==='function' && state.tab==='study' && (!STUDY || STUDY.format==='course' || STUDY._L!==sgLang())) renderStudy();
   if(typeof updateOfflineInfo==='function') updateOfflineInfo();
   if(typeof refreshBackupLast==='function') refreshBackupLast();
   if(typeof hlCount==='function') hlCount();
