@@ -467,7 +467,8 @@ html[data-theme=light] .kids .k-rewards[data-reward=medal] .k-reward.got{--rw-gl
    ===================================================================================== */
 .kids .k-rewards .k-reward:not(.got){position:relative}
 .kids .k-rewards[data-reward=gem] .k-reward:not(.got) .k-rwimg,.kids .k-rewards[data-reward=medal] .k-reward:not(.got) .k-rwimg{opacity:.34;filter:grayscale(1) contrast(.85)}
-.kids .k-rewards[data-reward=sticker] .k-reward:not(.got){opacity:.32}
+/* fade the emoji only, so the lock badge stays crisp (the tile itself already sits at opacity .45) */
+.kids .k-rewards[data-reward=sticker] .k-reward:not(.got) .k-stk{opacity:.55}
 .kids .k-rewards .k-reward:not(.got)::after{
   content:"";position:absolute;z-index:2;pointer-events:none;
   width:24px;height:24px;border-radius:50%;
