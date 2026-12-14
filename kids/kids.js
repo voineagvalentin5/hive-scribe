@@ -8,12 +8,41 @@
 const K = window.HSKids = window.HSKids || {};
 const E = s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const STORE = 'hiveScribe.kids.v1';
-// UI chrome strings live in js/i18n.js under "kids.*" (English + Español). Story content stays English for now.
-const T = (key, vars)=>{ const I=window.HS_I18N; return I ? I.t('kids.'+key, vars) : key; };
+// UI chrome strings live in js/i18n.js under "kids.*". Story content is English in kids/stories.js; French and Spanish
+// overlays (kids/stories-fr.js, kids/stories-es.js) load on demand and fill K.L10N[lang]; any missing field falls back to English.
+const LANG = ()=>{ const I=window.HS_I18N; const l=I&&I.getLang?I.getLang():'en'; return l==='fr'||l==='es'?l:'en'; };
+const L10N_V = '20261214-r30';
+const L10N_STATE = {};
+function l10n(){ const l=LANG(); return l==='en' ? null : ((K.L10N||{})[l]||null); }
+function ensureL10N(){ const l=LANG(); if(l==='en' || l10n() || L10N_STATE[l]) return;
+  L10N_STATE[l]='loading'; const sc=document.createElement('script'); sc.src='kids/stories-'+l+'.js?v='+L10N_V; sc.async=true;
+  sc.onload=()=>{ L10N_STATE[l]='ok'; LOC={}; if(isOpen() && LANG()===l) render(); };
+  sc.onerror=()=>{ L10N_STATE[l]='failed'; if(isOpen() && LANG()===l) render(); };
+  document.head.appendChild(sc); }
+const T = (key, vars)=>{ const ov=l10n(); if(ov && ov.ui && Object.prototype.hasOwnProperty.call(ov.ui,key)) return ov.ui[key];
+  if(key==='contentNote' && LANG()!=='en' && L10N_STATE[LANG()]!=='failed') return '';
+  const I=window.HS_I18N; return I ? I.t('kids.'+key, vars) : key; };
+// Localized story: English object with the overlay's strings laid over it (same shape; pages as {little,middle,big}, song lines as strings).
+function merge(en, tr){
+  if(tr==null) return en;
+  if(Array.isArray(en)) return en.map((x,i)=>merge(x, Array.isArray(tr)?tr[i]:undefined));
+  if(en && typeof en==='object'){ const o={}; for(const k in en) o[k]=merge(en[k], tr[k]); if(typeof tr==='object') for(const k in tr) if(!(k in en)) o[k]=tr[k]; return o; }
+  if(typeof en==='string') return (typeof tr==='string' && tr.trim()) ? tr : en;
+  return en;
+}
+let LOC = {};
+function loc(s){ const ov=l10n(); if(!s || !ov || !ov.stories || !ov.stories[s.id]) return s;
+  const key=LANG()+':'+s.id; if(LOC[key]) return LOC[key];
+  const tr=Object.assign({}, ov.stories[s.id]);
+  if(tr.pages) tr.pages=tr.pages.map(p=>p&&({t:p}));
+  if(tr.song && tr.song.lines) tr.song=Object.assign({}, tr.song, {lines:tr.song.lines.map(t=>({t}))});
+  return (LOC[key]=merge(s, tr)); }
+const bibleLabel = ()=>{ const ov=l10n(); return (ov && ov.bible) || 'KJV'; };
+const ttsLang = ()=>({fr:'fr-FR', es:'es-ES'}[LANG()]||'en-US');
 // Story references are written with English book names; show them in the interface language (e.g. "Genesis 1" -> "Genèse 1").
 const R = ref=>{ const I=window.HS_I18N; if(!I || I.getLang()==='en' || !ref) return ref;
   const en=I.BOOKS.en, ids=Object.keys(en).sort((a,b)=>en[b].length-en[a].length);
-  let out=String(ref); for(const id of ids){ const n=en[id]; if(out.indexOf(n)<0) continue; out=out.split(new RegExp('\\b'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?= \\d)','g')).join(I.bookName(id)); }
+  let out=String(ref).replace(/\bPsalm(?= \d)/g,'Psalms'); for(const id of ids){ const n=en[id]; if(out.indexOf(n)<0) continue; out=out.split(new RegExp('\\b'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?= \\d)','g')).join(I.bookName(id)); }
   return out; };
 const bandName = b=>T('band.'+b.id), bandAges = b=>T('ages.'+b.id), bandShort = b=>T('agesShort.'+b.id);
 const ACTS = [
@@ -122,7 +151,11 @@ K.scene = scene;
 const TTS = {
   ok: ()=> 'speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined',
   token: 0,
-  voice(){ const vs=(speechSynthesis.getVoices()||[]).filter(v=>/^en/i.test(v.lang)); return vs.find(v=>/en[-_]US/i.test(v.lang)&&/natural|google|samantha|aria|jenny/i.test(v.name)) || vs.find(v=>/en[-_](US|GB)/i.test(v.lang)) || vs[0] || null; },
+  // Voice in the interface language: French for Français, Spanish for Español, English otherwise (free browser voices).
+  voice(){ const l=LANG(), all=speechSynthesis.getVoices()||[]; const lc=v=>String(v.lang||'').toLowerCase().replace('_','-');
+    if(l!=='en'){ const pref=l==='fr'?['fr-fr','fr-ca','fr']:['es-es','es-mx','es-us','es']; const vs=all.filter(v=>lc(v).startsWith(l));
+      for(const p of pref){ const v=vs.find(x=>lc(x).startsWith(p)&&/natural|google|neural|enhanced|premium/i.test(x.name)) || vs.find(x=>lc(x).startsWith(p)); if(v) return v; } return null; }
+    const vs=all.filter(v=>/^en/i.test(v.lang)); return vs.find(v=>/en[-_]US/i.test(v.lang)&&/natural|google|samantha|aria|jenny/i.test(v.name)) || vs.find(v=>/en[-_](US|GB)/i.test(v.lang)) || vs[0] || null; },
   stop(){ TTS.token++; if(TTS.ok()) try{ speechSynthesis.cancel(); }catch(e){} },
   // speak a list of strings in order; cb.start(i), cb.word(i,charIndex,len), cb.end(i), cb.done()
   run(list, from, cb){
@@ -132,7 +165,7 @@ const TTS = {
     const next = ()=>{
       if(my!==TTS.token) return;
       if(i>=list.length){ cb.done&&cb.done(); return; }
-      const u=new SpeechSynthesisUtterance(list[i].replace(/LORD/g,'Lord').replace(/[“”]/g,'"')); const v=TTS.voice(); if(v){ u.voice=v; u.lang=v.lang; } else u.lang='en-US';
+      const u=new SpeechSynthesisUtterance(list[i].replace(/LORD/g,'Lord').replace(/CRISTO/g,'Cristo').replace(/[“”«»]/g,'"')); const v=TTS.voice(); if(v){ u.voice=v; u.lang=v.lang; } else u.lang=ttsLang();
       u.rate=rate; u.pitch=band()==='little'?1.1:1;
       const idx=i;
       u.onstart=()=>{ if(my===TTS.token) cb.start&&cb.start(idx); };
@@ -147,7 +180,7 @@ const TTS = {
   say(text){ return TTS.run([text],0,{}); }
 };
 K.tts = TTS;
-const splitSentences = t => String(t).split(/(?<=[.!?…][”"’)]?)\s+(?=[“"‘(A-Z0-9])/).filter(Boolean);
+const splitSentences = t => String(t).split(/(?<=[.!?…](?: ?[”"’)»])?)\s+(?=[“"‘(«¡¿\p{Lu}0-9])/u).filter(Boolean);
 function sentenceHTML(sents){
   return sents.map((s,si)=>{ let pos=0; const words=s.split(/(\s+)/).map(w=>{ const start=pos; pos+=w.length; return /^\s+$/.test(w)||!w?E(w):`<span class="k-w" data-c="${start}">${E(w)}</span>`; }).join('');
     return `<span class="k-s" data-s="${si}">${words}</span>`; }).join(' ');
@@ -222,12 +255,12 @@ K.exit = exit;
 function stopAll(){ TTS.stop(); if(songTimer){ clearTimeout(songTimer); songTimer=null; } readState=null; }
 function toast(msg){ const t=root.querySelector('#kToast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('on'),2200); }
 function starToast(sid,a){ if(award(sid,a)){ const n=starCount(sid); toast(n===STAR_ACTS.length?T(reward().toast):T('toastStar')); } }
-function storyById(id){ return K.stories.find(s=>s.id===id); }
+function storyById(id){ return loc(K.stories.find(s=>s.id===id)); }
 function stars(sid){ const n=starCount(sid); return `<span class="k-stars" aria-label="${E(T('starsAria',{n,total:STAR_ACTS.length}))}">${STAR_ACTS.map((a,i)=>`<span class="${i<n?'on':''}">★</span>`).join('')}</span>`; }
 
 function render(){
   const r=route(); if(!r){ if(isOpen()) exit(); return; }
-  el(); stopAll(); root.querySelector('#kToast').classList.remove('on');
+  el(); stopAll(); root.querySelector('#kToast').classList.remove('on'); ensureL10N();
   if(root.hidden){ root.hidden=false; document.body.classList.add('kids-open'); }
   if(!P.band && (r.sid||r.act)) { /* default silently */ }
   root.dataset.band=band();
@@ -275,6 +308,7 @@ function rewardIcon(s, i, got){
 
 // ---------- home ----------
 function viewHome(){
+  const stories=K.stories.map(loc);
   const total=K.stories.reduce((n,s)=>n+starCount(s.id),0);
   const stickers=K.stories.filter(s=>starCount(s.id)===STAR_ACTS.length);
   return `<section class="k-home">
@@ -283,9 +317,9 @@ function viewHome(){
     ${P.band?'':`<p class="k-tip">${E(T('pickAgeTip'))}</p>`}
     <div class="k-bands" role="radiogroup" aria-label="${E(T('ageGroup'))}">${K.bands.map(b=>`<button role="radio" aria-checked="${b.id===band()}" data-band="${b.id}"><span class="e">${b.emoji}</span><b>${E(bandName(b))}</b><small>${E(bandAges(b))}</small></button>`).join('')}</div>
     <h2 class="k-h2">${E(T('pickStory'))}</h2>
-    <div class="k-grid">${K.stories.map(s=>`<a class="k-card" href="#kids/${s.id}" style="--c:${s.color}">${coverArt(s, '')}<span class="k-card-t"><b>${s.emoji} ${E(s.title)}</b><small>${E(R(s.ref.split(';')[0]))}</small>${stars(s.id)}</span></a>`).join('')}</div>
+    <div class="k-grid">${stories.map(s=>`<a class="k-card" href="#kids/${s.id}" style="--c:${s.color}">${coverArt(s, '')}<span class="k-card-t"><b>${s.emoji} ${E(s.title)}</b><small>${E(R(s.ref.split(';')[0]))}</small>${stars(s.id)}</span></a>`).join('')}</div>
     <h2 class="k-h2 k-rw-h" id="kRewards">${E(T(reward().my))} <small>${total} ★</small></h2>
-    <div class="k-stickers k-rewards" data-reward="${reward().kind}">${K.stories.map((s,i)=>{ const got=starCount(s.id)===STAR_ACTS.length; return `<span class="k-sticker k-reward${got?' got':''}" data-story="${s.id}" title="${E(s.title)}" aria-label="${E(T(got?reward().earned:reward().notYet,{title:s.title}))}">${rewardIcon(s,i,got)}</span>`; }).join('')}</div>
+    <div class="k-stickers k-rewards" data-reward="${reward().kind}">${stories.map((s,i)=>{ const got=starCount(s.id)===STAR_ACTS.length; return `<span class="k-sticker k-reward${got?' got':''}" data-story="${s.id}" title="${E(s.title)}" aria-label="${E(T(got?reward().earned:reward().notYet,{title:s.title}))}">${rewardIcon(s,i,got)}</span>`; }).join('')}</div>
     <p class="k-small">${stickers.length?E(T(stickers.length>1?reward().haveN:reward().have1,{n:stickers.length}))+' ':''}${E(T(reward().earn))}</p>
     <details class="k-grown"><summary>${E(T('grownups'))}</summary>
       <p>${T('grown1')}</p>
@@ -386,11 +420,11 @@ function answer(i){
   if(o.ok) Q.right++;
   const fb=root.querySelector('#kFb');
   fb.innerHTML=`<p class="${o.ok?'yes':'not'}">${o.ok?E(T('yes'))+' 🎉':E(T('goodTry',{a:q.opts.find(x=>x.ok).t}))}</p><p class="k-why">${E(q.why)}</p><button class="k-btn" data-nextq>${E(T(Q.i+1<Q.qs.length?'nextQ':'seeStars'))} ▶</button>`;
-  if(TTS.ok() && band()==='little') TTS.say(o.ok?'Yes! Great job!':'Good try!');
+  if(TTS.ok() && band()==='little'){ const ui=(l10n()||{}).ui||{}; TTS.say(o.ok?(ui.ttsYes||'Yes! Great job!'):(ui.ttsTry||'Good try!')); }
 }
 // ---------- memory verse song ----------
 function verseCard(s){ const v=s.verse; const short=band()==='little'&&v.short;
-  return `<figure class="k-verse"><blockquote>${E(short?v.short:v.text)}</blockquote><figcaption>${E(v.ref)}${short||v.part?' '+E(T('part')):''} · KJV</figcaption></figure>`; }
+  return `<figure class="k-verse"><blockquote>${E(short?v.short:v.text)}</blockquote><figcaption>${E(R(v.ref))}${short||v.part?' '+E(T('part')):''} · ${E(bibleLabel())}</figcaption></figure>`; }
 function viewSong(s){
   const sg=s.song;
   return `<section class="k-song" style="--c:${s.color}">
@@ -413,7 +447,7 @@ function songToggle(s){
   const step=()=>{
     const lis=root.querySelectorAll('#kLyrics li'); if(!lis.length){ songTimer=null; return; }
     if(line>=sg.lines.length){ songTimer=null; btn.textContent='▶ '+T('startChant'); lis.forEach(li=>li.classList.remove('on')); starToast(s.id,'song'); return; }
-    if(beat===0){ lis.forEach((li,i)=>li.classList.toggle('on',i===line)); { const r=lis[line].getBoundingClientRect(); if(r.bottom>innerHeight-90||r.top<80) lis[line].scrollIntoView({block:'center',behavior:'smooth'}); } if(voice) TTS.say(sg.lines[line].t.replace(/\(clap, clap\)/g,'')); }
+    if(beat===0){ lis.forEach((li,i)=>li.classList.toggle('on',i===line)); { const r=lis[line].getBoundingClientRect(); if(r.bottom>innerHeight-90||r.top<80) lis[line].scrollIntoView({block:'center',behavior:'smooth'}); } if(voice) TTS.say(sg.lines[line].t.replace(/\([^)]*\)/g,'')); }
     root.querySelectorAll('#kBeat span').forEach((d,i)=>d.classList.toggle('on',i===beat));
     tick(beat===0);
     beat++; if(beat>=(sg.lines[line].b||4)){ beat=0; line++; }
@@ -443,7 +477,7 @@ function viewLesson(s){
   return `<section class="k-lesson" style="--c:${s.color}">
     <div class="k-row noprint"><button class="k-btn" data-print>🖨️ ${E(T('print'))}</button><span class="k-small">${T('printNote',{ages:E(bandAges(b))})}</span></div>
     <article class="k-sheet">
-      <div class="k-sheet-h"><img class="k-sheet-ic" src="kids/scribelets-icon-128.png" srcset="kids/scribelets-icon-64.png 1x, kids/scribelets-icon-128.png 2x, kids/scribelets-icon-256.png 4x" width="44" height="44" alt="${E(T('logoAlt'))}" decoding="async"><div><div class="k-kicker">Hive Scribe: Scribelets · ${E(T('kitKicker'))}</div><h1 class="k-h1">${s.emoji} ${E(s.title)}</h1><p class="k-ref">${E(s.ref)} · ${E(bandAges(b))}</p></div></div>
+      <div class="k-sheet-h"><img class="k-sheet-ic" src="kids/scribelets-icon-128.png" srcset="kids/scribelets-icon-64.png 1x, kids/scribelets-icon-128.png 2x, kids/scribelets-icon-256.png 4x" width="44" height="44" alt="${E(T('logoAlt'))}" decoding="async"><div><div class="k-kicker">Hive Scribe: Scribelets · ${E(T('kitKicker'))}</div><h1 class="k-h1">${s.emoji} ${E(s.title)}</h1><p class="k-ref">${E(R(s.ref))} · ${E(bandAges(b))}</p></div></div>
       <div class="k-sec"><h3>${E(T('kit.aim'))}</h3><p>${E(L.aim)}</p></div>
       <div class="k-sec"><h3>${E(T('memoryVerse'))}</h3>${verseCard(s)}</div>
       <div class="k-sec"><h3>${E(T('kit.opening'))}</h3><p>${E(L.opening)}</p></div>
@@ -487,8 +521,8 @@ addEventListener('keydown', e=>{ if(e.key==='Escape' && isOpen() && !e.defaultPr
 // Keep the main app's deep-link sync from overwriting #kids while Kids Mode is open.
 if(window.HSP && typeof HSP.sync==='function'){ const orig=HSP.sync; HSP.sync=function(){ if(isOpen() || route()) return; return orig.apply(this, arguments); }; }
 
-// Interface language changes (English/Español): rebuild the kids view with the new strings.
-function onLang(){ if(!root) return; const open=isOpen(); stopAll(); root.remove(); root=null; if(open && route()) render(); }
+// Interface language changes (English/Español/Français): rebuild the kids view with the new strings.
+function onLang(){ LOC={}; if(!root) return; const open=isOpen(); stopAll(); root.remove(); root=null; if(open && route()) render(); }
 K.onLang = onLang;
 function boot(){
   // js/i18n.js calls window.hsAfterI18n after a language change; the main script defines it before this runs.
