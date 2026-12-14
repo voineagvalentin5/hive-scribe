@@ -38,7 +38,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="kids/kids.css?v=20261213-r27">
+<link rel="stylesheet" href="kids/kids.css?v=20261213-r28">
 <style>
 :root{
   --bg:#f3ead6; --paper:#fbf6ea; --ink:#1c1810; --ink2:#5a5246; --ink3:#7a7266; --line:#e0d2b4;
@@ -450,6 +450,19 @@ body.hidereadhint #hint{display:none}
 #view-read #verses .verse:active{background:color-mix(in srgb,var(--gold) 18%,transparent)}
 #view-read #verses .verse.open{display:block;margin:.55em -6px;padding:8px 8px 10px;background:color-mix(in srgb,var(--accent) 7%,transparent);border-radius:14px}
 #view-read #verses .verse.open .eng{display:none}
+/* parallel view (LSG|KJV, RVR 1909|KJV): one block per verse, two columns */
+body.par-on #view-read #verses .verse{display:block;margin:0 -4px;padding:6px 4px 8px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:0}
+body.par-on #view-read #verses .verse .par{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:2px}
+body.par-on #view-read #verses .verse .par .eng{display:block;font-size:calc(16px*var(--fs));line-height:1.6;color:var(--ink)}
+body.par-on #view-read #verses .verse .eng2{font-size:calc(15px*var(--fs));line-height:1.6;color:var(--ink2);border-left:1px solid var(--line);padding-left:12px}
+body.par-on #view-read #verses .verse.open .par{display:none}
+body.par-on #view-read #verses .verse .vhead{vertical-align:baseline}
+#verses .parhead{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:6px 4px;margin:0 -4px 2px;border-bottom:1px solid var(--line);font:700 11px/1.2 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+#verses .parhead span+span{padding-left:12px}
+.readbar .parbtn{display:inline-flex;align-items:center;gap:5px}
+.readbar .parbtn[hidden]{display:none}
+.readbar .parbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+.readbar .parbtn[aria-pressed=true]{background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold)}
 .interwrap{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .28s ease,opacity .28s ease}
 .interwrap.open{grid-template-rows:1fr;opacity:1}
 .interwrap .inter-inner{overflow:hidden}
@@ -1641,6 +1654,7 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
     </div>
     <select class="sel" id="vfSel" data-i18n-aria="aria.showVerses" aria-label="Show verses"></select>
     <select class="sel ensel" id="enSel" data-i18n-aria="aria.bibleVer" aria-label="Bible version"></select>
+    <button type="button" class="barbtn parbtn" id="parToggle" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7.5" height="14" rx="1.5"/><rect x="13.5" y="5" width="7.5" height="14" rx="1.5"/></svg><span data-i18n="par.btn">Side by side</span></button>
     <button type="button" class="barbtn" id="flipAll" data-i18n="flipAll">Flip All</button>
   </div>
   <div class="hint welcome livenews" id="liveNews" role="region" aria-labelledby="liveNewsTitle" hidden>
@@ -1851,11 +1865,11 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <div id="lift" aria-hidden="true"><span class="o"></span><span class="g"></span></div>
 <div class="arm" id="arm"></div>
 <div class="callout" id="callout" role="dialog" aria-modal="true"></div>
-<script src="js/i18n.js?v=20261213-r27"></script>
+<script src="js/i18n.js?v=20261213-r28"></script>
 <script src="js/apibible.config.js?v=20261205-r15"></script>
-<script src="js/plus.js?v=20261213-r27"></script>
-<script src="kids/stories.js?v=20261213-r27"></script>
-<script src="kids/kids.js?v=20261213-r27"></script>
+<script src="js/plus.js?v=20261213-r28"></script>
+<script src="kids/stories.js?v=20261213-r28"></script>
+<script src="kids/kids.js?v=20261213-r28"></script>
 <script>
 // ===================== Hive Scribe: full-Bible app =====================
 // Data: data/index.json + per-book English (data/en/*.json.gz) + per-chapter originals (data/ch/*.json.gz),
@@ -2035,7 +2049,7 @@ function persist(){
 // ---------- reading settings ----------
 const FS = {S:.9, M:1, L:1.15, XL:1.3};
 const savedSet = (saved.settings && typeof saved.settings==='object') ? saved.settings : {};
-state.settings = { fs: FS[savedSet.fs]?savedSet.fs:'M', dys: !!savedSet.dys, vow: savedSet.vow==='cons'?'cons':'full', cant: savedSet.cant===undefined?true:!!savedSet.cant, hideHint: !!savedSet.hideHint, showDC: savedSet.showDC!==false, enVer: (typeof savedSet.enVer==='string' && savedSet.enVer) ? savedSet.enVer : 'kjv', wits: Object.assign({heb:true,grk:true,byz:true,lxx:true,tg:true,vul:true}, (savedSet.wits&&typeof savedSet.wits==='object')?savedSet.wits:{}) };
+state.settings = { fs: FS[savedSet.fs]?savedSet.fs:'M', dys: !!savedSet.dys, vow: savedSet.vow==='cons'?'cons':'full', cant: savedSet.cant===undefined?true:!!savedSet.cant, hideHint: !!savedSet.hideHint, showDC: savedSet.showDC!==false, enVer: (typeof savedSet.enVer==='string' && savedSet.enVer) ? savedSet.enVer : 'kjv', par: savedSet.par===true, wits: Object.assign({heb:true,grk:true,byz:true,lxx:true,tg:true,vul:true}, (savedSet.wits&&typeof savedSet.wits==='object')?savedSet.wits:{}) };
 (function initEnVerDefault(){
   const implicit=(typeof HS_I18N!=='undefined')?HS_I18N.implicitTextVer():'kjv';
   if(typeof savedSet.enVerExplicit==='boolean'){
@@ -2555,11 +2569,13 @@ function interHTML(v){
 }
 function renderVerses(){
   if(!CH){ return; }
+  const par=parOn();
   $('#verses').innerHTML = visibleVerses().map(v=>{
     const id=vid_(v), open=state.open.has(id);
     const inter=open?`<div class="interwrap open"><div class="inter-inner">${interHTML(v)}</div></div>`:'';
-    return `<article class="verse${open?' open':''}${vxClass(v)}" id="v-${state.book}-${state.ch}-${v}" data-id="${id}" data-v="${v}"><span class="vhead vref" tabindex="0" role="button" aria-label="${esc(refName(state.book,state.ch,v))}: open the passage panel (Shift+Enter extends the selection)" title="${esc(refName(state.book,state.ch,v))}">${esc(String(v))}</span><button class="vnote${NOTES[`v|${state.book}|${state.ch}|${v}`]?' has':''}" data-note="v|${state.book}|${state.ch}|${v}" aria-label="${esc(T('aria.noteOn',{ref:refName(state.book,state.ch,v)}))}">✎</button>${vxMarks(v)}<div class="eng">${enVerseHTML(v)}</div>${inter}</article>`;
+    return `<article class="verse${open?' open':''}${vxClass(v)}" id="v-${state.book}-${state.ch}-${v}" data-id="${id}" data-v="${v}"><span class="vhead vref" tabindex="0" role="button" aria-label="${esc(refName(state.book,state.ch,v))}: open the passage panel (Shift+Enter extends the selection)" title="${esc(refName(state.book,state.ch,v))}">${esc(String(v))}</span><button class="vnote${NOTES[`v|${state.book}|${state.ch}|${v}`]?' has':''}" data-note="v|${state.book}|${state.ch}|${v}" aria-label="${esc(T('aria.noteOn',{ref:refName(state.book,state.ch,v)}))}">✎</button>${vxMarks(v)}${par?parEngHTML(v):`<div class="eng">${enVerseHTML(v)}</div>`}${inter}</article>`;
   }).join('') || '<div class="loading">No verses.</div>';
+  if(par && $('#verses').firstElementChild) $('#verses').insertAdjacentHTML('afterbegin',`<div class="parhead" aria-hidden="true"><span>${esc(ENV.abbr)}</span><span>KJV</span></div>`);
   wpSync();
   HSP.fillInlineGlosses?.($('#verses'));
 }
@@ -2576,7 +2592,29 @@ function animateVerse(card, open){
     if(wrap){ wrap.classList.remove('open'); const done=()=>{ if(!card.classList.contains('open')) wrap.remove(); }; wrap.addEventListener('transitionend',done,{once:true}); setTimeout(done,420); }
   }
 }
-function render(){ renderWitSeg(); renderVF(); renderVerses(); }
+// ---------- Parallel view: the French (LSG) or Spanish (RVR 1909) text next to the KJV; off by default ----------
+let PARK=null, PARK_B=null, PARK_P=null;
+const parAvail=()=>!!(ENV && !ENV.live && VER_LANG[ENV.id]);
+const parOn=()=>!!(state.settings.par && parAvail());
+function parLoad(){
+  const b=state.book; if(PARK_B===b && PARK) return Promise.resolve(PARK);
+  if(PARK_P && PARK_P.b===b) return PARK_P.p;
+  const p=getJSON(`kjv/${b}.json.gz`).then(d=>{ if(state.book===b){ PARK=d; PARK_B=b; } return d; }).catch(()=>null);
+  PARK_P={b,p}; return p;
+}
+function kjvHTML(t){ return esc(t||'').replace(/\[([^\]]*)\]/g,'<i class="kit">$1</i>').replace(/¶\s*/g,'<span class="pil" aria-hidden="true">¶ </span>'); }
+function parSync(){
+  const btn=$('#parToggle'); if(!btn) return; const av=parAvail(); btn.hidden=!av;
+  btn.setAttribute('aria-pressed', parOn()?'true':'false');
+  if(av) btn.setAttribute('aria-label', T('par.aria',{abbr:ENV.abbr}));
+  document.body.classList.toggle('par-on', parOn());
+}
+function parEngHTML(v){
+  const k=PARK_B===state.book&&PARK&&PARK[String(state.ch)], t=k&&k[v];
+  return `<div class="par"><div class="eng" lang="${VER_LANG[ENV.id]}">${enVerseHTML(v)}</div><div class="eng2" lang="en">${PARK_B===state.book&&PARK?(t?kjvHTML(t):`<span class="ennote">${esc(T('par.none'))}</span>`):'<span class="ennote">…</span>'}</div></div>`;
+}
+function render(){ parSync(); renderWitSeg(); renderVF(); renderVerses(); if(parOn() && PARK_B!==state.book) parLoad().then(()=>{ if(parOn()) renderVerses(); }); }
+$('#parToggle').addEventListener('click',()=>{ state.settings.par=!state.settings.par; persist(); render(); });
 $('#witSeg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; state.wit=b.dataset.wit; persist(); render(); preloadLex(); HSP.sync('push'); });
 $('#vfSel').addEventListener('change',e=>{ state.vf=e.target.value; persist(); renderVerses(); if(state.vf!=='all') scrollTo(0,0); });
 $('#flipAll').addEventListener('click',()=>{
