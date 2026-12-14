@@ -11,7 +11,7 @@ const STORE = 'hiveScribe.kids.v1';
 // UI chrome strings live in js/i18n.js under "kids.*". Story content is English in kids/stories.js; French and Spanish
 // overlays (kids/stories-fr.js, kids/stories-es.js) load on demand and fill K.L10N[lang]; any missing field falls back to English.
 const LANG = ()=>{ const I=window.HS_I18N; const l=I&&I.getLang?I.getLang():'en'; return l==='fr'||l==='es'?l:'en'; };
-const L10N_V = '20261214-r30';
+const L10N_V = '20261214-r33';
 const L10N_STATE = {};
 function l10n(){ const l=LANG(); return l==='en' ? null : ((K.L10N||{})[l]||null); }
 function ensureL10N(){ const l=LANG(); if(l==='en' || l10n() || L10N_STATE[l]) return;
