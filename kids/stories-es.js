@@ -247,7 +247,7 @@ birth:{
   bigIdea:{
     little:'¡Dios envió al niño Jesús para ser nuestro Salvador!',
     middle:'Dios cumplió su promesa y envió a su propio Hijo, Jesús, para ser el Salvador del mundo.',
-    big:'El Hijo eterno de Dios se hizo un verdadero bebé humano. Jesús vino, como Dios lo había prometido mucho antes, para salvar a su pueblo de sus pecados.'
+    big:'El «Dios fuerte» vino como un verdadero bebé humano (Isaías 9:6). Jesús vino, como Dios lo había prometido mucho antes, para salvar a su pueblo de sus pecados.'
   },
   pages:[
     {little:'Un ángel visitó a María. Le dijo: «Vas a tener un bebé. ¡Se llamará Jesús!».',
@@ -321,7 +321,7 @@ storm:{
      big:'«Y levantándose, increpó al viento, y dijo á la mar: Calla, enmudece. Y cesó el viento, y fué hecha grande bonanza». La tormenta no se fue apagando poco a poco: a su palabra todo quedó quieto, al instante y por completo.'},
     {little:'Los amigos dijeron: «¡Guau! ¡Hasta el viento y las olas le obedecen a Jesús!».',
      middle:'Jesús preguntó: «¿Por qué estáis así amedrentados? ¿Cómo no tenéis fe?». Los discípulos, asombrados, dijeron: «¿Quién es éste, que aun el viento y la mar le obedecen?».',
-     big:'Jesús preguntó: «¿Por qué estáis así amedrentados? ¿Cómo no tenéis fe?». Entonces «temieron con gran temor» y se preguntaban: «¿Quién es éste, que aun el viento y la mar le obedecen?». La respuesta: él es el Hijo de Dios, Dios mismo, el que hizo el mar.'}
+     big:'Jesús preguntó: «¿Por qué estáis así amedrentados? ¿Cómo no tenéis fe?». Entonces «temieron con gran temor» y se preguntaban: «¿Quién es éste, que aun el viento y la mar le obedecen?». La respuesta: él es «Dios» que «ha sido manifestado en carne» (1 Timoteo 3:16), el que hizo el mar.'}
   ],
   quiz:[
     {q:'¿Qué hacía Jesús cuando llegó la tormenta?', a:['Dormía 😴','Nadaba 🏊','Comía 🍎'], why:'Dormía sobre un cabezal (Marcos 4:38).'},

@@ -287,7 +287,7 @@ K.stories = [
   bigIdea:{
     little:'God sent baby Jesus to be our Saviour!',
     middle:'God kept His promise and sent His own Son, Jesus, to be the Saviour of the world.',
-    big:'The eternal Son of God became a real human baby. Jesus came, as God promised long before, to save His people from their sins.'
+    big:'The mighty God came as a real human baby (Isaiah 9:6). Jesus came, as God promised long before, to save His people from their sins.'
   },
   pages:[
     {art:'sky-day land house 👩@130,160,34 angel@220,90,40', t:{
@@ -372,7 +372,7 @@ K.stories = [
     {art:'sky-dawn sun sea boat-calm glow@150,120,26 😮@110,120,20', t:{
       little:'The friends said, “Wow! Even the wind and the waves obey Jesus!”',
       middle:'Jesus asked, “Why are ye so fearful? how is it that ye have no faith?” The disciples were amazed and said, “What manner of man is this, that even the wind and the sea obey him?”',
-      big:'Jesus asked, “Why are ye so fearful? how is it that ye have no faith?” Now they “feared exceedingly” and asked, “What manner of man is this, that even the wind and the sea obey him?” The answer: He is God the Son, the one who made the sea.'}}
+      big:'Jesus asked, “Why are ye so fearful? how is it that ye have no faith?” Now they “feared exceedingly” and asked, “What manner of man is this, that even the wind and the sea obey him?” The answer: He is God manifest in the flesh (1 Timothy 3:16), the one who made the sea.'}}
   ],
   quiz:[
     {lv:1, q:'What was Jesus doing when the storm came?', a:['Sleeping 😴','Swimming 🏊','Eating 🍎'], ok:0, why:'He was asleep on a pillow (Mark 4:38).'},

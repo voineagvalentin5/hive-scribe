@@ -247,7 +247,7 @@ birth:{
   bigIdea:{
     little:'Dieu a envoyé le bébé Jésus pour être notre Sauveur !',
     middle:'Dieu a tenu sa promesse et a envoyé son propre Fils, Jésus, pour être le Sauveur du monde.',
-    big:'Le Fils éternel de Dieu est devenu un vrai bébé humain. Jésus est venu, comme Dieu l’avait promis longtemps avant, pour sauver son peuple de ses péchés.'
+    big:'Le « Dieu puissant » est venu comme un vrai bébé humain (Ésaïe 9:6). Jésus est venu, comme Dieu l’avait promis longtemps avant, pour sauver son peuple de ses péchés.'
   },
   pages:[
     {little:'Un ange rendit visite à Marie. Il dit : « Tu vas avoir un bébé. Il s’appellera Jésus ! »',
@@ -321,7 +321,7 @@ storm:{
      big:'« S’étant réveillé, il menaça le vent, et dit à la mer : Silence ! Tais-toi ! Et le vent cessa, et il y eut un grand calme. » La tempête ne s’est pas calmée peu à peu : à sa parole, tout fut immobile, tout de suite et complètement.'},
     {little:'Les amis dirent : « Waouh ! Même le vent et les vagues obéissent à Jésus ! »',
      middle:'Jésus demanda : « Pourquoi avez-vous ainsi peur ? Comment n’avez-vous point de foi ? » Les disciples, émerveillés, dirent : « Quel est donc celui-ci, à qui obéissent même le vent et la mer ? »',
-     big:'Jésus demanda : « Pourquoi avez-vous ainsi peur ? Comment n’avez-vous point de foi ? » Alors ils « furent saisis d’une grande frayeur » et se demandèrent : « Quel est donc celui-ci, à qui obéissent même le vent et la mer ? » La réponse : il est le Fils de Dieu, Dieu lui-même, celui qui a fait la mer.'}
+     big:'Jésus demanda : « Pourquoi avez-vous ainsi peur ? Comment n’avez-vous point de foi ? » Alors ils « furent saisis d’une grande frayeur » et se demandèrent : « Quel est donc celui-ci, à qui obéissent même le vent et la mer ? » La réponse : il est Dieu lui-même, celui qui « a été manifesté en chair » (1 Timothée 3:16), celui qui a fait la mer.'}
   ],
   quiz:[
     {q:'Que faisait Jésus quand la tempête est arrivée ?', a:['Il dormait 😴','Il nageait 🏊','Il mangeait 🍎'], why:'Il dormait sur le coussin (Marc 4:38).'},
