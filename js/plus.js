@@ -278,8 +278,11 @@ HSP.wordKeyFor = async function(witId, d){
 };
 
 // ===================== read aloud (Web Speech API) =====================
-const TTS_LANG={he:['he','iw'],arc:['he','iw'],grc:['el'],la:['la','it'],en:['en']};
-const TTS_NAME={he:'Hebrew',arc:'Hebrew (used for Aramaic)',grc:'Greek',la:'Latin (or Italian)',en:'English'};
+const TTS_LANG={he:['he','iw'],arc:['he','iw'],grc:['el'],la:['la','it'],en:['en-us','en-gb','en'],fr:['fr-fr','fr'],es:['es-es','es-mx','es-us','es']};
+const TTS_BCP={en:'en-US',fr:'fr-FR',es:'es-ES'};
+const TTS_NAME={he:'Hebrew',arc:'Hebrew (used for Aramaic)',grc:'Greek',la:'Latin (or Italian)',en:'English',fr:'French',es:'Spanish'};
+const TTS_NK={arc:'say.l.arc2'};
+const isTr=k=>k==='en'||k==='fr'||k==='es';
 HSP.ttsSupported = ()=> 'speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined';
 function pickVoice(kind){
   if(!HSP.ttsSupported()) return null; const vs=speechSynthesis.getVoices()||[];
@@ -290,22 +293,38 @@ function ttsText(text, kind){
   let s=String(text||'');
   if(kind==='he'||kind==='arc') s=s.replace(/[\u0591-\u05AF\u05BD\u05C0\u05C3\u05C6]/g,'').replace(/\u05BE/g,' ');
   if(kind==='grc') s=s.normalize('NFD').replace(/[\u0313\u0314\u0342\u0345\u0300]/g,'').normalize('NFC');
+  if(isTr(kind)) s=s.replace(/¶\s*/g,'').replace(/[\[\]]/g,'').replace(/\s+/g,' ').trim();
   return s.replace(/[\u2E00-\u2E0F\u27E6\u27E7⸂⸃]/g,'');
 }
+let SPK=0, SPK_BTN=null;
+// Chrome stops long utterances after ~15 s: queue sentence-sized pieces instead
+function ttsChunks(t){ const out=[]; let cur=''; (String(t).match(/[^.!?;:…]+[.!?;:…]*[»”"’)]*\s*/g)||[t]).forEach(p=>{ if((cur+p).length>200&&cur){ out.push(cur.trim()); cur=''; } cur+=p; }); if(cur.trim()) out.push(cur.trim()); return out; }
+HSP.stopSpeaking = ()=>{ SPK++; try{ speechSynthesis.cancel(); }catch(e){} document.querySelectorAll('.saybtn.speaking').forEach(b=>{ b.classList.remove('speaking'); b.setAttribute('aria-pressed','false'); }); };
 HSP.speak = function(text, kind, btn){
-  const say=(msg)=>{ const n=btn&&btn.parentElement&&btn.parentElement.querySelector('.say-note'); if(n){ n.textContent=msg; n.hidden=!msg; } else if(msg) backupToast(msg); };
-  if(!HSP.ttsSupported()){ say('Read-aloud is not supported in this browser.'); return; }
+  const say=(msg)=>{ const nx=btn&&btn.nextElementSibling, n=nx&&nx.classList.contains('say-note')?nx:btn&&btn.parentElement&&btn.parentElement.querySelector('.say-note'); if(n){ n.textContent=msg; n.hidden=!msg; } else if(msg) backupToast(msg); };
+  if(!HSP.ttsSupported()){ say(tI('say.noSupport',null,'Read-aloud is not supported in this browser.')); return; }
+  if(btn && btn.classList.contains('speaking')){ HSP.stopSpeaking(); return; }
   const go=()=>{
     const v=pickVoice(kind);
-    if(!v){ say(`No ${TTS_NAME[kind]||''} voice is installed on this device. You can add one in your system's speech or language settings.`); return; }
-    speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(ttsText(text,kind)); u.voice=v; u.lang=v.lang; u.rate=kind==='en'?1:.8;
-    if(btn){ btn.classList.add('speaking'); u.onend=u.onerror=()=>btn.classList.remove('speaking'); }
-    speechSynthesis.speak(u); say(kind==='la'&&!/^la/i.test(v.lang)?'Using an Italian voice for the Latin (no Latin voice on this device).':kind==='arc'?'Using a Hebrew voice for the Aramaic.':'');
+    // translations: with no matching installed voice, still try the browser default for that language (lang set); originals need a real voice
+    if(!v && !isTr(kind)){ say(tI('say.noVoice',{lang:tI(TTS_NK[kind]||'say.l.'+kind,null,TTS_NAME[kind]||'')},`No ${TTS_NAME[kind]||''} voice is installed on this device. You can add one in your system's speech or language settings.`)); return; }
+    HSP.stopSpeaking();
+    const full=ttsText(text,kind), my=++SPK, parts=isTr(kind)?ttsChunks(full):[full];
+    if(btn){ btn.classList.add('speaking'); btn.setAttribute('aria-pressed','true'); }
+    const fin=()=>{ if(btn){ btn.classList.remove('speaking'); btn.setAttribute('aria-pressed','false'); } };
+    parts.forEach((p,ix)=>{ const u=new SpeechSynthesisUtterance(p); if(v) u.voice=v; u.lang=v?v.lang:(TTS_BCP[kind]||kind); u.rate=isTr(kind)?.95:.8;
+      if(ix===parts.length-1) u.onend=()=>{ if(my===SPK) fin(); };
+      u.onerror=()=>{ if(my===SPK) fin(); };
+      speechSynthesis.speak(u); });
+    SPK_BTN=btn||null;
+    say(kind==='la'&&v&&!/^la/i.test(v.lang)?tI('say.itLatin',null,'Using an Italian voice for the Latin (no Latin voice on this device).'):kind==='arc'?tI('say.heArc',null,'Using a Hebrew voice for the Aramaic.'):(!v&&isTr(kind)?tI('say.defVoice',{lang:tI('say.l.'+kind,null,TTS_NAME[kind])},''):''));
   };
   if(!(speechSynthesis.getVoices()||[]).length){ let done=false; const f=()=>{ if(done) return; done=true; go(); }; speechSynthesis.addEventListener('voiceschanged',f,{once:true}); setTimeout(f,700); } else go();
 };
 const tI = (k, vars, dflt) => { const I=window.HS_I18N; const v=I?I.t(k,vars):''; return v&&v!==k?v:dflt; };
-HSP.sayBtn = (text, kind, label) => { const L=label||tI('say.listen',null,'Listen'); return HSP.ttsSupported() ? `<button type="button" class="saybtn" data-say="${E(text)}" data-kind="${kind}" aria-label="${E(L)}" title="${E(tI('say.title',{label:L},L+' (device voice: modern pronunciation, not cantillation)'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>${E(tI('say.listen',null,'Listen'))}</span></button><span class="say-note" hidden></span>` : ''; };
+HSP.sayBtn = (text, kind, label, short) => { const L=label||tI('say.listen',null,'Listen'); return HSP.ttsSupported() ? `<button type="button" class="saybtn${isTr(kind)?' saytr':''}" data-say="${E(text)}" data-kind="${kind}" aria-pressed="false" aria-label="${E(L)}" title="${E(isTr(kind)?L:tI('say.title',{label:L},L+' (device voice: modern pronunciation, not cantillation)'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>${E(short||tI('say.listen',null,'Listen'))}</span></button><span class="say-note" hidden></span>` : ''; };
+// read-aloud of the shown Bible translation: French for LSG, Spanish for RVR 1909, English otherwise
+HSP.trKind = ver => { const l=(window.VER_LANG||{})[ver&&ver.id]||(ver&&ver.lang)||'en'; return l==='fr'||l==='es'?l:'en'; };
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-say]'); if(!b) return; e.preventDefault(); e.stopPropagation(); HSP.speak(b.dataset.say, b.dataset.kind, b); }, true);
 HSP.kindOf = cls => cls==='grk'?'grc':cls==='lat'?'la':cls==='arc'?'arc':'he';
 

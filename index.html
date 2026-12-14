@@ -38,7 +38,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="kids/kids.css?v=20261213-r26">
+<link rel="stylesheet" href="kids/kids.css?v=20261213-r27">
 <style>
 :root{
   --bg:#f3ead6; --paper:#fbf6ea; --ink:#1c1810; --ink2:#5a5246; --ink3:#7a7266; --line:#e0d2b4;
@@ -994,6 +994,7 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
 .saybtn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
 .saybtn:hover,.saybtn:focus-visible{border-color:var(--gold);color:var(--ink)}
 .saybtn.speaking{border-color:var(--gold);color:var(--gold);box-shadow:0 0 12px var(--glow)}
+.btnrow .saybtn{min-height:40px}
 .say-note{font-size:11.5px;color:var(--ink3);max-width:340px}
 .wp-share{margin-top:10px}
 body.cmdk-on{overflow:hidden}
@@ -1850,11 +1851,11 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <div id="lift" aria-hidden="true"><span class="o"></span><span class="g"></span></div>
 <div class="arm" id="arm"></div>
 <div class="callout" id="callout" role="dialog" aria-modal="true"></div>
-<script src="js/i18n.js?v=20261213-r26"></script>
+<script src="js/i18n.js?v=20261213-r27"></script>
 <script src="js/apibible.config.js?v=20261205-r15"></script>
-<script src="js/plus.js?v=20261213-r26"></script>
-<script src="kids/stories.js?v=20261213-r26"></script>
-<script src="kids/kids.js?v=20261213-r26"></script>
+<script src="js/plus.js?v=20261213-r27"></script>
+<script src="kids/stories.js?v=20261213-r27"></script>
+<script src="kids/kids.js?v=20261213-r27"></script>
 <script>
 // ===================== Hive Scribe: full-Bible app =====================
 // Data: data/index.json + per-book English (data/en/*.json.gz) + per-chapter originals (data/ch/*.json.gz),
@@ -2143,7 +2144,8 @@ const EN_VERSIONS=[
   {id:'lsg', abbr:'LSG', name:'LSG (Français)', full:'Louis Segond 1910 (Français)', dir:'lsg', need:true, lic:'public domain', isNew:true}
 ];
 // Language of each bundled Bible text: used for labels and the lang attribute of verse text.
-const VER_LANG={rvr1909:'es', lsg:'fr'};
+const VER_LANG={rvr1909:'es', lsg:'fr'}; window.VER_LANG=VER_LANG;
+function trSayBtn(text){ const ev=ENV||enPref(), ab=ev.abbr||''; return HSP.sayBtn(text, HSP.trKind(ev), T('say.text',{abbr:ab}), T('say.listen')+' · '+ab); }
 const verLang=id=>VER_LANG[id]||'en';
 const verLangLabel=(id,pfx)=>T(pfx+({es:'spanish',fr:'french'}[verLang(id)]||'english'));
 function enPref(){ return EN_VERSIONS.find(x=>x.id===state.settings.enVer)||EN_VERSIONS[0]; }
@@ -2549,7 +2551,7 @@ function interHTML(v){
   return fillNote+(rn?`<div class="lxxref">${esc(rn)}</div>`:'')+
     `<div class="inter ${wit.cls}"${glossAttrs} dir="${wit.rtl?'rtl':'ltr'}" lang="${lang}">`+
     ws.map((w,i)=>{ const hit=state.hl&&String(state.hl.v)===String(v)&&state.hl.strongs&&w.raw&&state.hl.strongs.some(s=>strongMatch(w.raw[3],s)); const va=varWordAttrs(vd&&vd.markA&&vd.markA[i],vd&&vd.other); const key=spanishGreek&&wpKeyOf(w.raw,w.fill==='byz'?'byz':wit.id); return (gaps[i]?varGapHTML(gaps[i],vd.other):'')+`<div tabindex="0" role="button" aria-pressed="false" class="word${NOTES[`w|${state.book}|${state.ch}|${wit.id}|${v}|${i}`]?' noted':''}${hit?' hl':''}${va.cls}"${va.title} data-v="${v}" data-i="${i}"${key?` data-gloss-key="${esc(key)}"`:''}><span class="o">${esc(view(w.w,wit.cls))}</span>${w.g&&!spanishGreek?(french?`<span class="g" lang="fr" data-fr="${gL}" data-en="${esc(w.g)}" data-m="${esc(w.raw&&w.raw[4]||'')}">${esc(frG(gL,w.g,w.raw&&w.raw[4]))}</span>`:`<span class="g">${esc(w.g)}</span>`):''}${va.sr}</div>`; }).join('')+(gaps[ws.length]?varGapHTML(gaps[ws.length],vd.other):'')+
-    `</div>${vd?varLegendHTML(vd,wit.id):''}<div class="inter-foot">${HSP.sayBtn(sayTxt,HSP.kindOf(wit.cls),T('say.verse',{lang:T('say.l.'+(wit.cls==='grk'?'grk':wit.cls==='lat'?'lat':wit.cls==='arc'?'arc':'heb'))}))}</div><div>${badgeHTML(ws.fill==='byz'?'byz':ws.fill==='tr'?'tr':wit.id)}${glossNote}</div>`;
+    `</div>${vd?varLegendHTML(vd,wit.id):''}<div class="inter-foot">${HSP.sayBtn(sayTxt,HSP.kindOf(wit.cls),T('say.verse',{lang:T('say.l.'+(wit.cls==='grk'?'grk':wit.cls==='lat'?'lat':wit.cls==='arc'?'arc':'heb'))}))}${EN&&EN[v]?trSayBtn(EN[v]):''}</div><div>${badgeHTML(ws.fill==='byz'?'byz':ws.fill==='tr'?'tr':wit.id)}${glossNote}</div>`;
 }
 function renderVerses(){
   if(!CH){ return; }
@@ -5421,7 +5423,7 @@ function wpOccHTML(witId, raw, v, i){
   const occ=wpChapterOcc(witId,key), cls=isGkWit(witId)?'grk':'heb';
   let h=`<div class="wp-sec"><div class="wp-lbl">${esc(T('wp.inCh',{ref:refName(state.book,state.ch)}))} <span class="wp-src">${esc(T(occ.length===1?'wp.time1':'wp.timeN',{n:occ.length}))}</span></div><div class="wp-chips">`+
     occ.map(o=>{ const me=String(o.v)===String(v)&&o.i===i; return `<button type="button" class="occ wp-occ${me?' me':''}" data-wpv="${esc(o.v)}" data-wpi="${o.i}"${me?' aria-current="true"':''}>${esc(String(o.v))} <span class="f" style="font-family:${cls==='grk'?'var(--grk)':'var(--heb)'}">${esc(view(o.w,cls))}</span></button>`; }).join('')+`</div></div>`;
-  h+=`<div class="wp-sec"><div class="wp-lbl">${esc(T('wp.across'))} <span class="wp-src">${e?esc(T(isGkWit(witId)?'wp.inGNT':'wp.inHeb',{n:e[5]})):''}</span></div><div class="wp-chips" id="wpConc"><span class="wp-muted">${esc(T('loading.conc'))}</span></div>`+
+  h+=`<div class="wp-sec"><div class="wp-lbl">${esc(T('wp.across'))} <span class="wp-src" id="wpAcross" data-l="${isGkWit(witId)?'G':'H'}">${e?esc(T(isGkWit(witId)?'wp.inGNT':'wp.inHeb',{n:e[5]})):''}</span></div><div class="wp-chips" id="wpConc"><span class="wp-muted">${esc(T('loading.conc'))}</span></div>`+
     `<div class="btnrow"><button type="button" class="btn" data-conc="${esc(key)}">${esc(T('wp.fullConc'))}</button></div></div>`;
   return h;
 }
@@ -5454,7 +5456,7 @@ function wpBodyHTML(wit, d, v, i, n, noteWit){
     h+=HSP.approxSectionHTML(wit,d,v,i,n);
   }
   const val=(cls==='grk'||cls==='heb'||cls==='arc')?valueRow(d.w,cls):''; if(val) h+=`<div class="wp-sec wp-val2">${val}</div>`;
-  if(EN && EN[v]) h+=`<div class="wp-sec"><div class="wp-lbl">${esc(ref)} <span class="wp-src">${esc((ENV||enPref()).abbr)}</span></div><p class="wp-ctx">${enVerseHTML(v)}</p></div>`;
+  if(EN && EN[v]) h+=`<div class="wp-sec"><div class="wp-lbl">${esc(ref)} <span class="wp-src">${esc((ENV||enPref()).abbr)}</span></div><p class="wp-ctx"${VER_LANG[(ENV||enPref()).id]?` lang="${VER_LANG[(ENV||enPref()).id]}"`:''}>${enVerseHTML(v)}</p><div class="wp-say">${trSayBtn(EN[v])}</div></div>`;
   h+=`<div class="wp-sec"><div class="wp-lbl">${esc(T('wp.personalNote'))} <span class="wp-src">${esc(T('wp.savedHere'))}</span></div><textarea class="notebox" id="wpNote" placeholder="${esc(T('pp.notePh',{ref:T('wp.kicker')}))}">${esc((NOTES[key]||{}).text||'')}</textarea><div class="btnrow"><button type="button" class="btn primary" id="wpNoteSave">${esc(T('note.save'))}</button><span class="saved" id="wpNoteMsg"></span></div>${backupNudgeHTML()}</div>`;
   h+=`<div class="wp-badges">${BADGE[wit.id]?badgeHTML(wit.id):''}</div>`;
   h+=`<div class="btnrow wp-share"><button type="button" class="btn" data-copylink>${esc(T('wp.copyLink'))}</button></div>`;
@@ -5483,7 +5485,7 @@ function wpOpen(wEl, opts){
   };
   panel.hidden=false; document.body.classList.add('wp-open');
   const L=wit.id==='heb'?'H':isGkWit(wit.id)?'G':null;
-  if(L && !LEXF[L]) lexFile(L).then(()=>{ if(seq!==wpSeq) return; const el=$('#wpLex'); if(el) el.innerHTML=wpLexHTML(wit.id,d.raw); }).catch(()=>{ const el=$('#wpLex'); if(el&&seq===wpSeq) el.innerHTML='<div class="wp-muted">'+esc(T('lex.offlineYet'))+'</div>'; });
+  if(L && !LEXF[L]) lexFile(L).then(()=>{ if(seq!==wpSeq) return; const el=$('#wpLex'); if(el) el.innerHTML=wpLexHTML(wit.id,d.raw); const ac=$('#wpAcross'), k=wpKeyOf(d.raw,wit.id), e=k&&LEXF[L][k]; if(ac&&e) ac.textContent=T(isGkWit(wit.id)?'wp.inGNT':'wp.inHeb',{n:e[5]}); }).catch(()=>{ const el=$('#wpLex'); if(el&&seq===wpSeq) el.innerHTML='<div class="wp-muted">'+esc(T('lex.offlineYet'))+'</div>'; });
   const ck=wpKeyOf(d.raw,wit.id); if(ck) wpFillConc(seq,wit.id,ck);
   wpPlace();
   requestAnimationFrame(()=>{ wpReveal(wEl); if(opts.focus!==false) $('#wpTitle').focus({preventScroll:true}); });
@@ -5769,7 +5771,7 @@ function ppBodyHTML(){
     `<div class="wp-sec"><label class="wp-lbl" for="ppNote">${vs.length===1?'Verse note':'Passage note'} <span class="wp-src" id="ppNoteRef">${esc(ref)} · saved on this device</span></label>`+
     `<textarea class="notebox" id="ppNote" placeholder="Your note on ${esc(ref)}…">${esc(note)}</textarea><div class="wp-muted" id="ppNoteMsg" aria-live="polite">${vs.length===1?'Same note as the ✎ verse note. ':''}Saves as you type.</div>${backupNudgeHTML()}</div>`+
     `<div class="wp-sec"><div class="wp-lbl">${esc(ref)} <span class="wp-src">${esc(ev.abbr)}</span></div><p class="wp-ctx" id="ppText">${preview||`<span class="wp-muted">${esc(T('en.noText'))}</span>`}</p></div>`+
-    `<div class="btnrow"><button type="button" class="btn primary" id="ppCopy">Copy passage</button><button type="button" class="btn" id="ppMine">My highlights &amp; notes</button><button type="button" class="btn" data-copylink>Copy link</button></div><div class="wp-muted" id="ppCopyMsg" aria-live="polite"></div>`;
+    `<div class="btnrow"><button type="button" class="btn primary" id="ppCopy">${esc(T('pp.copy'))}</button><button type="button" class="btn" id="ppMine">${esc(T('pp.mine'))}</button><button type="button" class="btn" data-copylink>${esc(T('pp.copyLink'))}</button>${HSP.ttsSupported()&&EN?HSP.sayBtn(passText(ppRange()), HSP.trKind(ENV||enPref()), T('say.passage'), T('say.passage')+' · '+((ENV||enPref()).abbr||'')):''}</div><div class="wp-muted" id="ppCopyMsg" aria-live="polite"></div>`;
 }
 function ppRender(focus){
   if(!PSEL) return; const vs=ppRange(); if(!vs.length){ ppClose(false); return; }
@@ -5865,7 +5867,7 @@ $('#ppClose').addEventListener('click',()=>ppClose(true));
 $('#passPanel').addEventListener('click',e=>{
   const s=e.target.closest('[data-hl]'); if(s){ ppSetHL(s.dataset.hl); return; }
   if(e.target.closest('[data-copylink]')){ HSP.copyLink(); return; }
-  if(e.target.closest('#ppCopy')){ const all=ppRange(), vs=liveCopyLimit(all); copyText(passCopyText(PSEL.b,PSEL.c,vs)); const m=$('#ppCopyMsg'); if(m){ m.textContent=`Copied ${passRef(PSEL.b,PSEL.c,vs)} (${(ENV||enPref()).abbr})`+(vs.length<all.length?` · the ${(ENV||enPref()).abbr} allows up to ${APIB.copyMax} verses at a time`:''); setTimeout(()=>{ if(m.isConnected) m.textContent=''; },2500); } return; }
+  if(e.target.closest('#ppCopy')){ const all=ppRange(), vs=liveCopyLimit(all); copyText(passCopyText(PSEL.b,PSEL.c,vs)); const m=$('#ppCopyMsg'); if(m){ m.textContent=T('pp.copied',{ref:passRef(PSEL.b,PSEL.c,vs),abbr:(ENV||enPref()).abbr})+(vs.length<all.length?T('pp.copyLimit',{abbr:(ENV||enPref()).abbr,n:APIB.copyMax}):''); setTimeout(()=>{ if(m.isConnected) m.textContent=''; },2500); } return; }
   if(e.target.closest('#ppMine')){ openMine(); return; }
 });
 $('#passPanel').addEventListener('input',e=>{ if(e.target.id!=='ppNote') return; clearTimeout(ppSaveT); const m=$('#ppNoteMsg'); if(m) m.textContent='Saving…'; ppSaveT=setTimeout(()=>{ ppSaveT=null; ppSaveNote(); },500); });
