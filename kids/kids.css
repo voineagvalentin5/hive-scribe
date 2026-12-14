@@ -460,3 +460,69 @@ html[data-theme=light] .kids .k-rewards[data-reward=medal] .k-reward.got{--rw-gl
 .kids .k-rewards[data-reward=medal] .k-reward[data-story=storm].got::before{background-image:url("rewards/medal-storm.webp?v=20261209-r18")}
 
 @media (prefers-reduced-motion:reduce){.kids .k-rewards .k-reward.got,.kids .k-rewards .k-reward.got::before{animation:none !important}}
+
+/* =====================================================================================
+   r24 (2026-12-13) unearned rewards read as LOCKED: faded, desaturated grey art plus a small lock badge,
+   so grey medals no longer look like silver medals already won. Earned rewards are unchanged.
+   ===================================================================================== */
+.kids .k-rewards .k-reward:not(.got){position:relative}
+.kids .k-rewards[data-reward=gem] .k-reward:not(.got) .k-rwimg,.kids .k-rewards[data-reward=medal] .k-reward:not(.got) .k-rwimg{opacity:.34;filter:grayscale(1) contrast(.85)}
+.kids .k-rewards[data-reward=sticker] .k-reward:not(.got){opacity:.32}
+.kids .k-rewards .k-reward:not(.got)::after{
+  content:"";position:absolute;z-index:2;pointer-events:none;
+  width:24px;height:24px;border-radius:50%;
+  background-color:var(--k-paper,#fff);border:1.5px solid var(--k-line,#d6c9ae);
+  box-shadow:0 1px 3px rgba(0,0,0,.25);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 10.5V8a4 4 0 0 1 8 0v2.5' fill='none' stroke='%237a7264' stroke-width='2.2' stroke-linecap='round'/%3E%3Crect x='6' y='10.5' width='12' height='8.5' rx='2' fill='%237a7264'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:center;background-size:17px 17px}
+html[data-theme=dark] .kids .k-rewards .k-reward:not(.got)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 10.5V8a4 4 0 0 1 8 0v2.5' fill='none' stroke='%23c9c1b0' stroke-width='2.2' stroke-linecap='round'/%3E%3Crect x='6' y='10.5' width='12' height='8.5' rx='2' fill='%23c9c1b0'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) .kids .k-rewards .k-reward:not(.got)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 10.5V8a4 4 0 0 1 8 0v2.5' fill='none' stroke='%23c9c1b0' stroke-width='2.2' stroke-linecap='round'/%3E%3Crect x='6' y='10.5' width='12' height='8.5' rx='2' fill='%23c9c1b0'/%3E%3C/svg%3E")}}
+/* badge placement: bottom-right of the sticker circle / gem; on medals, bottom-right of the disc */
+.kids .k-rewards[data-reward=sticker] .k-reward:not(.got)::after{right:-3px;bottom:-3px;width:21px;height:21px;background-size:15px 15px}
+.kids .k-rewards[data-reward=gem] .k-reward:not(.got)::after{right:4px;bottom:4px}
+.kids .k-rewards[data-reward=medal] .k-reward:not(.got)::after{right:6px;bottom:2px}
+
+/* r24: light mode only, earned-reward edge halo a little stronger (still thin). Dark mode unchanged. */
+html[data-theme=light] .kids .k-rewards .k-reward.got{--rw-glow-o:1}
+@media (prefers-color-scheme:light){html:not([data-theme=dark]) .kids .k-rewards .k-reward.got{--rw-glow-o:1}}
+html[data-theme=light] .kids .k-rewards[data-reward=medal] .k-reward.got{--rw-glow:#c98a12}
+@media (prefers-color-scheme:light){html:not([data-theme=dark]) .kids .k-rewards[data-reward=medal] .k-reward.got{--rw-glow:#c98a12}}
+/* r24 light mode: extra thin edge layers so the halo reads on cream backgrounds (halo stays within ~6px of the edge) */
+html[data-theme=light] .kids .k-rewards[data-reward=sticker] .k-reward.got{
+  box-shadow:
+    0 6px 14px -6px color-mix(in srgb,var(--k-gold) 70%,transparent),
+    0 0 0 2px color-mix(in srgb,var(--rw-glow,#e8b23a) calc(var(--rw-k,1) * 80%),transparent),
+    0 0 5px 2px color-mix(in srgb,var(--rw-glow,#e8b23a) calc(var(--rw-k,1) * 70%),transparent),
+    0 0 9px 3px color-mix(in srgb,var(--rw-glow,#e8b23a) calc(var(--rw-k,1) * 40%),transparent)}
+@media (prefers-color-scheme:light){html:not([data-theme=dark]) .kids .k-rewards[data-reward=sticker] .k-reward.got{
+  box-shadow:
+    0 6px 14px -6px color-mix(in srgb,var(--k-gold) 70%,transparent),
+    0 0 0 2px color-mix(in srgb,var(--rw-glow,#e8b23a) calc(var(--rw-k,1) * 80%),transparent),
+    0 0 5px 2px color-mix(in srgb,var(--rw-glow,#e8b23a) calc(var(--rw-k,1) * 70%),transparent),
+    0 0 9px 3px color-mix(in srgb,var(--rw-glow,#e8b23a) calc(var(--rw-k,1) * 40%),transparent)}}
+html[data-theme=light] .kids .k-rewards[data-reward=gem] .k-reward.got .k-gem{
+  filter:
+    drop-shadow(0 8px 10px rgba(0,0,0,.30))
+    drop-shadow(0 0 1px color-mix(in srgb,var(--rw-glow,#e8b23a) calc(var(--rw-k,1) * 100%),transparent))
+    drop-shadow(0 0 1.5px color-mix(in srgb,var(--rw-glow,#e8b23a) calc(var(--rw-k,1) * 90%),transparent))
+    drop-shadow(0 0 3px color-mix(in srgb,var(--rw-glow,#e8b23a) calc(var(--rw-k,1) * 70%),transparent))
+    drop-shadow(0 0 5px color-mix(in srgb,var(--rw-glow,#e8b23a) calc(var(--rw-k,1) * 45%),transparent))}
+@media (prefers-color-scheme:light){html:not([data-theme=dark]) .kids .k-rewards[data-reward=gem] .k-reward.got .k-gem{
+  filter:
+    drop-shadow(0 8px 10px rgba(0,0,0,.30))
+    drop-shadow(0 0 1px color-mix(in srgb,var(--rw-glow,#e8b23a) calc(var(--rw-k,1) * 100%),transparent))
+    drop-shadow(0 0 1.5px color-mix(in srgb,var(--rw-glow,#e8b23a) calc(var(--rw-k,1) * 90%),transparent))
+    drop-shadow(0 0 3px color-mix(in srgb,var(--rw-glow,#e8b23a) calc(var(--rw-k,1) * 70%),transparent))
+    drop-shadow(0 0 5px color-mix(in srgb,var(--rw-glow,#e8b23a) calc(var(--rw-k,1) * 45%),transparent))}}
+html[data-theme=light] .kids .k-rewards[data-reward=medal] .k-reward.got::before{
+  filter:
+    drop-shadow(0 0 1px color-mix(in srgb,var(--rw-glow,#c98a12) calc(var(--rw-k,1) * 100%),transparent))
+    drop-shadow(0 0 2px color-mix(in srgb,var(--rw-glow,#c98a12) calc(var(--rw-k,1) * 95%),transparent))
+    drop-shadow(0 0 4px color-mix(in srgb,var(--rw-glow,#c98a12) calc(var(--rw-k,1) * 80%),transparent))
+    drop-shadow(0 0 6px color-mix(in srgb,var(--rw-glow,#c98a12) calc(var(--rw-k,1) * 55%),transparent))}
+@media (prefers-color-scheme:light){html:not([data-theme=dark]) .kids .k-rewards[data-reward=medal] .k-reward.got::before{
+  filter:
+    drop-shadow(0 0 1px color-mix(in srgb,var(--rw-glow,#c98a12) calc(var(--rw-k,1) * 100%),transparent))
+    drop-shadow(0 0 2px color-mix(in srgb,var(--rw-glow,#c98a12) calc(var(--rw-k,1) * 95%),transparent))
+    drop-shadow(0 0 4px color-mix(in srgb,var(--rw-glow,#c98a12) calc(var(--rw-k,1) * 80%),transparent))
+    drop-shadow(0 0 6px color-mix(in srgb,var(--rw-glow,#c98a12) calc(var(--rw-k,1) * 55%),transparent))}}

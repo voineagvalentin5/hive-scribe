@@ -11,6 +11,22 @@
       "file": "oneness-of-god.json"
     },
     {
+      "id": "genesis-scripture-side",
+      "title": "The Scripture side of GENESIS",
+      "es_title": "El lado bíblico de GENESIS",
+      "fr_title": "Le côté biblique de GENESIS",
+      "author": "Original lesson notes for Hive Scribe",
+      "work": "The Scripture side of GENESIS",
+      "publisher": "Codex Hive Labs",
+      "year": 2026,
+      "lessons": 0,
+      "format": "article",
+      "blurb": "The firmament, the stretched-out heavens, and the lights: what Scripture says, and where the GENESIS simulator fits.",
+      "es_blurb": "El firmamento, los cielos extendidos y las lumbreras: lo que dice la Escritura.",
+      "fr_blurb": "Le firmament, les cieux étendus et les luminaires : ce que dit l’Écriture.",
+      "file": "genesis-scripture-side.json"
+    },
+    {
       "id": "daniel-70-weeks",
       "title": "Daniel’s 70 Weeks",
       "es_title": "Las 70 semanas de Daniel",

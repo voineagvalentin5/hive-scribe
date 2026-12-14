@@ -38,7 +38,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="kids/kids.css?v=20261211-r23">
+<link rel="stylesheet" href="kids/kids.css?v=20261213-r24">
 <style>
 :root{
   --bg:#f3ead6; --paper:#fbf6ea; --ink:#1c1810; --ink2:#5a5246; --ink3:#7a7266; --line:#e0d2b4;
@@ -1427,6 +1427,14 @@ body.dn-present .dnpshort{display:none}
 }
 body.dn-present .dn-course{max-width:46rem;background:var(--dn-navy)}
 @media print{ body.dn-present .dnpbar{display:none!important} }
+
+/* r24: article study page (The Scripture side of GENESIS): prose with inline verse-reference links into the reader */
+.gs-article .gsref{display:inline;border:0;background:none;padding:0 1px;margin:0;min-height:0;font:inherit;color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;cursor:pointer;border-radius:3px}
+.gs-article .gsref:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gs-article h3 .gsref{font:inherit;color:var(--accent)}
+.gs-article .gsquote{margin:10px 0;padding:8px 12px 8px 14px;border-left:3px solid var(--gold);color:var(--ink);font:italic 16px/1.5 'Noto Serif',Georgia,serif;background:color-mix(in srgb,var(--gold) 8%,transparent);border-radius:0 12px 12px 0}
+.gs-article .gstake{margin-top:14px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--gold) 8%,var(--paper));color:var(--ink)}
+.gs-article .gstake p{margin:0}
 </style>
 
 
@@ -3845,6 +3853,8 @@ function renderStudyList(ix){
         <span class="sgs">${esc(blurb||'')}</span>
         <span class="sgsoon-badge">${esc(T('comingSoon'))}</span></span></div>`;
     }
+    if(s.format==='article'){
+      return `<button type="button" class="sgcard sgfeature" data-open-study="${esc(s.id)}"><span class="sgico" aria-hidden="true">${gsIcon()}</span><span class="sgtxt"><span class="sgt">${esc(title)}</span><span class="sgs">${esc(sgF(s,'blurb')||'')}</span></span></button>`; }
     if(s.format==='course'){
       return `<button type="button" class="sgcard sgfeature dncourse" data-open-study="${esc(s.id)}"><span class="sgico">${dnIcon()}</span><span class="sgtxt"><span class="sgt">${esc(title)}</span><span class="sgs">${escsgF(s,'blurb')}</span><span class="sgm">${esc(dnT('cardMeta',{n:s.lessons}))}${n?' · '+esc(dnT('prog',{n,m:s.lessons})):''}</span></span></button>`; }
     return `<article class="lesson"><h3>${esc(s.title)}</h3>
@@ -3868,6 +3878,7 @@ function renderStudyList(ix){
 function renderStudyDetail(s){
   if(studyComingSoon(s)) return renderComingSoon(s);
   if(s.format==='course') return renderCourse(s);
+  if(s.format==='article') return renderArticle(s);
   const p=studyProg(s.id);
   const lessons=s.lessons.map(L=>{
     const done=(p.completed||[]).includes(L.id);
@@ -4683,6 +4694,31 @@ async function renderCourse(s){
   dnFocus($('#studyBody'));
   dnApplyPresent();
 }
+const gsIcon=()=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-2-1.5-5-2-8-1.5v14C7 17 10 17.5 12 19c2-1.5 5-2 8-1.5v-14C17 3 14 3.5 12 5z"/><path d="M12 5v14"/></svg>';
+// ---------- Article studies (studies/<id>.json with format:'article'): fixed prose, every verse reference links into the reader ----------
+function gsLinkify(text, links){
+  let html=esc(text);
+  (links||[]).forEach(([label,ref])=>{ const e=esc(label), k=html.indexOf(e); if(k<0) return;
+    html=html.slice(0,k)+`<button type="button" class="gsref" data-cr-read="${esc(ref)}" title="${esc(sgLabel(ref))}">${e}</button>`+html.slice(k+e.length); });
+  return html;
+}
+function renderArticle(s){
+  const secs=(s.sections||[]).map((S,i)=>`<article class="lesson sgsec" id="gssec-${i}"><h3>${gsLinkify(S.title,S.titleLinks)}</h3>
+    ${(S.blocks||[]).map(b=>b.kind==='quote'?`<blockquote class="gsquote">${gsLinkify(b.text,b.links)}</blockquote>`:`<p class="sgprose">${gsLinkify(b.text,b.links)}</p>`).join('')}</article>`).join('');
+  const tk=s.takeaway?`<div class="gstake"><p class="sgprose"><b>${esc(s.takeaway.label)}</b>${gsLinkify(s.takeaway.text,s.takeaway.links)}</p></div>`:'';
+  $('#studyBody').innerHTML=`<div class="study-wrap sg-wrap gs-article">
+    <button type="button" class="textnav" id="studyBack">${esc(dnT('back'))}</button>
+    <h2>${esc(sgF(s,'title'))}</h2>
+    <div class="study-meta">${esc(s.subtitle||'')}</div>
+    ${secs}
+    ${tk}
+    <div class="btnrow" style="margin-top:16px">
+      <button type="button" class="btn" data-exp-study="md">Export this study (Markdown)</button>
+      <button type="button" class="btn" data-exp-study="json">Export this study (JSON)</button>
+      <button type="button" class="btn" data-exp-study="print">Print / save PDF</button>
+    </div>
+  </div>`;
+}
 const dnIcon=()=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 4 6 4 9s-4 4-4 9M16 3c0 5-4 6-4 9s4 4 4 9"/></svg>';
 async function renderStudy(){
   const el=$('#studyBody'); if(!el) return;
@@ -4979,7 +5015,7 @@ function bundleStudy(id){
   const p=studyProg(id);
   const lessons=(s?s.lessons:[]).map(L=>Object.assign({},L,{completed:(p.completed||[]).includes(L.id), answers:(p.notes&&p.notes[L.id])||''}));
   return {app:'Hive Scribe', format:'hiveScribe.study.v1', exported:isoNow(),
-    study:{id, title:s&&s.title, author:s&&s.author, work:s&&s.work, publisher:s&&s.publisher, year:s&&s.year, viewpoint:s&&s.viewpoint, disclaimer:s&&s.disclaimer, tocSource:s&&s.tocSource, lessons},
+    study:{id, title:s&&s.title, format:s&&s.format, subtitle:s&&s.subtitle, sections:s&&s.sections, takeaway:s&&s.takeaway, author:s&&s.author, work:s&&s.work, publisher:s&&s.publisher, year:s&&s.year, viewpoint:s&&s.viewpoint, disclaimer:s&&s.disclaimer, tocSource:s&&s.tocSource, lessons},
     progress:JSON.parse(JSON.stringify(p)),
     notes:studyNotesFor(id)};
 }
@@ -4993,6 +5029,12 @@ function studiesMarkdown(prog, studiesMeta){
     md+=`\n### ${title}\n\n`;
     if(pack&&pack.author) md+=`${pack.author}, *${pack.work||title}*${pack.publisher?` (${pack.publisher}${pack.year?', '+pack.year:''})`:''}.\n\n`;
     const done=p.completed||[]; md+=`Progress: ${done.length} lesson${done.length===1?'':'s'} marked complete${p.current?` · last opened: ${p.current}`:''}.\n\n`;
+    if(pack&&pack.format==='article'){
+      if(pack.subtitle) md+=`${mdEsc(pack.subtitle)}\n\n`;
+      (pack.sections||[]).forEach(S=>{ md+=`#### ${mdEsc(S.title)}\n\n`; (S.blocks||[]).forEach(b=>{ md+=`${b.kind==='quote'?'> ':''}${mdEsc(b.text)}\n\n`; }); });
+      if(pack.takeaway) md+=`**${mdEsc(pack.takeaway.label)}**${mdEsc(pack.takeaway.text)}\n\n`;
+      return;
+    }
     (pack&&pack.lessons||[]).forEach(L=>{
       md+=`#### ${L.chapter?`Chapter ${L.chapter} — `:''}${L.title||('Lesson '+L.id)}\n\n`;
       md+=`Status: ${done.includes(L.id)?'completed':'not marked complete'}\n\n`;

@@ -1,0 +1,188 @@
+{
+ "id": "genesis-scripture-side",
+ "format": "article",
+ "title": "The Scripture side of GENESIS",
+ "es_title": "El lado bíblico de GENESIS",
+ "fr_title": "Le côté biblique de GENESIS",
+ "subtitle": "The firmament, the stretched-out heavens, and the lights: what Scripture says",
+ "blurb": "The firmament, the stretched-out heavens, and the lights: what Scripture says, and where the GENESIS simulator fits.",
+ "es_blurb": "El firmamento, los cielos extendidos y las lumbreras: lo que dice la Escritura.",
+ "fr_blurb": "Le firmament, les cieux étendus et les luminaires : ce que dit l’Écriture.",
+ "author": "Original lesson notes for Hive Scribe",
+ "work": "The Scripture side of GENESIS",
+ "publisher": "Codex Hive Labs",
+ "year": 2026,
+ "sections": [
+  {
+   "title": "1. The firmament (Genesis 1:6–8)",
+   "titleLinks": [
+    [
+     "Genesis 1:6–8",
+     "Gen.1.6-8"
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "quote",
+     "text": "\"And God said, Let there be a firmament in the midst of the waters, and let it divide the waters from the waters… and God called the firmament Heaven.\""
+    },
+    {
+     "kind": "p",
+     "text": "The Hebrew word for firmament is raqia. It comes from raqa, which means to beat out or spread out, the way metal is hammered thin (Exodus 39:3, Numbers 16:39). The Greek Old Testament (the Septuagint) rendered it stereōma, \"a firm thing,\" and the Latin firmamentum led to the KJV's \"firmament.\" The core idea is something spread out by God, and God Himself names it \"Heaven.\"",
+     "links": [
+      [
+       "Exodus 39:3",
+       "Exod.39.3"
+      ],
+      [
+       "Numbers 16:39",
+       "Num.16.39"
+      ]
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "There are waters both below and above it. Psalm 148:4 still calls on the \"waters that be above the heavens,\" long after the Flood.",
+     "links": [
+      [
+       "Psalm 148:4",
+       "Ps.148.4"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "2. He stretches it out (Psalm 104:2)",
+   "titleLinks": [
+    [
+     "Psalm 104:2",
+     "Ps.104.2"
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "quote",
+     "text": "\"Who coverest thyself with light as with a garment: who stretchest out the heavens like a curtain.\""
+    },
+    {
+     "kind": "p",
+     "text": "The curtain here is yeri'ah, a tent curtain. Scripture uses this stretching language again and again: Isaiah 40:22, 42:5, 45:12, Jeremiah 10:12, Job 9:8 and Zechariah 12:1.",
+     "links": [
+      [
+       "Isaiah 40:22",
+       "Isa.40.22"
+      ],
+      [
+       "42:5",
+       "Isa.42.5"
+      ],
+      [
+       "45:12",
+       "Isa.45.12"
+      ],
+      [
+       "Jeremiah 10:12",
+       "Jer.10.12"
+      ],
+      [
+       "Job 9:8",
+       "Job.9.8"
+      ],
+      [
+       "Zechariah 12:1",
+       "Zech.12.1"
+      ]
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "Isaiah 44:24 says who does the stretching: \"I am the LORD that maketh all things; that stretcheth forth the heavens alone; that spreadeth abroad the earth by myself.\" That's one Maker with no helper. John 1:3 says the same of Jesus: \"All things were made by him.\"",
+     "links": [
+      [
+       "Isaiah 44:24",
+       "Isa.44.24"
+      ],
+      [
+       "John 1:3",
+       "John.1.3"
+      ]
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "The God who covers Himself with light (1 Timothy 6:16) is the one who said, \"I am the light of the world\" (John 8:12).",
+     "links": [
+      [
+       "1 Timothy 6:16",
+       "1Tim.6.16"
+      ],
+      [
+       "John 8:12",
+       "John.8.12"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "3. The lights (Genesis 1:14–16)",
+   "titleLinks": [
+    [
+     "Genesis 1:14–16",
+     "Gen.1.14-16"
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "quote",
+     "text": "\"Let there be lights in the firmament of the heaven to divide the day from the night; and let them be for signs, and for seasons, and for days, and years… he made the stars also.\""
+    },
+    {
+     "kind": "p",
+     "text": "On Day 1 there was light, or. On Day 4 God made me'orot, light-bearers that hold and carry light. Their jobs are \"signs\" (otot) and \"seasons\" (mo'adim). That second word means appointed times, the same word used for the LORD's feasts in Leviticus 23. The sun and moon are God's calendar, and they \"rule\" only because He gave them that job.",
+     "links": [
+      [
+       "Leviticus 23",
+       "Lev.23.1"
+      ]
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "\"He made the stars also\" is just five words in English. The whole starry sky gets a single line."
+    }
+   ]
+  },
+  {
+   "title": "4. Where the simulator fits",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "The model behind GENESIS (Humphreys, 2008) pictures the heavens being stretched out while time on earth runs far slower than time out in space. In that picture, starlight could cross huge distances while only a day passes here. It's a way to imagine Psalm 104:2 using today's physics, not something the text requires.",
+     "links": [
+      [
+       "Psalm 104:2",
+       "Ps.104.2"
+      ]
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "Scripture stands whether or not the model holds up. The model has been strongly criticized (Conner & Page 1998), and my own check found it needs extremely precise fine-tuning to work."
+    }
+   ]
+  }
+ ],
+ "takeaway": {
+  "label": "Takeaway:",
+  "text": " God spread the heavens out alone and set lights in them to keep His appointed times. \"The heavens declare the glory of God\" (Psalm 19:1).",
+  "links": [
+   [
+    "Psalm 19:1",
+    "Ps.19.1"
+   ]
+  ]
+ },
+ "lessons": []
+}
