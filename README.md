@@ -67,6 +67,7 @@ Full attributions also appear on the app’s Sources page (the **i** button) and
 | English Bible, alternative (all books) | World English Bible, 2020 stable text (eBible.org `eng-web`) | Public domain |
 | Spanish Bible, 66 Protestant books | Reina-Valera 1909 (eBible.org `spaRV1909`) | Public domain / Dominio Público |
 | French Bible, 66 Protestant books | Louis Segond 1910 (eBible.org `fraLSG`) | Public domain / Domaine public |
+| Spanish interlinear glosses | Translated from STEPBible TAHOT/TAGNT English glosses the same way: frequent ones by hand (RVR 1909 vocabulary, Jehová), the rest with Helsinki-NLP `opus-mt-en-es`, offline; see `tools/glosses-es/` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (adapted STEPBible data) |
 | French interlinear glosses | Translated from STEPBible TAHOT/TAGNT English glosses: frequent ones by hand (LSG vocabulary), the rest with Helsinki-NLP `opus-mt-en-fr`, offline; see `tools/glossfr/` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (adapted STEPBible data) |
 | Hebrew / Aramaic OT (word-level) | STEPBible TAHOT (Tyndale House, Cambridge / STEPBible.org). Hebrew base: Westminster Leningrad Codex (WLC 4.20, public domain) via OpenScriptures | TAHOT: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Greek NT text | [SBL Greek New Testament](https://sblgnt.com/), © 2010 Society of Biblical Literature and Logos Bible Software | [SBLGNT license](https://sblgnt.com/license/) |

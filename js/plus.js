@@ -103,10 +103,10 @@ HSP.fillInlineGlosses = async function(root){
   await Promise.all(Array.from(words,async word=>{
     if(word.querySelector('.g')) return;
     const inter=word.closest('.inter');
-    const witness=inter.dataset.glossWitness, spanish=inter.dataset.glossLang==='es', french=inter.dataset.glossLang==='fr';
+    const witness=inter.dataset.glossWitness, gl=inter.dataset.glossLang, spanish=false, french=gl==='fr'||gl==='es';
     const key=word.dataset.glossKey;
     const spelling=word.querySelector('.o').textContent;
-    const cacheKey=(french?'fr|':'')+(key||spelling);
+    const cacheKey=(french?gl+'|':'')+(key||spelling);
     if(!glosses.has(cacheKey)){
       glosses.set(cacheKey,inlineMeaning(witness,spelling,key,spanish,french).catch(()=> ''));
     }
@@ -114,7 +114,7 @@ HSP.fillInlineGlosses = async function(root){
     if(!meaning || !word.isConnected || word.querySelector('.g')) return;
     const gloss=document.createElement('span');
     gloss.className='g';
-    gloss.lang=spanish?'es':french?'fr':'en';
+    gloss.lang=french?gl:'en';
     gloss.textContent=meaning;
     word.appendChild(gloss);
   }));

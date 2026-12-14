@@ -38,7 +38,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="kids/kids.css?v=20261213-r28">
+<link rel="stylesheet" href="kids/kids.css?v=20261213-r29">
 <style>
 :root{
   --bg:#f3ead6; --paper:#fbf6ea; --ink:#1c1810; --ink2:#5a5246; --ink3:#7a7266; --line:#e0d2b4;
@@ -1771,6 +1771,7 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
     <li><b>Latin Vulgate (all 73 books, where a match was found):</b> Clementine Vulgate Latin text, public domain, from Michael Tweedale’s transcription (vulsearch), via the <a href="https://github.com/seven1m/open-bibles">Open Bibles</a> collection (<code>lat-clementine.usfx.xml</code>). Users are requested to acknowledge that source and to make any modifications clear: the wording of the Latin is unaltered; verses were grouped to the WEB by automatic alignment with the public-domain Douay-Rheims (same collection, <code>eng-dra.usfx.xml</code>). The Vulgate chapter and verse reference is always shown when it differs (for example in the Psalms). Text only: no tagged glosses or parsing; tapping a word shows an approximate match (see “Approximate word study” below).</li>
     <li><b>Targum (Aramaic):</b> Targum Onkelos on the Torah (Sefaria “Onkelos Genesis…Deuteronomy”, source toratemetfreeware.com, public domain) and Targum Jonathan on the Prophets, Joshua–Kings and Isaiah–Malachi (Sefaria “Mikraot Gedolot”, public domain), from the <a href="https://www.sefaria.org">Sefaria</a> API. Hebrew verse numbers were converted to English ones with TAHOT's verse map. No Targum is included for the Writings (Ruth, Chronicles, Ezra–Nehemiah, Esther, Job, Psalms, Proverbs, Ecclesiastes, Song, Lamentations, Daniel): Sefaria's versions there are not clearly openly licensed or were not checked. Targum text only: no tagged glosses or parsing; tapping a word shows an approximate match (see “Approximate word study” below).</li>
     <li><b>Lexicon:</b> STEPBible TBESH (Hebrew/Aramaic) and TBESG (Greek) brief lexicons, CC BY 4.0. Definitions are shortened to about 300 characters. Occurrence counts are computed from the Hebrew and Greek NT texts above (not the LXX or Targum, which are not lemmatized here).</li>
+    <li><b>Interlinear glosses in Français and Español:</b> the French (data/glossfr) and Spanish (data/glosses-es) word glosses under the Hebrew and Greek are translated from the English STEPBible TAHOT/TAGNT glosses (CC BY 4.0, credit STEP Bible, www.STEPBible.org). Frequent glosses and names were written by hand (Louis Segond 1910 / Reina-Valera 1909 vocabulary, e.g. “l’Éternel” / “Jehová”); the rest were machine-translated offline with Helsinki-NLP opus-mt-en-fr / opus-mt-en-es (CC BY 4.0) and checked by sample. They are approximate.</li>
     <li><b>Definitions in Français and Español:</b> the word-study panel shows the French or Spanish senses of the United Bible Societies <a href="https://github.com/ubsicap/ubs-open-license">UBS Dictionary of the Greek New Testament</a> (v1.1, based on Louw–Nida) and <a href="https://github.com/ubsicap/ubs-open-license">UBS Hebrew Dictionary</a> (v0.9.4, based on SDBH), © United Bible Societies, CC BY-SA 4.0. Changes: senses shortened to glosses and short definitions (up to 8 per entry) and keyed by Strong’s number (data/lexi18n, same license). About a third of the Hebrew entries contain senses that UBS itself marks as AI-generated translations; the panel says so on those entries. The English STEPBible definition stays available under each one.</li>
     <li><b>Greek NT, Textus Receptus (4 verses only):</b> Luke 17:36, Acts 8:37, Acts 15:34 and Acts 24:7 are in the KJV but in neither the SBLGNT nor RP2018. Their Greek is shown from F. H. A. Scrivener's 1894 Textus Receptus in Dr. Maurice A. Robinson's transcription, from the official repository <a href="https://github.com/byztxt/greektext-scrivener">github.com/byztxt/greektext-scrivener</a> (commit 6049a43), whose README states “License? Public Domain. Copy freely.” The transcription is unaccented, so these verses are shown without accents, converted letter for letter from its Latin-letter encoding. They are marked “Textual Variant: TR”. Where the SBLGNT lacks a verse that RP2018 has (e.g. John 7:53–8:11), the Greek NT card shows the Byzantine text marked “Textual Variant: Byzantine”, so no Greek card is empty.</li>
     <li><b>Approximate word study (Septuagint, Targum, Vulgate, TR verses):</b> these texts are not word-tagged, so tapping a word shows an <i>approximate match</i> with a confidence label, never an exact parse. Greek and Aramaic words are compared with spellings that are tagged in the app's own SBLGNT/TAGNT, RP2018 and TAHOT data, then with the TBESG/TBESH headwords after stripping common prefixes and endings (computed in the app; no outside data). Latin words are analysed with the stems, endings and English meanings of <b>William Whitaker's WORDS</b> (DICTLINE.GEN, INFLECTS.LAT, UNIQUES.LAT, from <a href="https://github.com/mk270/whitakers-words">github.com/mk270/whitakers-words</a>, commit fb7fb6f), whose licence reads: “Copyright William A. Whitaker (1936–2010) … Permission is hereby freely given for any and all use of program and data.” Meanings are shortened, and rare non-ecclesiastical entries are left out to keep the download small.</li>
@@ -1865,11 +1866,11 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <div id="lift" aria-hidden="true"><span class="o"></span><span class="g"></span></div>
 <div class="arm" id="arm"></div>
 <div class="callout" id="callout" role="dialog" aria-modal="true"></div>
-<script src="js/i18n.js?v=20261213-r28"></script>
+<script src="js/i18n.js?v=20261213-r29"></script>
 <script src="js/apibible.config.js?v=20261205-r15"></script>
-<script src="js/plus.js?v=20261213-r28"></script>
-<script src="kids/stories.js?v=20261213-r28"></script>
-<script src="kids/kids.js?v=20261213-r28"></script>
+<script src="js/plus.js?v=20261213-r29"></script>
+<script src="kids/stories.js?v=20261213-r29"></script>
+<script src="kids/kids.js?v=20261213-r29"></script>
 <script>
 // ===================== Hive Scribe: full-Bible app =====================
 // Data: data/index.json + per-book English (data/en/*.json.gz) + per-chapter originals (data/ch/*.json.gz),
@@ -2518,11 +2519,17 @@ function strongMatch(field, code){
   return [...src.matchAll(/[HG]0*(\d+)/g)].some(m => (m[0][0]+String(parseInt(m[1],10)))===want);
 }
 // ---------- French interlinear glosses (data/glossfr/H|G.json.gz: English STEPBible gloss -> French) ----------
-const GLOSS_FR={H:null,G:null}, GLOSS_FR_P={};
-function frGlossOn(){ const ev=enPref().id; if(ev==='rvr1909') return false; return ev==='lsg' || !!(window.HS_I18N&&HS_I18N.getLang()==='fr'); }
+// Spanish (data/glosses-es/H|G.json.gz) is built the same way. glLang(): 'fr' for LSG, 'es' for RVR 1909, otherwise the interface language.
+const GLOSS_D={fr:{H:null,G:null},es:{H:null,G:null}}, GLOSS_FR_P={};
+function glLang(){ const ev=enPref().id; if(ev==='lsg') return 'fr'; if(ev==='rvr1909') return 'es'; const u=window.HS_I18N?HS_I18N.getLang():'en'; return u==='fr'||u==='es'?u:null; }
+function frGlossOn(){ return !!glLang(); }
+const GLOSS_FR={get H(){ return GLOSS_D[glLang()||'fr'].H; }, get G(){ return GLOSS_D[glLang()||'fr'].G; }};
+const glDir=l=>l==='es'?'glosses-es':'glossfr';
+const GQ0=()=>glLang()==='fr'?'«\u00a0':'«', GQ1=()=>glLang()==='fr'?'\u00a0»':'»';
 function loadGlossFr(L){
-  if(!GLOSS_FR_P[L]) GLOSS_FR_P[L]=getJSON(`glossfr/${L}.json.gz`).then(d=>{ GLOSS_FR[L]=d; document.querySelectorAll(`.g[data-fr="${L}"]`).forEach(el=>{ el.textContent=frG(L,el.dataset.en,el.dataset.m); }); return d; }).catch(()=>{ delete GLOSS_FR_P[L]; memo.delete(`glossfr/${L}.json.gz`); return null; });
-  return GLOSS_FR_P[L];
+  const l=glLang()||'fr', id=l+L, path=`${glDir(l)}/${L}.json.gz`;
+  if(!GLOSS_FR_P[id]) GLOSS_FR_P[id]=getJSON(path).then(d=>{ GLOSS_D[l][L]=d; if(glLang()===l) document.querySelectorAll(`.g[data-fr="${L}"]`).forEach(el=>{ el.textContent=frG(L,el.dataset.en,el.dataset.m); }); return d; }).catch(()=>{ delete GLOSS_FR_P[id]; memo.delete(path); return null; });
+  return GLOSS_FR_P[id];
 }
 function preloadGlossFr(){ if(frGlossOn()){ loadGlossFr('H'); loadGlossFr('G'); } }
 // Greek article: case and number from the parsing (MorphGNT "RA ----NSM-" or Robinson "T-NSM"). Greek gender often differs
@@ -2538,9 +2545,21 @@ function frArt(en,m){
   if(k==='The') a=a[0].toUpperCase()+a.slice(1);
   return a+(tail?tail.replace(/^([;:!?])/,'\u00a0$1'):'');
 }
+// Spanish article, same idea: el/la, del/de la, al/a la; plural los/las, de los/las, a los/las
+function esArt(en,m){
+  const k=String(en||'').replace(/[,.;:·]+$/,''), tail=String(en||'').slice(k.length);
+  const base={'the':'','The':'','<the>':'<>','of the':'of','to the':'to'}[k]; if(base===undefined) return null;
+  m=String(m||''); let x=/^T-([NGDAV])([SP])([MFN])/.exec(m), c,n;
+  if(x){ c=x[1]; n=x[2]; } else { x=/^RA (\S{8})/.exec(m); if(!x) return null; c=x[1][4]; n=x[1][5]; }
+  const pl=n==='P';
+  let a = c==='G'||base==='of' ? (pl?'de los/las':'del/de la') : c==='D'||base==='to' ? (pl?'a los/las':'al/a la') : (pl?'los/las':'el/la');
+  if(base==='<>') a='<'+a+'>';
+  if(k==='The') a=a[0].toUpperCase()+a.slice(1);
+  return a+tail;
+}
 function frG(L,en,m){
   if(!en||!frGlossOn()) return en;
-  if(L==='G'){ const a=frArt(en,m); if(a) return a; }
+  if(L==='G'){ const a=glLang()==='es'?esArt(en,m):frArt(en,m); if(a) return a; }
   const d=GLOSS_FR[L]; return d&&Object.prototype.hasOwnProperty.call(d,en)?d[en]:en;
 }
 window.HS_FRG=(L,en)=>frG(L,en,'');
@@ -2555,16 +2574,16 @@ function interHTML(v){
   const vd=ws.fill?null:varFor(wit.id,v), gaps=(vd&&vd.gapsA)||{};
   const fillNote=ws.fill==='byz'?`<div class="varfill"><span class="badge varbadge">Textual Variant: Byzantine</span> ${wit.id==='grk'?'Not in the SBLGNT. ':''}Shown from the Robinson-Pierpont Byzantine Textform 2018.</div>`:ws.fill==='tr'?`<div class="varfill"><span class="badge varbadge">Textual Variant: TR</span> In neither the SBLGNT nor the Byzantine text (RP2018). Shown from Scrivener's 1894 Textus Receptus (unaccented transcription).</div>`:'';
   const sayTxt=ws.map(w=>w.w).join(' ');
-  const spanishGreek=wit.cls==='grk' && enPref().id==='rvr1909';
+  const spanishGreek=false;   // Spanish glosses now come from data/glosses-es (see glLang)
   const glossWitness=ws.fill==='tr'?'tr':wit.id;
   const lookupGloss=spanishGreek||['lxx','tg','vul','tr'].includes(glossWitness);
   const gL=wit.cls==='grk'?'G':'H', french=!spanishGreek&&frGlossOn()&&wit.cls!=='lat';
   if(french&&!GLOSS_FR[gL]) loadGlossFr(gL);
-  const glossAttrs=lookupGloss?` data-gloss-witness="${glossWitness}" data-gloss-lang="${spanishGreek?'es':french?'fr':'en'}"`:'';
-  const glossNote=spanishGreek?'<span class="badge warn" lang="es">Glosas aproximadas en español · vocabulario limitado</span>':french?`<span class="badge warn" lang="fr">${esc(T('gloss.frNote'))}</span>`:'';
+  const glossAttrs=lookupGloss?` data-gloss-witness="${glossWitness}" data-gloss-lang="${french?glLang():'en'}"`:'';
+  const glossNote=spanishGreek?'<span class="badge warn" lang="es">Glosas aproximadas en español · vocabulario limitado</span>':french?`<span class="badge warn" lang="${glLang()}">${esc(T(glLang()==='es'?'gloss.esNote':'gloss.frNote'))}</span>`:'';
   return fillNote+(rn?`<div class="lxxref">${esc(rn)}</div>`:'')+
     `<div class="inter ${wit.cls}"${glossAttrs} dir="${wit.rtl?'rtl':'ltr'}" lang="${lang}">`+
-    ws.map((w,i)=>{ const hit=state.hl&&String(state.hl.v)===String(v)&&state.hl.strongs&&w.raw&&state.hl.strongs.some(s=>strongMatch(w.raw[3],s)); const va=varWordAttrs(vd&&vd.markA&&vd.markA[i],vd&&vd.other); const key=spanishGreek&&wpKeyOf(w.raw,w.fill==='byz'?'byz':wit.id); return (gaps[i]?varGapHTML(gaps[i],vd.other):'')+`<div tabindex="0" role="button" aria-pressed="false" class="word${NOTES[`w|${state.book}|${state.ch}|${wit.id}|${v}|${i}`]?' noted':''}${hit?' hl':''}${va.cls}"${va.title} data-v="${v}" data-i="${i}"${key?` data-gloss-key="${esc(key)}"`:''}><span class="o">${esc(view(w.w,wit.cls))}</span>${w.g&&!spanishGreek?(french?`<span class="g" lang="fr" data-fr="${gL}" data-en="${esc(w.g)}" data-m="${esc(w.raw&&w.raw[4]||'')}">${esc(frG(gL,w.g,w.raw&&w.raw[4]))}</span>`:`<span class="g">${esc(w.g)}</span>`):''}${va.sr}</div>`; }).join('')+(gaps[ws.length]?varGapHTML(gaps[ws.length],vd.other):'')+
+    ws.map((w,i)=>{ const hit=state.hl&&String(state.hl.v)===String(v)&&state.hl.strongs&&w.raw&&state.hl.strongs.some(s=>strongMatch(w.raw[3],s)); const va=varWordAttrs(vd&&vd.markA&&vd.markA[i],vd&&vd.other); const key=spanishGreek&&wpKeyOf(w.raw,w.fill==='byz'?'byz':wit.id); return (gaps[i]?varGapHTML(gaps[i],vd.other):'')+`<div tabindex="0" role="button" aria-pressed="false" class="word${NOTES[`w|${state.book}|${state.ch}|${wit.id}|${v}|${i}`]?' noted':''}${hit?' hl':''}${va.cls}"${va.title} data-v="${v}" data-i="${i}"${key?` data-gloss-key="${esc(key)}"`:''}><span class="o">${esc(view(w.w,wit.cls))}</span>${w.g&&!spanishGreek?(french?`<span class="g" lang="${glLang()}" data-fr="${gL}" data-en="${esc(w.g)}" data-m="${esc(w.raw&&w.raw[4]||'')}">${esc(frG(gL,w.g,w.raw&&w.raw[4]))}</span>`:`<span class="g">${esc(w.g)}</span>`):''}${va.sr}</div>`; }).join('')+(gaps[ws.length]?varGapHTML(gaps[ws.length],vd.other):'')+
     `</div>${vd?varLegendHTML(vd,wit.id):''}<div class="inter-foot">${HSP.sayBtn(sayTxt,HSP.kindOf(wit.cls),T('say.verse',{lang:T('say.l.'+(wit.cls==='grk'?'grk':wit.cls==='lat'?'lat':wit.cls==='arc'?'arc':'heb'))}))}${EN&&EN[v]?trSayBtn(EN[v]):''}</div><div>${badgeHTML(ws.fill==='byz'?'byz':ws.fill==='tr'?'tr':wit.id)}${glossNote}</div>`;
 }
 function renderVerses(){
@@ -2688,7 +2707,7 @@ function lexInfoHTML(wit, raw){
     const L=LEXF.H; if(!L) return '<div class="c-row" style="color:var(--ink3)">'+esc(T('loading.lexicon'))+'</div>';
     const parts=raw[3].split('/').map(t=>t.replace(/[{}]/g,'').replace(/\\.*$/,'').replace(/\+$/,'')).filter(Boolean);
     const root=rootTag(raw[3]); const e=root&&L[root];
-    const affix=parts.filter(t=>t!==root).map(t=>L[t]?`${esc(L[t][0])} ${frGlossOn()?'«\u00a0'+esc(frG('H',L[t][3]))+'\u00a0»':'“'+esc(L[t][3])+'”'}`:esc(t));
+    const affix=parts.filter(t=>t!==root).map(t=>L[t]?`${esc(L[t][0])} ${frGlossOn()?GQ0()+esc(frG('H',L[t][3]))+GQ1():'“'+esc(L[t][3])+'”'}`:esc(t));
     return (e?`<div class="c-row"><b>${cLbl('wp.lemma')}</b> <span style="font-family:var(--heb);font-size:18px">${esc(view(e[0],'heb'))}</span> <i>${esc(e[1])}</i> · ${esc(frG('H',e[3]))}</div>`:'')+
       (affix.length?`<div class="c-row"><b>${cLbl('wp.affix')}</b> ${affix.join(' + ')}</div>`:'')+
       (lexiLang()&&root?lexiHTML(root,'H','TBESH'):'')+
@@ -5446,7 +5465,7 @@ function wpLexHTML(witId, raw){
   let h='';
   if(witId==='heb'){
     const parts=String(raw[3]).split('/').map(t=>t.replace(/[{}]/g,'').replace(/\\.*$/,'').replace(/\+$/,'')).filter(Boolean);
-    const affix=parts.filter(t=>t!==key).map(t=>lex[t]?`<span class="wp-heb">${esc(view(lex[t][0],'heb'))}</span> ${frGlossOn()?'«\u00a0'+esc(frG('H',lex[t][3]))+'\u00a0»':'“'+esc(lex[t][3])+'”'}`:esc(t));
+    const affix=parts.filter(t=>t!==key).map(t=>lex[t]?`<span class="wp-heb">${esc(view(lex[t][0],'heb'))}</span> ${frGlossOn()?GQ0()+esc(frG('H',lex[t][3]))+GQ1():'“'+esc(lex[t][3])+'”'}`:esc(t));
     if(e) h+=wpRow(esc(T('wp.lemma')),`<span class="wp-heb">${esc(view(e[0],'heb'))}</span> <i>${esc(e[1])}</i> · ${esc(frG('H',e[3]))}`);
     if(affix.length) h+=wpRow(esc(T('wp.affix')),affix.join(' + '));
   } else if(e){ h+=wpRow(esc(T('wp.lemma')),`<span class="wp-grk">${esc(e[0])}</span> <i>${esc(e[1])}</i> · ${esc(frG('G',e[3]))}`); }
@@ -5481,7 +5500,7 @@ function wpBodyHTML(wit, d, v, i, n, noteWit){
   let h=`<div class="wp-word ${cls}" dir="${dir}" style="font-family:${font}">${esc(view(d.w,cls))}</div><div class="wp-say">${HSP.sayBtn(d.w,HSP.kindOf(cls),T('say.word'))}</div>`;
   if(d.fill) h+=`<div class="varfill wp-varfill"><span class="badge varbadge">${esc(T('var.tv',{x:d.fill==='byz'?T('var.byzName'):'TR'}))}</span> ${esc(T(d.fill==='byz'?'wp.fillByz':'wp.fillTR'))}</div>`;
   if(wit.id==='heb'||isGkWit(wit.id)){
-    h+=`<div class="wp-tr">${esc(raw[1]||'')}</div>`+(raw[2]?`<div class="wp-gloss">${frGlossOn()?'«\u00a0'+esc(frG(wit.id==='heb'?'H':'G',raw[2],raw[4]))+'\u00a0»':'“'+esc(raw[2])+'”'}</div>`:'');
+    h+=`<div class="wp-tr">${esc(raw[1]||'')}</div>`+(raw[2]?`<div class="wp-gloss">${frGlossOn()?GQ0()+esc(frG(wit.id==='heb'?'H':'G',raw[2],raw[4]))+GQ1():'“'+esc(raw[2])+'”'}</div>`:'');
     const strong=wit.id==='heb'?plainStrong(rootTag(raw[3])||''):(wit.id==='byz'&&raw[6])?'G'+raw[6]:plainStrong(raw[3]||'');
     h+=`<div class="wp-grid">`+
       wpRow(esc(T('wp.strongs')), strong?`${strongLink(wpKeyOf(raw,wit.id)||strong, strong, 'wp-strong')} <span class="wp-src">${wit.id==='heb'?esc(T('wp.extended',{k:rootTag(raw[3])||raw[3]})):wit.id==='byz'?(raw[6]?'Robinson · '+esc(T('wp.lexVia',{k:raw[3]})):'Robinson · '+esc(raw[3])):'TAGNT '+esc(raw[3])}</span>`:`<span class="wp-muted">${esc(T('wp.noTagnt'))}</span>`)+

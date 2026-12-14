@@ -389,5 +389,20 @@ UBS marks some Hebrew senses as AI-generated translations; entries that contain
 one are flagged and the app says so. Script: tools/lexi18n/build_defs.py.
 
 -------------------------------------------------------------------------------
+22. Spanish interlinear glosses (data/glosses-es) — adapted from STEPBible data
+     CC BY 4.0
+-------------------------------------------------------------------------------
+
+The Spanish word glosses shown under the Hebrew and Greek text in Español (or
+with the Reina-Valera 1909) are translated from the English glosses of
+STEPBible TAHOT and TAGNT (Tyndale House, Cambridge / STEPBible.org, CC BY 4.0;
+credit "STEP Bible", www.STEPBible.org). Changes: about 550 frequent glosses
+and proper names were written by hand in Spanish (Reina-Valera 1909
+vocabulary); the rest were machine-translated offline with the Helsinki-NLP
+opus-mt-en-es model (CC BY 4.0) and checked by sample. They are approximate.
+The method and the hand-written tables are in tools/glosses-es/. They replace
+the earlier short hand-made list of Greek glosses used with the RVR 1909.
+
+-------------------------------------------------------------------------------
 End of NOTICE
 
