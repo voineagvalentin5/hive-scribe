@@ -1772,6 +1772,7 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
     <li><b>Targum (Aramaic):</b> Targum Onkelos on the Torah (Sefaria “Onkelos Genesis…Deuteronomy”, source toratemetfreeware.com, public domain) and Targum Jonathan on the Prophets, Joshua–Kings and Isaiah–Malachi (Sefaria “Mikraot Gedolot”, public domain), from the <a href="https://www.sefaria.org">Sefaria</a> API. Hebrew verse numbers were converted to English ones with TAHOT's verse map. No Targum is included for the Writings (Ruth, Chronicles, Ezra–Nehemiah, Esther, Job, Psalms, Proverbs, Ecclesiastes, Song, Lamentations, Daniel): Sefaria's versions there are not clearly openly licensed or were not checked. Targum text only: no tagged glosses or parsing; tapping a word shows an approximate match (see “Approximate word study” below).</li>
     <li><b>Lexicon:</b> STEPBible TBESH (Hebrew/Aramaic) and TBESG (Greek) brief lexicons, CC BY 4.0. Definitions are shortened to about 300 characters. Occurrence counts are computed from the Hebrew and Greek NT texts above (not the LXX or Targum, which are not lemmatized here).</li>
     <li><b>Interlinear glosses in Français and Español:</b> the French (data/glossfr) and Spanish (data/glosses-es) word glosses under the Hebrew and Greek are translated from the English STEPBible TAHOT/TAGNT glosses (CC BY 4.0, credit STEP Bible, www.STEPBible.org). Frequent glosses and names were written by hand (Louis Segond 1910 / Reina-Valera 1909 vocabulary, e.g. “l’Éternel” / “Jehová”); the rest were machine-translated offline with Helsinki-NLP opus-mt-en-fr / opus-mt-en-es (CC BY 4.0) and checked by sample. They are approximate.</li>
+    <li><b>Study prose in Français and Español:</b> the struggle studies and topical studies were written in English for Hive Scribe. Their French and Spanish text is a machine-assisted translation: drafted offline with Helsinki-NLP opus-mt-en-fr / opus-mt-en-es (CC BY 4.0), then reviewed and corrected by hand. Every Scripture quotation inside the notes was replaced with the actual wording of the Louis Segond 1910 or the Reina-Valera 1909 (both public domain) from this app's own data, not translated from the KJV; verse references, facts and claims are unchanged. Hebrew and Greek terms are left as they are. Studies not yet translated stay in English.</li>
     <li><b>Definitions in Français and Español:</b> the word-study panel shows the French or Spanish senses of the United Bible Societies <a href="https://github.com/ubsicap/ubs-open-license">UBS Dictionary of the Greek New Testament</a> (v1.1, based on Louw–Nida) and <a href="https://github.com/ubsicap/ubs-open-license">UBS Hebrew Dictionary</a> (v0.9.4, based on SDBH), © United Bible Societies, CC BY-SA 4.0. Changes: senses shortened to glosses and short definitions (up to 8 per entry) and keyed by Strong’s number (data/lexi18n, same license). About a third of the Hebrew entries contain senses that UBS itself marks as AI-generated translations; the panel says so on those entries. The English STEPBible definition stays available under each one.</li>
     <li><b>Greek NT, Textus Receptus (4 verses only):</b> Luke 17:36, Acts 8:37, Acts 15:34 and Acts 24:7 are in the KJV but in neither the SBLGNT nor RP2018. Their Greek is shown from F. H. A. Scrivener's 1894 Textus Receptus in Dr. Maurice A. Robinson's transcription, from the official repository <a href="https://github.com/byztxt/greektext-scrivener">github.com/byztxt/greektext-scrivener</a> (commit 6049a43), whose README states “License? Public Domain. Copy freely.” The transcription is unaccented, so these verses are shown without accents, converted letter for letter from its Latin-letter encoding. They are marked “Textual Variant: TR”. Where the SBLGNT lacks a verse that RP2018 has (e.g. John 7:53–8:11), the Greek NT card shows the Byzantine text marked “Textual Variant: Byzantine”, so no Greek card is empty.</li>
     <li><b>Approximate word study (Septuagint, Targum, Vulgate, TR verses):</b> these texts are not word-tagged, so tapping a word shows an <i>approximate match</i> with a confidence label, never an exact parse. Greek and Aramaic words are compared with spellings that are tagged in the app's own SBLGNT/TAGNT, RP2018 and TAHOT data, then with the TBESG/TBESH headwords after stripping common prefixes and endings (computed in the app; no outside data). Latin words are analysed with the stems, endings and English meanings of <b>William Whitaker's WORDS</b> (DICTLINE.GEN, INFLECTS.LAT, UNIQUES.LAT, from <a href="https://github.com/mk270/whitakers-words">github.com/mk270/whitakers-words</a>, commit fb7fb6f), whose licence reads: “Copyright William A. Whitaker (1936–2010) … Permission is hereby freely given for any and all use of program and data.” Meanings are shortened, and rare non-ecclesiastical entries are left out to keep the download small.</li>
@@ -1866,7 +1867,7 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <div id="lift" aria-hidden="true"><span class="o"></span><span class="g"></span></div>
 <div class="arm" id="arm"></div>
 <div class="callout" id="callout" role="dialog" aria-modal="true"></div>
-<script src="js/i18n.js?v=20261213-r29"></script>
+<script src="js/i18n.js?v=20261214-r31"></script>
 <script src="js/apibible.config.js?v=20261205-r15"></script>
 <script src="js/plus.js?v=20261213-r29"></script>
 <script src="kids/stories.js?v=20261213-r29"></script>
@@ -4929,6 +4930,22 @@ async function loadSg(id){
   const r=await fetch('struggles/'+encodeURIComponent(id)+'.json'); if(!r.ok) throw new Error('HTTP '+r.status);
   return r.json();
 }
+// Français / Español study prose: struggles/<lang>/<id>.json holds {"t":{"sections.0.prose.1":"…"}}; anything missing stays English.
+const SG_TR={};
+async function sgTrFile(dir,L,id){
+  const k=dir+'|'+L+'|'+id; if(k in SG_TR) return SG_TR[k];
+  try{ const r=await fetch(dir+'/'+L+'/'+encodeURIComponent(id)+'.json'); SG_TR[k]=r.ok?((await r.json()).t||null):null; }catch(e){ SG_TR[k]=null; }
+  return SG_TR[k];
+}
+function trApply(o,tr){
+  if(!tr) return o; const c=JSON.parse(JSON.stringify(o));
+  for(const [path,val] of Object.entries(tr)){ const ks=path.split('.'); let x=c;
+    for(let i=0;i<ks.length-1&&x!=null;i++) x=x[ks[i]];
+    if(x!=null && typeof x[ks[ks.length-1]]==='string' && val) x[ks[ks.length-1]]=val; }
+  Object.defineProperty(c,'_tr',{value:true,enumerable:false}); return c;
+}
+async function sgLoc(t){ const L=sgLang(); if(L==='en'||!t) return t; return trApply(t, await sgTrFile('struggles',L,t.id)); }
+let SG_VIEW=null;
 function sgParse(ref){ const m=/^(\w+)\.(\d+)\.(\d+)(?:-(\d+))?$/.exec(ref); return {b:m[1],c:+m[2],v1:+m[3],v2:+(m[4]||m[3])}; }
 function sgLabel(ref){ const p=sgParse(ref); return `${bookLabel(p.b)} ${p.c}:${p.v1}${p.v2!==p.v1?'–'+p.v2:''}`; }
 function sgShort(ref){ const p=sgParse(ref); return `${p.b} ${p.c}:${p.v1}${p.v2!==p.v1?'–'+p.v2:''}`; }
@@ -4969,6 +4986,7 @@ function renderSgList(ix){
 }
 async function renderSgTopic(t){
   const el=$('#struggleBody'); const tok=t;
+  t=await sgLoc(t); if(SG!==tok) return; SG_VIEW=t;
   const psg=sgPassages(t);
   await Promise.all([lexFile('H').catch(()=>{}),lexFile('G').catch(()=>{})]);
   const [texts,wis]=await Promise.all([Promise.all(psg.map(p=>sgText(p.ref))), Promise.all(t.words.map(w=>sgWordInfo(w.strong)))]);
@@ -4998,7 +5016,7 @@ async function renderSgTopic(t){
   el.innerHTML=`<div class="study-wrap sg-wrap">
     <button type="button" class="textnav" id="sgBack">${esc(T('sg.back'))}</button>
     <div class="sghead"><span class="sgico big">${sgIcon(SG_IX&&(SG_IX.topics.find(x=>x.id===t.id)||{}).icon)}</span><div><h2>${esc(sgTitle(t))}</h2><div class="study-meta">${esc(sgTag(t))}</div></div></div>
-    ${es?`<p class="study-disc">${esc(T('sg.esNote'))}</p>`:''}
+    ${es?`<p class="study-disc">${esc(T(t._tr?'sg.trNote':'sg.esNote'))}</p>`:''}
     <div class="sgintro">${t.intro.map(p=>`<p class="sgprose">${esc(p)}</p>`).join('')}</div>
     <div class="label">${esc(T('sg.inStudy'))}</div><div class="sgtocwrap">${toc}</div>
     ${secs}
@@ -5087,7 +5105,7 @@ $('#struggleBody').addEventListener('click',async e=>{
   if(g('#sgToStudies')){ SG=null; showTab('study'); return; }
   if((b=g('[data-sg-open]'))){ await openStruggle(b.dataset.sgOpen); return; }
   if((b=g('[data-sg-go]'))){ const t=document.getElementById(b.dataset.sgGo); if(t){ sgScroll(t); if(t.classList.contains('sgv')){ t.classList.add('flash'); setTimeout(()=>t.classList.remove('flash'),1600); } } return; }
-  if((b=g('[data-sg-top]'))){ SG_TOP=+b.dataset.sgTop; document.querySelectorAll('#sgTopSeg button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.sgTop===SG_TOP)); sgDrawChord(SG,{}); sgPanelReset(SG); return; }
+  if((b=g('[data-sg-top]'))){ SG_TOP=+b.dataset.sgTop; document.querySelectorAll('#sgTopSeg button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.sgTop===SG_TOP)); sgDrawChord(SG_VIEW&&SG_VIEW.id===SG.id?SG_VIEW:SG,{}); sgPanelReset(SG); return; }
   if((b=g('[data-sg-read]'))){ const p=sgParse(b.dataset.sgRead); await HSP.goRef({b:p.b,c:p.c,v:String(p.v1)}); return; }
   if((b=g('[data-sg-xref]'))){ const p=sgParse(b.dataset.sgXref); await HSP.apply({tab:'conn',b:p.b,c:p.c,v:String(p.v1)}); HSP.sync('push'); return; }
   if((b=g('[data-sg-word]'))){ const ref=b.dataset.sgWord, p=sgParse(ref);
