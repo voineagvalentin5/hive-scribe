@@ -89,6 +89,14 @@ Full attributions also appear on the app’s Sources page (the **i** button) and
 
 STEPBible data is © Tyndale House, Cambridge / STEPBible.org, used under CC BY 4.0, from [STEPBible-Data](https://github.com/STEPBible/STEPBible-Data).
 
+## Privacy and analytics
+
+The Bible reader and Scribelets currently share one browser document, including the `#kids` and `#scribelets` routes. That document must not initialize third-party analytics. Scribelets progress remains in local device storage; this update does not change that storage.
+
+Google Analytics is intentionally paused for the shared app, including the adult reader, until a separate adult-only browsing context and affirmative, revocable analytics preference are implemented and tested. This avoids relying on a route change to stop a tracker that may already have loaded. This change does not delete historical analytics data or modify the Google Analytics account.
+
+Before restoring adult analytics, verify no analytics network requests on direct child links, entry from the reader, exit/back/forward, cold and cached starts, and installed app updates. Do not send Scripture search terms, notes, prayer requests, word-study identifiers or child activity to analytics. Keep voluntary adult feedback distinct from analytics.
+
 ## Running a local copy
 
 This site must be served over HTTP(S). Opening `index.html` as a file will not load the chapter data.
