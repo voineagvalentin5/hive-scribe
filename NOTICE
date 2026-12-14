@@ -371,5 +371,23 @@ They are approximate. The method and the hand-written tables are in
 tools/glossfr/.
 
 -------------------------------------------------------------------------------
+21. French and Spanish word-study definitions (data/lexi18n) — United Bible
+    Societies, CC BY-SA 4.0
+-------------------------------------------------------------------------------
+
+UBS Dictionary of the Greek New Testament, version 1.1, and UBS Hebrew
+Dictionary, version 0.9.4 (French and Spanish senses). © United Bible
+Societies. Source: https://github.com/ubsicap/ubs-open-license
+License: Creative Commons Attribution-ShareAlike 4.0 International,
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes: for each entry, the French or Spanish glosses and short definitions
+of up to eight senses were joined into one line and keyed by Strong's number
+(Aramaic numbers folded into H). Editorial markup was removed and verse codes turned into readable references; nothing was reworded. The files in
+data/lexi18n are a ShareAlike adaptation and are under CC BY-SA 4.0 as well.
+UBS marks some Hebrew senses as AI-generated translations; entries that contain
+one are flagged and the app says so. Script: tools/lexi18n/build_defs.py.
+
+-------------------------------------------------------------------------------
 End of NOTICE
 

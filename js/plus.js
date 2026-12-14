@@ -209,32 +209,49 @@ HSP.approx = async function(witId, word){
   return null;
 };
 const CONF={high:['High','approx-high'],medium:['Medium','approx-med'],low:['Low','approx-low'],none:['No match','approx-none']};
+const tT=(k,v)=>{ const I=window.HS_I18N; const s=I?I.t(k,v):k; return s===k?null:s; };
+const ML=s=>window.morphL?window.morphL(s):s;
+// explanation lines of the approximate matcher, in the interface language
+function howL(h){
+  const I=window.HS_I18N; if(!I||I.getLang()==='en'||!h) return h;
+  const EX={'This exact consonantal spelling is tagged in the Hebrew Bible data (STEPBible TAHOT); the word here is matched by spelling only.':'how.hTag','This exact spelling is tagged in the Greek New Testament data (SBLGNT/TAGNT, RP2018); the word here is matched by spelling only.':'how.gTag','No lexicon headword could be matched to this spelling.':'how.none','The word is spelled like the dictionary form of this lexicon entry.':'how.lemma','Loose guess: vowel letters (ו, י) ignored when comparing with lexicon headwords.':'how.loose','The letters match the dictionary form of this lexicon entry.':'how.letters','Ending analysis with the stems and endings of William Whitaker’s WORDS. Several readings may fit; context decides.':'how.lat','No stem and ending in Whitaker’s WORDS fits this spelling.':'how.latNone','Stem guess: the ending and the augment were stripped, and the rest compared with lexicon headwords.':'how.gAug','Stem guess: the ending was stripped, a shortened prefix restored, and the rest compared with lexicon headwords.':'how.gPre','Stem guess: the ending was stripped and the rest compared with lexicon headwords.':'how.gStem'};
+  if(EX[h]) return tT(EX[h])||h;
+  let m=/^Prefix (\S+) removed; the rest is spelled like a form tagged/.exec(h); if(m) return tT('how.pfxTag',{p:m[1]})||h;
+  m=/^Prefix (\S+) removed; the letters match/.exec(h); if(m) return tT('how.pfxLemma',{p:m[1]})||h;
+  m=/^Stem guess: (?:prefix (\S+) and )?ending -(\S+) removed; the rest (is spelled like|matches)/.exec(h);
+  if(m){ const pre=m[1]?(tT('how.stemPre',{p:m[1]})||''):''; return tT(m[3]==='matches'?'how.stemLemma':'how.stemTag',{pre,sf:m[2]})||h; }
+  return h;
+}
 function approxHTML(witId, word, r){
-  if(!r) return '<div class="wp-muted">Nothing to match.</div>';
-  const [cl,cc]=CONF[r.conf]||CONF.none;
-  let h=`<div class="approx-head"><span class="approx-tag">Approximate match</span> <span class="approx-conf ${cc}">Confidence: ${cl}</span></div><p class="approx-how">${E(r.how)}</p>`;
+  if(!r) return `<div class="wp-muted">${E(tT('approx.nothing')||'Nothing to match.')}</div>`;
+  const [cl0,cc]=CONF[r.conf]||CONF.none, cl=tT('approx.'+(CONF[r.conf]?r.conf:'none'))||cl0;
+  let h=`<div class="approx-head"><span class="approx-tag">${E(tT('approx.tag')||'Approximate match')}</span> <span class="approx-conf ${cc}">${E(tT('approx.conf',{c:cl})||'Confidence: '+cl)}</span></div><p class="approx-how">${E(howL(r.how))}</p>`;
   if(r.lat){
-    h+=r.lat.map(x=>`<div class="approx-ent"><div class="wp-row"><div class="wp-lbl">Entry</div><div class="wp-val"><b class="wp-lat">${E(x.head)}</b> · ${E(x.pos)}</div></div>`+
-      wpRow('Could be', x.parses.map(E).join('<br>'))+wpRow('Meaning', E(x.mean))+`</div>`).join('');
-    h+=`<p class="approx-note">Not an exact parse: the Vulgate here is untagged text. Latin stems, endings and meanings from William Whitaker’s WORDS.</p>`;
+    const en=!tT('approx.entry');
+    h+=r.lat.map(x=>`<div class="approx-ent"><div class="wp-row"><div class="wp-lbl">${E(tT('approx.entry')||'Entry')}</div><div class="wp-val"><b class="wp-lat">${E(x.head)}</b> · ${E(ML(x.pos))}</div></div>`+
+      wpRow(E(tT('approx.could')||'Could be'), x.parses.map(y=>E(ML(y))).join('<br>'))+wpRow(E(en?'Meaning':(window.HS_I18N.getLang()==='en'?tT('approx.meaning'):tT('approx.meaningEn'))), `<span lang="en">${E(x.mean)}</span>`)+`</div>`).join('');
+    h+=`<p class="approx-note">${E(tT('approx.latNote')||'Not an exact parse: the Vulgate here is untagged text. Latin stems, endings and meanings from William Whitaker’s WORDS.')}</p>`;
     return h;
   }
   const L=witId==='tg'?'H':'G', lx=LEXF[L]||{};
   h+=r.keys.map((k,ix)=>{ const e=lx[k]; if(!e) return ''; const cls=L==='H'?'wp-heb':'wp-grk';
-    return `<div class="approx-ent">${wpRow(ix?'Or':'Lemma',`<span class="${cls}">${E(L==='H'?view(e[0],'heb'):e[0])}</span> <i>${E(e[1])}</i> · ${E(e[3])}${String(e[2]).startsWith('A:')?' <span class="wp-src">Aramaic</span>':''}`)}`+
-      wpRow("Strong's", `${strongLink(k, strongNum(k), 'wp-strong')}${k!==strongNum(k)?` <span class="wp-src">extended ${E(k)}</span>`:''}`)+
-      (ix===0&&e[4]?`<div class="wp-def"><div class="wp-lbl">Brief lexicon <span class="wp-src">STEPBible ${L==='H'?'TBESH':'TBESG'}</span></div><p>${E(e[4])}</p></div>`:'')+`</div>`; }).join('');
-  h+=`<p class="approx-note">Not an exact parse: ${witId==='tg'?'the Aramaic Targum':witId==='tr'?'this Textus Receptus verse':'the Septuagint'} text here has no word tagging, so this entry is a spelling-based guess. Check it against the context.</p>`;
+    const g=window.HS_FRG&&window.HS_FRG_ON&&window.HS_FRG_ON()?window.HS_FRG(L,e[3]):e[3];
+    return `<div class="approx-ent">${wpRow(E(ix?(tT('approx.or')||'Or'):(tT('wp.lemma')||'Lemma')),`<span class="${cls}">${E(L==='H'?view(e[0],'heb'):e[0])}</span> <i>${E(e[1])}</i> · ${E(g)}${String(e[2]).startsWith('A:')?` <span class="wp-src">${E(tT('approx.aram')||'Aramaic')}</span>`:''}`)}`+
+      wpRow(E(tT('wp.strongs')||"Strong's"), `${strongLink(k, strongNum(k), 'wp-strong')}${k!==strongNum(k)?` <span class="wp-src">${E(tT('wp.extended',{k})||'extended '+k)}</span>`:''}`)+
+      (ix===0&&window.lexiHTML&&window.lexiLang&&window.lexiLang()?window.lexiHTML(k,L,L==='H'?'TBESH':'TBESG'):'')+
+      (ix===0&&e[4]?(window.briefEnHTML?window.briefEnHTML(e,L==='H'?'TBESH':'TBESG'):''):'')+`</div>`; }).join('');
+  const src=tT('approx.src.'+(witId==='tg'?'tg':witId==='tr'?'tr':'lxx'));
+  h+=`<p class="approx-note">${E(src?tT('approx.note',{src}):'Not an exact parse: '+(witId==='tg'?'the Aramaic Targum':witId==='tr'?'this Textus Receptus verse':'the Septuagint')+' text here has no word tagging, so this entry is a spelling-based guess. Check it against the context.')}</p>`;
   return h;
 }
 HSP.approxSectionHTML = function(wit, d, v, i, n){
-  return `<div class="wp-grid">${wpRow('Position',`word ${i+1} of ${n}`)}${wpRow('Where',E(witRefNote(wit.id,v)||refName(state.book,state.ch,v)))}</div>`+
-    `<div class="wp-sec approx" id="wpApprox"><div class="wp-muted">Looking for a matching lexicon entry…</div></div>`;
+  return `<div class="wp-grid">${wpRow(E(tT('approx.pos')||'Position'),E(tT('approx.wordN',{i:i+1,n})||`word ${i+1} of ${n}`))}${wpRow(E(tT('c.where')||'Where'),E(witRefNote(wit.id,v)||refName(state.book,state.ch,v)))}</div>`+
+    `<div class="wp-sec approx" id="wpApprox"><div class="wp-muted">${E(tT('approx.looking')||'Looking for a matching lexicon entry…')}</div></div>`;
 };
 HSP.fillApprox = async function(seqOk, wit, d){
   const el=()=>document.getElementById('wpApprox');
   try{ const r=await HSP.approx(wit.id, d.w); if(!seqOk()||!el()) return; el().innerHTML=approxHTML(wit.id,d.w,r); HSP.lastApprox={w:d.w,r}; }
-  catch(e){ if(seqOk()&&el()) el().innerHTML=`<div class="wp-muted">Word-matching data not available${navigator.onLine===false?' offline yet':''}.</div>`; }
+  catch(e){ if(seqOk()&&el()) el().innerHTML=`<div class="wp-muted">${E(tT(navigator.onLine===false?'approx.naOff':'approx.na')||'Word-matching data not available.')}</div>`; }
 };
 
 // find the word a link points to: Strong's key (exact or approximate match) or a spelling; i = position hint

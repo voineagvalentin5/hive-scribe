@@ -38,7 +38,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="kids/kids.css?v=20261213-r25">
+<link rel="stylesheet" href="kids/kids.css?v=20261213-r26">
 <style>
 :root{
   --bg:#f3ead6; --paper:#fbf6ea; --ink:#1c1810; --ink2:#5a5246; --ink3:#7a7266; --line:#e0d2b4;
@@ -812,6 +812,10 @@ nav.tabs .tab[aria-selected=true]{
 .wp-lex .wp-row:first-child{border-top:0}
 .wp-def{margin-top:10px}
 .wp-def p{margin:4px 0 0;font-size:13.5px;line-height:1.55;color:var(--ink2)}
+.lexi-en summary{cursor:pointer;list-style:revert}
+.lexi-en[open] summary{margin-bottom:2px}
+.lexi-def .lexi-ai{font-style:italic;color:var(--ink3);font-size:12px}
+.c-lexinfo .wp-def p{font-size:13px}
 .wp-sec{margin-top:14px}
 .wp-chips{display:flex;flex-wrap:wrap;align-items:center;margin-top:2px}
 .wp-occ.me{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,transparent)}
@@ -1752,6 +1756,7 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
     <li><b>Latin Vulgate (all 73 books, where a match was found):</b> Clementine Vulgate Latin text, public domain, from Michael Tweedale’s transcription (vulsearch), via the <a href="https://github.com/seven1m/open-bibles">Open Bibles</a> collection (<code>lat-clementine.usfx.xml</code>). Users are requested to acknowledge that source and to make any modifications clear: the wording of the Latin is unaltered; verses were grouped to the WEB by automatic alignment with the public-domain Douay-Rheims (same collection, <code>eng-dra.usfx.xml</code>). The Vulgate chapter and verse reference is always shown when it differs (for example in the Psalms). Text only: no tagged glosses or parsing; tapping a word shows an approximate match (see “Approximate word study” below).</li>
     <li><b>Targum (Aramaic):</b> Targum Onkelos on the Torah (Sefaria “Onkelos Genesis…Deuteronomy”, source toratemetfreeware.com, public domain) and Targum Jonathan on the Prophets, Joshua–Kings and Isaiah–Malachi (Sefaria “Mikraot Gedolot”, public domain), from the <a href="https://www.sefaria.org">Sefaria</a> API. Hebrew verse numbers were converted to English ones with TAHOT's verse map. No Targum is included for the Writings (Ruth, Chronicles, Ezra–Nehemiah, Esther, Job, Psalms, Proverbs, Ecclesiastes, Song, Lamentations, Daniel): Sefaria's versions there are not clearly openly licensed or were not checked. Targum text only: no tagged glosses or parsing; tapping a word shows an approximate match (see “Approximate word study” below).</li>
     <li><b>Lexicon:</b> STEPBible TBESH (Hebrew/Aramaic) and TBESG (Greek) brief lexicons, CC BY 4.0. Definitions are shortened to about 300 characters. Occurrence counts are computed from the Hebrew and Greek NT texts above (not the LXX or Targum, which are not lemmatized here).</li>
+    <li><b>Definitions in Français and Español:</b> the word-study panel shows the French or Spanish senses of the United Bible Societies <a href="https://github.com/ubsicap/ubs-open-license">UBS Dictionary of the Greek New Testament</a> (v1.1, based on Louw–Nida) and <a href="https://github.com/ubsicap/ubs-open-license">UBS Hebrew Dictionary</a> (v0.9.4, based on SDBH), © United Bible Societies, CC BY-SA 4.0. Changes: senses shortened to glosses and short definitions (up to 8 per entry) and keyed by Strong’s number (data/lexi18n, same license). About a third of the Hebrew entries contain senses that UBS itself marks as AI-generated translations; the panel says so on those entries. The English STEPBible definition stays available under each one.</li>
     <li><b>Greek NT, Textus Receptus (4 verses only):</b> Luke 17:36, Acts 8:37, Acts 15:34 and Acts 24:7 are in the KJV but in neither the SBLGNT nor RP2018. Their Greek is shown from F. H. A. Scrivener's 1894 Textus Receptus in Dr. Maurice A. Robinson's transcription, from the official repository <a href="https://github.com/byztxt/greektext-scrivener">github.com/byztxt/greektext-scrivener</a> (commit 6049a43), whose README states “License? Public Domain. Copy freely.” The transcription is unaccented, so these verses are shown without accents, converted letter for letter from its Latin-letter encoding. They are marked “Textual Variant: TR”. Where the SBLGNT lacks a verse that RP2018 has (e.g. John 7:53–8:11), the Greek NT card shows the Byzantine text marked “Textual Variant: Byzantine”, so no Greek card is empty.</li>
     <li><b>Approximate word study (Septuagint, Targum, Vulgate, TR verses):</b> these texts are not word-tagged, so tapping a word shows an <i>approximate match</i> with a confidence label, never an exact parse. Greek and Aramaic words are compared with spellings that are tagged in the app's own SBLGNT/TAGNT, RP2018 and TAHOT data, then with the TBESG/TBESH headwords after stripping common prefixes and endings (computed in the app; no outside data). Latin words are analysed with the stems, endings and English meanings of <b>William Whitaker's WORDS</b> (DICTLINE.GEN, INFLECTS.LAT, UNIQUES.LAT, from <a href="https://github.com/mk270/whitakers-words">github.com/mk270/whitakers-words</a>, commit fb7fb6f), whose licence reads: “Copyright William A. Whitaker (1936–2010) … Permission is hereby freely given for any and all use of program and data.” Meanings are shortened, and rare non-ecclesiastical entries are left out to keep the download small.</li>
     <li><b>Read aloud:</b> uses the speech voices already on your device (Web Speech API); nothing is downloaded or sent anywhere by the app. Voices use modern pronunciation: they are not cantillation, and not a reconstruction of ancient pronunciation. Aramaic is read with a Hebrew voice, and Latin with an Italian voice when no Latin voice is installed.</li>
@@ -1845,11 +1850,11 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <div id="lift" aria-hidden="true"><span class="o"></span><span class="g"></span></div>
 <div class="arm" id="arm"></div>
 <div class="callout" id="callout" role="dialog" aria-modal="true"></div>
-<script src="js/i18n.js?v=20261211-r23"></script>
+<script src="js/i18n.js?v=20261213-r26"></script>
 <script src="js/apibible.config.js?v=20261205-r15"></script>
-<script src="js/plus.js?v=20261211-r23"></script>
-<script src="kids/stories.js?v=20261211-r23"></script>
-<script src="kids/kids.js?v=20261211-r23"></script>
+<script src="js/plus.js?v=20261213-r26"></script>
+<script src="kids/stories.js?v=20261213-r26"></script>
+<script src="kids/kids.js?v=20261213-r26"></script>
 <script>
 // ===================== Hive Scribe: full-Bible app =====================
 // Data: data/index.json + per-book English (data/en/*.json.gz) + per-chapter originals (data/ch/*.json.gz),
@@ -1942,7 +1947,7 @@ function decodeHebPart(x, lang){
 function decodeHeb(code){
   if(!code) return '';
   const lang=code[0], parts=code.slice(1).split('/');
-  return (lang==='A'?'Aramaic: ':'')+parts.map(p=>decodeHebPart(p,lang)).join(' + ');
+  return morphL((lang==='A'?'Aramaic: ':'')+parts.map(p=>decodeHebPart(p,lang)).join(' + '));
 }
 const GPOS={'A-':'adjective','C-':'conjunction','D-':'adverb','I-':'interjection','N-':'noun','P-':'preposition','RA':'definite article','RD':'demonstrative pronoun','RI':'interrogative/indefinite pronoun','RP':'personal pronoun','RR':'relative pronoun','V-':'verb','X-':'particle'};
 const GC={N:'nominative',G:'genitive',D:'dative',A:'accusative',V:'vocative'},GNUM={S:'singular',P:'plural'},GGEN={M:'masculine',F:'feminine',N:'neuter'};
@@ -1955,6 +1960,40 @@ function decodeGrk(code){
   return out.filter(Boolean).join(', ');
 }
 window.decodeHeb=decodeHeb; window.decodeGrk=decodeGrk;
+// Grammar terms in the interface language (decoders build English; this swaps whole terms, longest first).
+const MORPH_L10N={"es": {"both genders": "ambos géneros", "common": "común", "feminine": "femenino", "masculine": "masculino", "neuter": "neutro", "dual": "dual", "plural": "plural", "singular": "singular", "absolute": "absoluto", "construct": "constructo", "determined": "determinado", "Qal passive": "Qal pasivo", "sequential perfect (weqatal)": "perfecto consecutivo (weqatal)", "sequential imperfect (wayyiqtol)": "imperfecto consecutivo (wayyiqtol)", "perfect (qatal)": "perfecto (qatal)", "imperfect (yiqtol)": "imperfecto (yiqtol)", "cohortative": "cohortativo", "jussive": "yusivo", "imperative participle": "participio imperativo", "imperative": "imperativo", "participle (active)": "participio (activo)", "participle (passive)": "participio (pasivo)", "infinitive absolute": "infinitivo absoluto", "infinitive construct": "infinitivo constructo", "1st person": "1.ª persona", "2nd person": "2.ª persona", "3rd person": "3.ª persona", "(cardinal number)": "(número cardinal)", "(ordinal number)": "(número ordinal)", "(gentilic)": "(gentilicio)", "adjective": "adjetivo", "conjunction": "conjunción", "adverb": "adverbio", "proper noun, indeclinable": "nombre propio, indeclinable", "proper noun": "nombre propio", "(person)": "(persona)", "(place)": "(lugar)", "(title)": "(título)", "demonstrative pronoun": "pronombre demostrativo", "interrogative/indefinite pronoun": "pronombre interrogativo/indefinido", "indefinite pronoun": "pronombre indefinido", "interrogative pronoun": "pronombre interrogativo", "personal pronoun": "pronombre personal", "relative pronoun": "pronombre relativo", "reciprocal pronoun": "pronombre recíproco", "correlative or interrogative pronoun": "pronombre correlativo o interrogativo", "correlative pronoun": "pronombre correlativo", "reflexive pronoun": "pronombre reflexivo", "possessive pronoun": "pronombre posesivo", "pronoun": "pronombre", "demonstrative": "demostrativo", "indefinite": "indefinido", "interrogative": "interrogativo", "personal": "personal", "relative": "relativo", "preposition + article": "preposición + artículo", "preposition": "preposición", "directional ה ending": "terminación direccional ה", "paragogic ה": "ה paragógica", "paragogic נ": "נ paragógica", "pronominal suffix": "sufijo pronominal", "suffix": "sufijo", "particle (affirmation)": "partícula (afirmación)", "particle (exhortation)": "partícula (exhortación)", "definite article": "artículo definido", "interrogative particle": "partícula interrogativa", "interjection": "interjección", "demonstrative particle": "partícula demostrativa", "negative particle": "partícula negativa", "direct-object marker": "marcador de objeto directo", "relative particle": "partícula relativa", "conjunctive particle": "partícula conjuntiva", "conditional particle": "partícula condicional", "particle": "partícula", "verb (irregular)": "verbo (irregular)", "verb": "verbo", "noun": "sustantivo", "Aramaic word": "palabra aramea", "Hebrew word": "palabra hebrea", "Aramaic:": "Arameo:", "nominative": "nominativo", "genitive": "genitivo", "dative": "dativo", "accusative": "acusativo", "vocative": "vocativo", "ablative": "ablativo", "locative": "locativo", "2nd aorist": "aoristo segundo", "2nd future": "futuro segundo", "2nd perfect": "perfecto segundo", "future perfect": "futuro perfecto", "pluperfect": "pluscuamperfecto", "present": "presente", "imperfect": "imperfecto", "future": "futuro", "aorist": "aoristo", "perfect": "perfecto", "no tense stated": "sin tiempo indicado", "middle or passive deponent": "media o pasiva deponente", "middle or passive": "media o pasiva", "middle deponent": "media deponente", "passive deponent": "pasiva deponente", "impersonal active": "activa impersonal", "no voice stated": "sin voz indicada", "active": "activa", "middle": "media", "passive": "pasiva", "indicative": "indicativo", "subjunctive": "subjuntivo", "optative": "optativo", "infinitive": "infinitivo", "participle": "participio", "supine": "supino", "comparative": "comparativo", "superlative": "superlativo", "negative": "negativo", "contracted": "contracto", "Attic form": "forma ática", "abbreviated": "abreviado", "with crasis": "con crasis", "letter": "letra", "indeclinable numeral": "numeral indeclinable", "other indeclinable": "otro indeclinable", "apocopated": "apocopado", "irregular form": "forma irregular", "irregular": "irregular", "possessor": "poseedor", "numeral": "numeral"}, "fr": {"both genders": "les deux genres", "common": "commun", "feminine": "féminin", "masculine": "masculin", "neuter": "neutre", "dual": "duel", "plural": "pluriel", "singular": "singulier", "absolute": "absolu", "construct": "construit", "determined": "déterminé", "Qal passive": "Qal passif", "sequential perfect (weqatal)": "accompli consécutif (weqatal)", "sequential imperfect (wayyiqtol)": "inaccompli consécutif (wayyiqtol)", "perfect (qatal)": "accompli (qatal)", "imperfect (yiqtol)": "inaccompli (yiqtol)", "cohortative": "cohortatif", "jussive": "jussif", "imperative participle": "participe impératif", "imperative": "impératif", "participle (active)": "participe (actif)", "participle (passive)": "participe (passif)", "infinitive absolute": "infinitif absolu", "infinitive construct": "infinitif construit", "1st person": "1re personne", "2nd person": "2e personne", "3rd person": "3e personne", "(cardinal number)": "(nombre cardinal)", "(ordinal number)": "(nombre ordinal)", "(gentilic)": "(gentilé)", "adjective": "adjectif", "conjunction": "conjonction", "adverb": "adverbe", "proper noun, indeclinable": "nom propre, indéclinable", "proper noun": "nom propre", "(person)": "(personne)", "(place)": "(lieu)", "(title)": "(titre)", "demonstrative pronoun": "pronom démonstratif", "interrogative/indefinite pronoun": "pronom interrogatif/indéfini", "indefinite pronoun": "pronom indéfini", "interrogative pronoun": "pronom interrogatif", "personal pronoun": "pronom personnel", "relative pronoun": "pronom relatif", "reciprocal pronoun": "pronom réciproque", "correlative or interrogative pronoun": "pronom corrélatif ou interrogatif", "correlative pronoun": "pronom corrélatif", "reflexive pronoun": "pronom réfléchi", "possessive pronoun": "pronom possessif", "pronoun": "pronom", "demonstrative": "démonstratif", "indefinite": "indéfini", "interrogative": "interrogatif", "personal": "personnel", "relative": "relatif", "preposition + article": "préposition + article", "preposition": "préposition", "directional ה ending": "terminaison directionnelle ה", "paragogic ה": "ה paragogique", "paragogic נ": "נ paragogique", "pronominal suffix": "suffixe pronominal", "suffix": "suffixe", "particle (affirmation)": "particule (affirmation)", "particle (exhortation)": "particule (exhortation)", "definite article": "article défini", "interrogative particle": "particule interrogative", "interjection": "interjection", "demonstrative particle": "particule démonstrative", "negative particle": "particule négative", "direct-object marker": "marqueur du complément d’objet direct", "relative particle": "particule relative", "conjunctive particle": "particule conjonctive", "conditional particle": "particule conditionnelle", "particle": "particule", "verb (irregular)": "verbe (irrégulier)", "verb": "verbe", "noun": "nom", "Aramaic word": "mot araméen", "Hebrew word": "mot hébreu", "Aramaic:": "Araméen :", "nominative": "nominatif", "genitive": "génitif", "dative": "datif", "accusative": "accusatif", "vocative": "vocatif", "ablative": "ablatif", "locative": "locatif", "2nd aorist": "aoriste second", "2nd future": "futur second", "2nd perfect": "parfait second", "future perfect": "futur antérieur", "pluperfect": "plus-que-parfait", "present": "présent", "imperfect": "imparfait", "future": "futur", "aorist": "aoriste", "perfect": "parfait", "no tense stated": "aucun temps indiqué", "middle or passive deponent": "moyen ou passif déponent", "middle or passive": "moyen ou passif", "middle deponent": "moyen déponent", "passive deponent": "passif déponent", "impersonal active": "actif impersonnel", "no voice stated": "aucune voix indiquée", "active": "actif", "middle": "moyen", "passive": "passif", "indicative": "indicatif", "subjunctive": "subjonctif", "optative": "optatif", "infinitive": "infinitif", "participle": "participe", "supine": "supin", "comparative": "comparatif", "superlative": "superlatif", "negative": "négatif", "contracted": "contracté", "Attic form": "forme attique", "abbreviated": "abrégé", "with crasis": "avec crase", "letter": "lettre", "indeclinable numeral": "numéral indéclinable", "other indeclinable": "autre indéclinable", "apocopated": "apocopé", "irregular form": "forme irrégulière", "irregular": "irrégulier", "possessor": "possesseur", "numeral": "numéral"}};
+const MORPH_RX={};
+function morphL(str){
+  const lang=window.HS_I18N?HS_I18N.getLang():'en', map=MORPH_L10N[lang]; if(!map||!str) return str;
+  if(!MORPH_RX[lang]){ const ks=Object.keys(map).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')); MORPH_RX[lang]=new RegExp('(?<![\\w])('+ks.join('|')+')(?![\\w])','g'); }
+  return String(str).replace(MORPH_RX[lang],m=>map[m]||m);
+}
+window.morphL=morphL;
+// Word-study definitions in French / Spanish: UBS dictionaries (CC BY-SA 4.0), data/lexi18n/<lang>-<H|G>.json.gz keyed by Strong's (H0001, G0001).
+const LEXI={}, LEXI_P={};
+function lexiLang(){ const l=window.HS_I18N?HS_I18N.getLang():'en'; return l==='fr'||l==='es'?l:null; }
+function lexiKey(k){ const m=/^([HG])0*(\d+)/.exec(String(k||'')); return m?m[1]+m[2].padStart(4,'0'):null; }
+function loadLexi(lang,L){
+  const id=lang+'-'+L;
+  if(!LEXI_P[id]) LEXI_P[id]=getJSON(`lexi18n/${id}.json.gz`).then(d=>{ LEXI[id]=d; document.querySelectorAll(`.lexi-def[data-lexi="${id}"]`).forEach(el=>{ el.outerHTML=lexiHTML(el.dataset.k,L,el.dataset.src); }); return d; }).catch(()=>{ delete LEXI_P[id]; memo.delete(`lexi18n/${id}.json.gz`); return null; });
+  return LEXI_P[id];
+}
+function lexiHTML(key,L,src){
+  const lang=lexiLang(); if(!lang) return '';
+  const id=lang+'-'+L, k=lexiKey(key);
+  if(!LEXI[id]){ loadLexi(lang,L); return `<div class="wp-def lexi-def" data-lexi="${id}" data-k="${esc(key||'')}" data-src="${esc(src||'')}"><div class="wp-lbl">${esc(T('wp.def'))}</div><p class="wp-muted">${esc(T('loading.lexicon'))}</p></div>`; }
+  const e=k&&LEXI[id][k];
+  const head=`<div class="wp-lbl">${esc(T('wp.def'))} <span class="wp-src">${esc(T(L==='H'?'wp.defSrcH':'wp.defSrcG'))}</span></div>`;
+  if(!e) return `<div class="wp-def lexi-def">${head}<p class="wp-muted">${esc(T('wp.defNone'))}</p></div>`;
+  const body=String(e[0]).split(' · ').map(x=>esc(x).replace(/\u27e6([1-3]?[A-Za-z]+)\.(\d+)\.(\d+)\u27e7/g,(m,bk,c,v)=>BOOK[bk]?esc(refName(bk,+c,v)):bk+' '+c+':'+v)).join('<br>');
+  return `<div class="wp-def lexi-def" lang="${lang}">${head}<p>${body}</p>${e[1]?`<p class="wp-src lexi-ai">${esc(T('wp.defAI'))}</p>`:''}</div>`;
+}
+function briefEnHTML(e,src){
+  const box=`<div class="wp-def"><div class="wp-lbl">${esc(T('wp.brief'))} <span class="wp-src">STEPBible ${src}</span></div><p>${esc(e[4])}</p></div>`;
+  if(!lexiLang()) return box;
+  return `<details class="wp-def lexi-en"><summary class="wp-lbl">${esc(T('wp.defEn',{src}))}</summary><p lang="en">${esc(e[4])}</p></details>`;
+}
+window.lexiHTML=lexiHTML; window.lexiLang=lexiLang; window.briefEnHTML=briefEnHTML;
 
 // ---------- persisted state (localStorage guarded) ----------
 const STORE_KEY = 'hiveScribe.v2', OLD_KEYS = ['bibleScol.mockup.v2'];
@@ -2601,24 +2640,27 @@ const wkey=(b,c,wit,v,i)=>`w|${b}|${c}|${wit}|${v}|${i}`;
 function valueRow(word, cls){
   const r = cls==='grk'?isopsephy(word):gematria(word); if(!r.total) return '';
   const gem=`<div class="c-gem${cls==='grk'?' g':''}" dir="ltr" aria-label="${esc(r.breakdown)}">${r.parts.map(p=>`<span class="gp"><bdi>${esc(p.ch)}</bdi>(${p.n})</span>`).join(' + ')} = ${r.total}</div>`;
-  return `<div class="c-row"><b>${cls==='grk'?'Isopsephy':'Gematria'}:</b> ${r.total} <span style="color:var(--ink3)">(standard values; letters as written${cls==='grk'?'':', incl. prefixes'})</span>${gem}</div>`;
+  return `<div class="c-row"><b>${esc(T(cls==='grk'?'wp.isopsephy':'wp.gematria'))}${HS_I18N.getLang()==='fr'?'\u00a0':''}:</b> ${r.total} <span style="color:var(--ink3)">${esc(T(cls==='grk'?'wp.gemNoteG':'wp.gemNoteH'))}</span>${gem}</div>`;
 }
+const cLbl=k=>esc(T(k))+(HS_I18N.getLang()==='fr'?'\u00a0:':':');
 function lexInfoHTML(wit, raw){
   if(wit==='heb'){
     const L=LEXF.H; if(!L) return '<div class="c-row" style="color:var(--ink3)">'+esc(T('loading.lexicon'))+'</div>';
     const parts=raw[3].split('/').map(t=>t.replace(/[{}]/g,'').replace(/\\.*$/,'').replace(/\+$/,'')).filter(Boolean);
     const root=rootTag(raw[3]); const e=root&&L[root];
-    const affix=parts.filter(t=>t!==root).map(t=>L[t]?`${esc(L[t][0])} “${esc(L[t][3])}”`:esc(t));
-    return (e?`<div class="c-row"><b>Lemma:</b> <span style="font-family:var(--heb);font-size:18px">${esc(view(e[0],'heb'))}</span> <i>${esc(e[1])}</i> · ${esc(e[3])}</div>`:'')+
-      (affix.length?`<div class="c-row"><b>Prefix / suffix:</b> ${affix.join(' + ')}</div>`:'')+
-      (e&&e[4]?`<div class="c-def"><b>Brief lexicon:</b> ${esc(e[4])} <span style="color:var(--ink3)">(STEPBible TBESH)</span></div>`:'')+
-      (e?`<div class="c-row"><b>Occurrences:</b> ${e[5]} in the Hebrew Bible <button class="btn" style="min-height:36px;padding:4px 10px" data-conc="${esc(root)}">Concordance →</button></div>`:'');
+    const affix=parts.filter(t=>t!==root).map(t=>L[t]?`${esc(L[t][0])} ${frGlossOn()?'«\u00a0'+esc(frG('H',L[t][3]))+'\u00a0»':'“'+esc(L[t][3])+'”'}`:esc(t));
+    return (e?`<div class="c-row"><b>${cLbl('wp.lemma')}</b> <span style="font-family:var(--heb);font-size:18px">${esc(view(e[0],'heb'))}</span> <i>${esc(e[1])}</i> · ${esc(frG('H',e[3]))}</div>`:'')+
+      (affix.length?`<div class="c-row"><b>${cLbl('wp.affix')}</b> ${affix.join(' + ')}</div>`:'')+
+      (lexiLang()&&root?lexiHTML(root,'H','TBESH'):'')+
+      (e&&e[4]?(lexiLang()?briefEnHTML(e,'TBESH'):`<div class="c-def"><b>Brief lexicon:</b> ${esc(e[4])} <span style="color:var(--ink3)">(STEPBible TBESH)</span></div>`):'')+
+      (e?`<div class="c-row"><b>${cLbl('c.occ')}</b> ${esc(T('wp.inHeb',{n:e[5]}))} <button class="btn" style="min-height:36px;padding:4px 10px" data-conc="${esc(root)}">${esc(T('wp.conc'))}</button></div>`:'');
   }
   if(isGkWit(wit)){
     const L=LEXF.G; if(!L) return '<div class="c-row" style="color:var(--ink3)">'+esc(T('loading.lexicon'))+'</div>';
     const k=(/G\d+[A-Za-z]?/.exec(raw[3])||[])[0]; const e=k&&L[k];
-    return (e&&e[4]?`<div class="c-def"><b>Brief lexicon:</b> ${esc(e[4])} <span style="color:var(--ink3)">(STEPBible TBESG)</span></div>`:'')+
-      (e?`<div class="c-row"><b>Occurrences:</b> ${e[5]} in the NT (SBLGNT) <button class="btn" style="min-height:36px;padding:4px 10px" data-conc="${esc(k)}">Concordance →</button></div>`:'');
+    return (lexiLang()&&k?lexiHTML(k,'G','TBESG'):'')+
+      (e&&e[4]?(lexiLang()?briefEnHTML(e,'TBESG'):`<div class="c-def"><b>Brief lexicon:</b> ${esc(e[4])} <span style="color:var(--ink3)">(STEPBible TBESG)</span></div>`):'')+
+      (e?`<div class="c-row"><b>${cLbl('c.occ')}</b> ${esc(T('wp.inNT',{n:e[5]}))} <button class="btn" style="min-height:36px;padding:4px 10px" data-conc="${esc(k)}">${esc(T('wp.conc'))}</button></div>`:'');
   }
   return '';
 }
@@ -2636,31 +2678,31 @@ function openPopup(wEl, animate){
   const font=wit.cls==='grk'?'var(--grk)':'var(--heb)', dir=wit.rtl?'rtl':'ltr';
   let body='';
   if(wit.id==='heb'){
-    const T={Q:'Qere (the form read aloud); the written Ketiv differs',X:'Not in the Leningrad Codex: restored from the Septuagint (BHS/BHK apparatus)',R:'Restored text (missing in the Leningrad Codex)',V:'Variant reading'}[raw[5]];
+    const TN=raw[5]&&['Q','X','R','V'].includes(raw[5])?T('wp.tn.'+raw[5])+(raw[5]==='X'?' (BHS/BHK)':''):null;
     body = `<div class="c-lex" style="font-family:${font}" dir="${dir}">${esc(view(d.w,'heb'))}</div>`+
       `<div class="c-tr">${esc(raw[1])}</div><div class="c-gloss">${esc(frG('H',raw[2]))}</div>`+
-      `<div class="c-row"><b>Grammar:</b> ${esc(decodeHeb(raw[4]))} <span style="color:var(--ink3)">[${esc(raw[4])}]</span></div>`+
-      `<div class="c-row"><b>Strong's:</b> ${rootTag(raw[3])?strongLink(rootTag(raw[3]),plainStrong(rootTag(raw[3]))):''} <span style="color:var(--ink3)">(extended ${esc(rootTag(raw[3])||raw[3])}; STEPBible TAHOT)</span></div>`+
-      (T?`<div class="c-row"><b>Text:</b> ${esc(T)}</div>`:'')+
+      `<div class="c-row"><b>${cLbl('c.grammar')}</b> ${esc(decodeHeb(raw[4]))} <span style="color:var(--ink3)">[${esc(raw[4])}]</span></div>`+
+      `<div class="c-row"><b>${cLbl('wp.strongs')}</b> ${rootTag(raw[3])?strongLink(rootTag(raw[3]),plainStrong(rootTag(raw[3]))):''} <span style="color:var(--ink3)">(${esc(T('wp.extended',{k:rootTag(raw[3])||raw[3]}))}; STEPBible TAHOT)</span></div>`+
+      (TN?`<div class="c-row"><b>${cLbl('c.text')}</b> ${esc(TN)}</div>`:'')+
       `<div class="c-lexinfo">${lexInfoHTML('heb',raw)}</div>`+valueRow(d.w,'heb')+
       `<div>${badgeHTML('heb')}</div>`;
   } else if(isGkWit(wit.id)){
     body = `<div class="c-lex" style="font-family:${font}">${esc(raw[5])}</div>`+
       `<div class="c-tr">${esc(raw[1])}</div><div class="c-gloss">${esc(frG('G',raw[2]||'',raw[4]))}</div>`+
-      `<div class="c-row"><b>In this verse:</b> ${esc(d.w)}</div>`+
-      `<div class="c-row"><b>Grammar:</b> ${esc(gkMorph(wit.id,raw[4]))} <span style="color:var(--ink3)">[${gkMorphSrc(wit.id)} ${esc(raw[4])}]</span></div>`+
-      (raw[3]?`<div class="c-row"><b>Strong's:</b> ${strongLink(wpKeyOf(raw,wit.id)||(raw[6]?'G'+raw[6]:''), wit.id==='byz'&&raw[6]?'G'+raw[6]:plainStrong(raw[3]))} <span style="color:var(--ink3)">(${wit.id==='byz'?(raw[6]?'Robinson; lexicon via TAGNT '+esc(raw[3]):'Robinson'):'STEPBible TAGNT '+esc(raw[3])})</span></div>`:'<div class="c-row" style="color:var(--ink3)">No TAGNT match for this word, so no gloss or Strong\'s.</div>')+
+      `<div class="c-row"><b>${cLbl('c.inVerse')}</b> ${esc(d.w)}</div>`+
+      `<div class="c-row"><b>${cLbl('c.grammar')}</b> ${esc(gkMorph(wit.id,raw[4]))} <span style="color:var(--ink3)">[${gkMorphSrc(wit.id)} ${esc(raw[4])}]</span></div>`+
+      (raw[3]?`<div class="c-row"><b>${cLbl('wp.strongs')}</b> ${strongLink(wpKeyOf(raw,wit.id)||(raw[6]?'G'+raw[6]:''), wit.id==='byz'&&raw[6]?'G'+raw[6]:plainStrong(raw[3]))} <span style="color:var(--ink3)">(${wit.id==='byz'?(raw[6]?'Robinson; '+esc(T('wp.lexVia',{k:raw[3]})):'Robinson'):'STEPBible TAGNT '+esc(raw[3])})</span></div>`:`<div class="c-row" style="color:var(--ink3)">${esc(T('wp.noTagnt'))}</div>`)+
       `<div class="c-lexinfo">${lexInfoHTML('grk',raw)}</div>`+valueRow(d.w,'grk')+`<div>${badgeHTML(wit.id)}</div>`;
   } else {
     body = `<div class="c-lex" style="font-family:${font}" dir="${dir}">${esc(view(d.w,wit.cls))}</div>`+
       `<div class="c-row">${wit.id==='lxx'?'Brenton Septuagint text. Inline English glosses are approximate lexicon matches.':'Aramaic Targum text from Sefaria. No sourced lemma, gloss or parsing is included.'}</div>`+
-      `<div class="c-row"><b>Where:</b> ${esc(witRefNote(wit.id,v)||ref)}</div>`+valueRow(d.w,wit.cls)+`<div>${badgeHTML(wit.id)}</div>`;
+      `<div class="c-row"><b>${cLbl('c.where')}</b> ${esc(witRefNote(wit.id,v)||ref)}</div>`+valueRow(d.w,wit.cls)+`<div>${badgeHTML(wit.id)}</div>`;
   }
   callout.innerHTML = body +
     `<div class="c-row" style="margin-top:10px"><b>${esc(T('callout.personal'))}</b> <span style="color:var(--ink3)">(${esc(ref)}, ${esc(wit.name)}; ${esc(T('callout.savedHere'))})</span></div>`+
     `<textarea class="notebox" id="pnote" placeholder="Your note on this word…">${esc((NOTES[key]||{}).text||'')}</textarea>`+
     `<div class="btnrow"><button class="btn primary" id="pnoteSave">${esc(T('note.save'))}</button><span class="saved" id="pnoteMsg"></span></div>`+
-    `<div class="c-close">Tap the dimmed area or double-tap this box to close.</div>`;
+    `<div class="c-close">${esc(T('c.close'))}</div>`;
   $('#pnoteSave').onclick=()=>{
     const ok=setNote(key,$('#pnote').value,{kind:'word',ref,word:d.w,wit:wit.name,book:state.book,ch:state.ch,witId:wit.id,v,i});
     $('#pnoteMsg').textContent = ok?($('#pnote').value.trim()?T('saved'):T('noteRemoved')):T('err.save');
@@ -5364,22 +5406,23 @@ function wpLexHTML(witId, raw){
   let h='';
   if(witId==='heb'){
     const parts=String(raw[3]).split('/').map(t=>t.replace(/[{}]/g,'').replace(/\\.*$/,'').replace(/\+$/,'')).filter(Boolean);
-    const affix=parts.filter(t=>t!==key).map(t=>lex[t]?`<span class="wp-heb">${esc(view(lex[t][0],'heb'))}</span> “${esc(lex[t][3])}”`:esc(t));
-    if(e) h+=wpRow('Lemma',`<span class="wp-heb">${esc(view(e[0],'heb'))}</span> <i>${esc(e[1])}</i> · ${esc(e[3])}`);
-    if(affix.length) h+=wpRow('Prefix / suffix',affix.join(' + '));
-  } else if(e){ h+=wpRow('Lemma',`<span class="wp-grk">${esc(e[0])}</span> <i>${esc(e[1])}</i> · ${esc(e[3])}`); }
-  if(e && e[4]) h+=`<div class="wp-def"><div class="wp-lbl">Brief lexicon <span class="wp-src">STEPBible ${witId==='heb'?'TBESH':'TBESG'}</span></div><p>${esc(e[4])}</p></div>`;
-  if(!e) h+=`<div class="wp-muted">No lexicon entry for this word in the app's data.</div>`;
+    const affix=parts.filter(t=>t!==key).map(t=>lex[t]?`<span class="wp-heb">${esc(view(lex[t][0],'heb'))}</span> ${frGlossOn()?'«\u00a0'+esc(frG('H',lex[t][3]))+'\u00a0»':'“'+esc(lex[t][3])+'”'}`:esc(t));
+    if(e) h+=wpRow(esc(T('wp.lemma')),`<span class="wp-heb">${esc(view(e[0],'heb'))}</span> <i>${esc(e[1])}</i> · ${esc(frG('H',e[3]))}`);
+    if(affix.length) h+=wpRow(esc(T('wp.affix')),affix.join(' + '));
+  } else if(e){ h+=wpRow(esc(T('wp.lemma')),`<span class="wp-grk">${esc(e[0])}</span> <i>${esc(e[1])}</i> · ${esc(frG('G',e[3]))}`); }
+  if(lexiLang() && key) h+=lexiHTML(key,L,witId==='heb'?'TBESH':'TBESG');
+  if(e && e[4]) h+=briefEnHTML(e,witId==='heb'?'TBESH':'TBESG');
+  if(!e) h+=`<div class="wp-muted">${esc(T('wp.noLex'))}</div>`;
   return h;
 }
 function wpOccHTML(witId, raw, v, i){
   const key=wpKeyOf(raw,witId); if(!key) return '';
   const lex=LEXF[witId==='heb'?'H':'G'], e=lex&&lex[key];
   const occ=wpChapterOcc(witId,key), cls=isGkWit(witId)?'grk':'heb';
-  let h=`<div class="wp-sec"><div class="wp-lbl">In ${esc(refName(state.book,state.ch))} <span class="wp-src">${occ.length} time${occ.length===1?'':'s'}</span></div><div class="wp-chips">`+
+  let h=`<div class="wp-sec"><div class="wp-lbl">${esc(T('wp.inCh',{ref:refName(state.book,state.ch)}))} <span class="wp-src">${esc(T(occ.length===1?'wp.time1':'wp.timeN',{n:occ.length}))}</span></div><div class="wp-chips">`+
     occ.map(o=>{ const me=String(o.v)===String(v)&&o.i===i; return `<button type="button" class="occ wp-occ${me?' me':''}" data-wpv="${esc(o.v)}" data-wpi="${o.i}"${me?' aria-current="true"':''}>${esc(String(o.v))} <span class="f" style="font-family:${cls==='grk'?'var(--grk)':'var(--heb)'}">${esc(view(o.w,cls))}</span></button>`; }).join('')+`</div></div>`;
-  h+=`<div class="wp-sec"><div class="wp-lbl">Across the Bible <span class="wp-src">${e?`${e[5]} in the ${isGkWit(witId)?'Greek NT (SBLGNT)':'Hebrew Bible'}`:''}</span></div><div class="wp-chips" id="wpConc"><span class="wp-muted">${esc(T('loading.conc'))}</span></div>`+
-    `<div class="btnrow"><button type="button" class="btn" data-conc="${esc(key)}">Full concordance →</button></div></div>`;
+  h+=`<div class="wp-sec"><div class="wp-lbl">${esc(T('wp.across'))} <span class="wp-src">${e?esc(T(isGkWit(witId)?'wp.inGNT':'wp.inHeb',{n:e[5]})):''}</span></div><div class="wp-chips" id="wpConc"><span class="wp-muted">${esc(T('loading.conc'))}</span></div>`+
+    `<div class="btnrow"><button type="button" class="btn" data-conc="${esc(key)}">${esc(T('wp.fullConc'))}</button></div></div>`;
   return h;
 }
 async function wpFillConc(seq, witId, key){
@@ -5389,23 +5432,23 @@ async function wpFillConc(seq, witId, key){
     const vids=raw.filter(x=>{ const r=vidToRef(x>>8); return r&&bookVisible(r.b)&&chapterVisible(r.b,r.c)&&verseVisible(r.b,r.c,r.v); });
     const others=vids.map(x=>({r:vidToRef(x>>8),i:x&255})).filter(o=>!(o.r.b===state.book&&o.r.c===state.ch));
     const shown=others.slice(0,12);
-    el.innerHTML=shown.length?shown.map(o=>`<button type="button" class="occ wp-jump" data-b="${o.r.b}" data-c="${o.r.c}" data-w="${witId==='byz'?'grk':witId}" data-v="${esc(o.r.v)}" data-i="${o.i}">${esc(BOOK[o.r.b]?BOOK[o.r.b].name:o.r.b)} ${o.r.c}:${esc(o.r.v)}</button>`).join('')+(others.length>shown.length?`<span class="wp-muted"> +${others.length-shown.length} more</span>`:''):'<span class="wp-muted">No other chapters.</span>';
-  }catch(e){ if(seq===wpSeq) el.innerHTML=`<span class="wp-muted">Concordance not available${navigator.onLine===false?' offline yet':''}.</span>`; }
+    el.innerHTML=shown.length?shown.map(o=>`<button type="button" class="occ wp-jump" data-b="${o.r.b}" data-c="${o.r.c}" data-w="${witId==='byz'?'grk':witId}" data-v="${esc(o.r.v)}" data-i="${o.i}">${esc(refName(o.r.b,o.r.c,o.r.v))}</button>`).join('')+(others.length>shown.length?`<span class="wp-muted"> ${esc(T('wp.more',{n:others.length-shown.length}))}</span>`:''):'<span class="wp-muted">No other chapters.</span>';
+  }catch(e){ if(seq===wpSeq) el.innerHTML=`<span class="wp-muted">${esc(T(navigator.onLine===false?'wp.concNAoff':'wp.concNA'))}</span>`; }
 }
 function wpBodyHTML(wit, d, v, i, n, noteWit){
   const raw=d.raw, cls=wit.cls, dir=wit.rtl?'rtl':'ltr', font=cls==='grk'?'var(--grk)':cls==='lat'?"'Noto Serif',Georgia,serif":'var(--heb)';
   const key=wkey(state.book,state.ch,(noteWit||wit).id,v,i), ref=refName(state.book,state.ch,v);
   let h=`<div class="wp-word ${cls}" dir="${dir}" style="font-family:${font}">${esc(view(d.w,cls))}</div><div class="wp-say">${HSP.sayBtn(d.w,HSP.kindOf(cls),T('say.word'))}</div>`;
-  if(d.fill) h+=`<div class="varfill wp-varfill"><span class="badge varbadge">Textual Variant: ${d.fill==='byz'?'Byzantine':'TR'}</span> ${d.fill==='byz'?'This verse is not in the SBLGNT; the word is from the Byzantine text (RP2018).':"In neither the SBLGNT nor RP2018; from Scrivener's 1894 Textus Receptus."}</div>`;
+  if(d.fill) h+=`<div class="varfill wp-varfill"><span class="badge varbadge">${esc(T('var.tv',{x:d.fill==='byz'?T('var.byzName'):'TR'}))}</span> ${esc(T(d.fill==='byz'?'wp.fillByz':'wp.fillTR'))}</div>`;
   if(wit.id==='heb'||isGkWit(wit.id)){
     h+=`<div class="wp-tr">${esc(raw[1]||'')}</div>`+(raw[2]?`<div class="wp-gloss">${frGlossOn()?'«\u00a0'+esc(frG(wit.id==='heb'?'H':'G',raw[2],raw[4]))+'\u00a0»':'“'+esc(raw[2])+'”'}</div>`:'');
     const strong=wit.id==='heb'?plainStrong(rootTag(raw[3])||''):(wit.id==='byz'&&raw[6])?'G'+raw[6]:plainStrong(raw[3]||'');
     h+=`<div class="wp-grid">`+
-      wpRow("Strong's", strong?`${strongLink(wpKeyOf(raw,wit.id)||strong, strong, 'wp-strong')} <span class="wp-src">${wit.id==='heb'?'extended '+esc(rootTag(raw[3])||raw[3]):wit.id==='byz'?(raw[6]?'Robinson · lexicon via TAGNT '+esc(raw[3]):'Robinson · '+esc(raw[3])):'TAGNT '+esc(raw[3])}</span>`:`<span class="wp-muted">No TAGNT match for this word, so no Strong's number or gloss.</span>`)+
-      (isGkWit(wit.id)?wpRow('Dictionary form',`<span class="wp-grk">${esc(raw[5]||'')}</span>`):'')+
-      wpRow('Morphology', `${esc(wit.id==='heb'?decodeHeb(raw[4]):gkMorph(wit.id,raw[4]))} <span class="wp-src">${wit.id==='heb'?'':gkMorphSrc(wit.id)+' '}${esc(raw[4]||'')}</span>`)+
-      (()=>{ const vd=varFor(wit.id,v), mk=vd&&vd.markA&&vd.markA[i]; return mk?wpRow('Variant', mk.t==='add'?`Not in ${esc(VAR_SHORT[vd.other])}`:`${esc(VAR_SHORT[vd.other])} reads <span class="wp-grk">${esc(mk.other)}</span>`):''; })()+
-      (wit.id==='heb'&&raw[5]?wpRow('Text note',esc({Q:'Qere (the form read aloud); the written Ketiv differs',X:'Not in the Leningrad Codex: restored from the Septuagint',R:'Restored text (missing in the Leningrad Codex)',V:'Variant reading'}[raw[5]]||raw[5])):'')+
+      wpRow(esc(T('wp.strongs')), strong?`${strongLink(wpKeyOf(raw,wit.id)||strong, strong, 'wp-strong')} <span class="wp-src">${wit.id==='heb'?esc(T('wp.extended',{k:rootTag(raw[3])||raw[3]})):wit.id==='byz'?(raw[6]?'Robinson · '+esc(T('wp.lexVia',{k:raw[3]})):'Robinson · '+esc(raw[3])):'TAGNT '+esc(raw[3])}</span>`:`<span class="wp-muted">${esc(T('wp.noTagnt'))}</span>`)+
+      (isGkWit(wit.id)?wpRow(esc(T('wp.dictForm')),`<span class="wp-grk">${esc(raw[5]||'')}</span>`):'')+
+      wpRow(esc(T('wp.morph')), `${esc(wit.id==='heb'?decodeHeb(raw[4]):gkMorph(wit.id,raw[4]))} <span class="wp-src">${wit.id==='heb'?'':gkMorphSrc(wit.id)+' '}${esc(raw[4]||'')}</span>`)+
+      (()=>{ const vd=varFor(wit.id,v), mk=vd&&vd.markA&&vd.markA[i]; return mk?wpRow(esc(T('wp.variant')), mk.t==='add'?esc(T('wp.notIn',{x:VAR_SHORT[vd.other]})):`${esc(T('wp.reads',{x:VAR_SHORT[vd.other]}))} <span class="wp-grk">${esc(mk.other)}</span>`):''; })()+
+      (wit.id==='heb'&&raw[5]?wpRow(esc(T('wp.textNote')),esc(['Q','X','R','V'].includes(raw[5])?T('wp.tn.'+raw[5]):raw[5])):'')+
       `</div><div class="wp-lex" id="wpLex">${wpLexHTML(wit.id,raw)}</div>`+wpOccHTML(wit.id,raw,v,i);
   } else {
     h+=HSP.approxSectionHTML(wit,d,v,i,n);
@@ -5414,7 +5457,7 @@ function wpBodyHTML(wit, d, v, i, n, noteWit){
   if(EN && EN[v]) h+=`<div class="wp-sec"><div class="wp-lbl">${esc(ref)} <span class="wp-src">${esc((ENV||enPref()).abbr)}</span></div><p class="wp-ctx">${enVerseHTML(v)}</p></div>`;
   h+=`<div class="wp-sec"><div class="wp-lbl">${esc(T('wp.personalNote'))} <span class="wp-src">${esc(T('wp.savedHere'))}</span></div><textarea class="notebox" id="wpNote" placeholder="${esc(T('pp.notePh',{ref:T('wp.kicker')}))}">${esc((NOTES[key]||{}).text||'')}</textarea><div class="btnrow"><button type="button" class="btn primary" id="wpNoteSave">${esc(T('note.save'))}</button><span class="saved" id="wpNoteMsg"></span></div>${backupNudgeHTML()}</div>`;
   h+=`<div class="wp-badges">${BADGE[wit.id]?badgeHTML(wit.id):''}</div>`;
-  h+=`<div class="btnrow wp-share"><button type="button" class="btn" data-copylink>Copy link to this word</button></div>`;
+  h+=`<div class="btnrow wp-share"><button type="button" class="btn" data-copylink>${esc(T('wp.copyLink'))}</button></div>`;
   return h;
 }
 function wpOpen(wEl, opts){
@@ -5435,7 +5478,7 @@ function wpOpen(wEl, opts){
   { const st=wpState; (opts.linkKey?Promise.resolve(opts.linkKey):HSP.wordKeyFor(wit0.id,d)).then(k=>{ if(seq!==wpSeq) return; st.key=k||null; HSP.sync(opts.fromLink?'replace':'push'); }); }
   $('#wpNoteSave').onclick=()=>{
     const ok=setNote(key,$('#wpNote').value,{kind:'word',ref,word:d.w,wit:wit0.name,book:state.book,ch:state.ch,witId:wit0.id,v,i});
-    $('#wpNoteMsg').textContent=ok?($('#wpNote').value.trim()?'Saved ✓':'Note removed'):'Could not save (storage blocked)';
+    $('#wpNoteMsg').textContent=ok?($('#wpNote').value.trim()?T('saved'):T('wp.removed')):T('wp.blocked');
     const el=document.querySelector(`#v-${state.book}-${state.ch}-${v} .word[data-i="${i}"]`); if(el) el.classList.toggle('noted',!!NOTES[key]);
   };
   panel.hidden=false; document.body.classList.add('wp-open');
@@ -5535,7 +5578,7 @@ function decodeRob(code){
   return out.filter(Boolean).join(', ');
 }
 window.decodeRob=decodeRob;
-function gkMorph(witId, code){ return witId==='byz'?decodeRob(code):decodeGrk(code); }
+function gkMorph(witId, code){ return morphL(witId==='byz'?decodeRob(code):decodeGrk(code)); }
 function gkMorphSrc(witId){ return witId==='byz'?'Robinson':'MorphGNT'; }
 // compare two Greek word lists (accents, breathings, punctuation and case ignored; spelling differences count)
 function gkNorm(w){ return String(w).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}]/gu,'').toLowerCase().replace(/ς/g,'σ'); }
