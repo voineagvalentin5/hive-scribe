@@ -1,0 +1,9 @@
+(function(root){'use strict';
+const bands=[{id:'little',label:'Little learners',hint:'Start with counting, letter tracing and exploring light.',routes:['#math','#trace','#discover']},{id:'middle',label:'Growing explorers',hint:'Try addition, phonics and experiments with a grown-up.',routes:['#math','#phonics','#discover']},{id:'big',label:'Independent explorers',hint:'Try comparison, sound blends and scientific predictions.',routes:['#math','#reading','#discover']}];
+const mathModes=[{id:'count',name:'Count objects',size:10},{id:'add',name:'Add together',size:10},{id:'compare',name:'Compare numbers',size:10}];
+function math(mode,i){if(!mathModes.some(m=>m.id===mode)||!Number.isInteger(i)||i<0||i>9)throw Error('Invalid exercise');const a=i+1,b=(i*3+2)%5+1;if(mode==='count')return {a,answer:a,choices:[a,a+1,a===1?3:a-1].sort((x,y)=>x-y)};if(mode==='add'){const x=i%5+1,y=Math.floor(i/5)+1,answer=x+y;return {a:x,b:y,answer,choices:[answer-1,answer,answer+1]};}const y=i%3===0?a:i%3===1?a+1:Math.max(0,a-1);return {a,b:y,answer:a===y?'=':a>y?'>':'<',choices:['<','=','>']};}
+function shadow(angle,height=1){if(!Number.isFinite(angle)||angle<15||angle>80||!Number.isFinite(height)||height<=0)throw Error('Invalid shadow geometry');return height/Math.tan(angle*Math.PI/180);}
+function floats(objectDensity,liquidDensity=1){if(!Number.isFinite(objectDensity)||!Number.isFinite(liquidDensity)||objectDensity<=0||liquidDensity<=0)throw Error('Invalid density');return objectDensity<liquidDensity?'floats':objectDensity>liquidDensity?'sinks':'neutral';}
+const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const api={bands,mathModes,math,shadow,floats,letters};if(typeof module==='object'&&module.exports)module.exports=api;else root.HiveKidsDiscovery=api;
+})(typeof window==='object'?window:globalThis);
