@@ -325,6 +325,7 @@ function viewHome(){
       <p>${T('grown1')}</p>
       <p>${E(T(reward().grown2))}</p>
       <button class="k-btn ghost" data-reset>${E(T(reward().reset))}</button>
+      <button class="k-btn ghost" data-export-progress>${E(({en:'Copy progress for a parent',es:'Copiar progreso para padres',fr:'Copier les progrès pour un parent'})[LANG()])}</button><textarea hidden readonly rows="5" data-progress-text aria-label="Scribelets progress export" style="width:100%;margin-top:10px"></textarea>
     </details>
   </section>`;
 }
@@ -501,6 +502,7 @@ function onClick(e){
   if(t.id==='kBack'){ go(cur.act?`#kids/${cur.sid}`:'#kids'); return; }
   if(t.id==='kBandBtn'){ go('#kids'); setTimeout(()=>{ const b=root.querySelector('.k-bands [aria-checked=true]'); if(b) b.focus(); },50); return; }
   if(t.dataset.band){ P.band=t.dataset.band; save(); render(); const b=root.querySelector(`.k-bands [data-band="${P.band}"]`); if(b) b.focus(); return; }
+  if(t.hasAttribute('data-export-progress')){ const done={},quiz={}; for(const story of K.stories){const id=story.id;for(const act of STAR_ACTS){if(isDone(id,act))(done[id]||(done[id]={}))[act]=1;}if(Number.isInteger(P.quiz[id])&&P.quiz[id]>=0&&P.quiz[id]<=5)quiz[id]=P.quiz[id];}const box=root.querySelector('[data-progress-text]');box.value=JSON.stringify({format:'codex-hive-scribelets-progress',version:1,progress:{band:P.band,done,quiz}});box.hidden=false;box.focus();box.select();return; }
   if(t.hasAttribute('data-reset')){ if(confirm(T(reward().resetConfirm))){ P={band:P.band,done:{},quiz:{}}; save(); render(); } return; }
   if(t.dataset.pg && readState){ const st=readState; const was=st.playing; st.playing=false; TTS.stop(); st.sent=0; st.pg=Math.max(0,Math.min(st.s.pages.length, st.pg+(+t.dataset.pg))); drawPage(); if(was && st.pg<st.s.pages.length) readPlay(); return; }
   if(t.id==='kPlay'){ readPlay(); return; }
