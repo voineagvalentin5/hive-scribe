@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build an isolated static child-only deploy directory. Never deploy the repo root."""
 from pathlib import Path
-import argparse, shutil, re
+import argparse, shutil, re, hashlib, json
 ROOT = Path(__file__).resolve().parents[1]
 def replace_once(text, old, new):
     if text.count(old) != 1:
@@ -14,7 +14,7 @@ def build(out):
     out.mkdir(parents=True)
     for name in ("LICENSE", "NOTICE"):
         shutil.copy2(ROOT / name, out / name)
-    for name in ("index.html", "home.css", "home.js", "curriculum.js", "progress.js"):
+    for name in ("index.html", "home.css", "home.js", "curriculum.js", "progress.js", "reading.js", "reading-ui.js", "offline.js", "manifest.webmanifest"):
         shutil.copy2(ROOT / "kids-platform" / name, out / name)
     (out / "js").mkdir()
     shutil.copy2(ROOT / "js/i18n.js", out / "js/i18n.js")
@@ -39,7 +39,16 @@ def build(out):
     text = replace_once(text, "try{ history.pushState(null,'',location.pathname+location.search); }catch(e){ location.hash=''; }", "if(route()) location.hash='';")
     (out / "kids/kids.js").write_text(text, encoding="utf8")
     # Deployment header file for static hosts that support it. The HTML CSP is a second boundary.
-    (out / "_headers").write_text("/*\n  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'; worker-src 'none'\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n  X-Content-Type-Options: nosniff\n",encoding="utf8")
+    (out / "_headers").write_text("/*\n  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'; worker-src 'self'; manifest-src 'self'\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n  X-Content-Type-Options: nosniff\n",encoding="utf8")
+    core = sorted(p.relative_to(out).as_posix() for p in out.rglob('*') if p.is_file() and p.suffix in ('.js','.html','.css','.png','.webmanifest'))
+    art = sorted(p.relative_to(out).as_posix() for p in out.rglob('*.webp') if p.is_file())
+    digest = hashlib.sha256()
+    template = (ROOT / 'kids-platform/sw-template.js').read_text(encoding='utf8')
+    digest.update(template.encode())
+    for name in core + art:
+        digest.update(name.encode()); digest.update((out / name).read_bytes())
+    worker = template.replace('__BUILD_VERSION__', json.dumps(digest.hexdigest()[:20])).replace('__CORE_ASSETS__', json.dumps(core)).replace('__ART_ASSETS__', json.dumps(art))
+    (out / 'sw.js').write_text(worker, encoding='utf8')
     for p in out.rglob("*"):
         if p.is_file() and p.suffix in (".js",".html",".css"):
             if re.search(r"googletagmanager|google-analytics|\bgtag\s*\(",p.read_text(encoding="utf8"),re.I):
