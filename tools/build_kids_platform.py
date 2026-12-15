@@ -14,7 +14,7 @@ def build(out):
     out.mkdir(parents=True)
     for name in ("LICENSE", "NOTICE"):
         shutil.copy2(ROOT / name, out / name)
-    for name in ("index.html", "home.css", "home.js", "curriculum.js", "progress.js", "reading.js", "reading-ui.js", "offline.js", "manifest.webmanifest"):
+    for name in ("index.html", "home.css", "home.js", "curriculum.js", "progress.js", "reading.js", "reading-ui.js", "offline.js", "manifest.webmanifest", "discovery.js", "discovery-ui.js"):
         shutil.copy2(ROOT / "kids-platform" / name, out / name)
     (out / "js").mkdir()
     shutil.copy2(ROOT / "js/i18n.js", out / "js/i18n.js")
