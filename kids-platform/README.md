@@ -1,4 +1,4 @@
-# Codex Hive Kids — standalone v0.4
+# Codex Hive Kids — standalone v0.5
 Development only. This is a separate deployable child app, built from the existing Scribelets source rather than embedding the adult reader. Build from the repository root:
 ```sh
 python3 tools/build_kids_platform.py /tmp/hive-kids-preview
@@ -9,3 +9,6 @@ Acceptance gate before launch: run standalone build on clean checkout; verify al
 
 ## v0.4 — discovery and early learning
 Adds 30 deterministic math exercises, 26 ungraded uppercase letter guides, and two idealized physics experiments: pole shadow length on level ground with parallel light, and floating/sinking of uniform blocks in still water. Three recommended pathways guide exploration without gating content. Only completion identifiers are saved; tracing strokes remain in session memory and are not uploaded. Pointer-based tracing is not an automatic handwriting assessment. The initial v0.3 Chromium offline tests passed at desktop and mobile sizes; WebKit failed on Playwright network-offline reload with an internal error. v0.4 tests Chromium network-offline plus an origin-unavailable HTTP 503 test in both engines with HTTP cache disabled. That test is not equivalent to physical iPhone airplane-mode testing. The latter remains a release gate. Original phonics materials remain unlocated. New activities are English-only.
+
+## v0.5 — world explorer and teaching library
+Adds eight planet models with approximate mean orbital periods, four water-cycle stages, ten shape/pattern activities, 26 new lowercase tracing guides (52 total), and four printable lesson plans with Scripture connections. The solar model is a circular coplanar schematic: distances, planet sizes, and initial alignment are illustrative. Water-cycle activity follows one simplified pathway, not a quantitative hydrology model. Tracing remains ungraded and strokes are not persisted. Existing uppercase completion IDs remain valid. New learning materials are English-only. v0.4 CI passed all four configurations, including Chromium network-offline and WebKit HTTP-503 origin-unavailable simulation; physical iPhone offline is still a release gate. No DNS, production deployment, or analytics changes.
