@@ -1,0 +1,8 @@
+(function(root){'use strict';
+const cues={tap:'🚰',map:'🗺️',cat:'🐱',fan:'🪭',tin:'🥫',fin:'🐟',lip:'👄',pig:'🐷',pot:'🪴',dog:'🐶',log:'🪵',cot:'🛏️',pen:'🖊️',bed:'🛏️',leg:'🦵',hen:'🐔',sun:'☀️',cup:'🥤',pup:'🐶',bug:'🐞',bud:'🌱',ship:'🚢',shop:'🏪',fish:'🐟',stop:'🛑',clap:'👏',frog:'🐸',drum:'🥁',swim:'🏊',apple:'🍎',bat:'🦇',egg:'🥚',goat:'🐐',hat:'🎩',jam:'🍓',kite:'🪁',leaf:'🍃',nest:'🪺',octopus:'🐙',queen:'👑',van:'🚐',web:'🕸️',box:'📦',zip:'🤐'};
+const captions={mat:'A mat',top:'Top of a cap',rod:'A fishing rod',fin:'A fish has fins',chip:'A potato chip',jam:'Fruit jam',zip:'Zip closed',rug:'A rug',mud:'Brown mud'};
+const journeys=[{id:'bible',name:'Story explorer',icon:'📖',threshold:1,counters:['dashBible']},{id:'letters',name:'Letter finder',icon:'🔤',threshold:1,counters:['dashLetters']},{id:'words',name:'Word builder',icon:'🧩',threshold:1,counters:['dashWords','dashAdvanced']},{id:'math',name:'Garden counter',icon:'🍎',threshold:1,counters:['dashMath','dashGeometry']},{id:'science',name:'Curious scientist',icon:'🔎',threshold:1,counters:['dashScience','dashWorlds']},{id:'trace',name:'Creative writer',icon:'✏️',threshold:1,counters:['dashTrace']}];
+function picture(word){return Object.prototype.hasOwnProperty.call(cues,word)?{icon:cues[word],label:captions[word]||word}:null;}
+function earned(counts){return journeys.filter(j=>j.counters.reduce((n,k)=>n+(Number.isFinite(counts[k])&&counts[k]>=0?counts[k]:0),0)>=j.threshold).map(j=>j.id);}
+const api={picture,journeys,earned};if(typeof module==='object'&&module.exports)module.exports=api;else root.HiveKidsPlay=api;
+})(typeof window==='object'?window:globalThis);
