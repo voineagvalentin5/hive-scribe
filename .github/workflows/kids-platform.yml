@@ -1,0 +1,22 @@
+name: Kids standalone verification
+on:
+  pull_request:
+    paths: ['kids-platform/**', 'kids/**', 'tools/build_kids_platform.py', 'tools/test_kids_platform.cjs', 'tools/test_kids_browser.py', '.github/workflows/kids-platform.yml', 'js/i18n.js']
+permissions:
+  contents: read
+jobs:
+  standalone:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test tools/test_kids_platform.cjs
+      - run: python tools/build_kids_platform.py /tmp/hive-kids-ci
+      - run: pip install playwright==1.52.0
+      - run: python -m playwright install --with-deps chromium webkit
+      - run: python tools/test_kids_browser.py /tmp/hive-kids-ci
