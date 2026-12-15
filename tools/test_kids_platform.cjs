@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const test=require('node:test');
+const c=require('../kids-platform/curriculum.js');
+const p=require('../kids-platform/progress.js');
+const ids=['creation','noah'],empty={band:'',done:{},quiz:{}};
+const wrap=x=>JSON.stringify({format:p.FORMAT,version:1,progress:x});
+test('five short vowel units, forty unique three-letter words',()=>{assert.equal(c.units.length,5);assert.equal(c.words.length,40);assert.equal(new Set(c.words).size,40);for(const u of c.units){assert.equal(u.words.length,8);for(const w of u.words){assert.match(w,/^[a-z]{3}$/);assert.equal(w[1],u.id);}}});
+test('migration preserves higher quiz and existing age band, unions achievements',()=>{const a={band:'big',done:{creation:{read:42}},quiz:{creation:5}};const b={band:'little',done:{creation:{read:1,quiz:1},noah:{song:1}},quiz:{creation:2,noah:4}};assert.deepEqual(p.merge(a,b,ids),{band:'big',done:{creation:{read:42,quiz:1},noah:{song:1}},quiz:{creation:5,noah:4}});});
+test('empty destination adopts age band; repeated imports are idempotent',()=>{const b={band:'middle',done:{noah:{read:1}},quiz:{noah:0}};const first=p.merge(empty,b,ids);assert.deepEqual(first,b);assert.deepEqual(p.merge(first,b,ids),first);});
+test('malformed, oversized and wrong-version inputs rejected',()=>{for(const s of ['{}','x'.repeat(32769),'{',wrap({band:'bad',done:{},quiz:{}}),wrap({band:'',done:{creation:{read:-1}},quiz:{}}),wrap({band:'',done:{},quiz:{creation:6}})])assert.throws(()=>p.decode(s,ids));});
+test('unknown fields and prototype keys are not transferred',()=>{const x=JSON.parse('{"band":"","done":{"__proto__":{"read":1},"creation":{"read":1,"private":"x"}},"quiz":{},"name":"private"}');assert.deepEqual(p.decode(wrap(x),ids),{band:'',done:{creation:{read:1}},quiz:{}});assert.equal({}.read,undefined);});
+test('storage import writes once only after validation',()=>{let value=null,writes=0;const storage={getItem:()=>value,setItem:(k,v)=>{assert.equal(k,p.KEY);writes++;value=v;}};assert.throws(()=>p.importLocal(storage,'{}',ids));assert.equal(writes,0);p.importLocal(storage,wrap({band:'little',done:{creation:{read:1}},quiz:{}}),ids);assert.equal(writes,1);assert.equal(JSON.parse(value).done.creation.read,1);value='invalid';assert.throws(()=>p.importLocal(storage,wrap(empty),ids));assert.equal(writes,1);});
