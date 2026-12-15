@@ -5,5 +5,6 @@ function math(mode,i){if(!mathModes.some(m=>m.id===mode)||!Number.isInteger(i)||
 function shadow(angle,height=1){if(!Number.isFinite(angle)||angle<15||angle>80||!Number.isFinite(height)||height<=0)throw Error('Invalid shadow geometry');return height/Math.tan(angle*Math.PI/180);}
 function floats(objectDensity,liquidDensity=1){if(!Number.isFinite(objectDensity)||!Number.isFinite(liquidDensity)||objectDensity<=0||liquidDensity<=0)throw Error('Invalid density');return objectDensity<liquidDensity?'floats':objectDensity>liquidDensity?'sinks':'neutral';}
 const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-const api={bands,mathModes,math,shadow,floats,letters};if(typeof module==='object'&&module.exports)module.exports=api;else root.HiveKidsDiscovery=api;
+const lowerLetters=letters.map(l=>l.toLowerCase()),traceLetters=letters.concat(lowerLetters);
+const api={bands,mathModes,math,shadow,floats,letters,lowerLetters,traceLetters};if(typeof module==='object'&&module.exports)module.exports=api;else root.HiveKidsDiscovery=api;
 })(typeof window==='object'?window:globalThis);
