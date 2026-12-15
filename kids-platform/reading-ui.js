@@ -12,14 +12,14 @@ function award(kind,value){if(!saved[kind].includes(value)){saved[kind].push(val
 function render(){
  body.replaceChildren();document.querySelectorAll('[data-reading-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.readingMode===mode)));
  if(mode==='alphabet'){
- const a=R.alphabet[index];body.append(el('p',(index+1)+' of 26 letters','phonics-progress'),el('h2','Find the lowercase letter'),el('div',a.letter.toUpperCase(),'letter-hero'),el('p',a.sound+' · '+a.example,'unit-sound'),btn('Hear example word',()=>speak(a.example)));
+ const a=R.alphabet[index];body.append(el('p',(index+1)+' of 26 letters','phonics-progress'),el('h2','Find the lowercase letter'),el('div',a.letter.toUpperCase(),'letter-hero'),el('p',a.sound+' · '+a.example,'unit-sound'),btn('Hear example word',()=>speak(a.example)));const pic=window.HiveKidsPicture?.(a.example);if(pic)body.append(pic);
  const row=el('div',undefined,'letters');for(const c of R.choices(index)){const b=btn(c,()=>{if(c!==a.letter){feedback.textContent='Try again. Match the uppercase letter.';return;}complete=true;award('letters',a.letter);feedback.textContent='Great! '+a.letter.toUpperCase()+' matches '+a.letter+'.';render();});b.disabled=complete;row.append(b);}body.append(row);
  body.append(el('p','Grown-ups: model the sound rather than the letter name. X uses an ending sound; Q is shown with U.','hint'));
  if(complete)body.append(btn('Next letter',()=>next(26),'primary'));
  }else{
  const l=R.levels.find(x=>x.id===mode),parts=l.words[index],word=parts.join(''),tiles=R.scramble(parts);
  body.append(el('p',(index+1)+' of '+l.words.length,'phonics-progress'),el('h2','Build: '+word),el('p',l.hint),btn('Hear the whole word',()=>speak(word)),el('div',chosen.map(i=>tiles[i]).join('')||'· · ·','word'));
- const row=el('div',undefined,'letters');tiles.forEach((part,i)=>{const b=btn(part,()=>{chosen.push(i);feedback.textContent='';render();});b.disabled=complete||chosen.includes(i);row.append(b);});body.append(row);
+ const pic=window.HiveKidsPicture?.(word);if(pic)body.append(pic);const row=el('div',undefined,'letters');tiles.forEach((part,i)=>{const b=btn(part,()=>{chosen.push(i);feedback.textContent='';render();});b.disabled=complete||chosen.includes(i);row.append(b);});body.append(row);
  const actions=el('div',undefined,'actions');const clear=btn('Clear',()=>{chosen=[];feedback.textContent='';render();});clear.disabled=complete;actions.append(clear);
  const check=btn('Check word',()=>{if(chosen.map(i=>tiles[i]).join('')!==word){feedback.textContent='Try again. Blend from left to right.';return;}complete=true;award('words',word);feedback.textContent='Great job! You built '+word+'.';render();},'primary');check.disabled=complete||chosen.length!==tiles.length;actions.append(check);if(complete)actions.append(btn('Next word',()=>next(l.words.length),'primary'));body.append(actions);
  }}
