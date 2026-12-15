@@ -1,4 +1,4 @@
-# Codex Hive Kids — standalone v0.5
+# Codex Hive Kids — standalone v0.6
 Development only. This is a separate deployable child app, built from the existing Scribelets source rather than embedding the adult reader. Build from the repository root:
 ```sh
 python3 tools/build_kids_platform.py /tmp/hive-kids-preview
@@ -12,3 +12,6 @@ Adds 30 deterministic math exercises, 26 ungraded uppercase letter guides, and t
 
 ## v0.5 — world explorer and teaching library
 Adds eight planet models with approximate mean orbital periods, four water-cycle stages, ten shape/pattern activities, 26 new lowercase tracing guides (52 total), and four printable lesson plans with Scripture connections. The solar model is a circular coplanar schematic: distances, planet sizes, and initial alignment are illustrative. Water-cycle activity follows one simplified pathway, not a quantitative hydrology model. Tracing remains ungraded and strokes are not persisted. Existing uppercase completion IDs remain valid. New learning materials are English-only. v0.4 CI passed all four configurations, including Chromium network-offline and WebKit HTTP-503 origin-unavailable simulation; physical iPhone offline is still a release gate. No DNS, production deployment, or analytics changes.
+
+## v0.6 — playful guided learning
+Provisional mascot Pip, seven local SVG world illustrations, optional picture cues for concrete vocabulary, tap-to-count apples, tactile tiles, reduced-motion-aware success feedback, six practice-derived journal stickers and collapsible adult controls. No timer, streak, leaderboards, sound autoplay, reward network or additional personal data. Technical science assumptions remain in expandable notes. Picture cues are representative, not an assessment of phoneme recognition. The Scribelets story art remains unchanged. v0.5 CI failed on an ambiguous homepage/teacher link locator; v0.6 scopes those selectors and adds tests for the new presentation and interactions. Full v0.6 browser verification is required before deployment. Physical iPhone testing remains outstanding.
