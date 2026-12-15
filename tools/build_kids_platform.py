@@ -12,6 +12,8 @@ def build(out):
     if out == ROOT or ROOT in out.parents or out.exists():
         raise ValueError("Choose a new output directory outside the source repository.")
     out.mkdir(parents=True)
+    for name in ("LICENSE", "NOTICE"):
+        shutil.copy2(ROOT / name, out / name)
     for name in ("index.html", "home.css", "home.js"):
         shutil.copy2(ROOT / "kids-platform" / name, out / name)
     (out / "js").mkdir()
@@ -30,6 +32,7 @@ def build(out):
     # Local voices only. Never let the browser pick a default remote voice.
     text = replace_once(text, "all=speechSynthesis.getVoices()||[]", "all=(speechSynthesis.getVoices()||[]).filter(v=>v.localService===true)")
     text = replace_once(text, "if(v){ u.voice=v; u.lang=v.lang; } else u.lang=ttsLang();", "if(!v){ TTS.stop(); alert('No local read-aloud voice is available. You can continue reading.'); return; } u.voice=v; u.lang=v.lang;")
+    text = replace_once(text, "ok: ()=> 'speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined',", "ok: ()=> 'speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined' && !!TTS.voice(),")
     # Explicitly block adult-reader navigation until a child-safe local passage reader exists.
     text = replace_once(text, "const ref=t.dataset.openBible; exit(); setTimeout(()=>{ location.hash='#'+ref; },30);", "alert('Ask a grown-up to read the Bible passage with you.');")
     # Do not discard browser history when switching back to the learning-world home.
@@ -39,7 +42,7 @@ def build(out):
     (out / "_headers").write_text("/*\n  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'; worker-src 'none'\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n  X-Content-Type-Options: nosniff\n",encoding="utf8")
     for p in out.rglob("*"):
         if p.is_file() and p.suffix in (".js",".html",".css"):
-            if re.search(r"googletagmanager|google-analytics|gtag\\s*\\(",p.read_text(encoding="utf8"),re.I):
+            if re.search(r"googletagmanager|google-analytics|\bgtag\s*\(",p.read_text(encoding="utf8"),re.I):
                 raise ValueError("Analytics marker in child bundle: "+str(p))
     return out
 if __name__ == "__main__":
