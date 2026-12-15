@@ -12,5 +12,5 @@ function render(){const w=words[index];exercise.replaceChildren();const progress
 function language(){document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===window.HS_I18N.getLang())));document.documentElement.lang='en';document.title='Codex Hive Kids';}
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{window.HS_I18N.setLang(b.dataset.lang);language();}));
 document.getElementById('resetPhonics').addEventListener('click',()=>{if(confirm('Reset phonics progress on this device?')){done=[];save();index=0;start();}});
-window.addEventListener('hashchange',()=>{if(window.speechSynthesis)window.speechSynthesis.cancel();sync();});language();sync();
+window.addEventListener('hashchange',e=>{if(new URL(e.oldURL).hash==='#phonics'&&window.speechSynthesis)window.speechSynthesis.cancel();sync();});language();sync();
 })();
