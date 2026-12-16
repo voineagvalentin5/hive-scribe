@@ -1461,6 +1461,42 @@ body.dn-present .dn-course{max-width:46rem;background:var(--dn-navy)}
 .gs-article .gsquote{margin:10px 0;padding:8px 12px 8px 14px;border-left:3px solid var(--gold);color:var(--ink);font:italic 16px/1.5 'Noto Serif',Georgia,serif;background:color-mix(in srgb,var(--gold) 8%,transparent);border-radius:0 12px 12px 0}
 .gs-article .gstake{margin-top:14px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--gold) 8%,var(--paper));color:var(--ink)}
 .gs-article .gstake p{margin:0}
+.dn-reader{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.dn-reader select{flex:1 1 180px;min-width:0;max-width:100%;width:0;background:var(--dn-card);color:var(--dn-ink);border:1px solid var(--dn-line);border-radius:10px;padding:11px;font:600 15px var(--ui)}
+.dn-reader.dn-bottom{justify-content:space-between}
+.dn-reader .btn{min-height:42px}
+.dn-course .dn-reading{padding:12px 16px;margin-block:22px}
+.dn-course .dn-reading summary{color:var(--dn-gold2);cursor:pointer;font-weight:600}
+@media screen{
+ body:not(.dn-present) .dn-guided .dn-other-tool,
+ body:not(.dn-present) .dn-guided>.dn-away,
+ body:not(.dn-present) .dn-guided .dn-sidelist,
+ body:not(.dn-present) .dn-guided .dn-side>.label,
+ body:not(.dn-present) .dn-guided[data-reading=crdash] .dn-cards>:not(.dnglance),
+ body:not(.dn-present) .dn-guided:not([data-reading=crdash]) :is(.dhero,.dn-side,.dnglance),
+ .dn-course:not(.dn-guided) .dn-bottom{display:none!important}
+ body:not(.dn-present) .dn-guided .dn-dash{display:flex;flex-direction:column;gap:14px}
+ body:not(.dn-present) .dn-guided .dn-dashwrap{display:contents}
+ body:not(.dn-present) .dn-guided .dn-side{position:static;width:100%;box-sizing:border-box}
+ .dn-guided .dn-progress{justify-content:center;flex-wrap:wrap;margin:0}
+ .dn-guided .dn-cards,.dn-guided .dhero{width:100%;margin:0}
+ .dn-guided .dnglance{grid-column:1/-1}
+ .dn-guided .dnglance .dnpic{max-height:235px}
+ .dn-guided>.lesson,.dn-guided>.dnjourney{max-width:800px;margin-inline:auto}
+ .dn-guided .sgprose{max-width:68ch;line-height:1.75}
+ .dn-guided .dnjstop{opacity:1;transform:none}
+ .dn-guided .dn-bottom{margin:24px 0;padding:16px 0;border-top:1px solid var(--dn-line)}
+}
+@media print{.dn-reader{display:none!important}}
+
+.dn-shortcuts{display:none}
+@media screen{
+ body:not(.dn-present) .dn-guided .dn-shortcuts{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
+ .dn-guided .dn-shortcuts .btn{min-height:38px;font-size:13px;white-space:normal}
+ body:not(.dn-present) .dn-guided .dn-cards{grid-template-columns:1fr}
+ body:not(.dn-present) .dn-guided .dn-cards>.dncard{grid-column:1/-1}
+ body:not(.dn-present) .dn-guided:not([data-reading=crdash]) .dn-cards{max-width:800px;margin:auto}
+}
 </style>
 
 
@@ -3299,11 +3335,13 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){ addEventListene
   if(!BOOK[state.book]){ state.book='Gen'; state.ch=1; }
   if(INLINE && !INLINE.files[`ch/${state.book}.${state.ch}.json.gz`]){ state.book='Gen'; state.ch=1; }
   applySettings(); renderNotebook();
+  const danielLink=location.hash==='#daniel-70-weeks';
   const route=HSP.parse(location.hash);
   if(route && route.b){ state.book=route.b; state.ch=route.c; if(route.wit) state.wit=route.wit; state.popup=null; }
   if(route) state.tab=route.tab;
   await gotoChapter(state.book,state.ch,{keepScroll:true});
   showTab(state.tab,true);
+  if(danielLink){ await openStudy("daniel-70-weeks"); return; }
   if(route){ state.popup=null; await HSP.apply(route,{initial:true}); restored=true; window.__restored=true; HSP.sync('replace'); window.__routed=true; }
   else (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(()=>requestAnimationFrame(()=>{ finishRestore(); HSP.sync('replace'); }));
 })();
@@ -4708,6 +4746,93 @@ function dnL2Counts(){
   const card=(cls,ic,h,b)=>`<div class="l2cc ${cls}"><h4>${ic}<span>${esc(dnT('l2.'+h))}</span></h4><ul><li>${esc(dnT('l2.'+b))}</li></ul></div>`;
   return `<div class="l2counts">${card('b',ppl,'c1h','c1b')}${card('g',tmp,'c2h','c2b')}</div><p class="note">${esc(dnT('l2.note'))}</p>`;
 }
+// Daniel reader. Keep the original lesson elements, notes and tools mounted.
+let dnReaderPage='crdash',dnContinuous=false;
+function dnReader(s,p){
+ if(s.id!=='daniel-70-weeks')return;
+ const root=document.querySelector('#studyBody .dn-course');
+ const q=sel=>root.querySelector(sel);
+ const tr=(en,es,fr)=>({es,fr}[sgLang()]||en);
+ const top=document.createElement('nav'),bottom=document.createElement('nav');
+ top.className='dn-reader';bottom.className='dn-reader dn-bottom';
+ const full=tr('Full study','Estudio completo','Étude complète'),guided=tr('One section','Una sección','Une section');
+ const prev=tr('Previous','Anterior','Précédent'),next=tr('Next','Siguiente','Suivant');
+ const menu=dnT('dash.sections');
+ top.innerHTML='<select></select><button class="btn" type="button"></button>';
+ top.firstChild.setAttribute('aria-label',menu);
+ q('#crdash').before(top);
+ q('#crq').after(bottom);
+ const pages=[], add=(id,title,node)=>{pages.push({id,title,node});top.firstChild.add(new Option(title,id))};
+ const dash=q('#crdash');
+ add('crdash',dnT('dash.overview'),dash);
+ for(const l of s.lessons)add('lesson-'+l.id,l.chapter+' · '+l.title,q('#lesson-'+l.id));
+ add('crjourney',dnT('j.title'),q('#crjourney'));
+ const tools=[
+   ['weeks',dnT('grid.title'),'#crtlbar,.dncard:has(>#crweekgrid)'],
+   ['dates',dnT('lab.title'),'#crlab-dash'],
+   ['views',dnT('view.title'),'.dnfinal,.dnhist,#crviews'],
+   ['teach',dnT('pres.card'),'.dnqc,.dncard:has(#dnPresent)']
+ ];
+ for(const [id,title,selector] of tools){
+   add(id,title,dash);
+   for(const card of q('.dn-cards').children)if(card.matches(selector))card.dataset.tool=id;
+ }
+ const quick=document.createElement('div');quick.className='dn-shortcuts';
+ for(const id of ['crjourney','weeks','dates']){
+   const b=document.createElement('button');b.type='button';b.className='btn';
+   b.textContent=pages.find(page=>page.id===id).title;b.onclick=()=>show(id);
+   quick.append(b);
+ }
+ q('.dn-side').append(quick);
+ for(const [id,key] of [['crwords','words'],['crkids','kidsTitle'],['crquiz','quiz.title'],['crq','questions'],['crintro','about']])
+   if(q('#'+id))add(id,dnT(key),q('#'+id));
+ const sections=[...root.querySelectorAll(':scope > .dnslide')];
+ for(const el of root.querySelectorAll('article.lesson')){
+   const verses=[...el.querySelectorAll(':scope > .sgv')];
+   if(!verses.length)continue;
+   const heading=verses[0].previousElementSibling;
+   if(!heading?.matches('.label'))continue;
+   const d=document.createElement('details');d.className='dnmore dn-reading';
+   const summary=document.createElement('summary');summary.textContent=heading.textContent+' ('+verses.length+')';
+   summary.textContent+='  ▾';heading.replaceWith(d);d.append(summary,...verses);
+ }
+ const targetPage=t=>{
+   if(dash.contains(t))return t.closest('[data-tool]')?.dataset.tool||'crdash';
+   return sections.find(el=>el.contains(t))?.id;
+ };
+ function show(id,scroll=true){
+   const index=Math.max(0,pages.findIndex(x=>x.id===id)),page=pages[index];
+   dnReaderPage=page.id;
+   root.classList.toggle('dn-guided',!dnContinuous);
+   root.dataset.reading=page.id;
+   for(const card of root.querySelectorAll('[data-tool]'))card.classList.toggle('dn-other-tool',card.dataset.tool!==page.id);
+   top.firstChild.value=page.id;
+   top.lastChild.textContent=dnContinuous?guided:full;
+   for(const el of sections)el.classList.toggle('dn-away',el!==page.node);
+   if(page.id==='crintro')page.node.open=true;
+   bottom.replaceChildren();
+   for(const [at,lab] of [[index-1,prev],[0,dnT('dash.overview')],[index+1,next]]){
+     if(!pages[at]||at===index||(at===0&&index===1&&lab===prev))continue;
+     const b=document.createElement('button');b.type='button';b.className='btn'+(at>index?' primary':'');b.textContent=lab;
+     b.onclick=()=>show(pages[at].id);bottom.append(b);
+   }
+   if(scroll){top.firstChild.focus({preventScroll:true});sgScroll(dnContinuous?(q('[data-tool='+page.id+']')||page.node):top,false)}
+ }
+ root.dnReveal=t=>{
+   if(DN_P.on)return;
+   const id=targetPage(t);if(id&&id!==dnReaderPage)show(id,false);
+   for(let a=t;a&&a!==root;a=a.parentElement)if(a.tagName==='DETAILS')a.open=true;
+ };
+ top.firstChild.onchange=()=>show(top.firstChild.value);
+ top.lastChild.onclick=()=>{
+   dnContinuous=!dnContinuous;
+   root.querySelectorAll('.dn-reading').forEach(d=>d.open=dnContinuous);
+   show(dnReaderPage);
+ };
+ if(dnContinuous)root.querySelectorAll('.dn-reading').forEach(d=>d.open=true);
+ show(dnReaderPage,false);
+}
+
 async function renderCourse(s){
   const p=studyProg(s.id), es=sgLang()!=='en', tok=s;
   const refs=[]; s.lessons.forEach(L=>L.verses.forEach(v=>refs.push(v.ref)));
@@ -4803,6 +4928,7 @@ async function renderCourse(s){
   if(s.purposes) dnShowPurpose(0,s,verseCard);
   if(!DN_Q.study || DN_Q.study!==s.id) DN_Q={i:0,score:0,answered:false,study:s.id};
   if(s.quiz) dnQuizDraw(s);
+  dnReader(s,p);
   dnInitJourney();
   dnFocus($('#studyBody'));
   dnApplyPresent();
@@ -4854,6 +4980,7 @@ async function openStudy(id, lessonId){
   if(lessonId) p.current=lessonId;
   if(!p.current) p.current=(STUDY.lessons[0]||{}).id;
   saveStudyProg();
+  dnReaderPage=lessonId?'lesson-'+lessonId:'crdash';
   showTab('study'); await renderStudyDetail(STUDY);
   const isC=STUDY&&STUDY.format==='course', tgt=lessonId||(isC&&!(p.completed||[]).length?'':p.current||'');
   const cur=tgt?document.getElementById('lesson-'+tgt):null;
@@ -4977,7 +5104,8 @@ async function sgWordInfo(strong){
   const key=await resolveStrong(strong); const e=LEXF[L][key]||[];
   return (SG_WI[strong]={strong, key, lemma:e[0]||'', tr:e[1]||'', gloss:e[3]||'', n:e[5]||0, L});
 }
-function sgScroll(el,smooth){ if(!el) return; const h=document.querySelector('header.noselect'); const off=(h?h.getBoundingClientRect().bottom:0)+8;
+function sgScroll(el,smooth){ if(!el) return;
+  if(!el.classList.contains('dn-reader')) el.closest('.dn-guided')?.dnReveal?.(el); const h=document.querySelector('header.noselect'); const off=(h?h.getBoundingClientRect().bottom:0)+8;
   scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-off),behavior:smooth===false?'auto':'smooth'}); }
 const sgEra=e=>{ const k='sg.era.'+String(e).toLowerCase().replace(/[^a-z]+/g,'-'); const v=T(k); return v===k?e:v; };
 function sgPassages(t){ const a=[]; t.sections.forEach((s,si)=>s.verses.forEach(v=>a.push(Object.assign({si},v)))); return a; }
