@@ -4908,7 +4908,7 @@ async function renderCourse(s){
     ${s.quiz?dnQuizHTML(s):''}
     <section class="lesson sgsec dnslide" id="crq"><h3>${esc(dnT('questions'))}</h3><ol class="qlist">${s.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></section>
     <p class="study-disc">${esc(s.disclaimer)}</p>
-    <p class="note dncredit">${esc(s.credit.text)} · <a href="${esc(s.credit.url)}" target="_blank" rel="noopener noreferrer">${esc(dnT('watch'))}</a></p>
+    <p class="note dncredit">${esc(s.credit.text)}${s.credit.url?` · <a href="${esc(s.credit.url)}" target="_blank" rel="noopener noreferrer">${esc(dnT('watch'))}</a>`:''}</p>
     <p class="note">${esc(dnT('foot'))}</p>
     <div class="btnrow dn-exports">
       <button type="button" class="btn" data-exp-study="md">${esc(dnT('expMd'))}</button>
