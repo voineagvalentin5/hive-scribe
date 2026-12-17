@@ -1758,6 +1758,7 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
     </ol>
     <div class="wl-foot"><button type="button" class="btn primary" id="hintGotIt" data-i18n="hint.gotIt">Got it</button><span class="wl-note" data-i18n-html="hint.note">Your notes stay in this browser. Back them up from Lexicon &amp; Notes.</span></div>
   </div>
+  <div id="studyPlaces" role="group" aria-label="Explore this chapter" hidden></div>
   <div id="verses"><div class="loading" data-i18n="loading">Loading…</div></div>
   <div class="livecopy" id="liveCopyRead" hidden></div>
   <div class="chapterfoot"><button type="button" class="textnav" id="prevCh2" data-i18n="nav.prevShort">‹ Previous chapter</button><button type="button" class="textnav" id="nextCh2" data-i18n="nav.nextShort">Next chapter ›</button></div>
@@ -2672,7 +2673,31 @@ function interHTML(v){
     ws.map((w,i)=>{ const hit=state.hl&&String(state.hl.v)===String(v)&&state.hl.strongs&&w.raw&&state.hl.strongs.some(s=>strongMatch(w.raw[3],s)); const va=varWordAttrs(vd&&vd.markA&&vd.markA[i],vd&&vd.other); const key=spanishGreek&&wpKeyOf(w.raw,w.fill==='byz'?'byz':wit.id); return (gaps[i]?varGapHTML(gaps[i],vd.other):'')+`<div tabindex="0" role="button" aria-pressed="false" class="word${NOTES[`w|${state.book}|${state.ch}|${wit.id}|${v}|${i}`]?' noted':''}${hit?' hl':''}${va.cls}"${va.title} data-v="${v}" data-i="${i}"${key?` data-gloss-key="${esc(key)}"`:''}><span class="o">${esc(view(w.w,wit.cls))}</span>${w.g&&!spanishGreek?(french?`<span class="g" lang="${glLang()}" data-fr="${gL}" data-en="${esc(w.g)}" data-m="${esc(w.raw&&w.raw[4]||'')}">${esc(frG(gL,w.g,w.raw&&w.raw[4]))}</span>`:`<span class="g">${esc(w.g)}</span>`):''}${va.sr}</div>`; }).join('')+(gaps[ws.length]?varGapHTML(gaps[ws.length],vd.other):'')+
     `</div>${vd?varLegendHTML(vd,wit.id):''}<div class="inter-foot">${HSP.sayBtn(sayTxt,HSP.kindOf(wit.cls),T('say.verse',{lang:T('say.l.'+(wit.cls==='grk'?'grk':wit.cls==='lat'?'lat':wit.cls==='arc'?'arc':'heb'))}))}${EN&&EN[v]?trSayBtn(EN[v]):''}</div><div>${badgeHTML(ws.fill==='byz'?'byz':ws.fill==='tr'?'tr':wit.id)}${glossNote}</div>`;
 }
+function studyPlaces(){
+ const row=document.getElementById('studyPlaces');
+ const b=state.book,c=Number(state.ch),v=Number(state.vf)||0;
+ const links=[];
+ function place(slug,name){links.push(['https://academy.codex-hive.com/history/'+slug+'/',name])}
+ function trip(file,n,name){links.push(['https://atlas.codex-hive.com/'+file+'.html?stop='+n,name])}
+ if(b==='Gen'&&c>=11&&c<=13){
+  const stop=c===11?1:c===12?(v>=10?8:v>=9?7:v>=8?6:v>=5?5:4):(v>=10?10:9);
+  trip('origins',stop,'Abraham’s route')
+ }
+ if(b==='Exod'){
+  if(c>=25&&c<=40)place('tabernacle','3D Tabernacle');
+  if(c>=12)trip('exodus',c===12?1:c===13?2:c===14?(v&&v<15?3:4):c===15?(v===27?6:v>=22?5:4):c===16?7:c<=18?8:c<=24?9:10,'Exodus journey')
+ }
+ if(b==='Num'&&[12,13,14,20,21].includes(c))trip('exodus',({12:11,13:12,14:12,20:13,21:14})[c],'Wilderness journey');
+ if(b==='Deut'&&c===34)trip('exodus',15,'Mount Nebo');
+ if(b==='Josh'&&c>=3&&c<=6)trip('exodus',c===6?18:c===5||c===4&&v>=19?17:16,'Jordan to Jericho');
+ if((b==='1Kgs'&&c>=5&&c<=8)||(b==='2Chr'&&c>=2&&c<=7))place('solomons-temple','3D Temple');
+ if(({ '2Sam':[5], '1Kgs':[1,5,6,7,8], '2Kgs':[25], '2Chr':[3,4,5,6,7], Isa:[22],Ezra:[6],Neh:[2],John:[5,9,10,18,19],Mark:[13,14],Matt:[26],Luke:[21]})[b]?.includes(c))place('jerusalem','Jerusalem');
+ const key=JSON.stringify(links);if(row.dataset.key===key)return;
+ row.dataset.key=key;row.hidden=!links.length;
+ row.innerHTML=links.map(([href,label])=>'<a href="'+href+'" target="_blank" rel="noopener" style="display:inline-block;font:600 14px/1.5 system-ui;border:1px solid currentColor;border-radius:24px;margin:4px 6px 6px 0;padding:9px 13px;color:inherit;text-decoration:none">◇ '+label+'</a>').join('');
+}
 function renderVerses(){
+  studyPlaces();
   if(!CH){ return; }
   const par=parOn();
   $('#verses').innerHTML = visibleVerses().map(v=>{
@@ -6179,5 +6204,32 @@ if(typeof HS_I18N!=='undefined') HS_I18N.apply();
 
 </script>
 <script type="module">import * as THREE from "./vendor/three.module.min.js"; window.THREE=THREE; dispatchEvent(new Event("three-ready"));</script>
-</body>
-</html>
+<script>
+(()=>{
+if(!window.HTMLDialogElement||!HTMLDialogElement.prototype.showModal)return;
+const names={'scribe.codex-hive.com':'Scribe','atlas.codex-hive.com':'Atlas','academy.codex-hive.com':'Academy'};
+const back={Scribe:'Scripture',Atlas:'journey',Academy:'lesson'}[names[location.hostname]]||'study';
+let open=false;
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href]');
+ if(!a||open||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ const url=new URL(a.href),name=names[url.hostname];
+ if(!name||url.origin!=='https://'+url.hostname)return;
+ if(!(name==='Scribe'&&/^#[a-z0-9]+\.\d+\.\d+/i.test(url.hash))&&!a.closest('#studyPlaces')&&!a.matches('.feature'))return;
+ if(window!==top&&window.parent!==top)return;
+ const d=document.createElement('dialog');
+ d.setAttribute('aria-label',name+' study');
+ d.style.cssText='position:fixed;inset:0;margin:auto;padding:0;width:min(1180px,100vw);height:96vh;height:96dvh;max-width:100vw;max-height:100%;border:1px solid #395268;border-radius:16px;background:#081726;color:#fff;box-sizing:border-box;overflow:hidden;box-shadow:0 0 0 100vmax #030916b8';
+ d.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 12px;height:54px;background:#081726"><button type="button" autofocus style="background:#183247;color:#ffdc98;padding:10px 13px;border:1px solid #547187;border-radius:24px;font:600 14px system-ui">‹ Back to '+back+'</button><a target="_blank" rel="noopener" style="font:600 14px system-ui;color:#a9e9fc;text-decoration:none" aria-label="Open '+name+' separately">'+name+' ↗</a></div><iframe title="'+name+' study" allow="fullscreen" style="display:block;border:0;width:100%;height:calc(100% - 54px);background:#081726"></iframe>';
+ d.querySelector('a').href=url.href;
+ d.querySelector('button').onclick=()=>d.close();
+ const root=document.documentElement,old=root.style.overflow;
+ d.onclose=()=>{root.style.overflow=old;d.remove();open=false;if(a.isConnected)a.focus({preventScroll:true})};
+ document.body.append(d);
+ try{d.showModal()}catch{d.remove();return}
+ e.preventDefault();open=true;root.style.overflow='hidden';
+ d.querySelector('iframe').src=url.href;
+},true)
+})();
+</script>
+</body></html>
