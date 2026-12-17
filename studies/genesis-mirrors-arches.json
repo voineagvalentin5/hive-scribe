@@ -1,0 +1,261 @@
+{
+ "id": "genesis-mirrors-arches",
+ "format": "article",
+ "title": "Mirrors and Arches in Genesis",
+ "es_title": "Espejos y arcos en Génesis",
+ "fr_title": "Miroirs et arches dans la Genèse",
+ "subtitle": "Literary structure you can see right in the words of Genesis 9:6 and the flood account",
+ "blurb": "The mirrored words of Genesis 9:6 and the flood’s 7, 7, 40, 150 arch around “God remembered Noah.” Tap the gold arcs.",
+ "es_blurb": "Las palabras en espejo de Génesis 9:6 y el arco del diluvio, 7, 7, 40, 150, alrededor de «Acordóse Dios de Noé». Toca los arcos dorados.",
+ "fr_blurb": "Les mots en miroir de Genèse 9:6 et l’arche du déluge, 7, 7, 40, 150, autour de « Dieu se souvint de Noé ». Touchez les arcs dorés.",
+ "author": "Original lesson notes for Hive Scribe",
+ "work": "Mirrors and Arches in Genesis",
+ "publisher": "Codex Hive Labs",
+ "year": 2026,
+ "lessons": 0,
+ "sections": [
+  {
+   "title": "1. The mirror in Genesis 9:6",
+   "titleLinks": [
+    [
+     "Genesis 9:6",
+     "Gen.9.6"
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "In the Hebrew of Genesis 9:6, the first half of the verse runs sheds, blood, man, then turns back: man, blood, sheds. The same three ideas come in reverse order, like a reflection in a mirror. This mirrored order is a known feature of Hebrew writing, called a chiasm. It is not a hidden code. It is literary structure you can see in the words themselves.",
+     "links": [
+      [
+       "Genesis 9:6",
+       "Gen.9.6"
+      ]
+     ]
+    },
+    {
+     "kind": "diagram",
+     "name": "mirror",
+     "text": "[Interactive diagram: the six mirrored Hebrew words of Genesis 9:6, joined by gold arcs A–A′, B–B′, C–C′.]",
+     "verse": "Gen.9.6",
+     "ui": {
+      "pick": "Choose a mirrored pair",
+      "hint": "Tap a word, an arc, or a pair.",
+      "read": "Hebrew reads right to left: A starts on the right.",
+      "meaning": "Meaning",
+      "verse": "The whole verse"
+     },
+     "words": [
+      {
+       "heb": "יִשָּׁפֵךְ",
+       "tr": "yishshāphēkh",
+       "gloss": "shall be shed",
+       "label": "A′",
+       "pair": 0
+      },
+      {
+       "heb": "דָּמוֹ",
+       "tr": "dāmô",
+       "gloss": "his blood",
+       "label": "B′",
+       "pair": 1
+      },
+      {
+       "heb": "בָּאָדָם",
+       "tr": "bā’ādām",
+       "gloss": "by man",
+       "label": "C′",
+       "pair": 2
+      },
+      {
+       "heb": "הָאָדָם",
+       "tr": "hā’ādām",
+       "gloss": "man’s (of man)",
+       "label": "C",
+       "pair": 2
+      },
+      {
+       "heb": "דַּם",
+       "tr": "dam",
+       "gloss": "blood",
+       "label": "B",
+       "pair": 1
+      },
+      {
+       "heb": "שֹׁפֵךְ",
+       "tr": "shōphēkh",
+       "gloss": "whoso sheddeth",
+       "label": "A",
+       "pair": 0
+      }
+     ],
+     "pairs": [
+      {
+       "name": "A ↔ A′ · shed",
+       "a": 5,
+       "b": 0,
+       "note": "The verse opens with the one who sheds and closes with “shall be shed.” The same verb, shaphak, frames the whole line."
+      },
+      {
+       "name": "B ↔ B′ · blood",
+       "a": 4,
+       "b": 1,
+       "note": "Blood comes second from each end: “blood” on the way in, “his blood” on the way out."
+      },
+      {
+       "name": "C ↔ C′ · man",
+       "a": 3,
+       "b": 2,
+       "note": "At the turning point, man meets man: “man’s blood,” then “by man.” The judgment answers the deed."
+      }
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "The mirror is clearest in the Hebrew. The KJV keeps much of the order, so the turn can still be heard in English: “sheddeth man’s blood, by man shall his blood be shed.”"
+    }
+   ]
+  },
+  {
+   "title": "2. The flood arch (Genesis 7–8)",
+   "titleLinks": [
+    [
+     "Genesis 7–8",
+     "Gen.7.1"
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "The flood account gives its day counts in a mirrored order: 7, 7, 40, 150, then 150, 40, 7, 7. At the center stands Genesis 8:1, “And God remembered Noah.” Tap any step, or its gold arc, to read the matching verses.",
+     "links": [
+      [
+       "Genesis 8:1",
+       "Gen.8.1"
+      ]
+     ]
+    },
+    {
+     "kind": "diagram",
+     "name": "flood",
+     "text": "[Interactive diagram: the flood arch 7, 7, 40, 150 | Genesis 8:1 | 150, 40, 7, 7, with the two dates in Genesis 7:11 and 8:4.]",
+     "ui": {
+      "pick": "Choose a flood pair",
+      "hint": "Tap a step, an arc, or the center.",
+      "up": "Waters rise",
+      "down": "Waters go down",
+      "center": "God remembered Noah"
+     },
+     "heb": "וַיִּזְכֹּר אֱלֹהִים אֶת נֹחַ",
+     "hebTr": "wayyizkōr ’ĕlōhîm ’et-nōaḥ",
+     "pairs": [
+      {
+       "short": "7 days (outer)",
+       "up": "Gen.7.4",
+       "down": "Gen.8.12",
+       "upDays": "7 days",
+       "downDays": "7 days",
+       "note": "Outer pair: seven days before the rain, and the last seven days before the dove did not return."
+      },
+      {
+       "short": "7 days (inner)",
+       "up": "Gen.7.10",
+       "down": "Gen.8.10",
+       "upDays": "7 days",
+       "downDays": "7 days",
+       "note": "Second pair: seven days, then the waters came; later, seven more days, then the dove was sent again."
+      },
+      {
+       "short": "40 days",
+       "up": "Gen.7.12",
+       "down": "Gen.8.6",
+       "upDays": "40 days",
+       "downDays": "40 days",
+       "note": "Forty days of rain on the way up; at the end of forty days Noah opened the window on the way down."
+      },
+      {
+       "short": "150 days",
+       "up": "Gen.7.24",
+       "down": "Gen.8.3",
+       "upDays": "150 days",
+       "downDays": "150 days",
+       "note": "Innermost pair, on either side of the center: the waters prevailed 150 days, then abated after 150 days."
+      },
+      {
+       "short": "Center",
+       "up": "Gen.8.1",
+       "down": "",
+       "upDays": "Center",
+       "downDays": "",
+       "note": "The pivot. Before it the waters rise and prevail; after it they begin to go down."
+      },
+      {
+       "short": "Dates",
+       "up": "Gen.7.11",
+       "down": "Gen.8.4",
+       "upDays": "17th day, 2nd month",
+       "downDays": "17th day, 7th month",
+       "note": "The flood begins on the 17th day of the 2nd month, and the ark rests on the 17th day of the 7th month. Counting that as five months of 30 days gives the 150 days."
+      }
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "Scripture also gives two dates on either side. The flood begins on the seventeenth day of the second month (Genesis 7:11), and the ark rests on the seventeenth day of the seventh month (Genesis 8:4). Tap “Dates” above to read both verses.",
+     "links": [
+      [
+       "Genesis 7:11",
+       "Gen.7.11"
+      ],
+      [
+       "Genesis 8:4",
+       "Gen.8.4"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "3. A careful note",
+   "titleLinks": [],
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "The arch highlights the mirrored sequence in Genesis 7–8. Genesis also gives other time markers that are not part of this symmetry, such as the forty days in Genesis 7:17 and the calendar dates in Genesis 8:5, 8:13 and 8:14. Counting the span from the 17th of the 2nd month to the 17th of the 7th month as 150 days assumes five months of 30 days each.",
+     "links": [
+      [
+       "Genesis 7:17",
+       "Gen.7.17"
+      ],
+      [
+       "8:5",
+       "Gen.8.5"
+      ],
+      [
+       "8:13",
+       "Gen.8.13"
+      ],
+      [
+       "8:14",
+       "Gen.8.14"
+      ]
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "Every Hebrew word comes from the Westminster Leningrad Codex, with cantillation marks left off for easier reading. The verses are the exact KJV text bundled in Hive Scribe."
+    }
+   ]
+  }
+ ],
+ "takeaway": {
+  "label": "Takeaway:",
+  "text": " These patterns are not secret codes. They sit in plain sight, in the way God’s word was written, and at the very center of the flood stands this: “God remembered Noah” (Genesis 8:1).",
+  "links": [
+   [
+    "Genesis 8:1",
+    "Gen.8.1"
+   ]
+  ]
+ }
+}

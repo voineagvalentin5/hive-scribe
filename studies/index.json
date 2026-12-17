@@ -27,6 +27,22 @@
       "file": "genesis-scripture-side.json"
     },
     {
+      "id": "genesis-mirrors-arches",
+      "title": "Mirrors and Arches in Genesis",
+      "es_title": "Espejos y arcos en Génesis",
+      "fr_title": "Miroirs et arches dans la Genèse",
+      "author": "Original lesson notes for Hive Scribe",
+      "work": "Mirrors and Arches in Genesis",
+      "publisher": "Codex Hive Labs",
+      "year": 2026,
+      "lessons": 0,
+      "format": "article",
+      "blurb": "The mirrored words of Genesis 9:6 and the flood’s 7, 7, 40, 150 arch around “God remembered Noah.” Tap the gold arcs.",
+      "es_blurb": "Las palabras en espejo de Génesis 9:6 y el arco del diluvio, 7, 7, 40, 150, alrededor de «Acordóse Dios de Noé». Toca los arcos dorados.",
+      "fr_blurb": "Les mots en miroir de Genèse 9:6 et l’arche du déluge, 7, 7, 40, 150, autour de « Dieu se souvint de Noé ». Touchez les arcs dorés.",
+      "file": "genesis-mirrors-arches.json"
+    },
+    {
       "id": "daniel-70-weeks",
       "title": "Daniel’s 70 Weeks",
       "es_title": "Las 70 semanas de Daniel",
