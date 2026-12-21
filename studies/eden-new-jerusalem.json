@@ -1,0 +1,524 @@
+{
+ "id": "eden-new-jerusalem",
+ "format": "article",
+ "title": "From Eden to the New Jerusalem",
+ "es_title": "Del Edén a la Nueva Jerusalén",
+ "fr_title": "D’Éden à la Nouvelle Jérusalem",
+ "subtitle": "The cherubim, the veil, and the flaming sword, from the garden to the city where the tree of life is open again",
+ "blurb": "Eden, the tabernacle, the torn veil, and the New Jerusalem. Tap the four gold stages of the way back to the tree of life.",
+ "es_blurb": "El Edén, el tabernáculo, el velo rasgado y la Nueva Jerusalén. Toca las cuatro etapas doradas del camino de regreso al árbol de la vida.",
+ "fr_blurb": "Éden, le tabernacle, le voile déchiré et la Nouvelle Jérusalem. Touchez les quatre étapes dorées du chemin de retour vers l’arbre de vie.",
+ "author": "Original lesson notes for Hive Scribe",
+ "work": "From Eden to the New Jerusalem",
+ "publisher": "Codex Hive Labs",
+ "year": 2026,
+ "lessons": 0,
+ "sections": [
+  {
+   "title": "1. Eden and the sanctuary echoes (Genesis 2–3)",
+   "titleLinks": [
+    [
+     "Genesis 2–3",
+     "Gen.2.8"
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "Genesis never calls Eden a temple. But again and again, the tabernacle, the temple, and the visions of the prophets use the same pictures as the garden: an entrance on the east, a river, cherubim, gold and precious stones, and trees and flowers.",
+     "links": []
+    },
+    {
+     "kind": "diagram",
+     "name": "eden",
+     "text": "[Interactive diagram: The Way Back to the Tree of Life, four connected stages in gold: Eden; the tabernacle and temple; the cross and the Word; the New Jerusalem.]",
+     "ui": {
+      "title": "The Way Back to the Tree of Life",
+      "hint": "Tap a stage, or use the buttons below.",
+      "pick": "Choose a stage",
+      "terms": "Key words"
+     },
+     "stages": [
+      {
+       "short": "1 · Eden",
+       "label": "Eden",
+       "ref": "Gen 2–3",
+       "name": "Stage 1 · Eden (Genesis 2–3)",
+       "terms": [
+        {
+         "w": "מִקֶּדֶם",
+         "tr": "miqqedem",
+         "g": "at the east",
+         "lang": "he"
+        },
+        {
+         "w": "וַיַּשְׁכֵּן",
+         "tr": "vayyashken",
+         "g": "and he placed (from shakhan, to dwell; root of mishkan, the tabernacle)",
+         "lang": "he"
+        },
+        {
+         "w": "הַכְּרֻבִים",
+         "tr": "hakkeruvim",
+         "g": "the cherubim",
+         "lang": "he"
+        },
+        {
+         "w": "הַחֶרֶב",
+         "tr": "hacherev",
+         "g": "the sword",
+         "lang": "he"
+        },
+        {
+         "w": "דֶּרֶךְ",
+         "tr": "derekh",
+         "g": "way",
+         "lang": "he"
+        }
+       ],
+       "note": "A river went out of Eden to water the garden and parted into four heads. After the man was sent out, God placed the cherubim at the east of the garden, with a flaming sword that turned every way, to keep the way of the tree of life. The word “placed” (vayyashken) comes from shakhan, “to dwell,” the same root as mishkan, the tabernacle. What the cherubim and the sword guard is a way: the way to the tree of life.",
+       "verses": [
+        "Gen.2.10",
+        "Gen.3.24"
+       ]
+      },
+      {
+       "short": "2 · Tabernacle & temple",
+       "label": "Tabernacle & temple",
+       "ref": "Ex 25–28; 1 Kgs 6–7",
+       "name": "Stage 2 · The tabernacle and the temple (Exodus 25–28; 1 Kings 6–7)",
+       "terms": [
+        {
+         "w": "מִשְׁכָּן",
+         "tr": "mishkan",
+         "g": "dwelling place, tabernacle",
+         "lang": "he"
+        },
+        {
+         "w": "כְּרֻבִים",
+         "tr": "keruvim",
+         "g": "cherubim",
+         "lang": "he"
+        },
+        {
+         "w": "פָרֹכֶת",
+         "tr": "parokhet",
+         "g": "veil",
+         "lang": "he"
+        }
+       ],
+       "note": "The sanctuary was made so that God could dwell among His people, and its entrance was on the east. Golden cherubim stood over the mercy seat, and cherubim were woven into the veil. Solomon’s temple was carved with cherubim, palm trees, open flowers, and pomegranates, and Ezekiel’s picture of Eden lists precious stones like those on the high priest’s breastplate. The garden’s pictures come back in the place where God dwelt.",
+       "verses": [
+        "Exod.25.8",
+        "Exod.25.18",
+        "Exod.26.31",
+        "1Kgs.6.29"
+       ]
+      },
+      {
+       "short": "3 · The cross & the Word",
+       "label": "Cross & Word",
+       "ref": "Zech 13:7; Heb 10:19–20",
+       "name": "Stage 3 · The cross and the Word (Zechariah 13:7; Matthew 26:31; 27:51; Hebrews 10:19–20)",
+       "terms": [
+        {
+         "w": "חֶרֶב",
+         "tr": "chereb",
+         "g": "sword (Zechariah 13:7)",
+         "lang": "he"
+        },
+        {
+         "w": "μάχαιρα",
+         "tr": "machaira",
+         "g": "sword (Ephesians 6:17; Hebrews 4:12)",
+         "lang": "el"
+        },
+        {
+         "w": "ῥομφαία",
+         "tr": "rhomphaia",
+         "g": "sword (Revelation 19:15)",
+         "lang": "el"
+        },
+        {
+         "w": "λόγος",
+         "tr": "logos",
+         "g": "word (Hebrews 4:12; Revelation 19:13)",
+         "lang": "el"
+        }
+       ],
+       "note": "Zechariah calls the sword against the Shepherd, and Jesus applies that word to Himself. When He died, the veil of the temple, the veil woven with cherubim, was torn in two from the top to the bottom. Hebrews says we now have boldness to enter the holiest by the blood of Jesus, by a new and living way, through the veil, that is to say, His flesh. And the sword is now joined to the Word: the sword of the Spirit is the word of God, and a sharp sword goes out of the mouth of the One whose name is The Word of God.",
+       "verses": [
+        "Zech.13.7",
+        "Matt.26.31",
+        "Matt.27.51",
+        "Heb.10.19-20",
+        "Eph.6.17",
+        "Heb.4.12",
+        "Rev.19.13",
+        "Rev.19.15"
+       ]
+      },
+      {
+       "short": "4 · New Jerusalem",
+       "label": "New Jerusalem",
+       "ref": "Ezek 47; Rev 21–22",
+       "name": "Stage 4 · The New Jerusalem (Ezekiel 47; Revelation 2:7; 21:22; 22:1–2, 14)",
+       "terms": [
+        {
+         "w": "עֵץ הַחַיִּים",
+         "tr": "’ets hachayyim",
+         "g": "the tree of life",
+         "lang": "he"
+        },
+        {
+         "w": "ξύλον τῆς ζωῆς",
+         "tr": "xylon tēs zōēs",
+         "g": "the tree of life (Revelation)",
+         "lang": "el"
+        }
+       ],
+       "note": "Ezekiel saw waters flowing eastward out of the sanctuary, with trees on both banks whose leaves were for healing. In the New Jerusalem there is no temple building, because the Lord God Almighty and the Lamb are the temple of it. A pure river of water of life flows from the throne of God and of the Lamb, and on either side of the river is the tree of life. The way that was kept in Eden ends open: “Blessed are they that do his commandments, that they may have right to the tree of life.”",
+       "verses": [
+        "Ezek.47.1",
+        "Rev.21.22",
+        "Rev.22.1",
+        "Rev.22.2",
+        "Rev.2.7",
+        "Rev.22.14"
+       ]
+      }
+     ],
+     "tree": {
+      "w": "עֵץ הַחַיִּים",
+      "tr": "’ets hachayyim",
+      "g": "the tree of life"
+     }
+    },
+    {
+     "kind": "p",
+     "text": "Tap each stage above to follow the way: from the guarded garden, through the sanctuary and the cross, to the city where the tree of life is open again.",
+     "links": []
+    }
+   ]
+  },
+  {
+   "title": "2. Echoes of the garden in the sanctuary (Exodus 25)",
+   "titleLinks": [
+    [
+     "Exodus 25",
+     "Exod.25.8"
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "Eden faced east. God placed the cherubim “at the east of the garden of Eden” (Genesis 3:24). The tabernacle court had its entrance on the east side (Exodus 27:13), and in Ezekiel’s vision “the glory of the LORD came into the house by the way of the gate whose prospect is toward the east” (Ezekiel 43:4).",
+     "links": [
+      [
+       "Genesis 3:24",
+       "Gen.3.24"
+      ],
+      [
+       "Exodus 27:13",
+       "Exod.27.13"
+      ],
+      [
+       "Ezekiel 43:4",
+       "Ezek.43.4"
+      ]
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "Cherubim guarded the garden (Genesis 3:24). Golden cherubim stood over the mercy seat (Exodus 25:18–20), and the veil was made “with cherubims” (Exodus 26:31). In the garden, God walked with man: they heard “the voice of the LORD God walking in the garden” (Genesis 3:8). The sanctuary was built for the same purpose: “let them make me a sanctuary; that I may dwell among them” (Exodus 25:8).",
+     "links": [
+      [
+       "Genesis 3:24",
+       "Gen.3.24"
+      ],
+      [
+       "Exodus 25:18–20",
+       "Exod.25.18-20"
+      ],
+      [
+       "Exodus 26:31",
+       "Exod.26.31"
+      ],
+      [
+       "Genesis 3:8",
+       "Gen.3.8"
+      ],
+      [
+       "Exodus 25:8",
+       "Exod.25.8"
+      ]
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "Solomon’s temple was carved like a garden: “carved figures of cherubims and palm trees and open flowers” (1 Kings 6:29; see also 6:32), and the pillars had pomegranates (1 Kings 7:18). Ezekiel 28:13 says of the one in “Eden the garden of God” that “every precious stone was thy covering,” and lists nine stones, all of which appear among the twelve on the high priest’s breastplate (Exodus 28:17–20).",
+     "links": [
+      [
+       "1 Kings 6:29",
+       "1Kgs.6.29"
+      ],
+      [
+       "6:32",
+       "1Kgs.6.32"
+      ],
+      [
+       "1 Kings 7:18",
+       "1Kgs.7.18"
+      ],
+      [
+       "Ezekiel 28:13",
+       "Ezek.28.13"
+      ],
+      [
+       "Exodus 28:17–20",
+       "Exod.28.17-20"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "3. The cherubim, the veil, and the flaming sword (Genesis 3:24)",
+   "titleLinks": [
+    [
+     "Genesis 3:24",
+     "Gen.3.24"
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "In Genesis 3:24 the cherubim and “a flaming sword which turned every way” keep “the way of the tree of life.” The Hebrew word for sword there is chereb, and the word for way is derekh.",
+     "links": [
+      [
+       "Genesis 3:24",
+       "Gen.3.24"
+      ]
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "Later the same sword word is turned toward the Shepherd: “Awake, O sword, against my shepherd” (Zechariah 13:7). Jesus applied this to Himself on the night He was betrayed: “for it is written, I will smite the shepherd, and the sheep of the flock shall be scattered abroad” (Matthew 26:31).",
+     "links": [
+      [
+       "Zechariah 13:7",
+       "Zech.13.7"
+      ],
+      [
+       "Matthew 26:31",
+       "Matt.26.31"
+      ]
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "When Jesus died, “the veil of the temple was rent in twain from the top to the bottom” (Matthew 27:51). That veil had been made with cherubim (Exodus 26:31). Hebrews then speaks of “boldness to enter into the holiest by the blood of Jesus, by a new and living way, which he hath consecrated for us, through the veil, that is to say, his flesh” (Hebrews 10:19–20).",
+     "links": [
+      [
+       "Matthew 27:51",
+       "Matt.27.51"
+      ],
+      [
+       "Exodus 26:31",
+       "Exod.26.31"
+      ],
+      [
+       "Hebrews 10:19–20",
+       "Heb.10.19-20"
+      ]
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "The New Testament also joins the sword to the Word of God. “The sword of the Spirit, which is the word of God” (Ephesians 6:17). “The word of God is quick, and powerful, and sharper than any twoedged sword” (Hebrews 4:12). And of the One whose “name is called The Word of God,” it says, “out of his mouth goeth a sharp sword” (Revelation 19:13; 19:15). The Word was made flesh and dwelt among us (John 1:14), the same idea of dwelling that stands behind the tabernacle.",
+     "links": [
+      [
+       "Ephesians 6:17",
+       "Eph.6.17"
+      ],
+      [
+       "Hebrews 4:12",
+       "Heb.4.12"
+      ],
+      [
+       "Revelation 19:13",
+       "Rev.19.13"
+      ],
+      [
+       "19:15",
+       "Rev.19.15"
+      ],
+      [
+       "John 1:14",
+       "John.1.14"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "4. The tree of life restored (Revelation 22:2)",
+   "titleLinks": [
+    [
+     "Revelation 22:2",
+     "Rev.22.2"
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "Ezekiel saw waters flowing out from under the threshold of the house toward the east, and on both banks “all trees for meat,” whose fruit was new every month and whose leaves were for medicine (Ezekiel 47:1; 47:12).",
+     "links": [
+      [
+       "Ezekiel 47:1",
+       "Ezek.47.1"
+      ],
+      [
+       "47:12",
+       "Ezek.47.12"
+      ]
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "In the New Jerusalem, “I saw no temple therein: for the Lord God Almighty and the Lamb are the temple of it” (Revelation 21:22). “A pure river of water of life, clear as crystal” proceeds “out of the throne of God and of the Lamb,” and on either side of the river is “the tree of life,” whose leaves “were for the healing of the nations” (Revelation 22:1–2).",
+     "links": [
+      [
+       "Revelation 21:22",
+       "Rev.21.22"
+      ],
+      [
+       "Revelation 22:1–2",
+       "Rev.22.1-2"
+      ]
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "The tree that was guarded in Genesis is promised again: “To him that overcometh will I give to eat of the tree of life, which is in the midst of the paradise of God” (Revelation 2:7). And near the end of Scripture: “Blessed are they that do his commandments, that they may have right to the tree of life, and may enter in through the gates into the city” (Revelation 22:14).",
+     "links": [
+      [
+       "Revelation 2:7",
+       "Rev.2.7"
+      ],
+      [
+       "Revelation 22:14",
+       "Rev.22.14"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "5. A careful note",
+   "titleLinks": [],
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "Some of these links are stated directly in Scripture, and some are echoes in the imagery. It helps to keep the two apart.",
+     "links": []
+    },
+    {
+     "kind": "p",
+     "text": "• The sword and the Word. Genesis 3:24 places the cherubim and the flaming sword to keep the way of the tree of life. It does not call that sword the Word or the new covenant. Reading the sword with the Shepherd (Zechariah 13:7) and with the Word of God (Ephesians 6:17; Revelation 19:13) is a thread in the imagery, not a stated identity.",
+     "links": [
+      [
+       "Genesis 3:24",
+       "Gen.3.24"
+      ],
+      [
+       "Zechariah 13:7",
+       "Zech.13.7"
+      ],
+      [
+       "Ephesians 6:17",
+       "Eph.6.17"
+      ],
+      [
+       "Revelation 19:13",
+       "Rev.19.13"
+      ]
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "• Eden and the mountain. Ezekiel 28:13 says, “Thou hast been in Eden the garden of God,” and Ezekiel 28:14 says, “thou wast upon the holy mountain of God.” The same passage links them, but it does not call Eden itself the mountain.",
+     "links": [
+      [
+       "Ezekiel 28:13",
+       "Ezek.28.13"
+      ],
+      [
+       "Ezekiel 28:14",
+       "Ezek.28.14"
+      ]
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "• “Dress” and “keep.” The man was put in the garden “to dress it and to keep it” (Genesis 2:15), using the verbs avad and shamar. These verbs appear together for Levitical service (Numbers 3:7–8; 18:7), but they also appear in verses that are not about priestly service (Deuteronomy 13:4; Joshua 22:5). The link is suggestive, not proof.",
+     "links": [
+      [
+       "Genesis 2:15",
+       "Gen.2.15"
+      ],
+      [
+       "Numbers 3:7–8",
+       "Num.3.7-8"
+      ],
+      [
+       "18:7",
+       "Num.18.7"
+      ],
+      [
+       "Deuteronomy 13:4",
+       "Deut.13.4"
+      ],
+      [
+       "Joshua 22:5",
+       "Josh.22.5"
+      ]
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "• The lampstand. The golden lampstand had “bowls made like unto almonds,” with knops and flowers (Exodus 25:31–33). It resembles a flowering tree, but Scripture never calls it the tree of life.",
+     "links": [
+      [
+       "Exodus 25:31–33",
+       "Exod.25.31-33"
+      ]
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "Every Hebrew and Greek word comes from the Westminster Leningrad Codex and the Greek text used by Hive Scribe, with cantillation marks left off the Hebrew for easier reading. The verses are the exact KJV text bundled in Hive Scribe.",
+     "links": []
+    }
+   ]
+  }
+ ],
+ "takeaway": {
+  "label": "Takeaway:",
+  "text": " From the east of Eden to the New Jerusalem, Scripture keeps the cherubim, the way, and the tree of life in view. The guarded way of Genesis 3:24 ends in “a new and living way” (Hebrews 10:20) and in the open promise: “that they may have right to the tree of life” (Revelation 22:14).",
+  "links": [
+   [
+    "Genesis 3:24",
+    "Gen.3.24"
+   ],
+   [
+    "Hebrews 10:20",
+    "Heb.10.20"
+   ],
+   [
+    "Revelation 22:14",
+    "Rev.22.14"
+   ]
+  ]
+ }
+}
