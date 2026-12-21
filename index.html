@@ -1510,6 +1510,30 @@ body.dn-present .dn-course{max-width:46rem;background:var(--dn-navy)}
 .hsx-card .hh{display:block;font-family:var(--heb);font-style:normal;font-size:22px;line-height:1.5;color:var(--hsx-text);text-align:right;margin-top:4px}
 .hsx-cite{display:block;margin-top:4px;font:normal 13px/1.3 system-ui,sans-serif;color:var(--ink2)}
 .hsx-note{margin:8px 0 0}
+/* r40: "From Eden to the New Jerusalem" — four-stage way back to the tree of life (same hsx gold/bronze tokens as r38). */
+.hsx-etitle{margin:0 0 4px;text-align:center;font:700 15px/1.3 system-ui,sans-serif;color:var(--hsx-text)}
+.hsx-enode .hsx-disc{fill:color-mix(in srgb,var(--hsx-gold) 18%,var(--paper));stroke:color-mix(in srgb,var(--hsx-gold) 70%,var(--line));stroke-width:1.6;transition:fill .15s}
+.hsx-enode.on .hsx-disc{fill:var(--hsx-pk-bg);stroke:var(--hsx-bright);stroke-width:2.4}
+.hsx-enode .hsx-n{font:700 17px/1 system-ui,sans-serif;fill:var(--hsx-text)}
+.hsx-enode.on .hsx-n{fill:var(--hsx-pk-ink)}
+.hsx-enode .hsx-elab{font:600 15px/1 system-ui,sans-serif;fill:var(--ink)}
+.hsx-enode.on .hsx-elab{fill:var(--hsx-text);font-weight:700}
+.hsx-enode .hsx-eref{font:500 12px/1 system-ui,sans-serif;fill:var(--ink2)}
+.hsx-enode .hsx-hitbox{fill:transparent}
+.hsx-enode.on .hsx-hitbox{fill:var(--hsx-wash)}
+.hsx g.hsx-enode:focus-visible .hsx-hitbox{stroke:var(--hsx-bright);stroke-width:2}
+.hsx-elink{fill:none;stroke:var(--hsx-dim);stroke-width:2.2;stroke-linecap:round}
+.hsx-elink.on{stroke:var(--hsx-bright);stroke-width:3.4}
+.hsx-etree{font-family:var(--heb);font-size:19px;fill:var(--hsx-text);direction:rtl}
+.hsx-etreeh{font-family:var(--heb);font-size:19px;line-height:32px;color:var(--hsx-text);text-align:right}
+.hsx-etreet{font:italic 12px/1 system-ui,sans-serif;fill:var(--ink2)}
+.hsx-terms{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 2px}
+.hsx-term{flex:1 1 140px;min-width:0;border:1px solid color-mix(in srgb,var(--hsx-gold) 45%,var(--line));border-radius:12px;padding:6px 8px;text-align:center;background:var(--paper)}
+.hsx-term span{display:block;overflow-wrap:anywhere}
+.hsx-tw{font-size:24px;line-height:1.5;color:var(--ink)}
+.hsx-tw[lang=he]{font-family:var(--heb)}
+.hsx-tw[lang=el]{font-family:var(--grk)}
+.hsx-cards.eden{margin-top:8px}
 </style>
 
 
@@ -1953,9 +1977,9 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <div id="lift" aria-hidden="true"><span class="o"></span><span class="g"></span></div>
 <div class="arm" id="arm"></div>
 <div class="callout" id="callout" role="dialog" aria-modal="true"></div>
-<script src="js/i18n.js?v=20261217-r38"></script>
+<script src="js/i18n.js?v=20261220-r40"></script>
 <script src="js/apibible.config.js?v=20261205-r15"></script>
-<script src="js/plus.js?v=20261220-r40"></script>
+<script src="js/plus.js?v=20261221-r41"></script>
 <script src="kids/stories.js?v=20261214-r33"></script>
 <script src="kids/kids.js?v=20261214-r33"></script>
 <script>
@@ -4955,7 +4979,7 @@ function renderArticle(s){
 }
 // ---------- r38: interactive structure diagrams in article studies (blocks with kind:'diagram') ----------
 // Verses are never stored here: they load from the bundled KJV / LSG 1910 / RVR 1909 data through sgText(), so the text is always the exact edition.
-const HSX={mirror:0, flood:4}; let HSX_TOK=0;
+const HSX={mirror:0, flood:4, eden:0}; let HSX_TOK=0;
 const hsxVer=d=>({kjv:'KJV',lsg:'LSG 1910',rvr1909:'RVR 1909'})[d]||'';
 function hsxArc(x1,x2,y,ry){ const rx=(x2-x1)/2; return 'M'+x1+' '+y+' A'+rx+' '+ry+' 0 0 1 '+x2+' '+y; }
 function hsxMirrorSVG(b){
@@ -4974,7 +4998,23 @@ function hsxFloodSVG(b){
     return '<g class="hsx-step'+(p===sel?' on':'')+(c===4?' pivot':'')+'" data-hsx-pick="flood:'+p+'" role="button" tabindex="0" aria-label="'+esc(b.pairs[p].short+' · '+HSX_FR[c])+'"><rect class="hsx-bar" x="'+(X(c)-15)+'" y="'+top(c)+'" width="30" height="'+h+'" rx="5"/><text class="hsx-num" x="'+X(c)+'" y="'+(top(c)+20)+'" text-anchor="middle"'+(c===4?' style="font-size:11px"':'')+'>'+HSX_FN[c]+'</text><text class="hsx-lab" x="'+X(c)+'" y="'+(base+18)+'" text-anchor="middle" style="font-size:10.5px">'+HSX_FR[c]+'</text></g>'; }).join('');
   return '<svg viewBox="0 0 360 218" role="group" aria-label="'+esc(b.ui.pick)+'">'+arcs+steps+'</svg>';
 }
+const HSX_EY=[44,116,188,260];
+function hsxEdenSVG(b){
+  const sel=HSX.eden, cx=44;
+  const links=[0,1,2].map(k=>{ const y1=HSX_EY[k]+23, y2=HSX_EY[k+1]-23, bow=k%2?26:-26;
+    const d='M'+cx+' '+y1+' C'+(cx+bow)+' '+(y1+16)+' '+(cx+bow)+' '+(y2-16)+' '+cx+' '+y2;
+    return '<path class="hsx-elink'+((k===sel||k+1===sel)?' on':'')+'" d="'+d+'" aria-hidden="true"/>'; }).join('');
+  const nodes=b.stages.map((st,k)=>{ const y=HSX_EY[k];
+    return '<g class="hsx-enode'+(k===sel?' on':'')+'" data-hsx-pick="eden:'+k+'" role="button" tabindex="0" aria-pressed="'+(k===sel)+'" aria-label="'+esc(st.name)+'"><rect class="hsx-hitbox" x="8" y="'+(y-32)+'" width="344" height="64" rx="14"/><circle class="hsx-disc" cx="'+cx+'" cy="'+y+'" r="22"/><text class="hsx-n" x="'+cx+'" y="'+(y+6)+'" text-anchor="middle">'+(k+1)+'</text><text class="hsx-elab" x="80" y="'+(y-3)+'">'+esc(st.label)+'</text><text class="hsx-eref" x="80" y="'+(y+16)+'">'+esc(st.ref)+'</text></g>'; }).join('');
+  const tree='<g aria-hidden="true"><path class="hsx-elink" d="M'+cx+' '+(HSX_EY[3]+23)+' L'+cx+' 306"/><foreignObject x="80" y="294" width="270" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="hsx-etreeh" lang="he" dir="rtl">'+esc(b.tree.w)+'</div></foreignObject><text class="hsx-etreet" x="80" y="334">'+esc(b.tree.tr)+' · '+esc(b.tree.g)+'</text></g>';
+  return '<svg viewBox="0 0 360 344" role="group" aria-label="'+esc(b.ui.pick)+'">'+links+tree+nodes+'</svg>';
+}
 function hsxBlock(b,si,bi){
+  if(b.name==='eden'){
+    const sel=HSX.eden;
+    const picks=b.stages.map((st,k)=>'<button type="button" class="hsx-pk" data-hsx-pick="eden:'+k+'" aria-pressed="'+(k===sel)+'">'+esc(st.short)+'</button>').join('');
+    return '<div class="hsx" data-hsx="eden" data-si="'+si+'" data-bi="'+bi+'"><p class="hsx-etitle">'+esc(b.ui.title)+'</p><p class="hsx-hint" style="text-align:center">'+esc(b.ui.hint)+'</p><div class="hsx-svg">'+hsxEdenSVG(b)+'</div><div class="hsx-picks" role="group" aria-label="'+esc(b.ui.pick)+'">'+picks+'</div><div class="hsx-detail" aria-live="polite"></div></div>';
+  }
   const flood=b.name==='flood', sel=flood?HSX.flood:HSX.mirror;
   const picks=b.pairs.map((p,k)=>'<button type="button" class="hsx-pk" data-hsx-pick="'+b.name+':'+k+'" aria-pressed="'+(k===sel)+'">'+esc(flood?p.short:p.name)+'</button>').join('');
   const extra=flood?'<div class="hsx-legend" aria-hidden="true"><span>↗ '+esc(b.ui.up)+'</span><span>'+esc(b.ui.down)+' ↘</span></div><p class="hsx-center"><span class="h" lang="he" dir="rtl">'+esc(b.heb)+'</span><span class="t">'+esc(b.hebTr)+' · '+esc(b.ui.center)+'</span></p>'
@@ -4985,6 +5025,12 @@ function hsxRoots(){ return [...document.querySelectorAll('#studyBody .hsx')]; }
 function hsxData(el){ const s=STUDY; try{ return s.sections[+el.dataset.si].blocks[+el.dataset.bi]; }catch(e){ return null; } }
 async function hsxDetail(el){
   const b=hsxData(el); if(!b) return; const box=el.querySelector('.hsx-detail'); const tok=++HSX_TOK; el._tok=tok;
+  if(b.name==='eden'){
+    const st=b.stages[HSX.eden];
+    const tx=await Promise.all(st.verses.map(r=>sgText(r))); if(el._tok!==tok) return;
+    box.innerHTML='<div class="hsx-dh">'+esc(st.name)+'</div><div class="hsx-terms" role="group" aria-label="'+esc(b.ui.terms)+'">'+st.terms.map(w=>'<div class="hsx-term"><span class="hsx-tw" lang="'+esc(w.lang)+'"'+(w.lang==='he'?' dir="rtl"':'')+'>'+esc(w.w)+'</span><span class="hsx-cht">'+esc(w.tr)+'</span><span class="hsx-chg">'+esc(w.g)+'</span></div>').join('')+'</div><p class="sgprose hsx-note">'+esc(st.note)+'</p><div class="hsx-cards eden">'+st.verses.map((r,i)=>'<div class="hsx-card"><div class="hsx-cd"><button type="button" class="gsref" data-cr-read="'+esc(r)+'">'+esc(sgLabel(r))+'</button></div><p class="v">'+sgHTML(tx[i].text)+'</p><span class="hsx-cite">'+hsxVer(tx[i].dir)+'</span></div>').join('')+'</div>';
+    return;
+  }
   if(b.name==='mirror'){
     const P=b.pairs[HSX.mirror], A=b.words[P.a], B=b.words[P.b]; const v=await sgText(b.verse); if(el._tok!==tok) return;
     box.innerHTML='<div class="hsx-dh">'+esc(P.name)+'</div><div class="hsx-chips">'+[A,B].map(w=>'<div class="hsx-chip"><span class="hsx-chl">'+esc(w.label)+'</span><span class="hsx-chh" lang="he" dir="rtl">'+esc(w.heb)+'</span><span class="hsx-cht">'+esc(w.tr)+'</span><span class="hsx-chg">'+esc(b.ui.meaning)+': '+esc(w.gloss)+'</span></div>').join('')+'</div><p class="sgprose hsx-note">'+esc(P.note)+'</p><blockquote class="gsquote">'+sgHTML(v.text)+'<span class="hsx-cite">'+esc(b.ui.verse)+' · '+esc(sgLabel(b.verse))+' ('+hsxVer(v.dir)+')</span></blockquote>';
@@ -4995,8 +5041,8 @@ async function hsxDetail(el){
   }
 }
 function hsxDraw(el,refocus){
-  const b=hsxData(el); if(!b) return; const flood=b.name==='flood', sel=flood?HSX.flood:HSX.mirror;
-  el.querySelector('.hsx-svg').innerHTML=flood?hsxFloodSVG(b):hsxMirrorSVG(b);
+  const b=hsxData(el); if(!b) return; const flood=b.name==='flood', eden=b.name==='eden', sel=eden?HSX.eden:flood?HSX.flood:HSX.mirror;
+  el.querySelector('.hsx-svg').innerHTML=eden?hsxEdenSVG(b):flood?hsxFloodSVG(b):hsxMirrorSVG(b);
   el.querySelectorAll('.hsx-pk').forEach((x,k)=>x.setAttribute('aria-pressed',String(k===sel)));
   if(refocus){ const f=el.querySelector('.hsx-svg [data-hsx-pick="'+refocus+'"]'); if(f) f.focus({preventScroll:true}); }
   hsxDetail(el);

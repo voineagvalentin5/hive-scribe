@@ -43,6 +43,22 @@
       "file": "genesis-mirrors-arches.json"
     },
     {
+      "id": "eden-new-jerusalem",
+      "title": "From Eden to the New Jerusalem",
+      "es_title": "Del Edén a la Nueva Jerusalén",
+      "fr_title": "D’Éden à la Nouvelle Jérusalem",
+      "author": "Original lesson notes for Hive Scribe",
+      "work": "From Eden to the New Jerusalem",
+      "publisher": "Codex Hive Labs",
+      "year": 2026,
+      "lessons": 0,
+      "format": "article",
+      "blurb": "Eden, the tabernacle, the torn veil, and the New Jerusalem. Tap the four gold stages of the way back to the tree of life.",
+      "es_blurb": "El Edén, el tabernáculo, el velo rasgado y la Nueva Jerusalén. Toca las cuatro etapas doradas del camino de regreso al árbol de la vida.",
+      "fr_blurb": "Éden, le tabernacle, le voile déchiré et la Nouvelle Jérusalem. Touchez les quatre étapes dorées du chemin de retour vers l’arbre de vie.",
+      "file": "eden-new-jerusalem.json"
+    },
+    {
       "id": "daniel-70-weeks",
       "title": "Daniel’s 70 Weeks",
       "es_title": "Las 70 semanas de Daniel",
