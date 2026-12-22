@@ -1,0 +1,463 @@
+{
+  "id": "ark-of-the-covenant",
+  "format": "article",
+  "title": "The Ark of the Covenant",
+  "es_title": "El Arca del Pacto",
+  "fr_title": "L’Arche de l’Alliance",
+  "subtitle": "Exploding architecture of the gold-overlaid chest, what rested inside, its journey from Sinai to Jerusalem, and the mercy seat fulfilled in Christ",
+  "author": "Original lesson notes for Hive Scribe",
+  "work": "The Ark of the Covenant",
+  "publisher": "Codex Hive Labs",
+  "year": 2026,
+  "viewpoint": "Scripture-only, Apostolic, KJV-centered.",
+  "disclaimer": "Every Bible quotation in the interactive panels loads directly from the bundled KJV, Louis Segond 1910, or Reina-Valera 1909 text. Tap any verse reference to open it in the reader.",
+  "sections": [
+    {
+      "title": "1. Exploding Architecture of the Ark (Exodus 25:10–22)",
+      "titleLinks": [
+        [
+          "Exodus 25:10–22",
+          "Exod.25.10"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "prose",
+          "text": "At Mount Sinai, God gave Moses exact plans for the Ark of the Covenant (Exodus 25:10–22; Exodus 37:1–9): a chest of shittim wood overlaid with pure gold within and without, ringed with a gold crown, fitted with four cast rings and gold-overlaid staves, and topped with the pure gold mercy seat and two cherubims of beaten gold.",
+          "links": [
+            [
+              "Exodus 25:10–22",
+              "Exod.25.10"
+            ],
+            [
+              "Exodus 37:1–9",
+              "Exod.37.1"
+            ]
+          ]
+        },
+        {
+          "kind": "diagram",
+          "name": "ark-explode",
+          "text": "[Interactive diagram: Exploding architectural view of the Ark of the Covenant with six tappable layers—Two Cherubims of Beaten Gold, The Mercy Seat, Four Rings of Gold, Staves Overlaid with Gold, Pure Gold Overlay & Crown, and Shittim Wood Frame—plus an Assembled/Exploded toggle and slider.]",
+          "ui": {
+            "title": "Exploding Architecture of the Ark",
+            "hint": "Slide or toggle Assembled ↔ Exploded, and tap any layer to inspect its Scripture text.",
+            "assembled": "Assembled",
+            "exploded": "Exploded",
+            "slider": "Explosion separation",
+            "pick": "Choose an Ark layer",
+            "dimTitle": "Dimensions (Exodus 25:10)",
+            "dimCubits": "2½ cubits long × 1½ cubits wide × 1½ cubits high",
+            "dimMetric": "Standard ancient cubit (~18 in / 45 cm): ~45 × 27 × 27 in (~112.5 × 67.5 × 67.5 cm) · Royal cubit (~20.4 in / 52 cm): ~51 × 30.6 × 30.6 in."
+          },
+          "layers": [
+            {
+              "num": "1",
+              "short": "1 · Cherubims",
+              "name": "1 · Two Cherubims of Beaten Gold",
+              "ref": "Exod. 25:18–20",
+              "term": {
+                "w": "כְּרֻבִים",
+                "tr": "keruvim",
+                "g": "cherubims"
+              },
+              "note": "Two cherubims of beaten gold stood at the two ends of the mercy seat, beaten out of the same piece of pure gold—wings stretched high covering the mercy seat, faces turned toward one another and downward toward the mercy seat.",
+              "verses": [
+                "Exod.25.18",
+                "Exod.25.19",
+                "Exod.25.20"
+              ]
+            },
+            {
+              "num": "2",
+              "short": "2 · Mercy Seat",
+              "name": "2 · The Mercy Seat (Pure Gold Lid)",
+              "ref": "Exod. 25:17, 22; Lev. 16:14–15",
+              "term": {
+                "w": "כַּפֹּרֶת",
+                "tr": "kapporeth",
+                "g": "mercy seat / covering lid"
+              },
+              "note": "A solid lid of pure gold, 2½ cubits long by 1½ cubits wide, set directly on top of the Ark. On the Day of Atonement the high priest sprinkled blood upon it and before it, and from above it God said, “there I will meet with thee, and I will commune with thee.”",
+              "verses": [
+                "Exod.25.17",
+                "Exod.25.22",
+                "Lev.16.14",
+                "Lev.16.15"
+              ]
+            },
+            {
+              "num": "3",
+              "short": "3 · Four Rings",
+              "name": "3 · Four Rings of Gold",
+              "ref": "Exod. 25:12",
+              "term": {
+                "w": "טַבְּעֹת זָהָב",
+                "tr": "tabbeoth zahav",
+                "g": "rings of gold"
+              },
+              "note": "Four rings of gold were cast and fastened to the four corners of the Ark—two rings on one side and two rings on the other—so the carrying staves could pass cleanly through them.",
+              "verses": [
+                "Exod.25.12"
+              ]
+            },
+            {
+              "num": "4",
+              "short": "4 · Gold Staves",
+              "name": "4 · Staves Overlaid with Gold",
+              "ref": "Exod. 25:13–15",
+              "term": {
+                "w": "בַּדִּים",
+                "tr": "baddim",
+                "g": "staves / carrying poles"
+              },
+              "note": "Long staves of shittim wood overlaid with gold were slid through the rings on both sides and remained in the rings, so the Levites could bear the Ark on their shoulders without touching the chest itself.",
+              "verses": [
+                "Exod.25.13",
+                "Exod.25.14",
+                "Exod.25.15"
+              ]
+            },
+            {
+              "num": "5",
+              "short": "5 · Gold & Crown",
+              "name": "5 · Pure Gold Overlay & Crown",
+              "ref": "Exod. 25:11",
+              "term": {
+                "w": "זֵר זָהָב",
+                "tr": "zer zahav",
+                "g": "crown / molding of gold"
+              },
+              "note": "The chest was overlaid with pure gold both within and without, and finished around its upper rim with a raised crown (molding) of gold that held the mercy seat securely in place.",
+              "verses": [
+                "Exod.25.11"
+              ]
+            },
+            {
+              "num": "6",
+              "short": "6 · Shittim Frame",
+              "name": "6 · Shittim Wood Frame",
+              "ref": "Exod. 25:10",
+              "term": {
+                "w": "עֲצֵי שִׁטִּים",
+                "tr": "atsei shittim",
+                "g": "shittim (acacia) wood"
+              },
+              "note": "The inner frame of the Ark was built of dense, durable shittim (acacia) wood native to the Sinai wilderness—2½ cubits long, 1½ cubits broad, and 1½ cubits high.",
+              "verses": [
+                "Exod.25.10"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "2. What Rested Inside the Ark (Exodus 25:16; Hebrews 9:4)",
+      "titleLinks": [
+        [
+          "Exodus 25:16",
+          "Exod.25.16"
+        ],
+        [
+          "Hebrews 9:4",
+          "Heb.9.4"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "prose",
+          "text": "Scripture names three covenant witnesses tied to the Ark: the two tables of stone written by the finger of God, the golden pot of manna from the wilderness, and Aaron’s almond rod that budded. Tap each item in the cutaway below to read the exact verses.",
+          "links": []
+        },
+        {
+          "kind": "diagram",
+          "name": "ark-inside",
+          "text": "[Interactive diagram: Architectural cutaway of the inside of the Ark showing the Two Tables of Stone, the Golden Pot of Manna, and Aaron’s Rod That Budded.]",
+          "ui": {
+            "title": "Inside the Ark (Cutaway View)",
+            "hint": "Tap an item inside the Ark, or use the buttons below.",
+            "pick": "Choose an item inside the Ark"
+          },
+          "items": [
+            {
+              "short": "1 · Tables of Stone",
+              "label": "Two Tables of Stone",
+              "sub": "Exod. 25:16; Deut. 10:5",
+              "name": "The Two Tables of Stone (Testimony / Covenant)",
+              "note": "God commanded Moses to put the testimony inside the Ark. Moses carved the two tables of stone, received the Ten Commandments written upon them, and laid them inside the Ark he had made.",
+              "verses": [
+                "Exod.25.16",
+                "Exod.31.18",
+                "Deut.10.5"
+              ]
+            },
+            {
+              "short": "2 · Pot of Manna",
+              "label": "Golden Pot of Manna",
+              "sub": "Exod. 16:33–34; Heb. 9:4",
+              "name": "The Golden Pot of Manna",
+              "note": "Moses told Aaron to take a pot, put an omer full of manna in it, and lay it up before the Testimony to be kept for Israel’s generations as a witness of how God fed them in the wilderness.",
+              "verses": [
+                "Exod.16.33",
+                "Exod.16.34",
+                "Heb.9.4"
+              ]
+            },
+            {
+              "short": "3 · Aaron’s Rod",
+              "label": "Aaron’s Rod",
+              "sub": "Num. 17:8–10; Heb. 9:4",
+              "name": "Aaron’s Rod That Budded",
+              "note": "Among the twelve rods laid before the LORD, Aaron’s rod brought forth buds, bloomed blossoms, and yielded almonds. God commanded it to be kept before the testimony as a token against rebellion.",
+              "verses": [
+                "Num.17.8",
+                "Num.17.10",
+                "Heb.9.4"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "prose",
+          "text": "An honest detail in Scripture: Hebrews 9:4 lists all three as belonging to the Ark, while 1 Kings 8:9 and 2 Chronicles 5:10 plainly state that when Solomon brought the Ark into the temple centuries later, “There was nothing in the ark save the two tables of stone.”",
+          "links": [
+            [
+              "Hebrews 9:4",
+              "Heb.9.4"
+            ],
+            [
+              "1 Kings 8:9",
+              "1Kgs.8.9"
+            ],
+            [
+              "2 Chronicles 5:10",
+              "2Chr.5.10"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3. The Journey of the Ark: From Sinai to Jerusalem",
+      "titleLinks": [],
+      "blocks": [
+        {
+          "kind": "prose",
+          "text": "The Ark’s journey runs from south to north: built at Mount Sinai in the south, carried ahead of Israel through the wilderness, borne across the parted Jordan into Gilgal, housed at Shiloh, captured and returned from the Philistine cities to Kirjath-jearim, and finally brought up to Jerusalem.",
+          "links": []
+        },
+        {
+          "kind": "diagram",
+          "name": "ark-journey",
+          "text": "[Interactive diagram: South-to-north six-stop path of the Ark from Mount Sinai (south) through the Wilderness, Jordan & Gilgal, Shiloh, Philistine Cities to Kirjath-jearim, and Jerusalem.]",
+          "ui": {
+            "title": "South → North Journey of the Ark",
+            "hint": "Follow the path upward from Sinai (south) to Jerusalem (north). Tap any stop to read Scripture.",
+            "pick": "Choose a stop on the Ark’s journey",
+            "north": "N ↑",
+            "south": "S ↓"
+          },
+          "stops": [
+            {
+              "num": "1",
+              "short": "1 · Sinai",
+              "label": "Mount Sinai (South)",
+              "ref": "Exod. 25:10; 37:1",
+              "name": "1 · Mount Sinai (South) — Built by Bezaleel",
+              "note": "At Mount Sinai in the south, God gave the pattern to Moses, and Bezaleel made the Ark of shittim wood and overlaid it with pure gold.",
+              "verses": [
+                "Exod.25.10",
+                "Exod.37.1"
+              ]
+            },
+            {
+              "num": "2",
+              "short": "2 · Wilderness",
+              "label": "The Wilderness",
+              "ref": "Num. 10:33–36",
+              "name": "2 · The Wilderness — Three Days’ Journey Ahead",
+              "note": "When Israel set forward from Sinai, the Ark of the Covenant went before them three days’ journey to search out a resting place, and Moses cried, “Rise up, LORD.”",
+              "verses": [
+                "Num.10.33",
+                "Num.10.35"
+              ]
+            },
+            {
+              "num": "3",
+              "short": "3 · Jordan",
+              "label": "Jordan & Gilgal",
+              "ref": "Josh. 3:15–17; 4:19",
+              "name": "3 · Jordan & Gilgal — Crossing on Dry Ground",
+              "note": "As soon as the feet of the priests bearing the Ark dipped in the brim of the Jordan, the waters stood up in an heap, and all Israel crossed on dry ground and encamped in Gilgal.",
+              "verses": [
+                "Josh.3.15",
+                "Josh.3.17",
+                "Josh.4.19"
+              ]
+            },
+            {
+              "num": "4",
+              "short": "4 · Shiloh",
+              "label": "Shiloh",
+              "ref": "Josh. 18:1; 1 Sam. 4:4",
+              "name": "4 · Shiloh — The Tabernacle in the Land",
+              "note": "Israel set up the tabernacle at Shiloh, where the Ark rested for generations until the days of Eli, when Israel carried it into battle and the Philistines captured it.",
+              "verses": [
+                "Josh.18.1",
+                "1Sam.4.4",
+                "1Sam.4.11"
+              ]
+            },
+            {
+              "num": "5",
+              "short": "5 · Kirjath-jearim",
+              "label": "Philistines → Kirjath-jearim",
+              "ref": "1 Sam. 6:13; 7:1–2",
+              "name": "5 · Philistine Cities → Kirjath-jearim (20 Years)",
+              "note": "After plagues struck the Philistine cities, they sent the Ark back to Beth-shemesh, and the men of Kirjath-jearim brought it to the house of Abinadab on the hill, where it abode twenty years.",
+              "verses": [
+                "1Sam.6.13",
+                "1Sam.7.1",
+                "1Sam.7.2"
+              ]
+            },
+            {
+              "num": "6",
+              "short": "6 · Jerusalem",
+              "label": "Jerusalem (David → Temple)",
+              "ref": "2 Sam. 6:12; 1 Kgs. 8:6",
+              "name": "6 · Jerusalem — City of David & Solomon’s Temple",
+              "note": "King David had the Levites carry the Ark on their shoulders with shouting and the sound of the trumpet into the City of David, and later Solomon placed it inside the Most Holy Place of the temple.",
+              "verses": [
+                "2Sam.6.12",
+                "1Chr.15.15",
+                "1Kgs.8.6"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "4. Handling the Ark and Meeting with God",
+      "titleLinks": [],
+      "blocks": [
+        {
+          "kind": "prose",
+          "text": "1. Never touched carelessly: God warned that the Kohathites were not to touch any holy thing lest they die (Numbers 4:15). When Uzza put forth his hand to hold the Ark on a cart, the anger of the LORD was kindled against him (1 Chronicles 13:9–10).",
+          "links": [
+            [
+              "Numbers 4:15",
+              "Num.4.15"
+            ],
+            [
+              "1 Chronicles 13:9–10",
+              "1Chr.13.9"
+            ]
+          ]
+        },
+        {
+          "kind": "prose",
+          "text": "2. Carried on the shoulders of the Kohathite Levites: Before camp broke, Aaron and his sons covered the Ark with the veil, badgers’ skins, and a cloth wholly of blue, and put in the staves (Numbers 4:5–6). Only the Levites were chosen to bear it upon their shoulders by the staves (1 Chronicles 15:2, 15).",
+          "links": [
+            [
+              "Numbers 4:5–6",
+              "Num.4.5"
+            ],
+            [
+              "1 Chronicles 15:2, 15",
+              "1Chr.15.2"
+            ]
+          ]
+        },
+        {
+          "kind": "prose",
+          "text": "3. Set behind the veil in the Most Holy Place: The Ark stood in the holiest of all behind the second veil, where the high priest entered alone once every year—not without blood—to sprinkle the mercy seat on the Day of Atonement (Leviticus 16:2, 14–15; Hebrews 9:3–7).",
+          "links": [
+            [
+              "Leviticus 16:2, 14–15",
+              "Lev.16.2"
+            ],
+            [
+              "Hebrews 9:3–7",
+              "Heb.9.3"
+            ]
+          ]
+        },
+        {
+          "kind": "prose",
+          "text": "4. The meeting place of God’s voice: The Ark was never a lucky charm or a magic box. It was the appointed place where the living God promised, “there I will meet with thee, and I will commune with thee from above the mercy seat, from between the two cherubims” (Exodus 25:22).",
+          "links": [
+            [
+              "Exodus 25:22",
+              "Exod.25.22"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "5. Where Is the Ark Today? And the New Covenant Mercy Seat",
+      "titleLinks": [],
+      "blocks": [
+        {
+          "kind": "prose",
+          "text": "The last earthly mention of the Ark in Scripture is during King Josiah’s reign, when he told the Levites to put the holy Ark in the house Solomon had built (2 Chronicles 35:3). Scripture never records what happened to the earthly Ark when Babylon destroyed Jerusalem. Through Jeremiah, God even spoke of a coming day when Israel would say no more, “The ark of the covenant of the LORD,” nor remember it or make another (Jeremiah 3:16).",
+          "links": [
+            [
+              "2 Chronicles 35:3",
+              "2Chr.35.3"
+            ],
+            [
+              "Jeremiah 3:16",
+              "Jer.3.16"
+            ]
+          ]
+        },
+        {
+          "kind": "prose",
+          "text": "Later traditions—claiming the Ark is kept in Axum in Ethiopia, hidden beneath the Temple Mount, or sealed in a cave in Judah before Babylon (an account found in the extra-biblical book of 2 Maccabees 2)—remain unproven outside Scripture.",
+          "links": []
+        },
+        {
+          "kind": "prose",
+          "text": "Scripture points us forward rather than backward. In Romans 3:25, Paul uses the exact Greek word for the mercy seat (hilastērion, translated “propitiation” in the KJV) for Jesus Christ, whom God set forth through faith in His blood. God manifest in the flesh (1 Timothy 3:16) did not bring the blood of goats and calves, but by His own blood entered in once into the holy place, having obtained eternal redemption for us (Hebrews 9:12). And in Revelation 11:19, when the temple of God is opened in heaven, John sees “the ark of his testament.”",
+          "links": [
+            [
+              "Romans 3:25",
+              "Rom.3.25"
+            ],
+            [
+              "1 Timothy 3:16",
+              "1Tim.3.16"
+            ],
+            [
+              "Hebrews 9:12",
+              "Heb.9.12"
+            ],
+            [
+              "Revelation 11:19",
+              "Rev.11.19"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaway": {
+    "label": "Takeaway: ",
+    "text": "Every layer of the Ark—shittim wood, pure gold, crown, rings, staves, mercy seat, and cherubims—served one purpose: a holy meeting place where blood covered sin and God spoke with His people. In the new covenant, Jesus Christ Himself is our mercy seat by His own blood (Romans 3:25; Hebrews 9:12).",
+    "links": [
+      [
+        "Romans 3:25",
+        "Rom.3.25"
+      ],
+      [
+        "Hebrews 9:12",
+        "Heb.9.12"
+      ]
+    ]
+  },
+  "lessons": []
+}
