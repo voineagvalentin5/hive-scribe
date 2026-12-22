@@ -1534,6 +1534,39 @@ body.dn-present .dn-course{max-width:46rem;background:var(--dn-navy)}
 .hsx-tw[lang=he]{font-family:var(--heb)}
 .hsx-tw[lang=el]{font-family:var(--grk)}
 .hsx-cards.eden{margin-top:8px}
+/* r42: "The Ark of the Covenant" — interactive exploding architecture, cutaway, and south-to-north journey. */
+:root{--hsx-wood:#8c5d32;--hsx-wood-hi:#a67243;--hsx-wood-lo:#6a4220;--hsx-gold-hi:#d6b252;--hsx-gold-mid:#b58c2e;--hsx-gold-lo:#8a651a;--hsx-gold-face:#f3e3b4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--hsx-wood:#7e522b;--hsx-wood-hi:#9c6839;--hsx-wood-lo:#59371b;--hsx-gold-hi:#f3cf6b;--hsx-gold-mid:#d4af37;--hsx-gold-lo:#8f6d1b;--hsx-gold-face:#3a2f16}}
+:root[data-theme=dark]{--hsx-wood:#7e522b;--hsx-wood-hi:#9c6839;--hsx-wood-lo:#59371b;--hsx-gold-hi:#f3cf6b;--hsx-gold-mid:#d4af37;--hsx-gold-lo:#8f6d1b;--hsx-gold-face:#3a2f16}
+.hsx-ark-ctrl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:8px 0 6px}
+.hsx-ark-tog{display:inline-flex;border:1px solid color-mix(in srgb,var(--hsx-gold) 55%,var(--line));border-radius:999px;padding:2px;background:var(--paper)}
+.hsx-ark-tb{min-height:36px;padding:6px 13px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 13px/1 system-ui,sans-serif;cursor:pointer}
+.hsx-ark-tb[aria-pressed=true]{background:var(--hsx-pk-bg);color:var(--hsx-pk-ink)}
+.hsx-ark-tb:focus-visible{outline:2px solid var(--hsx-bright);outline-offset:2px}
+.hsx-ark-sl{display:flex;align-items:center;gap:8px;flex:1 1 160px;max-width:230px;min-width:140px}
+.hsx-ark-range{width:100%;accent-color:var(--hsx-gold);cursor:pointer;height:24px}
+.hsx-ark-pct{font:700 12px/1 system-ui,sans-serif;color:var(--hsx-text);min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+.hsx-ark-guide{fill:none;stroke:var(--hsx-gold);stroke-width:1.1;stroke-dasharray:3 4}
+.hsx-ark-layer{transition:opacity .15s}
+.hsx-ark-layer.dim{opacity:.44}
+.hsx-ark-layer.on{filter:drop-shadow(0 0 5px var(--hsx-wash))}
+.hsx-ark-lead{fill:none;stroke:var(--hsx-dim);stroke-width:1.2;stroke-dasharray:2 3}
+.hsx-ark-layer.on .hsx-ark-lead{stroke:var(--hsx-bright);stroke-width:1.8;stroke-dasharray:none}
+.hsx-ark-badge{fill:var(--paper);stroke:var(--hsx-gold);stroke-width:1.6}
+.hsx-ark-layer.on .hsx-ark-badge{fill:var(--hsx-pk-bg);stroke:var(--hsx-bright);stroke-width:2}
+.hsx-ark-bnum{font:700 12px/1 system-ui,sans-serif;fill:var(--hsx-text)}
+.hsx-ark-layer.on .hsx-ark-bnum{fill:var(--hsx-pk-ink)}
+.hsx-ark-dims{margin:8px 0 4px;padding:9px 11px;border:1px solid color-mix(in srgb,var(--hsx-gold) 40%,var(--line));border-radius:12px;background:var(--paper);font-size:13px;line-height:1.45;color:var(--ink2)}
+.hsx-ark-dims strong{color:var(--hsx-text);display:block;font:700 13px/1.35 system-ui,sans-serif;margin-bottom:2px}
+.hsx-ark-dims .cubits{color:var(--ink);font-weight:600;display:block}
+.hsx-in-bay rect.hsx-in-box{fill:color-mix(in srgb,var(--hsx-gold) 10%,var(--paper));stroke:color-mix(in srgb,var(--hsx-gold) 48%,var(--line));stroke-width:1.3;transition:fill .15s,stroke .15s}
+.hsx-in-bay.on rect.hsx-in-box{fill:var(--hsx-wash);stroke:var(--hsx-bright);stroke-width:2.2}
+.hsx-in-bay .hsx-in-lab{font:700 10.8px/1.2 system-ui,sans-serif;fill:var(--ink)}
+.hsx-in-bay.on .hsx-in-lab{fill:var(--hsx-text)}
+.hsx-in-bay .hsx-in-sub{font:500 10px/1.2 system-ui,sans-serif;fill:var(--ink2)}
+.hsx-jcomp{font:700 11px/1 system-ui,sans-serif;fill:var(--hsx-text)}
+.hsx-jline{fill:none;stroke:var(--hsx-dim);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:4 4}
+.hsx-jline.on{stroke:var(--hsx-bright);stroke-width:3;stroke-dasharray:none}
 </style>
 
 
@@ -1977,9 +2010,9 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <div id="lift" aria-hidden="true"><span class="o"></span><span class="g"></span></div>
 <div class="arm" id="arm"></div>
 <div class="callout" id="callout" role="dialog" aria-modal="true"></div>
-<script src="js/i18n.js?v=20261221-r41"></script>
+<script src="js/i18n.js?v=20261221-r42"></script>
 <script src="js/apibible.config.js?v=20261205-r15"></script>
-<script src="js/plus.js?v=20261222-r42"></script>
+<script src="js/plus.js?v=20261222-r43"></script>
 <script src="kids/stories.js?v=20261214-r33"></script>
 <script src="kids/kids.js?v=20261214-r33"></script>
 <script>
@@ -4979,7 +5012,7 @@ function renderArticle(s){
 }
 // ---------- r38: interactive structure diagrams in article studies (blocks with kind:'diagram') ----------
 // Verses are never stored here: they load from the bundled KJV / LSG 1910 / RVR 1909 data through sgText(), so the text is always the exact edition.
-const HSX={mirror:0, flood:4, eden:0}; let HSX_TOK=0;
+const HSX={mirror:0, flood:4, eden:0, arkLayer:0, arkExplode:100, arkInside:0, arkJourney:0}; let HSX_TOK=0;
 const hsxVer=d=>({kjv:'KJV',lsg:'LSG 1910',rvr1909:'RVR 1909'})[d]||'';
 function hsxArc(x1,x2,y,ry){ const rx=(x2-x1)/2; return 'M'+x1+' '+y+' A'+rx+' '+ry+' 0 0 1 '+x2+' '+y; }
 function hsxMirrorSVG(b){
@@ -5009,7 +5042,171 @@ function hsxEdenSVG(b){
   const tree='<g aria-hidden="true"><path class="hsx-elink" d="M'+cx+' '+(HSX_EY[3]+23)+' L'+cx+' 306"/><foreignObject x="80" y="294" width="270" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="hsx-etreeh" lang="he" dir="rtl">'+esc(b.tree.w)+'</div></foreignObject><text class="hsx-etreet" x="80" y="334">'+esc(b.tree.tr)+' · '+esc(b.tree.g)+'</text></g>';
   return '<svg viewBox="0 0 360 344" role="group" aria-label="'+esc(b.ui.pick)+'">'+links+tree+nodes+'</svg>';
 }
+// r42: Ark of the Covenant — interactive exploding architecture, cutaway, and south-to-north journey
+function hsxArkExplodeSVG(b){
+  const sel=HSX.arkLayer, t=HSX.arkExplode/100;
+  // Isometric box helper centered at cx=162: corners T(146,-24), R(228,2), B(178,30), L(96,4)
+  const cx=162, baseY=206;
+  const isoBox=(yc,h,s,fillTop,fillLeft,fillRight,stroke)=>{
+    const dx1=66*s, dy1=-24*s, dx2=82*s, dy2=2*s, dx3=16*s, dy3=28*s, dx4=-66*s, dy4=2*s;
+    const T=[cx-16*s,yc+dy1], R=[cx+66*s,yc+dy2], B=[cx+16*s,yc+dy3], L=[cx-66*s,yc+dy4];
+    const Tb=[T[0],T[1]+h], Rb=[R[0],R[1]+h], Bb=[B[0],B[1]+h], Lb=[L[0],L[1]+h];
+    const pt=p=>p[0].toFixed(1)+','+p[1].toFixed(1);
+    return '<polygon points="'+pt(T)+' '+pt(R)+' '+pt(B)+' '+pt(L)+'" fill="'+fillTop+'" stroke="'+stroke+'" stroke-width="1.3" stroke-linejoin="round"/>'
+      +'<polygon points="'+pt(L)+' '+pt(B)+' '+pt(Bb)+' '+pt(Lb)+'" fill="'+fillLeft+'" stroke="'+stroke+'" stroke-width="1.3" stroke-linejoin="round"/>'
+      +'<polygon points="'+pt(B)+' '+pt(R)+' '+pt(Rb)+' '+pt(Bb)+'" fill="'+fillRight+'" stroke="'+stroke+'" stroke-width="1.3" stroke-linejoin="round"/>';
+  };
+  const cls=k=>'hsx-ark-layer'+(k===sel?' on':' dim');
+  // Vertical offsets when exploded (t=0 assembled -> t=1 exploded)
+  const dyWood=84*t, dyStaves=56*t, dyRings=32*t, dyGold=4*t, dyMercy=-34*t, dyCherub=-68*t;
+  // Vertical dashed alignment guides (fade in with explosion t)
+  const gOp=(t*0.58).toFixed(2);
+  const gTop=(150+dyMercy).toFixed(1), gBot=(baseY+28+dyWood).toFixed(1);
+  const guides=t>0.03?'<g aria-hidden="true" opacity="'+gOp+'">'
+    +'<line class="hsx-ark-guide" x1="96" y1="'+(152+dyMercy).toFixed(1)+'" x2="96" y2="'+(baseY+38+dyWood).toFixed(1)+'"/>'
+    +'<line class="hsx-ark-guide" x1="178" y1="'+(176+dyMercy).toFixed(1)+'" x2="178" y2="'+(baseY+66+dyWood).toFixed(1)+'"/>'
+    +'<line class="hsx-ark-guide" x1="228" y1="'+(152+dyMercy).toFixed(1)+'" x2="228" y2="'+(baseY+38+dyWood).toFixed(1)+'"/>'
+    +'<line class="hsx-ark-guide" x1="146" y1="'+(126+dyMercy).toFixed(1)+'" x2="146" y2="'+(baseY+12+dyWood).toFixed(1)+'"/>'
+    +'</g>':'';
+  // Badge helper: smoothly interpolates badge Y so 1..6 never collide at t=0 or t=1
+  const badge=(idx,xFrom,yFrom,yExp,yAsm)=>{
+    const by=yAsm+(yExp-yAsm)*t, bx=328;
+    return '<line class="hsx-ark-lead" x1="'+xFrom.toFixed(1)+'" y1="'+yFrom.toFixed(1)+'" x2="'+(bx-15)+'" y2="'+by.toFixed(1)+'"/>'
+      +'<circle class="hsx-ark-badge" cx="'+bx+'" cy="'+by.toFixed(1)+'" r="13"/>'
+      +'<text class="hsx-ark-bnum" x="'+bx+'" y="'+(by+4).toFixed(1)+'" text-anchor="middle">'+(idx+1)+'</text>';
+  };
+  // Layer 6 (idx 5): Shittim Wood Frame (bottom)
+  const yW=baseY-38+dyWood;
+  const layerWood='<g class="'+cls(5)+'" data-hsx-pick="ark-explode:5" role="button" tabindex="0" aria-pressed="'+(sel===5)+'" aria-label="'+esc(b.layers[5].name)+'">'
+    +isoBox(yW,44,0.88,'var(--hsx-wood-hi)','var(--hsx-wood)','var(--hsx-wood-lo)','var(--hsx-gold-lo)')
+    +'<line x1="112" y1="'+(yW+22).toFixed(1)+'" x2="170" y2="'+(yW+40).toFixed(1)+'" stroke="var(--hsx-wood-lo)" stroke-width="1" opacity=".6"/>'
+    +'<line x1="112" y1="'+(yW+34).toFixed(1)+'" x2="170" y2="'+(yW+52).toFixed(1)+'" stroke="var(--hsx-wood-lo)" stroke-width="1" opacity=".6"/>'
+    +badge(5,220,yW+24,316,296)+'</g>';
+  // Layer 4 (idx 3): Staves Overlaid with Gold
+  const yS=baseY+4+dyStaves;
+  const layerStaves='<g class="'+cls(3)+'" data-hsx-pick="ark-explode:3" role="button" tabindex="0" aria-pressed="'+(sel===3)+'" aria-label="'+esc(b.layers[3].name)+'">'
+    // Back stave
+    +'<line x1="60" y1="'+(yS-40).toFixed(1)+'" x2="274" y2="'+(yS+24).toFixed(1)+'" stroke="var(--hsx-gold-lo)" stroke-width="7.5" stroke-linecap="round"/>'
+    +'<line x1="60" y1="'+(yS-40).toFixed(1)+'" x2="274" y2="'+(yS+24).toFixed(1)+'" stroke="var(--hsx-gold-mid)" stroke-width="4.5" stroke-linecap="round"/>'
+    // Front stave
+    +'<line x1="36" y1="'+(yS-12).toFixed(1)+'" x2="254" y2="'+(yS+54).toFixed(1)+'" stroke="var(--hsx-gold-lo)" stroke-width="8.5" stroke-linecap="round"/>'
+    +'<line x1="36" y1="'+(yS-12).toFixed(1)+'" x2="254" y2="'+(yS+54).toFixed(1)+'" stroke="var(--hsx-gold-hi)" stroke-width="5" stroke-linecap="round"/>'
+    +badge(3,254,yS+52,272,248)+'</g>';
+  // Layer 3 (idx 2): Four Rings of Gold
+  const yR=baseY-6+dyRings;
+  const ring=(x,y)=>'<ellipse cx="'+x+'" cy="'+y.toFixed(1)+'" rx="7.5" ry="9" fill="none" stroke="var(--hsx-gold-lo)" stroke-width="4.2"/>'
+    +'<ellipse cx="'+x+'" cy="'+y.toFixed(1)+'" rx="7.5" ry="9" fill="none" stroke="var(--hsx-gold-hi)" stroke-width="2.2"/>';
+  const layerRings='<g class="'+cls(2)+'" data-hsx-pick="ark-explode:2" role="button" tabindex="0" aria-pressed="'+(sel===2)+'" aria-label="'+esc(b.layers[2].name)+'">'
+    +ring(146,yR-22)+ring(226,yR+2)+ring(98,yR+10)+ring(176,yR+34)
+    +badge(2,234,yR+2,232,202)+'</g>';
+  // Layer 5 (idx 4): Pure Gold Overlay & Crown
+  const yG=baseY-46+dyGold;
+  const layerGold='<g class="'+cls(4)+'" data-hsx-pick="ark-explode:4" role="button" tabindex="0" aria-pressed="'+(sel===4)+'" aria-label="'+esc(b.layers[4].name)+'">'
+    +isoBox(yG,50,1.0,'var(--hsx-gold-face)','var(--hsx-gold-mid)','var(--hsx-gold-lo)','var(--hsx-gold-hi)')
+    // Raised crown molding rim around top
+    +isoBox(yG-6,7,1.05,'var(--hsx-gold-hi)','var(--hsx-gold-mid)','var(--hsx-gold-lo)','var(--hsx-gold-hi)')
+    // Inner gold cavity accent
+    +isoBox(yG-4,1,0.88,'var(--hsx-gold-lo)','var(--hsx-gold-lo)','var(--hsx-gold-lo)','var(--hsx-gold-hi)')
+    +badge(4,232,yG+12,182,156)+'</g>';
+  // Layer 2 (idx 1): The Mercy Seat (Pure Gold Lid)
+  const yM=baseY-54+dyMercy;
+  const layerMercy='<g class="'+cls(1)+'" data-hsx-pick="ark-explode:1" role="button" tabindex="0" aria-pressed="'+(sel===1)+'" aria-label="'+esc(b.layers[1].name)+'">'
+    +isoBox(yM,10,1.03,'var(--hsx-gold-hi)','var(--hsx-gold-mid)','var(--hsx-gold-lo)','var(--hsx-bright)')
+    +badge(1,232,yM+4,122,108)+'</g>';
+  // Layer 1 (idx 0): Two Cherubims of Beaten Gold
+  const yC=baseY-56+dyCherub;
+  const layerCherub='<g class="'+cls(0)+'" data-hsx-pick="ark-explode:0" role="button" tabindex="0" aria-pressed="'+(sel===0)+'" aria-label="'+esc(b.layers[0].name)+'">'
+    // Left cherubim (kneeling/standing on left side of mercy seat, wings arching high right)
+    +'<path d="M116,'+(yC+4).toFixed(1)+' C112,'+(yC-12).toFixed(1)+' 116,'+(yC-28).toFixed(1)+' 128,'+(yC-32).toFixed(1)+' C144,'+(yC-38).toFixed(1)+' 162,'+(yC-26).toFixed(1)+' 166,'+(yC-14).toFixed(1)+' C152,'+(yC-16).toFixed(1)+' 138,'+(yC-12).toFixed(1)+' 128,'+(yC+4).toFixed(1)+' Z" fill="var(--hsx-gold-hi)" stroke="var(--hsx-gold-lo)" stroke-width="1.4" stroke-linejoin="round"/>'
+    +'<path d="M122,'+(yC+2).toFixed(1)+' C120,'+(yC-20).toFixed(1)+' 132,'+(yC-42).toFixed(1)+' 158,'+(yC-36).toFixed(1)+' C146,'+(yC-26).toFixed(1)+' 136,'+(yC-16).toFixed(1)+' 128,'+(yC+2).toFixed(1)+' Z" fill="var(--hsx-gold-mid)" stroke="var(--hsx-gold-hi)" stroke-width="1.2"/>'
+    +'<circle cx="131" cy="'+(yC-14).toFixed(1)+'" r="4.8" fill="var(--hsx-gold-hi)" stroke="var(--hsx-gold-lo)" stroke-width="1.2"/>'
+    // Right cherubim (facing left toward mercy seat, wings arching high left)
+    +'<path d="M210,'+(yC+12).toFixed(1)+' C214,'+(yC-4).toFixed(1)+' 210,'+(yC-22).toFixed(1)+' 198,'+(yC-28).toFixed(1)+' C182,'+(yC-36).toFixed(1)+' 166,'+(yC-26).toFixed(1)+' 162,'+(yC-12).toFixed(1)+' C176,'+(yC-14).toFixed(1)+' 190,'+(yC-8).toFixed(1)+' 198,'+(yC+10).toFixed(1)+' Z" fill="var(--hsx-gold-hi)" stroke="var(--hsx-gold-lo)" stroke-width="1.4" stroke-linejoin="round"/>'
+    +'<path d="M204,'+(yC+10).toFixed(1)+' C206,'+(yC-14).toFixed(1)+' 194,'+(yC-38).toFixed(1)+' 168,'+(yC-34).toFixed(1)+' C180,'+(yC-22).toFixed(1)+' 190,'+(yC-12).toFixed(1)+' 198,'+(yC+10).toFixed(1)+' Z" fill="var(--hsx-gold-mid)" stroke="var(--hsx-gold-hi)" stroke-width="1.2"/>'
+    +'<circle cx="195" cy="'+(yC-8).toFixed(1)+'" r="4.8" fill="var(--hsx-gold-hi)" stroke="var(--hsx-gold-lo)" stroke-width="1.2"/>'
+    // Wingtip glow between cherubims
+    +'<ellipse cx="163" cy="'+(yC-26).toFixed(1)+'" rx="12" ry="6" fill="var(--hsx-gold-hi)" opacity=".28"/>'
+    +badge(0,210,yC-14,62,60)+'</g>';
+  return '<svg viewBox="0 0 360 356" role="group" aria-label="'+esc(b.ui.pick)+'">'
+    +guides+layerWood+layerStaves+layerRings+layerGold+layerMercy+layerCherub+'</svg>';
+}
+function hsxArkInsideSVG(b){
+  const sel=HSX.arkInside;
+  // Open gold-rimmed Ark cutaway frame
+  const frame='<rect x="10" y="14" width="340" height="172" rx="14" fill="color-mix(in srgb,var(--hsx-gold) 7%,var(--paper))" stroke="var(--hsx-gold)" stroke-width="2"/>'
+    +'<rect x="16" y="20" width="328" height="160" rx="10" fill="none" stroke="color-mix(in srgb,var(--hsx-gold) 45%,var(--line))" stroke-width="1" stroke-dasharray="4 3"/>';
+  const icons=[
+    // 0: Two Tables of Stone
+    '<g transform="translate(74,40)"><path d="M-26,64 L-26,16 A12,12 0 0 1 -2,16 L-2,64 Z" fill="var(--hsx-gold-face)" stroke="var(--hsx-gold)" stroke-width="1.8"/><path d="M2,64 L2,16 A12,12 0 0 1 26,16 L26,64 Z" fill="var(--hsx-gold-face)" stroke="var(--hsx-gold)" stroke-width="1.8"/>'
+    +'<path d="M-20,26 H-8 M-20,34 H-8 M-20,42 H-8 M-20,50 H-8 M8,26 H20 M8,34 H20 M8,42 H20 M8,50 H20" stroke="var(--hsx-text)" stroke-width="1.6" stroke-linecap="round"/></g>',
+    // 1: Golden Pot of Manna
+    '<g transform="translate(180,40)"><ellipse cx="0" cy="14" rx="13" ry="4" fill="var(--hsx-gold-hi)" stroke="var(--hsx-gold-lo)" stroke-width="1.4"/><circle cx="0" cy="9" r="3.5" fill="var(--hsx-gold-hi)" stroke="var(--hsx-gold-lo)" stroke-width="1.2"/>'
+    +'<path d="M-11,16 C-22,26 -24,48 -14,62 L14,62 C24,48 22,26 11,16 Z" fill="var(--hsx-gold-mid)" stroke="var(--hsx-gold-hi)" stroke-width="1.6"/>'
+    +'<path d="M-16,26 C-26,26 -26,42 -17,44 M16,26 C26,26 26,42 17,44" fill="none" stroke="var(--hsx-gold-hi)" stroke-width="2.2" stroke-linecap="round"/>'
+    +'<line x1="-16" y1="38" x2="16" y2="38" stroke="var(--hsx-gold-hi)" stroke-width="1.4" opacity=".8"/></g>',
+    // 2: Aaron's Rod That Budded
+    '<g transform="translate(286,40)"><line x1="-18" y1="62" x2="16" y2="12" stroke="var(--hsx-wood-hi)" stroke-width="4.5" stroke-linecap="round"/>'
+    +'<circle cx="14" cy="14" r="5" fill="var(--hsx-gold-hi)" stroke="var(--hsx-gold-lo)" stroke-width="1.2"/>'
+    +'<circle cx="3" cy="24" r="4.5" fill="var(--hsx-gold-hi)" stroke="var(--hsx-gold-lo)" stroke-width="1.2"/>'
+    +'<circle cx="18" cy="28" r="4.2" fill="var(--hsx-gold-mid)" stroke="var(--hsx-gold-hi)" stroke-width="1.2"/>'
+    +'<path d="M-2,36 C-12,30 -16,38 -6,42 M6,28 C16,24 18,34 8,36" fill="var(--hsx-gold-hi)" stroke="var(--hsx-gold-lo)" stroke-width="1.1"/></g>'
+  ];
+  const bx=[24,130,236];
+  const bays=b.items.map((it,k)=>{
+    const x=bx[k], cx=x+50;
+    return '<g class="hsx-in-bay'+(k===sel?' on':'')+'" data-hsx-pick="ark-inside:'+k+'" role="button" tabindex="0" aria-pressed="'+(k===sel)+'" aria-label="'+esc(it.name)+'">'
+      +'<rect class="hsx-in-box" x="'+x+'" y="28" width="100" height="144" rx="10"/>'
+      +icons[k]
+      +(it.label.length>13?(()=>{const sp=it.label.lastIndexOf(' ',14);const a=sp>0?it.label.slice(0,sp):it.label, z=sp>0?it.label.slice(sp+1):'';return '<text class="hsx-in-lab" x="'+cx+'" y="128" text-anchor="middle">'+esc(a)+'</text>'+(z?'<text class="hsx-in-lab" x="'+cx+'" y="142" text-anchor="middle">'+esc(z)+'</text>':'');})():'<text class="hsx-in-lab" x="'+cx+'" y="134" text-anchor="middle">'+esc(it.label)+'</text>')
+      +'<text class="hsx-in-sub" x="'+cx+'" y="158" text-anchor="middle">'+esc(it.sub.split(';')[0])+'</text></g>';
+  }).join('');
+  return '<svg viewBox="0 0 360 198" role="group" aria-label="'+esc(b.ui.pick)+'">'+frame+bays+'</svg>';
+}
+const HSX_JY=[296,244,192,140,88,36]; // Stop 1 at bottom (South: Sinai) -> Stop 6 at top (North: Jerusalem)
+function hsxArkJourneySVG(b){
+  const sel=HSX.arkJourney, cx=46;
+  const links=[0,1,2,3,4].map(k=>{
+    const y1=HSX_JY[k]-18, y2=HSX_JY[k+1]+18, bow=k%2?18:-18;
+    const d='M'+cx+' '+y1+' C'+(cx+bow)+' '+(y1-10)+' '+(cx+bow)+' '+(y2+10)+' '+cx+' '+y2;
+    return '<path class="hsx-jline'+((k===sel||k+1===sel)?' on':'')+'" d="'+d+'" aria-hidden="true"/>';
+  }).join('');
+  const compass='<g aria-hidden="true"><rect x="314" y="10" width="38" height="44" rx="10" fill="var(--paper)" stroke="color-mix(in srgb,var(--hsx-gold) 50%,var(--line))" stroke-width="1.2"/>'
+    +'<text class="hsx-jcomp" x="333" y="28" text-anchor="middle">'+esc(b.ui.north)+'</text>'
+    +'<text class="hsx-jcomp" x="333" y="45" text-anchor="middle" opacity=".7">'+esc(b.ui.south)+'</text></g>';
+  const nodes=b.stops.map((st,k)=>{
+    const y=HSX_JY[k];
+    return '<g class="hsx-enode'+(k===sel?' on':'')+'" data-hsx-pick="ark-journey:'+k+'" role="button" tabindex="0" aria-pressed="'+(k===sel)+'" aria-label="'+esc(st.name)+'">'
+      +'<rect class="hsx-hitbox" x="8" y="'+(y-24)+'" width="292" height="48" rx="12"/>'
+      +'<circle class="hsx-disc" cx="'+cx+'" cy="'+y+'" r="17"/>'
+      +'<text class="hsx-n" x="'+cx+'" y="'+(y+5)+'" text-anchor="middle" style="font-size:14px">'+esc(st.num)+'</text>'
+      +'<text class="hsx-elab" x="76" y="'+(y-2)+'" style="font-size:13.5px">'+esc(st.label)+'</text>'
+      +'<text class="hsx-eref" x="76" y="'+(y+14)+'" style="font-size:11.5px">'+esc(st.ref)+'</text></g>';
+  }).join('');
+  return '<svg viewBox="0 0 360 332" role="group" aria-label="'+esc(b.ui.pick)+'">'+links+compass+nodes+'</svg>';
+}
 function hsxBlock(b,si,bi){
+  if(b.name==='ark-explode'){
+    const sel=HSX.arkLayer, pct=HSX.arkExplode;
+    const picks=b.layers.map((ly,k)=>'<button type="button" class="hsx-pk" data-hsx-pick="ark-explode:'+k+'" aria-pressed="'+(k===sel)+'">'+esc(ly.short)+'</button>').join('');
+    return '<div class="hsx" data-hsx="ark-explode" data-si="'+si+'" data-bi="'+bi+'"><p class="hsx-etitle">'+esc(b.ui.title)+'</p><p class="hsx-hint" style="text-align:center">'+esc(b.ui.hint)+'</p>'
+      +'<div class="hsx-ark-ctrl"><div class="hsx-ark-tog" role="group" aria-label="'+esc(b.ui.slider)+'">'
+      +'<button type="button" class="hsx-ark-tb" data-ark-mode="0" aria-pressed="'+(pct===0)+'">'+esc(b.ui.assembled)+'</button>'
+      +'<button type="button" class="hsx-ark-tb" data-ark-mode="100" aria-pressed="'+(pct===100)+'">'+esc(b.ui.exploded)+'</button></div>'
+      +'<label class="hsx-ark-sl"><input type="range" class="hsx-ark-range" min="0" max="100" value="'+pct+'" aria-label="'+esc(b.ui.slider)+'"/><span class="hsx-ark-pct">'+pct+'%</span></label></div>'
+      +'<div class="hsx-svg">'+hsxArkExplodeSVG(b)+'</div>'
+      +'<div class="hsx-ark-dims"><strong>'+esc(b.ui.dimTitle)+'</strong><span class="cubits">'+esc(b.ui.dimCubits)+'</span><span>'+esc(b.ui.dimMetric)+'</span></div>'
+      +'<div class="hsx-picks" role="group" aria-label="'+esc(b.ui.pick)+'">'+picks+'</div><div class="hsx-detail" aria-live="polite"></div></div>';
+  }
+  if(b.name==='ark-inside'){
+    const sel=HSX.arkInside;
+    const picks=b.items.map((it,k)=>'<button type="button" class="hsx-pk" data-hsx-pick="ark-inside:'+k+'" aria-pressed="'+(k===sel)+'">'+esc(it.short)+'</button>').join('');
+    return '<div class="hsx" data-hsx="ark-inside" data-si="'+si+'" data-bi="'+bi+'"><p class="hsx-etitle">'+esc(b.ui.title)+'</p><p class="hsx-hint" style="text-align:center">'+esc(b.ui.hint)+'</p><div class="hsx-svg">'+hsxArkInsideSVG(b)+'</div><div class="hsx-picks" role="group" aria-label="'+esc(b.ui.pick)+'">'+picks+'</div><div class="hsx-detail" aria-live="polite"></div></div>';
+  }
+  if(b.name==='ark-journey'){
+    const sel=HSX.arkJourney;
+    const picks=b.stops.map((st,k)=>'<button type="button" class="hsx-pk" data-hsx-pick="ark-journey:'+k+'" aria-pressed="'+(k===sel)+'">'+esc(st.short)+'</button>').join('');
+    return '<div class="hsx" data-hsx="ark-journey" data-si="'+si+'" data-bi="'+bi+'"><p class="hsx-etitle">'+esc(b.ui.title)+'</p><p class="hsx-hint" style="text-align:center">'+esc(b.ui.hint)+'</p><div class="hsx-svg">'+hsxArkJourneySVG(b)+'</div><div class="hsx-picks" role="group" aria-label="'+esc(b.ui.pick)+'">'+picks+'</div><div class="hsx-detail" aria-live="polite"></div></div>';
+  }
   if(b.name==='eden'){
     const sel=HSX.eden;
     const picks=b.stages.map((st,k)=>'<button type="button" class="hsx-pk" data-hsx-pick="eden:'+k+'" aria-pressed="'+(k===sel)+'">'+esc(st.short)+'</button>').join('');
@@ -5023,12 +5220,34 @@ function hsxBlock(b,si,bi){
 }
 function hsxRoots(){ return [...document.querySelectorAll('#studyBody .hsx')]; }
 function hsxData(el){ const s=STUDY; try{ return s.sections[+el.dataset.si].blocks[+el.dataset.bi]; }catch(e){ return null; } }
+function hsxVerseCards(verses,tx){
+  return '<div class="hsx-cards eden">'+verses.map((r,i)=>'<div class="hsx-card"><div class="hsx-cd"><button type="button" class="gsref" data-cr-read="'+esc(r)+'">'+esc(sgLabel(r))+'</button></div><p class="v">'+sgHTML(tx[i].text)+'</p><span class="hsx-cite">'+hsxVer(tx[i].dir)+'</span></div>').join('')+'</div>';
+}
 async function hsxDetail(el){
   const b=hsxData(el); if(!b) return; const box=el.querySelector('.hsx-detail'); const tok=++HSX_TOK; el._tok=tok;
+  if(b.name==='ark-explode'){
+    const ly=b.layers[HSX.arkLayer];
+    const tx=await Promise.all(ly.verses.map(r=>sgText(r))); if(el._tok!==tok) return;
+    const term=ly.term?'<div class="hsx-terms"><div class="hsx-term"><span class="hsx-tw" lang="he" dir="rtl">'+esc(ly.term.w)+'</span><span class="hsx-cht">'+esc(ly.term.tr)+'</span><span class="hsx-chg">'+esc(ly.term.g)+'</span></div></div>':'';
+    box.innerHTML='<div class="hsx-dh">'+esc(ly.name)+'</div>'+term+'<p class="sgprose hsx-note">'+esc(ly.note)+'</p>'+hsxVerseCards(ly.verses,tx);
+    return;
+  }
+  if(b.name==='ark-inside'){
+    const it=b.items[HSX.arkInside];
+    const tx=await Promise.all(it.verses.map(r=>sgText(r))); if(el._tok!==tok) return;
+    box.innerHTML='<div class="hsx-dh">'+esc(it.name)+'</div><p class="sgprose hsx-note">'+esc(it.note)+'</p>'+hsxVerseCards(it.verses,tx);
+    return;
+  }
+  if(b.name==='ark-journey'){
+    const st=b.stops[HSX.arkJourney];
+    const tx=await Promise.all(st.verses.map(r=>sgText(r))); if(el._tok!==tok) return;
+    box.innerHTML='<div class="hsx-dh">'+esc(st.name)+'</div><p class="sgprose hsx-note">'+esc(st.note)+'</p>'+hsxVerseCards(st.verses,tx);
+    return;
+  }
   if(b.name==='eden'){
     const st=b.stages[HSX.eden];
     const tx=await Promise.all(st.verses.map(r=>sgText(r))); if(el._tok!==tok) return;
-    box.innerHTML='<div class="hsx-dh">'+esc(st.name)+'</div><div class="hsx-terms" role="group" aria-label="'+esc(b.ui.terms)+'">'+st.terms.map(w=>'<div class="hsx-term"><span class="hsx-tw" lang="'+esc(w.lang)+'"'+(w.lang==='he'?' dir="rtl"':'')+'>'+esc(w.w)+'</span><span class="hsx-cht">'+esc(w.tr)+'</span><span class="hsx-chg">'+esc(w.g)+'</span></div>').join('')+'</div><p class="sgprose hsx-note">'+esc(st.note)+'</p><div class="hsx-cards eden">'+st.verses.map((r,i)=>'<div class="hsx-card"><div class="hsx-cd"><button type="button" class="gsref" data-cr-read="'+esc(r)+'">'+esc(sgLabel(r))+'</button></div><p class="v">'+sgHTML(tx[i].text)+'</p><span class="hsx-cite">'+hsxVer(tx[i].dir)+'</span></div>').join('')+'</div>';
+    box.innerHTML='<div class="hsx-dh">'+esc(st.name)+'</div><div class="hsx-terms" role="group" aria-label="'+esc(b.ui.terms)+'">'+st.terms.map(w=>'<div class="hsx-term"><span class="hsx-tw" lang="'+esc(w.lang)+'"'+(w.lang==='he'?' dir="rtl"':'')+'>'+esc(w.w)+'</span><span class="hsx-cht">'+esc(w.tr)+'</span><span class="hsx-chg">'+esc(w.g)+'</span></div>').join('')+'</div><p class="sgprose hsx-note">'+esc(st.note)+'</p>'+hsxVerseCards(st.verses,tx);
     return;
   }
   if(b.name==='mirror'){
@@ -5041,15 +5260,45 @@ async function hsxDetail(el){
   }
 }
 function hsxDraw(el,refocus){
-  const b=hsxData(el); if(!b) return; const flood=b.name==='flood', eden=b.name==='eden', sel=eden?HSX.eden:flood?HSX.flood:HSX.mirror;
-  el.querySelector('.hsx-svg').innerHTML=eden?hsxEdenSVG(b):flood?hsxFloodSVG(b):hsxMirrorSVG(b);
+  const b=hsxData(el); if(!b) return;
+  let sel=0, svg='';
+  if(b.name==='ark-explode'){ sel=HSX.arkLayer; svg=hsxArkExplodeSVG(b); }
+  else if(b.name==='ark-inside'){ sel=HSX.arkInside; svg=hsxArkInsideSVG(b); }
+  else if(b.name==='ark-journey'){ sel=HSX.arkJourney; svg=hsxArkJourneySVG(b); }
+  else if(b.name==='eden'){ sel=HSX.eden; svg=hsxEdenSVG(b); }
+  else if(b.name==='flood'){ sel=HSX.flood; svg=hsxFloodSVG(b); }
+  else { sel=HSX.mirror; svg=hsxMirrorSVG(b); }
+  el.querySelector('.hsx-svg').innerHTML=svg;
   el.querySelectorAll('.hsx-pk').forEach((x,k)=>x.setAttribute('aria-pressed',String(k===sel)));
   if(refocus){ const f=el.querySelector('.hsx-svg [data-hsx-pick="'+refocus+'"]'); if(f) f.focus({preventScroll:true}); }
   hsxDetail(el);
 }
+function hsxArkSetExplode(el,val){
+  const b=hsxData(el); if(!b||b.name!=='ark-explode') return;
+  HSX.arkExplode=Math.max(0,Math.min(100,Math.round(+val||0)));
+  const r=el.querySelector('.hsx-ark-range'); if(r && +r.value!==HSX.arkExplode) r.value=String(HSX.arkExplode);
+  const p=el.querySelector('.hsx-ark-pct'); if(p) p.textContent=HSX.arkExplode+'%';
+  el.querySelectorAll('[data-ark-mode]').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.arkMode===HSX.arkExplode)));
+  el.querySelector('.hsx-svg').innerHTML=hsxArkExplodeSVG(b);
+}
 function hsxInit(){ hsxRoots().forEach(el=>hsxDetail(el)); }
-function hsxPick(t){ const [name,k]=t.dataset.hsxPick.split(':'); HSX[name]=+k; const el=t.closest('.hsx'); if(el) hsxDraw(el, t.closest('svg')?t.dataset.hsxPick:null); }
-$('#studyBody').addEventListener('click',e=>{ const t=e.target.closest('[data-hsx-pick]'); if(t){ e.preventDefault(); hsxPick(t); } });
+function hsxPick(t){
+  const [name,k]=t.dataset.hsxPick.split(':');
+  if(name==='ark-explode') HSX.arkLayer=+k;
+  else if(name==='ark-inside') HSX.arkInside=+k;
+  else if(name==='ark-journey') HSX.arkJourney=+k;
+  else HSX[name]=+k;
+  const el=t.closest('.hsx'); if(el) hsxDraw(el, t.closest('svg')?t.dataset.hsxPick:null);
+}
+$('#studyBody').addEventListener('click',e=>{
+  const m=e.target.closest('[data-ark-mode]'); if(m){ e.preventDefault(); const el=m.closest('.hsx'); if(el) hsxArkSetExplode(el,m.dataset.arkMode); return; }
+  const t=e.target.closest('[data-hsx-pick]'); if(t){ e.preventDefault(); hsxPick(t); }
+});
+$('#studyBody').addEventListener('input',e=>{
+  if(e.target && e.target.classList && e.target.classList.contains('hsx-ark-range')){
+    const el=e.target.closest('.hsx'); if(el) hsxArkSetExplode(el,e.target.value);
+  }
+});
 $('#studyBody').addEventListener('keydown',e=>{ if(e.key!=='Enter'&&e.key!==' ') return; const t=e.target.closest&&e.target.closest('g[data-hsx-pick]'); if(t){ e.preventDefault(); hsxPick(t); } });
 const dnIcon=()=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 4 6 4 9s-4 4-4 9M16 3c0 5-4 6-4 9s4 4 4 9"/></svg>';
 async function renderStudy(){

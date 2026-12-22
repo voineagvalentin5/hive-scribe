@@ -2,7 +2,9 @@
   "studies": [
     {
       "id": "oneness-of-god",
-      "title": "The Oneness of God", "es_title": "La unicidad de Dios", "fr_title": "L’unicité de Dieu",
+      "title": "The Oneness of God",
+      "es_title": "La unicidad de Dios",
+      "fr_title": "L’unicité de Dieu",
       "author": "David K. Bernard",
       "work": "The Oneness of God",
       "publisher": "Word Aflame Press",
@@ -57,6 +59,22 @@
       "es_blurb": "El Edén, el tabernáculo, el velo rasgado y la Nueva Jerusalén. Toca las cuatro etapas doradas del camino de regreso al árbol de la vida.",
       "fr_blurb": "Éden, le tabernacle, le voile déchiré et la Nouvelle Jérusalem. Touchez les quatre étapes dorées du chemin de retour vers l’arbre de vie.",
       "file": "eden-new-jerusalem.json"
+    },
+    {
+      "id": "ark-of-the-covenant",
+      "title": "The Ark of the Covenant",
+      "es_title": "El Arca del Pacto",
+      "fr_title": "L’Arche de l’Alliance",
+      "author": "Original lesson notes for Hive Scribe",
+      "work": "The Ark of the Covenant",
+      "publisher": "Codex Hive Labs",
+      "year": 2026,
+      "lessons": 0,
+      "format": "article",
+      "blurb": "Exploding architecture of the Ark, what rested inside, its south-to-north journey from Sinai to Jerusalem, and the mercy seat fulfilled in Christ.",
+      "es_blurb": "Arquitectura despiezada del Arca, lo que reposaba dentro, su recorrido de sur a norte desde Sinaí hasta Jerusalén y la cubierta cumplida en Cristo.",
+      "fr_blurb": "Architecture éclatée de l’Arche, ce qui reposait dedans, son parcours du Sinaï à Jérusalem et le propitiatoire accompli en Christ.",
+      "file": "ark-of-the-covenant.json"
     },
     {
       "id": "daniel-70-weeks",
