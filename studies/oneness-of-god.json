@@ -7,7 +7,7 @@
   "publisher": "Word Aflame Press",
   "year": 1983,
   "viewpoint": "Apostolic / Oneness Pentecostal",
-  "disclaimer": "These lessons present the position of David K. Bernard, The Oneness of God (Word Aflame Press, 1983). The summaries are original study notes written for this app; they are not a reproduction of the book and do not quote its wording. Scripture is cited from the World English Bible (public domain). Chapter titles and order follow the book's table of contents.",
+  "disclaimer": "These lessons present the position of David K. Bernard, The Oneness of God (Word Aflame Press, 1983). The summaries are original study notes written for this app; they are not a reproduction of the book and do not quote its wording. Scripture is cited from the King James Version (KJV). Chapter titles and order follow the book's table of contents.",
   "tocSource": "Chapter titles and order were checked against published tables of contents for the Word Aflame Press edition (including publicly listed course outlines of the book). Lessons follow that chapter order. They do not reproduce the book's text.",
   "lessons": [
     {
@@ -50,7 +50,7 @@
         },
         {
           "ref": "Isa.45.5",
-          "note": "“I am the Lord, and there is no other.”",
+          "note": "“I am the LORD, and there is none else.”",
           "highlight": []
         },
         {
@@ -80,7 +80,7 @@
     {
       "id": "2",
       "chapter": 2,
-      "title": "The Nature of God",
+      "title": "Who God Is",
       "summary": "Bernard's position here is that God is one Spirit: invisible, present everywhere, all-knowing, all-powerful, eternal, and unchanging. Visible appearances in Scripture (theophanies) are God making himself known, not a second divine person standing beside him.",
       "verses": [
         {
@@ -110,7 +110,7 @@
           "highlight": []
         },
         {
-          "ref": "Dan.3.25",
+          "ref": "Dan.3.92",
           "note": "A theophany often discussed as “the fourth man in the fire.”",
           "highlight": []
         }
@@ -183,7 +183,7 @@
       "id": "4",
       "chapter": 4,
       "title": "Jesus Is God",
-      "summary": "This lesson presents Bernard's central claim: Jesus is not a second God or a merely exalted man. The Old and New Testaments identify him with the one God. “The Word became flesh,” “in him all the fullness of deity dwells bodily,” and “God was manifested in the flesh” are read as saying that the one God himself came in the person of Jesus.",
+      "summary": "This lesson presents Bernard's central claim: Jesus is not a second God or a merely exalted man. The Old and New Testaments identify him with the one God. “the Word was made flesh,” “in him dwelleth all the fulness of the Godhead bodily,” and “God was manifest in the flesh” are read as saying that the one God himself came in the person of Jesus.",
       "verses": [
         {
           "ref": "Isa.9.6",
@@ -208,7 +208,7 @@
         },
         {
           "ref": "John.1.14",
-          "note": "The Word became flesh.",
+          "note": "The Word was made flesh.",
           "highlight": [
             {
               "wit": "grk",
@@ -219,7 +219,7 @@
         },
         {
           "ref": "Col.2.9",
-          "note": "All the fullness of deity dwells in him bodily.",
+          "note": "In him dwelleth all the fulness of the Godhead bodily.",
           "highlight": [
             {
               "wit": "grk",
@@ -230,7 +230,7 @@
         },
         {
           "ref": "1Tim.3.16",
-          "note": "God was manifested in the flesh (as many manuscripts and this tradition read the verse).",
+          "note": "God was manifest in the flesh (as many manuscripts and this tradition read the verse).",
           "highlight": []
         },
         {
@@ -252,7 +252,7 @@
       ],
       "questions": [
         "Which verse most clearly, in this view, identifies Jesus with the one God?",
-        "How does John 1:1 and 1:14 together support incarnation rather than a second divine being?",
+        "How does John 1:1 and 1:14 together support “the Word was made flesh” (John 1:14) rather than a second God?",
         "What does Colossians 2:9 add that titles alone do not?",
         "How would you answer someone who says Jesus is divine but not the Father?"
       ],
@@ -262,7 +262,7 @@
       "id": "5",
       "chapter": 5,
       "title": "The Son of God",
-      "summary": "Bernard's position is that “Son of God” speaks of the incarnation: God in true, sinless humanity, not an eternal second person begotten before the world. The Son has a beginning in the womb of Mary; the deity of Jesus is the one eternal God, and the sonship is the human mode in which that God came to redeem.",
+      "summary": "Bernard's position is that “Son of God” speaks of God manifest in the flesh: God in true, sinless humanity, not an eternal second person begotten before the world. The Son has a beginning in the womb of Mary; the deity of Jesus is the one eternal God, and the Son is God manifest in the flesh to redeem us.",
       "verses": [
         {
           "ref": "Luke.1.35",
@@ -276,7 +276,7 @@
         },
         {
           "ref": "Heb.1.8",
-          "note": "“Your throne, O God, is forever”—language applied to the Son.",
+          "note": "“Thy throne, O God, is for ever and ever”—language applied to the Son.",
           "highlight": [
             {
               "wit": "grk",
@@ -307,7 +307,7 @@
       "id": "6",
       "chapter": 6,
       "title": "Father, Son, and Holy Ghost",
-      "summary": "This lesson presents Bernard's reading of Father, Son, and Holy Spirit as three manifestations or roles of the one God, not three co-eternal persons. The Father is God in relation to the world and to the incarnation; the Son is God in flesh; the Spirit is God at work in and with the church. Matthew 28:19’s “name” (singular) is set beside Acts 2:38, where the apostles baptize in the name of Jesus.",
+      "summary": "This lesson presents Bernard's reading of Father, Son, and Holy Spirit as three ways the one God has made Himself known: the Father, the Son, and the Holy Ghost, not three co-eternal persons. The Father is God in relation to the world and to His coming in the flesh (1 Timothy 3:16); the Son is God in flesh; the Spirit is God at work in and with the church. Matthew 28:19’s “name” (singular) is set beside Acts 2:38, where the apostles baptize in the name of Jesus.",
       "verses": [
         {
           "ref": "Matt.28.19",
@@ -351,7 +351,7 @@
         "Why does this study stress that Matthew 28:19 says “name,” not “names”?",
         "How does Acts 2:38 relate to Matthew 28:19 in Oneness baptismal practice?",
         "What does it mean, on this view, that the Father is the Holy Spirit?",
-        "Is God limited to three manifestations, or are these the primary ways Scripture speaks?"
+        "Is God limited to these three ways of making Himself known, or are these the primary ways Scripture speaks?"
       ],
       "furtherReading": "Bernard, The Oneness of God, ch. 6"
     },
@@ -363,7 +363,7 @@
       "verses": [
         {
           "ref": "Gen.1.26",
-          "note": "“Let us make humankind.”",
+          "note": "“Let us make man.”",
           "highlight": [
             {
               "wit": "heb",
@@ -410,7 +410,7 @@
       "id": "8",
       "chapter": 8,
       "title": "New Testament Explanations: The Gospels",
-      "summary": "Here Bernard takes up Gospel passages that sound like a conversation between persons: Jesus’ baptism, the voice from heaven, his prayers, the cry from the cross, and the promise of another Comforter. The Oneness explanation is the dual nature of Christ: the man Jesus prays to the Father (the deity), while that same deity is present in Jesus. The Gospels’ “with” and “sent” language is read in that light, not as proof of two divine persons.",
+      "summary": "Here Bernard takes up Gospel passages that sound like a conversation between persons: Jesus’ baptism, the voice from heaven, his prayers, the cry from the cross, and the promise of another Comforter. The Oneness explanation is that Jesus is fully man and fully God (1 Timothy 3:16; Colossians 2:9): as man, Jesus prays to the Father, while God dwells in Him. The Gospels’ “with” and “sent” language is read in that light, not as proof of two divine persons.",
       "verses": [
         {
           "ref": "Matt.3.16",
@@ -429,7 +429,7 @@
         },
         {
           "ref": "Matt.27.46",
-          "note": "“My God, my God, why have you forsaken me?”",
+          "note": "“My God, my God, why hast thou forsaken me?”",
           "highlight": []
         },
         {
@@ -439,7 +439,7 @@
         },
         {
           "ref": "John.10.30",
-          "note": "“I and the Father are one.”",
+          "note": "“I and my Father are one.”",
           "highlight": [
             {
               "wit": "grk",
@@ -450,9 +450,9 @@
         }
       ],
       "questions": [
-        "How does the dual-nature explanation handle the prayers of Jesus?",
+        "How does this study explain the prayers of Jesus, since He is God manifest in the flesh?",
         "What is the Oneness reading of the baptismal scene (voice, dove, and Son)?",
-        "Does “I and the Father are one” mean one in purpose only, or one in identity, in this view?",
+        "Does “I and my Father are one” mean one in purpose only, or one in identity, in this view?",
         "Which Gospel passage still feels most difficult, and why?"
       ],
       "furtherReading": "Bernard, The Oneness of God, ch. 8"
@@ -595,13 +595,13 @@
         },
         {
           "ref": "John.1.14",
-          "note": "The Word became flesh.",
+          "note": "The Word was made flesh.",
           "highlight": []
         }
       ],
       "questions": [
         "Which trinitarian explanation do you now want to re-read beside a Oneness one?",
-        "Does Colossians 2:9, in your judgment, fit better with manifestation or with distinct persons? Why?",
+        "Does Colossians 2:9, in your judgment, fit better with “God was manifest in the flesh” or with distinct persons? Why?",
         "What would change in worship if you took Bernard’s evaluation as true?"
       ],
       "furtherReading": "Bernard, The Oneness of God, ch. 12"
@@ -647,7 +647,7 @@
         },
         {
           "ref": "John.1.14",
-          "note": "The Word became flesh.",
+          "note": "The Word was made flesh.",
           "highlight": []
         }
       ],
