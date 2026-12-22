@@ -1977,9 +1977,9 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <div id="lift" aria-hidden="true"><span class="o"></span><span class="g"></span></div>
 <div class="arm" id="arm"></div>
 <div class="callout" id="callout" role="dialog" aria-modal="true"></div>
-<script src="js/i18n.js?v=20261220-r40"></script>
+<script src="js/i18n.js?v=20261221-r41"></script>
 <script src="js/apibible.config.js?v=20261205-r15"></script>
-<script src="js/plus.js?v=20261221-r41"></script>
+<script src="js/plus.js?v=20261222-r42"></script>
 <script src="kids/stories.js?v=20261214-r33"></script>
 <script src="kids/kids.js?v=20261214-r33"></script>
 <script>
@@ -4113,7 +4113,7 @@ function renderStudyList(ix){
     if(s.format==='article'){
       return `<button type="button" class="sgcard sgfeature" data-open-study="${esc(s.id)}"><span class="sgico" aria-hidden="true">${gsIcon()}</span><span class="sgtxt"><span class="sgt">${esc(title)}</span><span class="sgs">${esc(sgF(s,'blurb')||'')}</span></span></button>`; }
     if(s.format==='course'){
-      return `<button type="button" class="sgcard sgfeature dncourse" data-open-study="${esc(s.id)}"><span class="sgico">${dnIcon()}</span><span class="sgtxt"><span class="sgt">${esc(title)}</span><span class="sgs">${escsgF(s,'blurb')}</span><span class="sgm">${esc(dnT('cardMeta',{n:s.lessons}))}${n?' · '+esc(dnT('prog',{n,m:s.lessons})):''}</span></span></button>`; }
+      return `<button type="button" class="sgcard sgfeature dncourse" data-open-study="${esc(s.id)}"><span class="sgico">${dnIcon()}</span><span class="sgtxt"><span class="sgt">${esc(title)}</span><span class="sgs">${esc(sgF(s,'blurb'))}</span><span class="sgm">${esc(dnT('cardMeta',{n:s.lessons}))}${n?' · '+esc(dnT('prog',{n,m:s.lessons})):''}</span></span></button>`; }
     return `<article class="lesson"><h3>${esc(title)}</h3>
       <div class="study-meta">${esc(s.author)}, <i>${esc(s.work)}</i> (${esc(s.publisher)}, ${s.year}) · ${esc(T('st.nLessons',{n:s.lessons}))}</div>
       <div class="study-prog">${n?esc(dnT('prog',{n,m:s.lessons})):''}</div>
