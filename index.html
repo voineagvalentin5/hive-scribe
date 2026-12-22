@@ -1538,12 +1538,20 @@ body.dn-present .dn-course{max-width:46rem;background:var(--dn-navy)}
 :root{--hsx-wood:#8c5d32;--hsx-wood-hi:#a67243;--hsx-wood-lo:#6a4220;--hsx-gold-hi:#d6b252;--hsx-gold-mid:#b58c2e;--hsx-gold-lo:#8a651a;--hsx-gold-face:#f3e3b4}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--hsx-wood:#7e522b;--hsx-wood-hi:#9c6839;--hsx-wood-lo:#59371b;--hsx-gold-hi:#f3cf6b;--hsx-gold-mid:#d4af37;--hsx-gold-lo:#8f6d1b;--hsx-gold-face:#3a2f16}}
 :root[data-theme=dark]{--hsx-wood:#7e522b;--hsx-wood-hi:#9c6839;--hsx-wood-lo:#59371b;--hsx-gold-hi:#f3cf6b;--hsx-gold-mid:#d4af37;--hsx-gold-lo:#8f6d1b;--hsx-gold-face:#3a2f16}
-.hsx-ark-ctrl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:8px 0 6px}
+.hsx[data-hsx="ark-explode"]{overflow:visible}
+.hsx-ark-track{position:relative;height:210vh;margin:8px 0 6px}
+.hsx-ark-sticky{position:sticky;top:118px;z-index:2;display:flex;flex-direction:column;gap:6px}
+.hsx-ark-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hsx-ark-badge-pct{font:700 12px/1 system-ui,sans-serif;color:var(--hsx-text);padding:5px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--hsx-gold) 45%,var(--line));background:var(--paper);font-variant-numeric:tabular-nums}
 .hsx-ark-tog{display:inline-flex;border:1px solid color-mix(in srgb,var(--hsx-gold) 55%,var(--line));border-radius:999px;padding:2px;background:var(--paper)}
-.hsx-ark-tb{min-height:36px;padding:6px 13px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 13px/1 system-ui,sans-serif;cursor:pointer}
+.hsx-ark-tb{min-height:34px;padding:5px 12px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 12.5px/1 system-ui,sans-serif;cursor:pointer}
 .hsx-ark-tb[aria-pressed=true]{background:var(--hsx-pk-bg);color:var(--hsx-pk-ink)}
 .hsx-ark-tb:focus-visible{outline:2px solid var(--hsx-bright);outline-offset:2px}
-.hsx-ark-sl{display:flex;align-items:center;gap:8px;flex:1 1 160px;max-width:230px;min-width:140px}
+.hsx-ark-stage{position:relative;width:100%;height:min(46vh,380px);min-height:290px;border-radius:14px;overflow:hidden;border:1px solid color-mix(in srgb,var(--hsx-gold) 45%,var(--line));background:#12110e}
+:root[data-theme=light] .hsx-ark-stage{background:#f4efe3}
+.hsx-ark-canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.hsx-ark-canvas:active{cursor:grabbing}
+.hsx-ark-slbar{display:flex;align-items:center;gap:10px;padding:2px 4px}
 .hsx-ark-range{width:100%;accent-color:var(--hsx-gold);cursor:pointer;height:24px}
 .hsx-ark-pct{font:700 12px/1 system-ui,sans-serif;color:var(--hsx-text);min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
 .hsx-ark-guide{fill:none;stroke:var(--hsx-gold);stroke-width:1.1;stroke-dasharray:3 4}
@@ -2010,7 +2018,8 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <div id="lift" aria-hidden="true"><span class="o"></span><span class="g"></span></div>
 <div class="arm" id="arm"></div>
 <div class="callout" id="callout" role="dialog" aria-modal="true"></div>
-<script src="js/i18n.js?v=20261221-r42"></script>
+<script src="js/i18n.js?v=20261221-r43"></script>
+<script src="js/ark3d.js?v=20261221-r43"></script>
 <script src="js/apibible.config.js?v=20261205-r15"></script>
 <script src="js/plus.js?v=20261213-r29"></script>
 <script src="kids/stories.js?v=20261214-r33"></script>
@@ -4995,7 +5004,7 @@ function renderArticle(s){
 }
 // ---------- r38: interactive structure diagrams in article studies (blocks with kind:'diagram') ----------
 // Verses are never stored here: they load from the bundled KJV / LSG 1910 / RVR 1909 data through sgText(), so the text is always the exact edition.
-const HSX={mirror:0, flood:4, eden:0, arkLayer:0, arkExplode:100, arkInside:0, arkJourney:0}; let HSX_TOK=0;
+const HSX={mirror:0, flood:4, eden:0, arkLayer:0, arkExplode:0, arkInside:0, arkJourney:0}; let HSX_TOK=0;
 const hsxVer=d=>({kjv:'KJV',lsg:'LSG 1910',rvr1909:'RVR 1909'})[d]||'';
 function hsxArc(x1,x2,y,ry){ const rx=(x2-x1)/2; return 'M'+x1+' '+y+' A'+rx+' '+ry+' 0 0 1 '+x2+' '+y; }
 function hsxMirrorSVG(b){
@@ -5172,11 +5181,14 @@ function hsxBlock(b,si,bi){
     const sel=HSX.arkLayer, pct=HSX.arkExplode;
     const picks=b.layers.map((ly,k)=>'<button type="button" class="hsx-pk" data-hsx-pick="ark-explode:'+k+'" aria-pressed="'+(k===sel)+'">'+esc(ly.short)+'</button>').join('');
     return '<div class="hsx" data-hsx="ark-explode" data-si="'+si+'" data-bi="'+bi+'"><p class="hsx-etitle">'+esc(b.ui.title)+'</p><p class="hsx-hint" style="text-align:center">'+esc(b.ui.hint)+'</p>'
-      +'<div class="hsx-ark-ctrl"><div class="hsx-ark-tog" role="group" aria-label="'+esc(b.ui.slider)+'">'
-      +'<button type="button" class="hsx-ark-tb" data-ark-mode="0" aria-pressed="'+(pct===0)+'">'+esc(b.ui.assembled)+'</button>'
-      +'<button type="button" class="hsx-ark-tb" data-ark-mode="100" aria-pressed="'+(pct===100)+'">'+esc(b.ui.exploded)+'</button></div>'
-      +'<label class="hsx-ark-sl"><input type="range" class="hsx-ark-range" min="0" max="100" value="'+pct+'" aria-label="'+esc(b.ui.slider)+'"/><span class="hsx-ark-pct">'+pct+'%</span></label></div>'
-      +'<div class="hsx-svg">'+hsxArkExplodeSVG(b)+'</div>'
+      +'<div class="hsx-ark-track"><div class="hsx-ark-sticky">'
+      +'<div class="hsx-ark-head"><span class="hsx-ark-badge-pct">0% · '+esc(b.ui.assembled)+'</span>'
+      +'<div class="hsx-ark-tog" role="group" aria-label="'+esc(b.ui.slider)+'">'
+      +'<button type="button" class="hsx-ark-tb" data-ark-mode="0" aria-pressed="true">'+esc(b.ui.assembled)+'</button>'
+      +'<button type="button" class="hsx-ark-tb" data-ark-mode="100" aria-pressed="false">'+esc(b.ui.exploded)+'</button></div></div>'
+      +'<div class="hsx-ark-stage" role="img" aria-label="'+esc(b.ui.title)+'"><canvas class="hsx-ark-canvas"></canvas></div>'
+      +'<div class="hsx-ark-slbar"><input type="range" class="hsx-ark-range" min="0" max="100" value="'+pct+'" aria-label="'+esc(b.ui.slider)+'"/><span class="hsx-ark-pct">'+pct+'%</span></div>'
+      +'</div></div>'
       +'<div class="hsx-ark-dims"><strong>'+esc(b.ui.dimTitle)+'</strong><span class="cubits">'+esc(b.ui.dimCubits)+'</span><span>'+esc(b.ui.dimMetric)+'</span></div>'
       +'<div class="hsx-picks" role="group" aria-label="'+esc(b.ui.pick)+'">'+picks+'</div><div class="hsx-detail" aria-live="polite"></div></div>';
   }
@@ -5242,11 +5254,34 @@ async function hsxDetail(el){
     box.innerHTML='<div class="hsx-dh">'+esc(P.short)+'</div><div class="hsx-cards'+(sides.length>1?' two':'')+'">'+sides.map((x,i)=>'<div class="hsx-card"><div class="hsx-cd">'+esc(x[1])+' · <button type="button" class="gsref" data-cr-read="'+esc(x[0])+'">'+esc(sgLabel(x[0]))+'</button></div>'+(x[0]==='Gen.8.1'?'<span class="hh" lang="he" dir="rtl">'+esc(b.heb)+'</span>':'')+'<p class="v">'+sgHTML(tx[i].text)+'</p><span class="hsx-cite">'+hsxVer(tx[i].dir)+'</span></div>').join('')+'</div><p class="sgprose hsx-note">'+esc(P.note)+'</p>';
   }
 }
+function hsxMountArk3D(el){
+  const b=hsxData(el); if(!b||b.name!=='ark-explode') return;
+  const boot=()=>{
+    if(!document.body.contains(el)) return;
+    if(window.THREE && window.HS_ARK3D){
+      const inst=window.HS_ARK3D.mount(el,{selectedLayer:HSX.arkLayer,lblFull:b.ui.assembled,lblExp:b.ui.exploded});
+      if(inst) return;
+    }
+    // WebGL unavailable fallback: render architectural SVG cleanly inside stage
+    const st=el.querySelector('.hsx-ark-stage');
+    if(st && !st.querySelector('svg')){ st.style.height='auto'; st.innerHTML='<div class="hsx-svg">'+hsxArkExplodeSVG(b)+'</div>'; }
+  };
+  if(window.THREE) boot();
+  else addEventListener('three-ready', boot, {once:true});
+}
 function hsxDraw(el,refocus){
   const b=hsxData(el); if(!b) return;
+  if(b.name==='ark-explode'){
+    const sel=HSX.arkLayer;
+    el.querySelectorAll('.hsx-pk').forEach((x,k)=>x.setAttribute('aria-pressed',String(k===sel)));
+    const inst=window.HS_ARK3D && window.HS_ARK3D.get(el);
+    if(inst) inst.setLayer(sel);
+    else { const s=el.querySelector('.hsx-svg'); if(s) s.innerHTML=hsxArkExplodeSVG(b); }
+    hsxDetail(el);
+    return;
+  }
   let sel=0, svg='';
-  if(b.name==='ark-explode'){ sel=HSX.arkLayer; svg=hsxArkExplodeSVG(b); }
-  else if(b.name==='ark-inside'){ sel=HSX.arkInside; svg=hsxArkInsideSVG(b); }
+  if(b.name==='ark-inside'){ sel=HSX.arkInside; svg=hsxArkInsideSVG(b); }
   else if(b.name==='ark-journey'){ sel=HSX.arkJourney; svg=hsxArkJourneySVG(b); }
   else if(b.name==='eden'){ sel=HSX.eden; svg=hsxEdenSVG(b); }
   else if(b.name==='flood'){ sel=HSX.flood; svg=hsxFloodSVG(b); }
@@ -5256,15 +5291,17 @@ function hsxDraw(el,refocus){
   if(refocus){ const f=el.querySelector('.hsx-svg [data-hsx-pick="'+refocus+'"]'); if(f) f.focus({preventScroll:true}); }
   hsxDetail(el);
 }
-function hsxArkSetExplode(el,val){
+function hsxArkSetExplode(el,val,fromBtn){
   const b=hsxData(el); if(!b||b.name!=='ark-explode') return;
   HSX.arkExplode=Math.max(0,Math.min(100,Math.round(+val||0)));
+  const inst=window.HS_ARK3D && window.HS_ARK3D.get(el);
+  if(inst){ inst.setExplode(HSX.arkExplode, !!fromBtn); return; }
   const r=el.querySelector('.hsx-ark-range'); if(r && +r.value!==HSX.arkExplode) r.value=String(HSX.arkExplode);
   const p=el.querySelector('.hsx-ark-pct'); if(p) p.textContent=HSX.arkExplode+'%';
   el.querySelectorAll('[data-ark-mode]').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.arkMode===HSX.arkExplode)));
-  el.querySelector('.hsx-svg').innerHTML=hsxArkExplodeSVG(b);
+  const s=el.querySelector('.hsx-svg'); if(s) s.innerHTML=hsxArkExplodeSVG(b);
 }
-function hsxInit(){ hsxRoots().forEach(el=>hsxDetail(el)); }
+function hsxInit(){ hsxRoots().forEach(el=>{ hsxDetail(el); if(el.dataset.hsx==='ark-explode') hsxMountArk3D(el); }); }
 function hsxPick(t){
   const [name,k]=t.dataset.hsxPick.split(':');
   if(name==='ark-explode') HSX.arkLayer=+k;
@@ -5274,7 +5311,7 @@ function hsxPick(t){
   const el=t.closest('.hsx'); if(el) hsxDraw(el, t.closest('svg')?t.dataset.hsxPick:null);
 }
 $('#studyBody').addEventListener('click',e=>{
-  const m=e.target.closest('[data-ark-mode]'); if(m){ e.preventDefault(); const el=m.closest('.hsx'); if(el) hsxArkSetExplode(el,m.dataset.arkMode); return; }
+  const m=e.target.closest('[data-ark-mode]'); if(m){ e.preventDefault(); const el=m.closest('.hsx'); if(el) hsxArkSetExplode(el,m.dataset.arkMode,true); return; }
   const t=e.target.closest('[data-hsx-pick]'); if(t){ e.preventDefault(); hsxPick(t); }
 });
 $('#studyBody').addEventListener('input',e=>{

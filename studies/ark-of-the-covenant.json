@@ -41,7 +41,7 @@
           "text": "[Interactive diagram: Exploding architectural view of the Ark of the Covenant with six tappable layers—Two Cherubims of Beaten Gold, The Mercy Seat, Four Rings of Gold, Staves Overlaid with Gold, Pure Gold Overlay & Crown, and Shittim Wood Frame—plus an Assembled/Exploded toggle and slider.]",
           "ui": {
             "title": "Exploding Architecture of the Ark",
-            "hint": "Slide or toggle Assembled ↔ Exploded, and tap any layer to inspect its Scripture text.",
+            "hint": "Scroll down to explode from full · Drag horizontally to orbit · Tap any layer below.",
             "assembled": "Assembled",
             "exploded": "Exploded",
             "slider": "Explosion separation",
@@ -61,7 +61,7 @@
                 "tr": "keruvim",
                 "g": "cherubims"
               },
-              "note": "Two cherubims of beaten gold stood at the two ends of the mercy seat, beaten out of the same piece of pure gold—wings stretched high covering the mercy seat, faces turned toward one another and downward toward the mercy seat.",
+              "note": "Two cherubims of beaten gold stood at the two ends of the mercy seat, beaten out of one piece with the mercy seat itself (Exodus 25:19; separated slightly in the exploded view only to inspect both parts)—wings stretched high covering the mercy seat, faces turned toward one another and downward toward the mercy seat.",
               "verses": [
                 "Exod.25.18",
                 "Exod.25.19",
@@ -96,7 +96,7 @@
                 "tr": "tabbeoth zahav",
                 "g": "rings of gold"
               },
-              "note": "Four rings of gold were cast and fastened to the four corners of the Ark—two rings on one side and two rings on the other—so the carrying staves could pass cleanly through them.",
+              "note": "Four rings of gold were cast and fastened to the four lower corners (feet) of the Ark—two rings on one side and two rings on the other (Exodus 25:12)—so the carrying staves passed cleanly through them.",
               "verses": [
                 "Exod.25.12"
               ]
@@ -111,7 +111,7 @@
                 "tr": "baddim",
                 "g": "staves / carrying poles"
               },
-              "note": "Long staves of shittim wood overlaid with gold were slid through the rings on both sides and remained in the rings, so the Levites could bear the Ark on their shoulders without touching the chest itself.",
+              "note": "Long staves of shittim wood overlaid with gold were slid through the four corner rings and remained in them without being taken out (Exodus 25:15), so the Levites could bear the Ark on their shoulders without touching the chest.",
               "verses": [
                 "Exod.25.13",
                 "Exod.25.14",
