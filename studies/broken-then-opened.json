@@ -1,0 +1,1338 @@
+{
+ "id": "broken-then-opened",
+ "format": "article",
+ "title": "Broken, Then Opened",
+ "es_title": "Quebrantado, y luego abierto",
+ "fr_title": "Brisé, puis ouvert",
+ "subtitle": "Bread, scales, hopes, pride, and barriers: what Scripture shows giving way before eyes are opened",
+ "author": "Original lesson notes for Hive Scribe",
+ "work": "Broken, Then Opened",
+ "publisher": "Codex Hive Labs",
+ "year": 2026,
+ "lessons": [],
+ "viewpoint": "Scripture-only, Apostolic, KJV-centered.",
+ "disclaimer": "Every Bible quotation in the interactive panels loads directly from the bundled KJV, Louis Segond 1910, or Reina-Valera 1909 text. Tap any verse reference to open it in the reader.",
+ "sections": [
+  {
+   "title": "1. The question",
+   "titleLinks": [],
+   "blocks": [
+    {
+     "kind": "prose",
+     "text": "On the road to Emmaus, the risen Jesus “took bread, and blessed it, and brake, and gave to them. And their eyes were opened, and they knew him” (Luke 24:30–31). In Eden, the woman and the man ate from the tree God had forbidden, “And the eyes of them both were opened, and they knew that they were naked” (Genesis 3:6–7). In both accounts a meal comes first, and then eyes are opened.",
+     "links": [
+      [
+       "Luke 24:30–31",
+       "Luke.24.30"
+      ],
+      [
+       "Genesis 3:6–7",
+       "Gen.3.6"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "This study asks whether Scripture shows that pattern in other places: does something break, or give way, before eyes are opened? Breaking here means any form of breaking, not only the word “break.” A loaf can be broken, but so can a hope, a belief, an expectation, pride, fear, or a barrier between people. So for each passage we ask two things: what broke, and what was then seen?",
+     "links": []
+    },
+    {
+     "kind": "prose",
+     "text": "We also label each passage honestly. “The text says it” means the account itself states both sides: something breaks or gives way, and then someone sees, knows, or has eyes opened. “We are drawing it out” means one of the two sides is our reading, not the wording of the text. A third, short group holds openings where the account names no breaking at all.",
+     "links": []
+    },
+    {
+     "kind": "prose",
+     "text": "One thing is settled before we begin. Scripture does not give a rule that something must break before God opens eyes. It shows a pattern that repeats in some accounts, and it tells us who opens eyes: “The LORD openeth the eyes of the blind” (Psalm 146:8).",
+     "links": [
+      [
+       "Psalm 146:8",
+       "Ps.146.8"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "2. Emmaus: the hope, the bread, and the opened eyes (Luke 24:13–35)",
+   "titleLinks": [
+    [
+     "Luke 24:13–35",
+     "Luke.24.13"
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "prose",
+     "text": "Two disciples were walking to Emmaus, “and they talked together of all these things which had happened” (Luke 24:14). Jesus joined them, “But their eyes were holden that they should not know him” (Luke 24:16). He asked why they were sad.",
+     "links": [
+      [
+       "Luke 24:14",
+       "Luke.24.14"
+      ],
+      [
+       "Luke 24:16",
+       "Luke.24.16"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "Their answer shows what had given way inside them: “But we trusted that it had been he which should have redeemed Israel: and beside all this, to day is the third day since these things were done” (Luke 24:21). They do not use the word “break,” but they speak of a hope in the past tense. They had trusted, and now, as far as they could see, it was over. In that sense their hope had broken before the bread did. That part is our reading of their words, so on its own it would be “We are drawing it out.”",
+     "links": [
+      [
+       "Luke 24:21",
+       "Luke.24.21"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "Jesus answered from Scripture: “Ought not Christ to have suffered these things, and to enter into his glory? And beginning at Moses and all the prophets, he expounded unto them in all the scriptures the things concerning himself” (Luke 24:26–27). Later they remembered, “Did not our heart burn within us, while he talked with us by the way, and while he opened to us the scriptures?” (Luke 24:32).",
+     "links": [
+      [
+       "Luke 24:26–27",
+       "Luke.24.26"
+      ],
+      [
+       "Luke 24:32",
+       "Luke.24.32"
+      ]
+     ]
+    },
+    {
+     "kind": "diagram",
+     "name": "bread-scroll",
+     "text": "[Interactive: A loaf that breaks as you scroll, following the road to Emmaus in four steps: their eyes were holden (Luke 24:16); “we trusted” (Luke 24:21); he took bread and brake it (Luke 24:30); their eyes were opened (Luke 24:31).]",
+     "ui": {
+      "title": "The road to Emmaus",
+      "hint": "Scroll down slowly, or use the buttons, to follow the four steps. The loaf breaks at the third step.",
+      "whole": "Whole loaf",
+      "broken": "Broken bread",
+      "steps": "Steps on the road",
+      "said": "The text says it",
+      "drawn": "We are drawing it out"
+     },
+     "steps": [
+      {
+       "short": "1 · Eyes holden",
+       "ref": "Luke 24:16",
+       "verses": [
+        "Luke.24.16"
+       ],
+       "state": "whole",
+       "note": "Jesus walks with them, but they do not know Him. The loaf is still whole."
+      },
+      {
+       "short": "2 · We trusted",
+       "ref": "Luke 24:21",
+       "verses": [
+        "Luke.24.21"
+       ],
+       "state": "whole",
+       "note": "They speak of their hope in the past tense: “we trusted.” We read this as a hope that had broken, before the bread did. Label: We are drawing it out."
+      },
+      {
+       "short": "3 · Bread broken",
+       "ref": "Luke 24:30",
+       "verses": [
+        "Luke.24.30"
+       ],
+       "state": "broken",
+       "note": "At the table He took bread, blessed it, brake it, and gave it to them. The loaf breaks."
+      },
+      {
+       "short": "4 · Eyes opened",
+       "ref": "Luke 24:31",
+       "verses": [
+        "Luke.24.31"
+       ],
+       "state": "broken",
+       "note": "Their eyes were opened, and they knew Him. What broke: the bread. What was then seen: Jesus Himself. Label: The text says it."
+      }
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "At the table, “he took bread, and blessed it, and brake, and gave to them. And their eyes were opened, and they knew him; and he vanished out of their sight” (Luke 24:30–31). When they told the others, they said “how he was known of them in breaking of bread” (Luke 24:35). Here the text itself says the bread was broken and that their eyes were opened, in that order. What broke: the bread. What was then seen: Jesus Himself, known by them. Label: The text says it.",
+     "links": [
+      [
+       "Luke 24:30–31",
+       "Luke.24.30"
+      ],
+      [
+       "Luke 24:35",
+       "Luke.24.35"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "The risen Lord they recognized was not a spirit. That same evening He stood among the disciples, who “supposed that they had seen a spirit” (Luke 24:37). He answered, “Behold my hands and my feet, that it is I myself: handle me, and see; for a spirit hath not flesh and bones, as ye see me have” (Luke 24:39), and “he took it, and did eat before them” (Luke 24:43). Then “opened he their understanding, that they might understand the scriptures” (Luke 24:45).",
+     "links": [
+      [
+       "Luke 24:37",
+       "Luke.24.37"
+      ],
+      [
+       "Luke 24:39",
+       "Luke.24.39"
+      ],
+      [
+       "Luke 24:43",
+       "Luke.24.43"
+      ],
+      [
+       "Luke 24:45",
+       "Luke.24.45"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "3. Two meals: taken, and received (Genesis 3:1–11; Luke 24:30–31)",
+   "titleLinks": [
+    [
+     "Genesis 3:1–11",
+     "Gen.3.1"
+    ],
+    [
+     "Luke 24:30–31",
+     "Luke.24.30"
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "prose",
+     "text": "God had commanded the man, “But of the tree of the knowledge of good and evil, thou shalt not eat of it: for in the day that thou eatest thereof thou shalt surely die” (Genesis 2:17). The serpent said, “your eyes shall be opened, and ye shall be as gods, knowing good and evil” (Genesis 3:5).",
+     "links": [
+      [
+       "Genesis 2:17",
+       "Gen.2.17"
+      ],
+      [
+       "Genesis 3:5",
+       "Gen.3.5"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "“And when the woman saw that the tree was good for food, and that it was pleasant to the eyes, and a tree to be desired to make one wise, she took of the fruit thereof, and did eat, and gave also unto her husband with her; and he did eat. And the eyes of them both were opened, and they knew that they were naked” (Genesis 3:6–7).",
+     "links": [
+      [
+       "Genesis 3:6–7",
+       "Gen.3.6"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "What broke: God’s command. God had said, “thou shalt not eat of it” (Genesis 2:17); they ate, and afterward the LORD asked the man, “Hast thou eaten of the tree, whereof I commanded thee that thou shouldest not eat?” (Genesis 3:11). A command that is not kept is broken, and later Scripture calls what they did disobedience: “For as by one man’s disobedience many were made sinners” (Romans 5:19). What was then seen: that they were naked. Their eyes were opened, but what they saw led to hiding: they heard the voice of the LORD God and “hid themselves from the presence of the LORD God” (Genesis 3:8). Label: The text says it. The account tells that they ate what God had commanded them not to eat, and, in the next verse, that the eyes of them both were opened. The two meals are still very different: in Eden the eyes were opened to nakedness and shame; at Emmaus they were opened to know the risen Jesus.",
+     "links": [
+      [
+       "Genesis 2:17",
+       "Gen.2.17"
+      ],
+      [
+       "Genesis 3:11",
+       "Gen.3.11"
+      ],
+      [
+       "Romans 5:19",
+       "Rom.5.19"
+      ],
+      [
+       "Genesis 3:8",
+       "Gen.3.8"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "Set the two meals side by side. In Eden the fruit was taken against God’s word; at Emmaus the bread was received from the Lord’s hand, “and gave to them.” In Eden the opened eyes saw nakedness and shame; at Emmaus the opened eyes knew the risen Jesus. Eve “saw that the tree was good” before she ate; the Emmaus disciples could not see who was with them until He broke the bread.",
+     "links": []
+    }
+   ]
+  },
+  {
+   "title": "4. Where the text says it",
+   "titleLinks": [],
+   "blocks": [
+    {
+     "kind": "prose",
+     "text": "In these accounts the text itself tells of something broken, crushed, torn, or falling away, and then tells of someone seeing, or of eyes opened. Each one is listed with what broke and what was then seen.",
+     "links": []
+    },
+    {
+     "kind": "prose",
+     "text": "Balaam (Numbers 22:22–31). Balaam was riding his ass, and the angel of the LORD stood in the way with a drawn sword, but Balaam did not see him. The ass saw the angel, “she thrust herself unto the wall, and crushed Balaam’s foot against the wall: and he smote her again” (Numbers 22:25). After the ass spoke, “Then the LORD opened the eyes of Balaam, and he saw the angel of the LORD standing in the way, and his sword drawn in his hand” (Numbers 22:31). What broke: Balaam’s foot, crushed against the wall. What was then seen: the angel of the LORD. Label: The text says it. The text also shows Balaam’s anger, and the angel told him, “thy way is perverse before me” (Numbers 22:32).",
+     "links": [
+      [
+       "Numbers 22:22–31",
+       "Num.22.22"
+      ],
+      [
+       "Numbers 22:25",
+       "Num.22.25"
+      ],
+      [
+       "Numbers 22:31",
+       "Num.22.31"
+      ],
+      [
+       "Numbers 22:32",
+       "Num.22.32"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "Jacob at Peniel (Genesis 32:24–31). Jacob wrestled with a man until the breaking of the day. “And when he saw that he prevailed not against him, he touched the hollow of his thigh; and the hollow of Jacob’s thigh was out of joint, as he wrestled with him” (Genesis 32:25). Jacob would not let him go without a blessing, and his name was changed to Israel. “And Jacob called the name of the place Peniel: for I have seen God face to face, and my life is preserved” (Genesis 32:30). Afterward “he halted upon his thigh” (Genesis 32:31). What broke: the hollow of Jacob’s thigh, put out of joint. What was then seen: God, face to face. Label: The text says it. The text puts the thigh out of joint before Jacob says he has seen God. It does not say the injury is what made him see.",
+     "links": [
+      [
+       "Genesis 32:24–31",
+       "Gen.32.24"
+      ],
+      [
+       "Genesis 32:25",
+       "Gen.32.25"
+      ],
+      [
+       "Genesis 32:30",
+       "Gen.32.30"
+      ],
+      [
+       "Genesis 32:31",
+       "Gen.32.31"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "Saul on the Damascus road (Acts 9:1–18; Acts 26:18). Saul went to Damascus “breathing out threatenings and slaughter against the disciples of the Lord” (Acts 9:1). A light shone, “And he fell to the earth,” and he asked, “Who art thou, Lord?” The answer was, “I am Jesus whom thou persecutest” (Acts 9:4–5). He had been sure he was serving God by fighting this way. “And Saul arose from the earth; and when his eyes were opened, he saw no man” (Acts 9:8). After three days without sight, Ananias came, and “immediately there fell from his eyes as it had been scales: and he received sight forthwith, and arose, and was baptized” (Acts 9:18). Later he told how the Lord sent him “To open their eyes, and to turn them from darkness to light” (Acts 26:18). What broke: the scales that fell from his eyes, and, as we read it, his certainty that he was right to persecute Jesus. What was then seen: first “no man,” then sight, and the Lord Jesus, whom he had persecuted. Label: The text says it, for the scales and the sight. That his belief about Jesus gave way is our reading of the account.",
+     "links": [
+      [
+       "Acts 9:1–18",
+       "Acts.9.1"
+      ],
+      [
+       "Acts 26:18",
+       "Acts.26.18"
+      ],
+      [
+       "Acts 9:1",
+       "Acts.9.1"
+      ],
+      [
+       "Acts 9:4–5",
+       "Acts.9.4"
+      ],
+      [
+       "Acts 9:8",
+       "Acts.9.8"
+      ],
+      [
+       "Acts 9:18",
+       "Acts.9.18"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "The cross (Matthew 27:50–54). “Jesus, when he had cried again with a loud voice, yielded up the ghost. And, behold, the veil of the temple was rent in twain from the top to the bottom; and the earth did quake, and the rocks rent” (Matthew 27:50–51). “Now when the centurion, and they that were with him, watching Jesus, saw the earthquake, and those things that were done, they feared greatly, saying, Truly this was the Son of God” (Matthew 27:54). What broke: the veil of the temple, and the rocks. What was then seen: the centurion and those with him saw what was done, and confessed who Jesus was. Label: The text says it. The text says they “saw”; it does not say their eyes were opened.",
+     "links": [
+      [
+       "Matthew 27:50–54",
+       "Matt.27.50"
+      ],
+      [
+       "Matthew 27:50–51",
+       "Matt.27.50"
+      ],
+      [
+       "Matthew 27:54",
+       "Matt.27.54"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "Paul later writes of another veil: “But their minds were blinded: for until this day remaineth the same vail untaken away in the reading of the old testament; which vail is done away in Christ” (2 Corinthians 3:14). “Nevertheless when it shall turn to the Lord, the vail shall be taken away” (2 Corinthians 3:16). Here the barrier is a veil on the heart, and it is taken away when the heart turns to the Lord. This is a barrier giving way, and Paul speaks of it next to blinded minds.",
+     "links": [
+      [
+       "2 Corinthians 3:14",
+       "2Cor.3.14"
+      ],
+      [
+       "2 Corinthians 3:16",
+       "2Cor.3.16"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "5. Where we are drawing it out",
+   "titleLinks": [],
+   "blocks": [
+    {
+     "kind": "prose",
+     "text": "In these accounts there is breaking, or something giving way, and there is seeing or knowing, but the text does not join them the way it does at Emmaus. Either the word for what broke is ours, or the seeing is not called an opening of eyes, or the two are far apart in the account. They are worth reading together, as long as we say plainly that we are the ones drawing the connection.",
+     "links": []
+    },
+    {
+     "kind": "prose",
+     "text": "Job (Job 16:12; Job 42:1–6). In his grief Job said, “I was at ease, but he hath broken me asunder” (Job 16:12). At the end, after the LORD answered him out of the whirlwind, Job said, “I have heard of thee by the hearing of the ear: but now mine eye seeth thee. Wherefore I abhor myself, and repent in dust and ashes” (Job 42:5–6). What broke: Job, broken asunder, as he describes it. What was then seen: the LORD, seen by his eye. Label: We are drawing it out. Both sentences are in the book of Job, but many chapters lie between them, and the text does not say the breaking led to the seeing.",
+     "links": [
+      [
+       "Job 16:12",
+       "Job.16.12"
+      ],
+      [
+       "Job 42:1–6",
+       "Job.42.1"
+      ],
+      [
+       "Job 42:5–6",
+       "Job.42.5"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "Thomas (John 20:24–29). Thomas said, “Except I shall see in his hands the print of the nails, and put my finger into the print of the nails, and thrust my hand into his side, I will not believe” (John 20:25). Eight days later Jesus stood among them and said to Thomas, “Reach hither thy finger, and behold my hands; and reach hither thy hand, and thrust it into my side: and be not faithless, but believing. And Thomas answered and said unto him, My Lord and my God” (John 20:27–28). What broke: Thomas’s refusal to believe, which gave way. What was then seen: the risen Lord, confessed as “My Lord and my God.” Label: We are drawing it out. The text shows his refusal and then his confession, but it does not use the language of breaking or of opened eyes.",
+     "links": [
+      [
+       "John 20:24–29",
+       "John.20.24"
+      ],
+      [
+       "John 20:25",
+       "John.20.25"
+      ],
+      [
+       "John 20:27–28",
+       "John.20.27"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "Peter and Cornelius (Acts 10:9–35). Peter saw a sheet let down with all kinds of beasts, and a voice said, “Rise, Peter; kill, and eat.” He answered, “Not so, Lord; for I have never eaten any thing that is common or unclean,” and the voice said, “What God hath cleansed, that call not thou common” (Acts 10:13–15). In the house of Cornelius, a Gentile, Peter said, “God hath shewed me that I should not call any man common or unclean” (Acts 10:28). Then, “Of a truth I perceive that God is no respecter of persons: But in every nation he that feareth him, and worketh righteousness, is accepted with him” (Acts 10:34–35). What broke: the barrier Peter had kept between Jew and Gentile. What was then seen: God had shown him, and he perceived that God accepts those who fear Him in every nation. Label: We are drawing it out. The text shows the change and the perceiving, but it does not say the barrier broke or that eyes were opened.",
+     "links": [
+      [
+       "Acts 10:9–35",
+       "Acts.10.9"
+      ],
+      [
+       "Acts 10:13–15",
+       "Acts.10.13"
+      ],
+      [
+       "Acts 10:28",
+       "Acts.10.28"
+      ],
+      [
+       "Acts 10:34–35",
+       "Acts.10.34"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "Naaman (2 Kings 5:9–15). When Elisha told Naaman to wash in Jordan seven times, “Naaman was wroth, and went away, and said, Behold, I thought, He will surely come out to me” (2 Kings 5:11). His servants persuaded him, and he dipped himself seven times and was clean. “And he returned to the man of God … and he said, Behold, now I know that there is no God in all the earth, but in Israel” (2 Kings 5:15). What broke: Naaman’s pride and his expectation of how the prophet should act. What was then seen: he knew that there is no God in all the earth but in Israel. Label: We are drawing it out. The text shows his anger and his “I thought,” and then his “now I know,” but it does not say his pride broke or that his eyes were opened.",
+     "links": [
+      [
+       "2 Kings 5:9–15",
+       "2Kgs.5.9"
+      ],
+      [
+       "2 Kings 5:11",
+       "2Kgs.5.11"
+      ],
+      [
+       "2 Kings 5:15",
+       "2Kgs.5.15"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "Nebuchadnezzar (Daniel 4:30–37). The king said, “Is not this great Babylon, that I have built for the house of the kingdom by the might of my power, and for the honour of my majesty?” (Daniel 4:30). He was driven from men until he knew that the most High rules. “And at the end of the days I Nebuchadnezzar lifted up mine eyes unto heaven, and mine understanding returned unto me” (Daniel 4:34). He ended, “those that walk in pride he is able to abase” (Daniel 4:37). What broke: the king’s pride, brought low. What was then seen: he lifted up his eyes to heaven, and his understanding returned. Label: We are drawing it out. The text shows his pride, his lifting up of his eyes, and his own words about pride being abased, but it does not say his pride broke.",
+     "links": [
+      [
+       "Daniel 4:30–37",
+       "Dan.4.30"
+      ],
+      [
+       "Daniel 4:30",
+       "Dan.4.30"
+      ],
+      [
+       "Daniel 4:34",
+       "Dan.4.34"
+      ],
+      [
+       "Daniel 4:37",
+       "Dan.4.37"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "The disciples’ question (John 9:1–3). “And his disciples asked him, saying, Master, who did sin, this man, or his parents, that he was born blind? Jesus answered, Neither hath this man sinned, nor his parents: but that the works of God should be made manifest in him” (John 9:2–3). What broke: the disciples’ assumption that the blindness must be someone’s sin. What was then seen: the man came seeing (John 9:7), and later said, “Lord, I believe” (John 9:38). Label: We are drawing it out. Jesus corrects their assumption, but the text does not call it a breaking, and the man’s healing is not tied to it.",
+     "links": [
+      [
+       "John 9:1–3",
+       "John.9.1"
+      ],
+      [
+       "John 9:2–3",
+       "John.9.2"
+      ],
+      [
+       "John 9:7",
+       "John.9.7"
+      ],
+      [
+       "John 9:38",
+       "John.9.38"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "Loaves broken, and eyes that did not yet see (Mark 6:52; Mark 8:17–25). After Jesus fed the five thousand, the disciples saw Him walking on the sea, “For they considered not the miracle of the loaves: for their heart was hardened” (Mark 6:52). Later He asked them, “perceive ye not yet, neither understand? have ye your heart yet hardened? Having eyes, see ye not? and having ears, hear ye not? and do ye not remember? When I brake the five loaves among five thousand, how many baskets full of fragments took ye up?” (Mark 8:17–19). Right after that, at Bethsaida, He opened a blind man’s eyes in two steps: first “I see men as trees, walking,” then “he was restored, and saw every man clearly” (Mark 8:24–25). What broke: the loaves. What was then seen: the disciples still did not understand; the blind man came to see clearly. Label: We are drawing it out. The loaves were broken, and the disciples still did not see. Breaking bread by itself did not open their eyes. At Emmaus it was the risen Lord who broke the bread and gave it.",
+     "links": [
+      [
+       "Mark 6:52",
+       "Mark.6.52"
+      ],
+      [
+       "Mark 8:17–25",
+       "Mark.8.17"
+      ],
+      [
+       "Mark 8:17–19",
+       "Mark.8.17"
+      ],
+      [
+       "Mark 8:24–25",
+       "Mark.8.24"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "Moses and the broken tables (Exodus 32:19; Exodus 33:18–23; Exodus 34:1–8). When Moses saw the golden calf, “he cast the tables out of his hands, and brake them beneath the mount” (Exodus 32:19). Later Moses asked, “I beseech thee, shew me thy glory” (Exodus 33:18). The LORD told him to hew two new tables, and “the LORD passed by before him, and proclaimed, The LORD, The LORD God, merciful and gracious” (Exodus 34:6). What broke: the two tables of stone. What was then seen: the LORD’s glory passed by, though Moses was told, “Thou canst not see my face” (Exodus 33:20). Label: We are drawing it out. The tables were broken because of Israel’s sin, and the glory came later, after new tables were made. The text does not join the breaking to the seeing.",
+     "links": [
+      [
+       "Exodus 32:19",
+       "Exod.32.19"
+      ],
+      [
+       "Exodus 33:18–23",
+       "Exod.33.18"
+      ],
+      [
+       "Exodus 34:1–8",
+       "Exod.34.1"
+      ],
+      [
+       "Exodus 33:18",
+       "Exod.33.18"
+      ],
+      [
+       "Exodus 34:6",
+       "Exod.34.6"
+      ],
+      [
+       "Exodus 33:20",
+       "Exod.33.20"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "Gideon’s pitchers (Judges 7:16–20; 2 Corinthians 4:6–7). Each of the three hundred men carried “empty pitchers, and lamps within the pitchers” (Judges 7:16). “And the three companies blew the trumpets, and brake the pitchers, and held the lamps in their left hands” (Judges 7:20). What broke: the pitchers. What was then seen: the lamps that had been hidden inside them. Label: We are drawing it out. Light was shown when the pitchers broke, but no eyes are said to be opened. Paul uses a similar picture: “For God, who commanded the light to shine out of darkness, hath shined in our hearts, to give the light of the knowledge of the glory of God in the face of Jesus Christ. But we have this treasure in earthen vessels” (2 Corinthians 4:6–7).",
+     "links": [
+      [
+       "Judges 7:16–20",
+       "Judg.7.16"
+      ],
+      [
+       "2 Corinthians 4:6–7",
+       "2Cor.4.6"
+      ],
+      [
+       "Judges 7:16",
+       "Judg.7.16"
+      ],
+      [
+       "Judges 7:20",
+       "Judg.7.20"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "Pierced, and looked upon (Zechariah 12:10; John 19:33–37). “they shall look upon me whom they have pierced” (Zechariah 12:10). At the cross, “when they came to Jesus, and saw that he was dead already, they brake not his legs,” but a soldier “with a spear pierced his side” (John 19:33–34). John adds, “A bone of him shall not be broken,” and “They shall look on him whom they pierced” (John 19:36–37). What broke: His side was pierced; John is careful to say that not a bone of Him was broken. What was then seen: they shall look on Him. Label: We are drawing it out. The looking is still to come in the prophecy, and John does not say anyone’s eyes were opened.",
+     "links": [
+      [
+       "Zechariah 12:10",
+       "Zech.12.10"
+      ],
+      [
+       "John 19:33–37",
+       "John.19.33"
+      ],
+      [
+       "John 19:33–34",
+       "John.19.33"
+      ],
+      [
+       "John 19:36–37",
+       "John.19.36"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "The Lord’s supper (1 Corinthians 11:23–24). “the Lord Jesus the same night in which he was betrayed took bread: And when he had given thanks, he brake it, and said, Take, eat: this is my body, which is broken for you” (1 Corinthians 11:23–24). What broke: the bread, and, in the KJV wording, His body, “broken for you.” Label: We are drawing it out. Paul is speaking of remembering the Lord’s death, not of eyes being opened. An honest note: the KJV and the bundled Louis Segond 1910 and Reina-Valera 1909 all read “broken” here, but many early Greek manuscripts do not have the word “broken” in this verse. And John 19:36 says, “A bone of him shall not be broken.”",
+     "links": [
+      [
+       "1 Corinthians 11:23–24",
+       "1Cor.11.23"
+      ],
+      [
+       "John 19:36",
+       "John.19.36"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "6. Broken hearts and broken ground",
+   "titleLinks": [],
+   "blocks": [
+    {
+     "kind": "prose",
+     "text": "Scripture also speaks of a heart that is broken, and of ground that is broken up. These verses do not say that eyes were opened, so they belong with what we are drawing out. They show what God does with what is broken before Him.",
+     "links": []
+    },
+    {
+     "kind": "prose",
+     "text": "“The sacrifices of God are a broken spirit: a broken and a contrite heart, O God, thou wilt not despise” (Psalm 51:17). “The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit” (Psalm 34:18). “I dwell in the high and holy place, with him also that is of a contrite and humble spirit, to revive the spirit of the humble, and to revive the heart of the contrite ones” (Isaiah 57:15).",
+     "links": [
+      [
+       "Psalm 51:17",
+       "Ps.51.17"
+      ],
+      [
+       "Psalm 34:18",
+       "Ps.34.18"
+      ],
+      [
+       "Isaiah 57:15",
+       "Isa.57.15"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "“Is not my word like as a fire? saith the LORD; and like a hammer that breaketh the rock in pieces?” (Jeremiah 23:29). “break up your fallow ground: for it is time to seek the LORD” (Hosea 10:12). Hosea also calls the people back: “Come, and let us return unto the LORD: for he hath torn, and he will heal us; he hath smitten, and he will bind us up. … Then shall we know, if we follow on to know the LORD” (Hosea 6:1–3). What broke: in Hosea’s words, the LORD “hath torn.” What was then seen: “Then shall we know.” Label: We are drawing it out. Hosea speaks of tearing and healing, and then of knowing, not of eyes opened.",
+     "links": [
+      [
+       "Jeremiah 23:29",
+       "Jer.23.29"
+      ],
+      [
+       "Hosea 10:12",
+       "Hos.10.12"
+      ],
+      [
+       "Hosea 6:1–3",
+       "Hos.6.1"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "7. Openings where the account names no breaking",
+   "titleLinks": [],
+   "blocks": [
+    {
+     "kind": "prose",
+     "text": "Some openings come with no breaking named in the account. These keep us from turning the pattern into a rule.",
+     "links": []
+    },
+    {
+     "kind": "prose",
+     "text": "Elisha’s servant (2 Kings 6:15–17). The servant saw the host around the city and said, “Alas, my master! how shall we do?” Elisha answered, “Fear not: for they that be with us are more than they that be with them.” “And Elisha prayed, and said, LORD, I pray thee, open his eyes, that he may see. And the LORD opened the eyes of the young man; and he saw: and, behold, the mountain was full of horses and chariots of fire round about Elisha” (2 Kings 6:17). The servant was afraid, and Elisha told him not to fear. But the text does not say his fear broke, and it does not name any breaking. Label: No breaking named. One more thing the text does not say: it never says the servant’s eyes were closed again.",
+     "links": [
+      [
+       "2 Kings 6:15–17",
+       "2Kgs.6.15"
+      ],
+      [
+       "2 Kings 6:17",
+       "2Kgs.6.17"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "The Syrian army (2 Kings 6:18–20). The LORD smote them with blindness, and Elisha led them to Samaria. “LORD, open the eyes of these men, that they may see. And the LORD opened their eyes, and they saw; and, behold, they were in the midst of Samaria” (2 Kings 6:20). Label: No breaking named.",
+     "links": [
+      [
+       "2 Kings 6:18–20",
+       "2Kgs.6.18"
+      ],
+      [
+       "2 Kings 6:20",
+       "2Kgs.6.20"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "Hagar (Genesis 21:15–19). “And the water was spent in the bottle” (Genesis 21:15). Then “God opened her eyes, and she saw a well of water” (Genesis 21:19). The water was spent, which is emptiness, not breaking, and the text names no breaking. Label: No breaking named.",
+     "links": [
+      [
+       "Genesis 21:15–19",
+       "Gen.21.15"
+      ],
+      [
+       "Genesis 21:15",
+       "Gen.21.15"
+      ],
+      [
+       "Genesis 21:19",
+       "Gen.21.19"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "The man born blind (John 9:6–7). “he spat on the ground, and made clay of the spittle, and he anointed the eyes of the blind man with the clay, And said unto him, Go, wash in the pool of Siloam … He went his way therefore, and washed, and came seeing” (John 9:6–7). Nothing in the healing is described as broken. The disciples’ assumption about sin, earlier in the chapter, is a separate question (see section 5). Label: No breaking named.",
+     "links": [
+      [
+       "John 9:6–7",
+       "John.9.6"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "Blind men who asked (Matthew 9:27–30; Matthew 20:30–34). Two blind men followed Jesus, and “their eyes were opened” (Matthew 9:30). Near Jericho two blind men cried, “Lord, that our eyes may be opened,” and “immediately their eyes received sight, and they followed him” (Matthew 20:33–34). Label: No breaking named.",
+     "links": [
+      [
+       "Matthew 9:27–30",
+       "Matt.9.27"
+      ],
+      [
+       "Matthew 20:30–34",
+       "Matt.20.30"
+      ],
+      [
+       "Matthew 9:30",
+       "Matt.9.30"
+      ],
+      [
+       "Matthew 20:33–34",
+       "Matt.20.33"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "Lydia (Acts 16:14). “whose heart the Lord opened, that she attended unto the things which were spoken of Paul.” The Lord opened her heart; the account names no breaking. Label: No breaking named.",
+     "links": [
+      [
+       "Acts 16:14",
+       "Acts.16.14"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "A prayer (Psalm 119:18). “Open thou mine eyes, that I may behold wondrous things out of thy law.” The prayer asks God to open the eyes; it names no breaking. Label: No breaking named.",
+     "links": [
+      [
+       "Psalm 119:18",
+       "Ps.119.18"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "8. The passage map",
+   "titleLinks": [],
+   "blocks": [
+    {
+     "kind": "prose",
+     "text": "The map gathers the passages above. Filter it by the kind of breaking, or by the label, and tap a passage to read what broke, what was then seen, why it has its label, and the verses themselves.",
+     "links": []
+    },
+    {
+     "kind": "diagram",
+     "name": "passage-map",
+     "text": "[Interactive passage map: each passage with what broke, what was then seen, and its label, filterable by kind of breaking (things, bodies, beliefs and hopes, pride and fear, barriers) and by label (The text says it; We are drawing it out; No breaking named).]",
+     "ui": {
+      "title": "Passage map",
+      "kindLabel": "Kind of breaking",
+      "labelLabel": "Label",
+      "all": "All",
+      "things": "Things",
+      "bodies": "Bodies",
+      "beliefs": "Beliefs and hopes",
+      "pride": "Pride and fear",
+      "barriers": "Barriers",
+      "said": "The text says it",
+      "drawn": "We are drawing it out",
+      "none": "No breaking named",
+      "broke": "What broke",
+      "seen": "What was then seen",
+      "why": "Why this label",
+      "count": "passages shown",
+      "pick": "Choose a passage",
+      "empty": "No passage has both of these filters. Choose All in one of them."
+     },
+     "items": [
+      {
+       "id": "emmaus",
+       "name": "Emmaus",
+       "ref": "Luke 24:21, 30–31",
+       "kinds": [
+        "things",
+        "beliefs"
+       ],
+       "label": "said",
+       "broke": "The bread, which Jesus brake. Before that, their hope: “we trusted that it had been he which should have redeemed Israel” (our reading).",
+       "seen": "Their eyes were opened, and they knew Him.",
+       "why": "The text says He brake the bread, and that their eyes were opened. The broken hope in verse 21 is our reading.",
+       "verses": [
+        "Luke.24.21",
+        "Luke.24.30",
+        "Luke.24.31"
+       ]
+      },
+      {
+       "id": "eden",
+       "name": "Eden",
+       "ref": "Genesis 3:6–7",
+       "kinds": [
+        "beliefs"
+       ],
+       "label": "said",
+       "broke": "God’s command. They ate of the tree He had commanded them not to eat (Genesis 2:17; Genesis 3:11).",
+       "seen": "They knew that they were naked, and then hid from the LORD God.",
+       "why": "The account tells that they ate what God had commanded them not to eat, and that the eyes of them both were opened. What they saw was nakedness, and they hid.",
+       "verses": [
+        "Gen.2.17",
+        "Gen.3.6",
+        "Gen.3.7",
+        "Gen.3.8",
+        "Gen.3.11"
+       ]
+      },
+      {
+       "id": "balaam",
+       "name": "Balaam",
+       "ref": "Numbers 22:25, 31",
+       "kinds": [
+        "bodies",
+        "pride"
+       ],
+       "label": "said",
+       "broke": "Balaam’s foot, crushed against the wall.",
+       "seen": "The LORD opened his eyes, and he saw the angel of the LORD with a drawn sword.",
+       "why": "The text states the crushed foot and then the opened eyes.",
+       "verses": [
+        "Num.22.25",
+        "Num.22.31"
+       ]
+      },
+      {
+       "id": "jacob",
+       "name": "Jacob at Peniel",
+       "ref": "Genesis 32:25, 30",
+       "kinds": [
+        "bodies"
+       ],
+       "label": "said",
+       "broke": "The hollow of Jacob’s thigh, put out of joint.",
+       "seen": "“I have seen God face to face.”",
+       "why": "The text puts the thigh out of joint before Jacob says he has seen God. It does not say the injury made him see.",
+       "verses": [
+        "Gen.32.25",
+        "Gen.32.30"
+       ]
+      },
+      {
+       "id": "saul",
+       "name": "Saul on the Damascus road",
+       "ref": "Acts 9:3–18",
+       "kinds": [
+        "bodies",
+        "beliefs"
+       ],
+       "label": "said",
+       "broke": "The scales that fell from his eyes; and, as we read it, his certainty that he was right to persecute Jesus.",
+       "seen": "First “he saw no man”; then he received sight, after hearing “I am Jesus whom thou persecutest.”",
+       "why": "The text states the scales falling and the sight received. The change in his belief is our reading.",
+       "verses": [
+        "Acts.9.4",
+        "Acts.9.5",
+        "Acts.9.8",
+        "Acts.9.18"
+       ]
+      },
+      {
+       "id": "cross",
+       "name": "The cross",
+       "ref": "Matthew 27:50–54",
+       "kinds": [
+        "barriers",
+        "things"
+       ],
+       "label": "said",
+       "broke": "The veil of the temple, rent from the top to the bottom, and the rocks.",
+       "seen": "The centurion and those with him saw what was done and said, “Truly this was the Son of God.”",
+       "why": "The text states the rent veil and rocks, and then what they saw. It says “saw,” not that their eyes were opened.",
+       "verses": [
+        "Matt.27.51",
+        "Matt.27.54",
+        "2Cor.3.14",
+        "2Cor.3.16"
+       ]
+      },
+      {
+       "id": "job",
+       "name": "Job",
+       "ref": "Job 16:12; 42:5",
+       "kinds": [
+        "bodies"
+       ],
+       "label": "drawn",
+       "broke": "Job himself: “he hath broken me asunder.”",
+       "seen": "“now mine eye seeth thee.”",
+       "why": "Both are Job’s words, but many chapters lie between them, and the text does not join them.",
+       "verses": [
+        "Job.16.12",
+        "Job.42.5"
+       ]
+      },
+      {
+       "id": "thomas",
+       "name": "Thomas",
+       "ref": "John 20:24–29",
+       "kinds": [
+        "beliefs"
+       ],
+       "label": "drawn",
+       "broke": "His refusal to believe: “I will not believe.”",
+       "seen": "He saw the risen Lord and said, “My Lord and my God.”",
+       "why": "The text shows the refusal and the confession, but not in the language of breaking or opened eyes.",
+       "verses": [
+        "John.20.25",
+        "John.20.27",
+        "John.20.28"
+       ]
+      },
+      {
+       "id": "peter",
+       "name": "Peter and Cornelius",
+       "ref": "Acts 10:9–35",
+       "kinds": [
+        "barriers"
+       ],
+       "label": "drawn",
+       "broke": "The barrier Peter kept between Jew and Gentile.",
+       "seen": "“God hath shewed me”; “Of a truth I perceive.”",
+       "why": "The text shows the change and the perceiving, but does not say a barrier broke or eyes were opened.",
+       "verses": [
+        "Acts.10.14",
+        "Acts.10.15",
+        "Acts.10.28",
+        "Acts.10.34"
+       ]
+      },
+      {
+       "id": "naaman",
+       "name": "Naaman",
+       "ref": "2 Kings 5:11–15",
+       "kinds": [
+        "pride"
+       ],
+       "label": "drawn",
+       "broke": "His pride and his expectation: “Behold, I thought, He will surely come out to me.”",
+       "seen": "“Behold, now I know that there is no God in all the earth, but in Israel.”",
+       "why": "The text shows his anger and expectation, then his knowing, but does not say his pride broke.",
+       "verses": [
+        "2Kgs.5.11",
+        "2Kgs.5.14",
+        "2Kgs.5.15"
+       ]
+      },
+      {
+       "id": "nebuchadnezzar",
+       "name": "Nebuchadnezzar",
+       "ref": "Daniel 4:30–37",
+       "kinds": [
+        "pride"
+       ],
+       "label": "drawn",
+       "broke": "His pride: “by the might of my power, and for the honour of my majesty.”",
+       "seen": "“I Nebuchadnezzar lifted up mine eyes unto heaven, and mine understanding returned unto me.”",
+       "why": "The text shows his pride and his lifted eyes, but does not say his pride broke.",
+       "verses": [
+        "Dan.4.30",
+        "Dan.4.34",
+        "Dan.4.37"
+       ]
+      },
+      {
+       "id": "john9q",
+       "name": "The disciples’ question",
+       "ref": "John 9:2–3",
+       "kinds": [
+        "beliefs"
+       ],
+       "label": "drawn",
+       "broke": "Their assumption that the blindness must be someone’s sin.",
+       "seen": "The man born blind came seeing, and later said, “Lord, I believe.”",
+       "why": "Jesus corrects their assumption, but the text does not call it a breaking or tie it to the healing.",
+       "verses": [
+        "John.9.2",
+        "John.9.3",
+        "John.9.7"
+       ]
+      },
+      {
+       "id": "loaves",
+       "name": "Loaves broken, eyes not yet seeing",
+       "ref": "Mark 6:52; 8:17–25",
+       "kinds": [
+        "things"
+       ],
+       "label": "drawn",
+       "broke": "The loaves Jesus brake among the thousands.",
+       "seen": "The disciples still did not understand; later a blind man saw clearly, in two steps.",
+       "why": "Breaking the loaves did not open the disciples’ eyes. The text does not say the loaves opened the blind man’s eyes.",
+       "verses": [
+        "Mark.6.52",
+        "Mark.8.18",
+        "Mark.8.19",
+        "Mark.8.25"
+       ]
+      },
+      {
+       "id": "tables",
+       "name": "Moses and the broken tables",
+       "ref": "Exodus 32:19; 34:6",
+       "kinds": [
+        "things"
+       ],
+       "label": "drawn",
+       "broke": "The two tables of stone, broken beneath the mount.",
+       "seen": "Later the LORD passed by before Moses and proclaimed His name.",
+       "why": "The breaking and the seeing are separated, and the text does not join them.",
+       "verses": [
+        "Exod.32.19",
+        "Exod.33.18",
+        "Exod.34.6"
+       ]
+      },
+      {
+       "id": "pitchers",
+       "name": "Gideon’s pitchers",
+       "ref": "Judges 7:19–20",
+       "kinds": [
+        "things"
+       ],
+       "label": "drawn",
+       "broke": "The empty pitchers.",
+       "seen": "The lamps hidden inside them.",
+       "why": "Light was shown, but no eyes are said to be opened.",
+       "verses": [
+        "Judg.7.16",
+        "Judg.7.20",
+        "2Cor.4.6",
+        "2Cor.4.7"
+       ]
+      },
+      {
+       "id": "pierced",
+       "name": "Pierced, and looked upon",
+       "ref": "Zechariah 12:10; John 19:34–37",
+       "kinds": [
+        "bodies"
+       ],
+       "label": "drawn",
+       "broke": "His side, pierced with a spear. John says not a bone of Him was broken.",
+       "seen": "“They shall look on him whom they pierced.”",
+       "why": "The looking is still to come in the prophecy, and no eyes are said to be opened.",
+       "verses": [
+        "Zech.12.10",
+        "John.19.34",
+        "John.19.36",
+        "John.19.37"
+       ]
+      },
+      {
+       "id": "supper",
+       "name": "The Lord’s supper",
+       "ref": "1 Corinthians 11:24",
+       "kinds": [
+        "things",
+        "bodies"
+       ],
+       "label": "drawn",
+       "broke": "The bread; in the KJV, “my body, which is broken for you.”",
+       "seen": "Not stated. The supper is to remember and shew the Lord’s death.",
+       "why": "No opening of eyes is in the passage. Many early manuscripts do not have “broken” in this verse.",
+       "verses": [
+        "1Cor.11.24",
+        "John.19.36"
+       ]
+      },
+      {
+       "id": "hosea",
+       "name": "Torn, and healed",
+       "ref": "Hosea 6:1–3",
+       "kinds": [
+        "bodies"
+       ],
+       "label": "drawn",
+       "broke": "“he hath torn, and he will heal us.”",
+       "seen": "“Then shall we know, if we follow on to know the LORD.”",
+       "why": "Hosea speaks of knowing, not of eyes opened.",
+       "verses": [
+        "Hos.6.1",
+        "Hos.6.3"
+       ]
+      },
+      {
+       "id": "servant",
+       "name": "Elisha’s servant",
+       "ref": "2 Kings 6:15–17",
+       "kinds": [],
+       "label": "none",
+       "broke": "Nothing named as broken. The servant was afraid, and Elisha said, “Fear not.”",
+       "seen": "The mountain full of horses and chariots of fire. The text never says his eyes were closed again.",
+       "why": "The account names no breaking.",
+       "verses": [
+        "2Kgs.6.15",
+        "2Kgs.6.16",
+        "2Kgs.6.17"
+       ]
+      },
+      {
+       "id": "syrians",
+       "name": "The Syrian army",
+       "ref": "2 Kings 6:20",
+       "kinds": [],
+       "label": "none",
+       "broke": "Nothing named as broken.",
+       "seen": "They saw that they were in the midst of Samaria.",
+       "why": "The account names no breaking.",
+       "verses": [
+        "2Kgs.6.20"
+       ]
+      },
+      {
+       "id": "hagar",
+       "name": "Hagar",
+       "ref": "Genesis 21:15–19",
+       "kinds": [],
+       "label": "none",
+       "broke": "Nothing named as broken. The water was spent, which is emptiness, not breaking.",
+       "seen": "A well of water.",
+       "why": "The account names no breaking.",
+       "verses": [
+        "Gen.21.15",
+        "Gen.21.19"
+       ]
+      },
+      {
+       "id": "blindman",
+       "name": "The man born blind",
+       "ref": "John 9:6–7",
+       "kinds": [],
+       "label": "none",
+       "broke": "Nothing named as broken in the healing.",
+       "seen": "He came seeing.",
+       "why": "The account of the healing names no breaking.",
+       "verses": [
+        "John.9.6",
+        "John.9.7"
+       ]
+      },
+      {
+       "id": "blindmen",
+       "name": "Blind men who asked",
+       "ref": "Matthew 9:27–30; 20:30–34",
+       "kinds": [],
+       "label": "none",
+       "broke": "Nothing named as broken.",
+       "seen": "Their eyes were opened, and they received sight.",
+       "why": "The accounts name no breaking.",
+       "verses": [
+        "Matt.9.30",
+        "Matt.20.33",
+        "Matt.20.34"
+       ]
+      },
+      {
+       "id": "lydia",
+       "name": "Lydia",
+       "ref": "Acts 16:14",
+       "kinds": [],
+       "label": "none",
+       "broke": "Nothing named as broken.",
+       "seen": "Her heart was opened, and she attended to the things spoken by Paul.",
+       "why": "The account names no breaking.",
+       "verses": [
+        "Acts.16.14"
+       ]
+      },
+      {
+       "id": "psalm",
+       "name": "A prayer",
+       "ref": "Psalm 119:18",
+       "kinds": [],
+       "label": "none",
+       "broke": "Nothing named as broken.",
+       "seen": "“wondrous things out of thy law.”",
+       "why": "The prayer names no breaking.",
+       "verses": [
+        "Ps.119.18"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "9. What we can and cannot say",
+   "titleLinks": [],
+   "blocks": [
+    {
+     "kind": "prose",
+     "text": "We can say that Scripture sometimes places a breaking before an opening. At Emmaus the bread was broken, and their eyes were opened. Balaam’s foot was crushed, and then the LORD opened his eyes. Jacob’s thigh was out of joint, and then he said he had seen God face to face. Scales fell from Saul’s eyes, and he received sight. The veil of the temple was rent, and the centurion saw and confessed.",
+     "links": []
+    },
+    {
+     "kind": "prose",
+     "text": "We can also say that breaking comes in more than one form. Alongside broken things and bodies, Scripture shows hopes, beliefs, pride, and barriers giving way, and then people seeing, knowing, or perceiving. In many of those accounts the connection is one we draw, and the labels above say so.",
+     "links": []
+    },
+    {
+     "kind": "prose",
+     "text": "We cannot say that something must break before God opens eyes. Elisha’s servant, the Syrian army, Hagar, the man born blind, and Lydia show eyes or hearts opened with no breaking named. Nor does breaking by itself open eyes: the disciples saw the loaves broken and still did not understand (Mark 6:52; Mark 8:17–21).",
+     "links": [
+      [
+       "Mark 6:52",
+       "Mark.6.52"
+      ],
+      [
+       "Mark 8:17–21",
+       "Mark.8.17"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "And we should not say that the body is broken to set something free. At Emmaus the bread was broken, and the One they recognized stood among them with flesh and bones and ate before them (Luke 24:39–43). The opening leads to knowing Him.",
+     "links": [
+      [
+       "Luke 24:39–43",
+       "Luke.24.39"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "What stays the same in every account is who opens the eyes. “The LORD openeth the eyes of the blind” (Psalm 146:8). The breaking, where it comes, is part of the story; the opening is the Lord’s work.",
+     "links": [
+      [
+       "Psalm 146:8",
+       "Ps.146.8"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "10. Questions for reflection",
+   "titleLinks": [],
+   "blocks": [
+    {
+     "kind": "prose",
+     "text": "1. On the road to Emmaus, what had the two disciples trusted, and how do their words in Luke 24:21 show it?",
+     "links": [
+      [
+       "Luke 24:21",
+       "Luke.24.21"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "2. How are the meal in Eden and the meal at Emmaus alike, and how are they different?",
+     "links": []
+    },
+    {
+     "kind": "prose",
+     "text": "3. Which passages in this study does the text itself join a breaking to a seeing, and which connections are drawn by the reader?",
+     "links": []
+    },
+    {
+     "kind": "prose",
+     "text": "4. Why do Mark 6:52 and Mark 8:17–21 keep us from saying that breaking bread opens eyes?",
+     "links": [
+      [
+       "Mark 6:52",
+       "Mark.6.52"
+      ],
+      [
+       "Mark 8:17–21",
+       "Mark.8.17"
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "text": "5. What do the openings with no breaking named teach us about turning a pattern into a rule?",
+     "links": []
+    },
+    {
+     "kind": "prose",
+     "text": "6. Is there a hope, expectation, pride, fear, or barrier in your own life that may need to give way so that you can see what the Lord is showing?",
+     "links": []
+    },
+    {
+     "kind": "prose",
+     "text": "7. The text never says the eyes of Elisha’s servant were closed again. What might it mean to keep seeing what the LORD has opened your eyes to see?",
+     "links": []
+    }
+   ]
+  }
+ ],
+ "takeaway": {
+  "label": "Takeaway: ",
+  "text": "Scripture often shows something giving way before eyes are opened: bread broken at Emmaus, a foot crushed, a thigh out of joint, scales falling, a veil rent, and, as we read some accounts, a hope, a belief, pride, or a barrier. It is a repeated pattern, not a rule, and the One who opens eyes is the LORD (Psalm 146:8).",
+  "links": [
+   [
+    "Psalm 146:8",
+    "Ps.146.8"
+   ]
+  ]
+ }
+}
