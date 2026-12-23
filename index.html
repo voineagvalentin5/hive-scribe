@@ -1626,6 +1626,135 @@ body.dn-present .dn-course{max-width:46rem;background:var(--dn-navy)}
 .bto-dl dd{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink)}
 .bto-empty{font-size:14px;color:var(--ink);padding:8px 2px}
 @media (prefers-reduced-motion:reduce){.bto-half,.bto-glow{transition:none}}
+
+/* r48: "Broken, Then Opened" redesign — painted hero, realistic painted loaf, story cards, picture-card map, closing panel. Theme tokens only. */
+.gs-article.bto-rd{--bto-gold:var(--gold);--bto-surface:color-mix(in srgb,var(--paper) 94%,var(--gold));--bto-card:color-mix(in srgb,var(--paper) 97%,#000);--bto-edge:color-mix(in srgb,var(--gold) 34%,var(--line))}
+:root[data-theme=light] .gs-article.bto-rd{--bto-card:#fffdf7}
+.bto-rd{background:var(--bto-surface);border:1px solid color-mix(in srgb,var(--gold) 18%,transparent);border-radius:22px;padding:0 16px 22px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+:root[data-theme=light] .bto-rd{box-shadow:0 12px 36px rgba(90,70,30,.12)}
+.bto-rd #studyBack{position:relative;z-index:3;margin:12px 0 0;background:rgba(12,10,8,.55);color:#f6e7c4;border-color:rgba(246,231,196,.35);backdrop-filter:blur(6px)}
+.bto-hero{position:relative;margin:-58px -17px 22px;border-radius:22px 22px 18px 18px;overflow:hidden;background:#0c0a08;aspect-ratio:4/5;max-height:640px}
+.bto-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.bto-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,6,4,.55) 0%,rgba(8,6,4,.25) 22%,rgba(8,6,4,0) 40%,rgba(8,6,4,.15) 62%,rgba(8,6,4,.82) 100%)}
+.bto-hero-tx{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:26px 20px 24px;color:#f8edd6}
+.bto-kicker{margin:0 0 8px;font:700 11.5px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#e8c47a}
+.bto-hero-tx h2{margin:0;font:600 clamp(34px,9.5vw,52px)/1.02 'Noto Serif',Georgia,serif;color:#fbf1dc;letter-spacing:-.01em;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.bto-hero-tx .bto-sub{margin:12px 0 0;font:italic 16px/1.45 'Noto Serif',Georgia,serif;color:#ecdcbd;max-width:34ch}
+.bto-hero-rule{width:64px;height:2px;margin:14px 0 0;background:linear-gradient(90deg,#e8c47a,rgba(232,196,122,0))}
+@media (min-width:640px){.bto-hero{aspect-ratio:16/9;max-height:none}}
+.bto-rd .sgsec{margin:0 0 30px}
+.bto-rd .sgsec>h3{font:600 25px/1.2 'Noto Serif',Georgia,serif;margin:34px 0 14px;padding:0 0 10px;border-bottom:1px solid var(--bto-edge);color:var(--ink);letter-spacing:-.005em}
+.bto-rd .sgprose{font-size:16.5px;line-height:1.68;margin:0 0 14px;color:var(--ink)}
+.bto-rd .gsquote{font-size:17px}
+/* opening pull quote */
+.bto-pull{margin:4px 0 20px;padding:18px 18px 16px;border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 14%,var(--bto-card)),var(--bto-card));border:1px solid var(--bto-edge);position:relative}
+.bto-pull::before{content:"\201C";position:absolute;top:-6px;left:12px;font:700 64px/1 'Noto Serif',Georgia,serif;color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.bto-pull p{margin:0;padding-left:26px;font:italic 19px/1.5 'Noto Serif',Georgia,serif;color:var(--ink)}
+.bto-pull cite{display:block;margin-top:8px;padding-left:26px;font:600 13px/1.3 system-ui,sans-serif;font-style:normal;color:var(--ink2)}
+/* labels legend */
+.bto-legend{display:grid;gap:8px;margin:6px 0 16px}
+.bto-legend>div{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--bto-card);border:1px solid var(--bto-edge)}
+.bto-legend p{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
+/* story cards */
+.bto-card{margin:18px 0 22px;border-radius:18px;overflow:hidden;background:var(--bto-card);border:1px solid var(--bto-edge);box-shadow:0 10px 28px rgba(0,0,0,.22)}
+:root[data-theme=light] .bto-card{box-shadow:0 8px 22px rgba(90,70,30,.10)}
+.bto-card-art{position:relative;aspect-ratio:4/3;background:#0c0a08;overflow:hidden}
+.bto-card-art img{width:100%;height:100%;object-fit:cover;display:block}
+.bto-card-art::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(180deg,rgba(10,8,6,0),rgba(10,8,6,.78))}
+.bto-card-hd{padding:16px 16px 0}
+.bto-card.has-art .bto-card-hd{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 16px 12px}
+.bto-card-art .bto-card-hd h4{color:#fbf1dc;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.bto-card-art .bto-card-ref{color:#ecdcbd}
+.bto-card-hd h4{margin:0;font:600 22px/1.2 'Noto Serif',Georgia,serif;color:var(--ink)}
+.bto-card-ref{display:block;margin-top:3px;font:600 12.5px/1.3 system-ui,sans-serif;color:var(--ink2);letter-spacing:.02em}
+.bto-card-bd{padding:14px 16px 16px}
+.bto-card-bd>.sgprose{font-size:15.5px;line-height:1.62}
+.bto-pair{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0}
+@media (min-width:560px){.bto-pair{grid-template-columns:1fr 1fr}}
+.bto-half-c{padding:11px 12px 12px;border-radius:12px;border:1px solid var(--bto-edge);background:color-mix(in srgb,var(--gold) 6%,var(--bto-card))}
+.bto-half-c.seen{background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 18%,var(--bto-card)),var(--bto-card))}
+.bto-lbl{display:flex;align-items:center;gap:6px;margin:0 0 5px;font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--hsx-text,var(--gold))}
+.bto-half-c p{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
+.bto-pq{margin:12px 0;padding:4px 0 4px 14px;border-left:2px solid var(--gold);font:italic 17px/1.5 'Noto Serif',Georgia,serif;color:var(--ink)}
+.bto-pq .gsref{font-style:normal;font-size:13px;margin-left:4px}
+.bto-chip-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.bto-chip-row .bto-lbl{margin:0}
+.bto-after{margin:10px 0 0;font-size:14.5px;line-height:1.55;color:var(--ink2)}
+.bto-card details{margin-top:12px;border-top:1px dashed var(--bto-edge);padding-top:8px}
+.bto-card summary{cursor:pointer;font:600 13.5px/1.4 system-ui,sans-serif;color:var(--hsx-text,var(--gold));min-height:36px;display:flex;align-items:center}
+.bto-card details p{margin:6px 0 0;font-size:15px;line-height:1.6;color:var(--ink)}
+/* painted bread */
+.bto-rd .hsx[data-hsx="bread-scroll"]{border-radius:18px;background:transparent;border:0;padding:0}
+.bto-rd .bto-scene{border-radius:18px;border:1px solid color-mix(in srgb,var(--gold) 40%,#000);background:#0b0907;aspect-ratio:4/3;overflow:hidden}
+.bto-paint{position:absolute;inset:0}
+.bto-fr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .7s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+.bto-fr0{opacity:1}
+.bto-fr1,.bto-fr2{opacity:0}
+.bto-scene[data-bto-k="2"] .bto-fr1{opacity:1}
+.bto-scene[data-bto-k="3"] .bto-fr1,.bto-scene[data-bto-k="3"] .bto-fr2{opacity:1}
+.bto-scene[data-bto-k="3"] .bto-fr1{opacity:0;transition-delay:.25s}
+.bto-gapglow{position:absolute;left:50%;top:52%;width:46%;height:60%;transform:translate(-50%,-50%) scale(.4);border-radius:50%;background:radial-gradient(circle,rgba(255,226,150,.85) 0%,rgba(255,190,90,.35) 40%,rgba(255,170,60,0) 72%);mix-blend-mode:screen;opacity:0;transition:opacity .8s ease,transform 1s ease;pointer-events:none}
+.bto-scene[data-bto-k="2"] .bto-gapglow{opacity:.45;transform:translate(-50%,-50%) scale(.7)}
+.bto-scene[data-bto-k="3"] .bto-gapglow{opacity:.9;transform:translate(-50%,-50%) scale(1.15)}
+.bto-crumbs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bto-crumbs i{position:absolute;left:calc(50% + var(--x));top:58%;width:var(--s);height:calc(var(--s) * .8);border-radius:45% 55% 50% 50%;background:radial-gradient(circle at 35% 30%,#f1d79a,#b9853c 70%,#7a5222);opacity:0}
+.bto-scene[data-bto-k="2"] .bto-crumbs i,.bto-scene[data-bto-k="3"] .bto-crumbs i{animation:btoFall 1.5s ease-in forwards;animation-delay:var(--d)}
+@keyframes btoFall{0%{opacity:0;transform:translate(0,-6px) rotate(0)}15%{opacity:.95}100%{opacity:0;transform:translate(var(--dx),120px) rotate(var(--r))}}
+.bto-lightverse{position:absolute;left:8%;right:8%;bottom:7%;margin:0;text-align:center;opacity:0;transform:translateY(8px);transition:opacity .9s ease .3s,transform .9s ease .3s;pointer-events:none}
+.bto-scene[data-bto-k="3"] .bto-lightverse{opacity:1;transform:none}
+.bto-lightverse span{display:inline-block;padding:7px 14px;border-radius:12px;background:rgba(10,7,4,.62);backdrop-filter:blur(3px);font:italic 600 16px/1.4 'Noto Serif',Georgia,serif;color:#fff1cf;text-shadow:0 0 14px rgba(255,205,110,.9),0 1px 2px #000}
+.bto-lightverse small{display:block;margin-top:3px;font:700 11px/1.2 system-ui,sans-serif;font-style:normal;letter-spacing:.08em;color:#f0d59a}
+.bto-rd .bto-state{font:700 11.5px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:8px 0 2px}
+/* picture-card map */
+.bto-rd .bto-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 8px}
+.bto-rd .bto-fgroup{min-width:0}
+.bto-rd .bto-fl{margin:0 0 3px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.bto-rd .bto-fsel{width:100%;min-height:44px;border-radius:12px;border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line));background:var(--bto-card);color:var(--ink);font:600 14px/1.2 system-ui,sans-serif;padding:6px 10px}
+.bto-rd .bto-chips{display:none}
+.bto-rd .bto-list{grid-template-columns:1fr 1fr;gap:10px}
+@media (min-width:640px){.bto-rd .bto-list{grid-template-columns:repeat(3,1fr)}}
+.bto-rd .bto-item{padding:0;border-radius:14px;overflow:hidden;gap:0;background:var(--bto-card);border:1px solid var(--bto-edge)}
+.bto-rd .bto-item[aria-pressed=true]{box-shadow:0 0 0 2px var(--gold),0 8px 20px rgba(0,0,0,.25)}
+.bto-thumb{display:block;width:100%;aspect-ratio:4/3;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--gold) 28%,#15110c),#0d0b09 75%);position:relative;overflow:hidden}
+.bto-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.bto-thumb.noimg::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#ffe7a8 0%,rgba(232,196,122,.55) 35%,rgba(232,196,122,0) 72%)}
+.bto-ibody{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:8px 9px 10px;width:100%}
+.bto-rd .bto-iname{font:600 14.5px/1.25 'Noto Serif',Georgia,serif}
+.bto-rd .hsx-detail{margin-top:12px;border-radius:16px;border:1px solid var(--bto-edge);background:var(--bto-card);overflow:hidden;padding:0 0 12px}
+.bto-dart{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.bto-rd .hsx-detail .hsx-dh{padding:12px 14px 0;font:600 19px/1.25 'Noto Serif',Georgia,serif}
+.bto-rd .hsx-detail>.bto-badge{margin:8px 14px 0}
+.bto-rd .bto-dl{padding:0 14px;grid-template-columns:1fr;gap:8px}
+.bto-rd .bto-dl>div{padding:9px 11px;border-radius:12px;border:1px solid var(--bto-edge);background:color-mix(in srgb,var(--gold) 6%,var(--bto-card))}
+.bto-rd .bto-dl>div.seen{background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 18%,var(--bto-card)),var(--bto-card))}
+.bto-rd .bto-dl dt{margin:0 0 4px}
+.bto-rd .hsx-detail>div[style]{padding:0 14px}
+/* closing panel */
+.bto-close{position:relative;margin:26px -16px -22px;padding:34px 22px 30px;border-radius:0 0 22px 22px;overflow:hidden;background:#0c0a08;color:#f8edd6;text-align:center}
+.bto-close img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;opacity:.55}
+.bto-close::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(8,6,4,.35),rgba(8,6,4,.88))}
+.bto-close-in{position:relative;z-index:2}
+.bto-close .bto-close-k{margin:0 0 10px;font:700 11.5px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#e8c47a}
+.bto-close blockquote{margin:0 auto;max-width:30ch;font:italic 600 25px/1.35 'Noto Serif',Georgia,serif;color:#fbf1dc;border:0;padding:0;background:none}
+.bto-close .bto-close-ref{margin:10px 0 0;font:600 13px/1.3 system-ui,sans-serif;color:#ecdcbd}
+.bto-close .bto-close-ref .gsref{color:#f0d59a}
+.bto-close .bto-close-tx{margin:18px auto 0;max-width:46ch;font-size:15.5px;line-height:1.6;color:#f1e4c8;text-align:left}
+.bto-rd .gstake{margin-top:18px}
+@media (prefers-reduced-motion:reduce){.bto-fr,.bto-gapglow,.bto-lightverse{transition:none}.bto-crumbs i{animation:none!important}}
+
+/* r48 closing panel refinements */
+.bto-close img{object-position:50% 60%;opacity:.7}
+.bto-close::after{background:linear-gradient(180deg,rgba(8,6,4,.92) 0%,rgba(8,6,4,.55) 30%,rgba(8,6,4,.7) 70%,rgba(8,6,4,.95) 100%)}
+.bto-close .gstake{margin-top:20px;background:rgba(12,9,6,.55);border-color:rgba(232,196,122,.35);color:#f1e4c8;text-align:left;backdrop-filter:blur(2px)}
+.bto-close .gstake p,.bto-close .gstake b{color:#f1e4c8}
+.bto-close .gstake .gsref{color:#f0d59a}
+.bto-rd .sgsec:last-of-type{margin-bottom:8px}
+
+/* r48 map tiles without a picture: designed glow panel, not an empty frame */
+.bto-thumb.noimg{background:radial-gradient(ellipse at 50% 60%,rgba(232,196,122,.22),rgba(20,15,9,0) 60%),linear-gradient(160deg,#1d170f,#0c0a08)}
+.bto-thumb.noimg::before{content:"";position:absolute;inset:10px;border:1px solid rgba(232,196,122,.28);border-radius:10px}
+.bto-thumb.noimg::after{width:46px;height:46px;background:radial-gradient(circle,#fff1c9 0%,rgba(240,200,120,.6) 30%,rgba(232,196,122,0) 70%)}
+.bto-credit{position:relative;margin:36px 4px 4px;font:500 12.5px/1.5 system-ui,sans-serif;color:var(--ink2);text-align:center}
 </style>
 
 
@@ -2069,8 +2198,8 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <div id="lift" aria-hidden="true"><span class="o"></span><span class="g"></span></div>
 <div class="arm" id="arm"></div>
 <div class="callout" id="callout" role="dialog" aria-modal="true"></div>
-<script src="js/i18n.js?v=20261223-r46"></script>
-<script src="js/ark3d.js?v=20261223-r46"></script>
+<script src="js/i18n.js?v=20261223-r48"></script>
+<script src="js/ark3d.js?v=20261223-r48"></script>
 <script src="js/apibible.config.js?v=20261205-r15"></script>
 <script src="js/plus.js?v=20261213-r29"></script>
 <script src="kids/stories.js?v=20261214-r33"></script>
@@ -5031,7 +5160,15 @@ const gsIcon=()=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-2-
 // ---------- Article studies (studies/<id>.json with format:'article'): fixed prose, every verse reference links into the reader ----------
 function gsLinkify(text, links){
   let html=esc(text);
-  (links||[]).forEach(([label,ref])=>{ const e=esc(label), k=html.indexOf(e); if(k<0) return;
+  (links||[]).forEach(([label,ref])=>{ const e=esc(label); let k=html.indexOf(e); if(k<0) return;
+    if(STUDY && STUDY.id==='broken-then-opened'){
+      // r48: skip matches inside an existing tag (e.g. a title attribute) or inside a longer reference ("Acts 9:1" within "Acts 9:1–18").
+      let from=0, ok=false;
+      while(k>=0){ const lt=html.lastIndexOf('<',k), gt=html.lastIndexOf('>',k); const nx=html.charAt(k+e.length);
+        if(lt<=gt && !(nx && /[\d\u2013\u2014:–-]/.test(nx) && /\d$/.test(e))){ ok=true; break; }
+        from=k+1; k=html.indexOf(e, from); }
+      if(!ok) return;
+    }
     html=html.slice(0,k)+`<button type="button" class="gsref" data-cr-read="${esc(ref)}" title="${esc(sgLabel(ref))}">${e}</button>`+html.slice(k+e.length); });
   return html;
 }
@@ -5052,6 +5189,7 @@ function renderArticle(s){
     </div>
   </div>`;
   hsxInit();
+  btoRedesign(s);
 }
 // ---------- r38: interactive structure diagrams in article studies (blocks with kind:'diagram') ----------
 // Verses are never stored here: they load from the bundled KJV / LSG 1910 / RVR 1909 data through sgText(), so the text is always the exact edition.
@@ -5242,10 +5380,20 @@ function btoLoafSVG(b){
     '<path class="bto-crust" d="M184 46c48 2 86 27 86 60 0 32-36 54-86 54"/><path class="bto-score" d="M248 70c-10 8-14 20-12 34M228 58c-8 10-10 24-6 38"/><circle class="bto-hole" cx="222" cy="116" r="4"/><circle class="bto-hole" cx="238" cy="100" r="3"/><circle class="bto-hole" cx="210" cy="82" r="3"/></g>'+
     '</svg>';
 }
+function btoPaintHTML(b){
+  const T=btoT();
+  const crumbs=[[-34,5,-18,0],[18,4,14,.12],[-12,3,-6,.3],[30,6,22,.22],[-48,4,-30,.4],[6,3,4,.5],[42,5,30,.36],[-22,3,-12,.6]].map(c=>'<i style="--x:'+c[0]+'px;--s:'+c[1]+'px;--dx:'+c[2]+'px;--d:'+c[3]+'s;--r:'+(c[2]*6)+'deg"></i>').join('');
+  return '<div class="bto-paint" role="img" aria-label="'+esc(T.breadAlt)+'">'+
+    '<img class="bto-fr bto-fr0" src="'+BTO_IMG+'bread-whole.webp'+BTO_V+'" alt="" decoding="async" width="960" height="720">'+
+    '<img class="bto-fr bto-fr1" src="'+BTO_IMG+'bread-tear.webp'+BTO_V+'" alt="" decoding="async" width="960" height="720">'+
+    '<img class="bto-fr bto-fr2" src="'+BTO_IMG+'bread-open.webp'+BTO_V+'" alt="" decoding="async" width="960" height="720">'+
+    '<div class="bto-gapglow" aria-hidden="true"></div><div class="bto-crumbs" aria-hidden="true">'+crumbs+'</div>'+
+    '<p class="bto-lightverse" aria-hidden="true"></p></div>';
+}
 function btoBreadHTML(b,si,bi){
   const steps=b.steps.map((st,k)=>'<button type="button" class="bto-step" data-bto-step="'+k+'" aria-pressed="'+(k===BTO.step)+'">'+esc(st.short)+'</button>').join('');
   return '<div class="hsx" data-hsx="bread-scroll" data-si="'+si+'" data-bi="'+bi+'"><p class="hsx-etitle">'+esc(b.ui.title)+'</p><p class="hsx-hint" style="text-align:center">'+esc(b.ui.hint)+'</p>'+
-    '<div class="bto-track"><div class="bto-stick"><div class="bto-scene">'+btoLoafSVG(b)+'</div><p class="bto-state"></p>'+
+    '<div class="bto-track"><div class="bto-stick"><div class="bto-scene" data-bto-k="3">'+btoPaintHTML(b)+'</div><p class="bto-state"></p>'+
     '<div class="bto-steps" role="group" aria-label="'+esc(b.ui.steps)+'">'+steps+'</div>'+
     '<div class="bto-detail" aria-live="polite"></div></div></div></div>';
 }
@@ -5255,7 +5403,14 @@ function btoSetStep(el,k){
   el.style.setProperty('--bto-brk',String(brk));
   el.querySelectorAll('.bto-step').forEach((x,i)=>x.setAttribute('aria-pressed',String(i===k)));
   const s=el.querySelector('.bto-state'); if(s) s.textContent=brk?b.ui.broken:b.ui.whole;
+  const sc=el.querySelector('.bto-scene'); if(sc) sc.dataset.btoK=String(k);
+  if(k===3) btoLightVerse(el);
   btoBreadDetail(el,k);
+}
+async function btoLightVerse(el){
+  const box=el.querySelector('.bto-lightverse'); if(!box || box.dataset.done) return;
+  const tx=await sgText('Luke.24.31'); if(!box.isConnected) return;
+  box.innerHTML='<span>'+sgHTML(tx.text)+'<small>'+esc(sgLabel('Luke.24.31'))+' · '+hsxVer(tx.dir)+'</small></span>'; box.dataset.done='1';
 }
 async function btoBreadDetail(el,k){
   const b=hsxData(el), st=b.steps[k], box=el.querySelector('.bto-detail'); const tok=++HSX_TOK; el._btok=tok;
@@ -5272,14 +5427,21 @@ function btoScrollToStep(el,k){
   BTO_LOCK=Date.now()+900;
   scrollTo({top: tr.getBoundingClientRect().top+scrollY-232-span*0.55+span*(k+0.5)/4, behavior:'auto'});
 }
+// r48: steps advance while the loaf is still below the sticky header, so step 4 shows the broken loaf with Luke 24:31.
+function btoRange(el){
+  const top=el.querySelector('.bto-scene').getBoundingClientRect().top;
+  const hdr=[...document.querySelectorAll('header,.topbar')].map(x=>x.getBoundingClientRect().bottom).reduce((a,b)=>Math.max(a,b),0);
+  const end=hdr+12, start=Math.max(end+200, innerHeight*0.72);
+  return {top,end,start};
+}
 function btoScroll(){
   if(Date.now()<BTO_LOCK) return;
   if(btoReduced()) return;
   document.querySelectorAll('#studyBody .hsx.bto-live[data-hsx="bread-scroll"]').forEach(el=>{
     const tr=el.querySelector('.bto-track'), stick=el.querySelector('.bto-stick'); if(!tr||!stick) return;
     // Progress through the four steps as the interaction travels up the visible area below the header.
-    const span=Math.max(240, innerHeight*0.75);
-    const p=Math.max(0,Math.min(0.9999,(232+span*0.55-tr.getBoundingClientRect().top)/span));
+    const R=btoRange(el);
+    const p=Math.max(0,Math.min(0.9999,(R.start-R.top)/(R.start-R.end)));
     const k=Math.floor(p*4); if(k!==BTO.step) btoSetStep(el,k);
   });
 }
@@ -5290,28 +5452,182 @@ function btoMapHTML(b,si,bi){
   const u=b.ui;
   const chips=(group,keys)=>['all'].concat(keys).map(k=>'<button type="button" class="bto-chip" data-bto-filter="'+group+':'+k+'" aria-pressed="'+((group==='kind'?BTO.mapKind:BTO.mapLabel)===k)+'">'+esc(u[k])+'</button>').join('');
   return '<div class="hsx" data-hsx="passage-map" data-si="'+si+'" data-bi="'+bi+'"><p class="hsx-etitle">'+esc(u.title)+'</p>'+
-    '<div class="bto-filters"><p class="bto-fl">'+esc(u.kindLabel)+'</p><div class="bto-chips" role="group" aria-label="'+esc(u.kindLabel)+'">'+chips('kind',['things','bodies','beliefs','pride','barriers'])+'</div>'+
-    '<p class="bto-fl">'+esc(u.labelLabel)+'</p><div class="bto-chips" role="group" aria-label="'+esc(u.labelLabel)+'">'+chips('label',['said','drawn','none'])+'</div></div>'+
+    '<div class="bto-filters"><div class="bto-fgroup"><p class="bto-fl">'+esc(u.kindLabel)+'</p><select class="bto-fsel" data-bto-sel="kind" aria-label="'+esc(u.kindLabel)+'">'+['all','things','bodies','beliefs','pride','barriers'].map(k=>'<option value="'+k+'">'+esc(u[k])+'</option>').join('')+'</select><div class="bto-chips" role="group" aria-label="'+esc(u.kindLabel)+'">'+chips('kind',['things','bodies','beliefs','pride','barriers'])+'</div></div>'+
+    '<div class="bto-fgroup"><p class="bto-fl">'+esc(u.labelLabel)+'</p><select class="bto-fsel" data-bto-sel="label" aria-label="'+esc(u.labelLabel)+'">'+['all','said','drawn','none'].map(k=>'<option value="'+k+'">'+esc(u[k])+'</option>').join('')+'</select><div class="bto-chips" role="group" aria-label="'+esc(u.labelLabel)+'">'+chips('label',['said','drawn','none'])+'</div></div></div>'+
     '<p class="bto-count" aria-live="polite"></p><div class="bto-list" role="group" aria-label="'+esc(u.pick)+'"></div><div class="hsx-detail" aria-live="polite"></div></div>';
 }
 function btoBadge(b,label){ return '<span class="bto-badge '+esc(label)+'">'+esc(b.ui[label])+'</span>'; }
 function btoMapDraw(el){
   const b=hsxData(el); if(!b) return; const u=b.ui;
   el.querySelectorAll('[data-bto-filter]').forEach(x=>{ const [g,k]=x.dataset.btoFilter.split(':'); x.setAttribute('aria-pressed',String((g==='kind'?BTO.mapKind:BTO.mapLabel)===k)); });
+  el.querySelectorAll('[data-bto-sel]').forEach(x=>{ x.value=(x.dataset.btoSel==='kind'?BTO.mapKind:BTO.mapLabel); });
   const vis=b.items.map((it,i)=>[it,i]).filter(([it])=>btoMapMatch(it));
   el.querySelector('.bto-count').textContent=vis.length+' / '+b.items.length+' '+u.count;
   if(vis.length && !vis.some(([,i])=>i===BTO.mapSel)) BTO.mapSel=vis[0][1];
-  el.querySelector('.bto-list').innerHTML=vis.length?vis.map(([it,i])=>'<button type="button" class="bto-item" data-bto-item="'+i+'" aria-pressed="'+(i===BTO.mapSel)+'"><span class="bto-iname">'+esc(it.name)+'</span><span class="bto-iref">'+esc(it.ref)+'</span>'+btoBadge(b,it.label)+((it.kinds||[]).length?'<span class="bto-kinds">'+esc(it.kinds.map(k=>u[k]).join(' · '))+'</span>':'')+'</button>').join(''):'<p class="bto-empty">'+esc(u.empty)+'</p>';
+  el.querySelector('.bto-list').innerHTML=vis.length?vis.map(([it,i])=>{ const art=btoHas(BTO_MAPART[it.id])?BTO_MAPART[it.id]:null; return '<button type="button" class="bto-item" data-bto-item="'+i+'" aria-pressed="'+(i===BTO.mapSel)+'">'+(art?'<span class="bto-thumb"><img src="'+BTO_IMG+art+'.webp'+BTO_V+'" alt="" loading="lazy" decoding="async"></span>':'<span class="bto-thumb noimg" aria-hidden="true"></span>')+'<span class="bto-ibody"><span class="bto-iname">'+esc(it.name)+'</span><span class="bto-iref">'+esc(it.ref)+'</span>'+btoBadge(b,it.label)+((it.kinds||[]).length?'<span class="bto-kinds">'+esc(it.kinds.map(k=>u[k]).join(' · '))+'</span>':'')+'</span></button>'; }).join(''):'<p class="bto-empty">'+esc(u.empty)+'</p>';
   btoMapDetail(el, vis.length);
 }
 async function btoMapDetail(el, n){
   const b=hsxData(el), box=el.querySelector('.hsx-detail'); if(!n){ box.innerHTML=''; return; }
   const it=b.items[BTO.mapSel], u=b.ui; const tok=++HSX_TOK; el._tok=tok;
   const tx=await Promise.all(it.verses.map(r=>sgText(r))); if(el._tok!==tok) return;
-  box.innerHTML='<div class="hsx-dh">'+esc(it.name)+' · '+esc(it.ref)+'</div>'+btoBadge(b,it.label)+
-    '<dl class="bto-dl"><dt>'+esc(u.broke)+'</dt><dd>'+esc(it.broke)+'</dd><dt>'+esc(u.seen)+'</dt><dd>'+esc(it.seen)+'</dd><dt>'+esc(u.why)+'</dt><dd>'+esc(it.why)+'</dd></dl>'+
+  const art=btoHas(BTO_MAPART[it.id])?BTO_MAPART[it.id]:null;
+  box.innerHTML=(art?'<img class="bto-dart" src="'+BTO_IMG+art+'.webp'+BTO_V+'" alt="'+esc((btoT().art[art])||(it.name+', '+it.ref))+'" decoding="async">':'')+'<div class="hsx-dh">'+esc(it.name)+' · '+esc(it.ref)+'</div>'+btoBadge(b,it.label)+
+    '<dl class="bto-dl"><div class="broke"><dt>'+esc(u.broke)+'</dt><dd>'+esc(it.broke)+'</dd></div><div class="seen"><dt>'+esc(u.seen)+'</dt><dd>'+esc(it.seen)+'</dd></div><div class="why"><dt>'+esc(u.why)+'</dt><dd>'+esc(it.why)+'</dd></div></dl>'+
     '<div style="margin-top:8px">'+hsxVerseCards(it.verses,tx)+'</div>';
 }
+// r48: "Broken, Then Opened" redesign. Presentation only: it rearranges the rendered study text into a hero, story cards, a painted loaf and a picture-card map. No study wording is changed or removed.
+const BTO_IMG='img/bto/';
+const BTO_V='?v=20261223-r48'; // bump with the release when a picture file is replaced
+const BTO_ART={'2.2':'eden','3.1':'balaam','3.2':'jacob','3.3':'saul','3.4':'veil','4.4':'naaman','4.9':'pitchers','6.1':'hills',
+  '4.1':'01-job','4.2':'02-thomas','4.3':'03-peter','4.5':'04-nebuchadnezzar','4.6':'05-blind-man-question','4.7':'06-loaves','4.8':'07-tables','4.10':'08-pierced','4.11':'09-supper','5.2':'10-hosea','6.2':'11-samaria','6.3':'12-hagar','6.4':'13-siloam','6.5':'14-two-blind-men','6.6':'15-lydia','6.7':'16-psalm119'};
+// Only files listed in img/bto/manifest.json are requested, so a reserved slot without a picture never causes a failed request.
+let BTO_HAVE=null, BTO_HAVE_P=null;
+function btoManifest(){ if(!BTO_HAVE_P) BTO_HAVE_P=fetch(BTO_IMG+'manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{files:[]}).then(j=>{ BTO_HAVE=new Set(j.files||[]); }).catch(()=>{ BTO_HAVE=new Set(); }); return BTO_HAVE_P; }
+const btoHas=name=>!!(name && BTO_HAVE && BTO_HAVE.has(name+'.webp'));
+const BTO_MAPART={emmaus:'bread-open',eden:'eden',balaam:'balaam',jacob:'jacob',saul:'saul',cross:'veil',naaman:'naaman',pitchers:'pitchers',servant:'hills',job:'01-job',thomas:'02-thomas',peter:'03-peter',nebuchadnezzar:'04-nebuchadnezzar',john9q:'05-blind-man-question',loaves:'06-loaves',tables:'07-tables',pierced:'08-pierced',supper:'09-supper',hosea:'10-hosea',syrians:'11-samaria',hagar:'12-hagar',blindman:'13-siloam',blindmen:'14-two-blind-men',lydia:'15-lydia',psalm:'16-psalm119'};
+const BTO_T={
+ en:{heroAlt:'Painted scene: two hands breaking a loaf of bread by the light of an oil lamp on a wooden table, with warm light coming from the break.',
+  art:{"01-job":"An older man in worn clothes sitting on ashes, looking up into beams of light from the clouds, with a broken clay pot beside him.","02-thomas":"A bearded man sitting at a wooden table by a closed wooden door, one hand raised, looking to the side.","03-peter":"A man kneeling on a stone rooftop by the sea, looking up at a large cloth lowered from the sky with animals resting in it.","04-nebuchadnezzar":"A man with long, tangled hair and beard kneeling in wet grass, hands lifted toward light breaking through dark clouds, with a city behind him.","05-blind-man-question":"A man sitting on a stone floor with a bowl before him, while several men stand around him, leaning in and gesturing.","06-loaves":"Wicker baskets filled with loaves of bread, some broken open, on grass at dusk, with people sitting in the distance.","07-tables":"Two broken stone tablets lying in pieces among rocks, with a mountain burning with fire and smoke behind them.","08-pierced":"A wooden cross standing on rocky ground, with a spear leaning against it, under a dark sky with light on the horizon.","09-supper":"A loaf of bread broken in two on a wooden table, beside a cup and a small bowl.","10-hosea":"A plowed field with furrows and small green plants, lit by the sun rising through heavy clouds.","11-samaria":"Armed soldiers with helmets, shields, spears and swords standing close together in a stone hall lit by a torch.","12-hagar":"A woman in a head covering kneeling with her hands lifted beside a round stone well, with a child lying asleep under a bush and an empty leather bottle on the ground.","13-siloam":"A man kneeling at the edge of a stone pool, washing his face as water runs through his hands.","14-two-blind-men":"Two bearded men sitting on the ground with their hands raised toward beams of light from above, with a crowd standing behind them.","15-lydia":"Women in head coverings sitting together on stones beside a river, with folded purple cloth in a basket.","16-psalm119":"Two hands holding open a scroll on a wooden table, with a small oil lamp burning beside it.",eden:'A ripe fruit resting on a large fig leaf in a lush garden, with fig leaves and fruit on the branches above, in soft morning light.',balaam:'A narrow path between two stone walls of a vineyard, lit by warm late-day light.',jacob:'A river crossing at daybreak, mist on the water and footprints in the sand.',saul:'Small fish-like scales falling through a beam of golden light onto a stone floor.',veil:'A great woven curtain in blue, purple and scarlet, torn from top to bottom, with light pouring through the tear.',pitchers:'Broken earthenware pitchers and burning torches on rocky ground at night.',naaman:'The Jordan river flowing between grassy banks, with stones in the shallow water.',hills:'Hills around an ancient city at night, filled with horses and chariots of fire.'},
+  breadAlt:'A painted round loaf of bread on a wooden table.',
+  broke:'What broke',seen:'What was then seen',label:'Label',read:'Read the account',
+  said:'The text says it',drawn:'We are drawing it out',none:'No breaking named',eden:'Eden',emmaus:'Emmaus',kicker:'Hive Scribe study',closeK:'Who opens the eyes',credit:"Pictures 01–16 on the passage map and story cards were made with Gemini and supplied by Valentin."},
+ fr:{heroAlt:'Scène peinte : deux mains rompent un pain à la lumière d’une lampe à huile sur une table de bois, et une lumière chaude sort de la rupture.',
+  art:{"01-job":"Un homme âgé aux vêtements usés, assis sur la cendre, levant les yeux vers des rayons de lumière qui percent les nuages, avec un pot d’argile brisé à côté de lui.","02-thomas":"Un homme barbu assis à une table de bois près d’une porte de bois fermée, une main levée, regardant de côté.","03-peter":"Un homme agenouillé sur un toit de pierre au bord de la mer, levant les yeux vers une grande toile descendue du ciel où reposent des animaux.","04-nebuchadnezzar":"Un homme aux cheveux et à la barbe longs et emmêlés, agenouillé dans l’herbe mouillée, les mains levées vers une lumière qui perce des nuages sombres, avec une ville derrière lui.","05-blind-man-question":"Un homme assis sur un sol de pierre, un bol devant lui, tandis que plusieurs hommes debout autour de lui se penchent et font des gestes.","06-loaves":"Des paniers d’osier remplis de pains, dont certains sont rompus, sur l’herbe au crépuscule, avec des gens assis au loin.","07-tables":"Deux tables de pierre brisées en morceaux parmi les rochers, avec derrière elles une montagne en feu et en fumée.","08-pierced":"Une croix de bois dressée sur un sol rocailleux, une lance appuyée contre elle, sous un ciel sombre où la lumière paraît à l’horizon.","09-supper":"Un pain rompu en deux sur une table de bois, à côté d’une coupe et d’un petit bol.","10-hosea":"Un champ labouré aux sillons garnis de petites plantes vertes, éclairé par le soleil qui se lève à travers de lourds nuages.","11-samaria":"Des soldats armés, avec casques, boucliers, lances et épées, serrés les uns contre les autres dans une salle de pierre éclairée par une torche.","12-hagar":"Une femme au voile, agenouillée, les mains levées près d’un puits rond en pierre, avec un enfant endormi sous un buisson et une outre de cuir vide sur le sol.","13-siloam":"Un homme agenouillé au bord d’un bassin de pierre, se lavant le visage tandis que l’eau coule entre ses mains.","14-two-blind-men":"Deux hommes barbus assis par terre, les mains levées vers des rayons de lumière venus d’en haut, avec une foule debout derrière eux.","15-lydia":"Des femmes au voile assises ensemble sur des pierres au bord d’une rivière, avec une étoffe pourpre pliée dans un panier.","16-psalm119":"Deux mains tenant ouvert un rouleau sur une table de bois, avec une petite lampe à huile allumée à côté.",eden:'Un fruit mûr posé sur une grande feuille de figuier dans un jardin luxuriant, avec des feuilles de figuier et des fruits sur les branches, dans une douce lumière du matin.',balaam:'Un chemin étroit entre deux murs de pierre d’une vigne, éclairé par une lumière chaude de fin de journée.',jacob:'Un gué de rivière au point du jour, de la brume sur l’eau et des traces de pas dans le sable.',saul:'De petites écailles semblables à celles d’un poisson tombent dans un rayon de lumière dorée sur un sol de pierre.',veil:'Un grand voile tissé, bleu, pourpre et écarlate, déchiré du haut en bas, la lumière passant par la déchirure.',pitchers:'Des cruches de terre brisées et des torches enflammées sur un sol rocailleux, la nuit.',naaman:'Le Jourdain coulant entre des rives herbeuses, avec des pierres dans l’eau peu profonde.',hills:'Des montagnes autour d’une ville ancienne, la nuit, remplies de chevaux et de chars de feu.'},
+  breadAlt:'Un pain rond peint sur une table de bois.',
+  broke:'Ce qui s’est brisé',seen:'Ce qui a été vu ensuite',label:'Étiquette',read:'Lire le récit',
+  said:'Le texte le dit',drawn:'C’est nous qui le déduisons',none:'Aucune rupture nommée',eden:'Éden',emmaus:'Emmaüs',kicker:'Étude Hive Scribe',closeK:'Qui ouvre les yeux',credit:"Les images 01 à 16 de la carte des passages et des fiches ont été réalisées avec Gemini et fournies par Valentin."},
+ es:{heroAlt:'Escena pintada: dos manos parten un pan a la luz de una lámpara de aceite sobre una mesa de madera, y una luz cálida sale de la rotura.',
+  art:{"01-job":"Un hombre mayor con ropa gastada, sentado sobre ceniza, mirando hacia arriba a unos rayos de luz que atraviesan las nubes, con una vasija de barro rota a su lado.","02-thomas":"Un hombre barbudo sentado a una mesa de madera junto a una puerta de madera cerrada, con una mano levantada, mirando hacia un lado.","03-peter":"Un hombre arrodillado en una azotea de piedra junto al mar, mirando hacia arriba a una gran tela que baja del cielo con animales acostados en ella.","04-nebuchadnezzar":"Un hombre de cabello y barba largos y enredados, arrodillado en la hierba mojada, con las manos alzadas hacia una luz que atraviesa nubes oscuras, con una ciudad detrás.","05-blind-man-question":"Un hombre sentado en un suelo de piedra con un cuenco delante, mientras varios hombres de pie a su alrededor se inclinan y hacen gestos.","06-loaves":"Cestas de mimbre llenas de panes, algunos partidos, sobre la hierba al anochecer, con gente sentada a lo lejos.","07-tables":"Dos tablas de piedra quebradas en pedazos entre las rocas, con un monte ardiendo en fuego y humo detrás.","08-pierced":"Una cruz de madera levantada sobre terreno rocoso, con una lanza apoyada en ella, bajo un cielo oscuro con luz en el horizonte.","09-supper":"Un pan partido en dos sobre una mesa de madera, junto a una copa y un cuenco pequeño.","10-hosea":"Un campo arado con surcos y pequeñas plantas verdes, iluminado por el sol que sale entre nubes espesas.","11-samaria":"Soldados armados con cascos, escudos, lanzas y espadas, apiñados en una sala de piedra iluminada por una antorcha.","12-hagar":"Una mujer con velo, arrodillada, con las manos alzadas junto a un pozo redondo de piedra, con un niño dormido bajo un arbusto y un odre de cuero vacío en el suelo.","13-siloam":"Un hombre arrodillado al borde de un estanque de piedra, lavándose el rostro mientras el agua corre entre sus manos.","14-two-blind-men":"Dos hombres barbudos sentados en el suelo con las manos alzadas hacia unos rayos de luz desde arriba, con una multitud de pie detrás.","15-lydia":"Mujeres con velo sentadas juntas sobre piedras junto a un río, con tela púrpura doblada en una cesta.","16-psalm119":"Dos manos sosteniendo abierto un rollo sobre una mesa de madera, con una pequeña lámpara de aceite encendida al lado.",eden:'Un fruto maduro sobre una gran hoja de higuera en un jardín frondoso, con hojas de higuera y frutos en las ramas, bajo una suave luz de mañana.',balaam:'Un camino angosto entre dos paredes de piedra de una viña, iluminado por una luz cálida del final del día.',jacob:'Un vado del río al amanecer, con niebla sobre el agua y huellas en la arena.',saul:'Pequeñas escamas como de pez caen a través de un rayo de luz dorada sobre un suelo de piedra.',veil:'Un gran velo tejido, azul, púrpura y escarlata, rasgado de arriba abajo, con luz que pasa por la rasgadura.',pitchers:'Cántaros de barro quebrados y teas encendidas sobre terreno rocoso, de noche.',naaman:'El río Jordán corriendo entre riberas cubiertas de hierba, con piedras en el agua poco profunda.',hills:'Montes alrededor de una ciudad antigua, de noche, llenos de caballos y carros de fuego.'},
+  breadAlt:'Un pan redondo pintado sobre una mesa de madera.',
+  broke:'Qué se rompió',seen:'Qué se vio después',label:'Etiqueta',read:'Leer el relato',
+  said:'El texto lo dice',drawn:'Lo estamos deduciendo',none:'Ninguna ruptura nombrada',eden:'El Edén',emmaus:'Emaús',kicker:'Estudio de Hive Scribe',closeK:'Quién abre los ojos',credit:"Las imágenes 01 a 16 del mapa de pasajes y de las tarjetas fueron hechas con Gemini y proporcionadas por Valentin."}
+};
+const btoT=()=>BTO_T[sgLang()]||BTO_T.en;
+function btoSplitAt(nodes, marker){
+  const before=[], after=[]; let done=false;
+  for(const n of nodes){
+    if(done){ after.push(n); continue; }
+    if(n.nodeType===3){ const i=n.nodeValue.indexOf(marker);
+      if(i>=0){ if(i>0) before.push(document.createTextNode(n.nodeValue.slice(0,i))); const rest=n.nodeValue.slice(i+marker.length); if(rest) after.push(document.createTextNode(rest)); done=true; continue; } }
+    before.push(n);
+  }
+  return done?{before,after}:null;
+}
+const btoFrag=ns=>{ const f=document.createDocumentFragment(); ns.forEach(n=>f.appendChild(n)); return f; };
+function btoTrimStart(ns){ while(ns.length && ns[0].nodeType===3 && !ns[0].nodeValue.trim()) ns.shift(); if(ns.length && ns[0].nodeType===3) ns[0].nodeValue=ns[0].nodeValue.replace(/^[\s:]+/,''); return ns; }
+const btoEmpty=ns=>!ns.some(n=>n.nodeType!==3||n.nodeValue.trim());
+const btoTxt=ns=>ns.map(n=>n.textContent).join('');
+function btoP(cls, ns){ const p=document.createElement('p'); if(cls) p.className=cls; p.appendChild(btoFrag(ns)); return p; }
+function btoMarker(ns, base){ const t=btoTxt(ns); if(t.includes(base+' :')) return base+' :'; if(t.includes(base+':')) return base+':'; return null; }
+// Clone the first quotation together with the reference link that follows it.
+function btoQuoteClone(nodes){
+  let txt=''; const map=[];
+  nodes.forEach(n=>{ const t=n.textContent||''; map.push({n,a:txt.length,b:txt.length+t.length}); txt+=t; });
+  const m=/[\u201C\u00AB]\s*([^\u201D\u00BB]+?)\s*[\u201D\u00BB]/.exec(txt); if(!m) return null;
+  let start=m.index, end=m.index+m[0].length;
+  // include a following reference link "(Luke 24:31)"
+  const holder=document.createElement('span');
+  const range=document.createRange();
+  const loc=(pos,isEnd)=>{ for(const e of map){ if(pos<e.b || (pos===e.b && isEnd)){ if(e.n.nodeType===3) return [e.n, pos-e.a]; return [e.n.parentNode, [...e.n.parentNode.childNodes].indexOf(e.n)+(isEnd?1:0)]; } } const last=map[map.length-1]; return last&&last.n.nodeType===3?[last.n,last.n.nodeValue.length]:null; };
+  const s=loc(start,false), e=loc(end,true); if(!s||!e) return null;
+  try{ range.setStart(s[0],s[1]); range.setEnd(e[0],e[1]); holder.appendChild(range.cloneContents()); }catch(err){ return null; }
+  // reference right after the quote
+  let refBtn=null;
+  for(const x of map){ if(x.a>=end && x.n.nodeType===1 && x.n.matches && x.n.matches('button.gsref')){ const between=txt.slice(end,x.a); if(/^\s*\(?\s*$/.test(between)) refBtn=x.n; break; } if(x.a>=end && x.n.nodeType===3 && x.n.nodeValue.trim() && !/^\s*\(/.test(x.n.nodeValue)) break; }
+  return {html:holder.innerHTML, ref:refBtn?refBtn.cloneNode(true):null};
+}
+function btoHead(title, ref){ if(!title) return null; const hd=document.createElement('div'); hd.className='bto-card-hd'; hd.innerHTML='<h4>'+esc(title)+'</h4>'+(ref?'<span class="bto-card-ref">'+esc(ref)+'</span>':''); return hd; }
+function btoCard(p, si, bi){
+  const T=btoT(), key=si+'.'+bi;
+  let nodes=[...p.childNodes];
+  const labMark=btoMarker(nodes, T.label); if(!labMark) return;
+  const card=document.createElement('section'); card.className='bto-card'; card.dataset.btoCard=key;
+  const art=btoHas(BTO_ART[key])?BTO_ART[key]:null;
+  let title=null, ref='';
+  if(si===2) title=T.eden; else if(si===1) title=T.emmaus;
+  if(si===5 && bi===2){ try{ const mp=document.querySelector('#studyBody [data-hsx="passage-map"]'); const items=(mp && hsxData(mp).items)||[]; const h=items.find(x=>x.id==='hosea'); if(h){ title=h.name; ref=h.ref; } }catch(e){} }
+  if(!title){
+    // The lead "Name (refs). " may run across text nodes and reference buttons.
+    let txt='', spans=[];
+    for(const n of nodes){ const t=n.textContent||''; spans.push({n,a:txt.length,b:txt.length+t.length}); txt+=t; if(txt.length>220 || /\)\.\s/.test(txt)) break; }
+    const m=/^\s*([^()]{2,90}?)\s*\(([^()]{3,120})\)\.\s+/.exec(txt);
+    if(m){ title=m[1].trim(); ref=m[2].trim(); const cut=m[0].length;
+      const keep=[];
+      for(const sp of spans){ if(sp.b<=cut) continue; if(sp.a>=cut){ keep.push(sp.n); continue; }
+        if(sp.n.nodeType===3){ sp.n.nodeValue=sp.n.nodeValue.slice(cut-sp.a); keep.push(sp.n); } else keep.push(sp.n); }
+      const idx=nodes.indexOf(spans[spans.length-1].n); nodes=keep.concat(nodes.slice(idx+1));
+    }
+  }
+  const sLab=btoSplitAt(nodes, labMark);
+  let head=sLab?sLab.before:nodes, tail=sLab?btoTrimStart(sLab.after):[];
+  let chipKey=null;
+  if(tail.length && tail[0].nodeType===3){
+    for(const k of ['said','drawn','none']){ if(tail[0].nodeValue.trim().startsWith(T[k])){ chipKey=k; break; } }
+    if(chipKey){ const v=tail[0].nodeValue; const i=v.indexOf(T[chipKey]); tail[0].nodeValue=v.slice(i+T[chipKey].length).replace(/^[.,;]?\s*/,''); }
+  }
+  const bM=btoMarker(head, T.broke), sM=btoMarker(head, T.seen);
+  const sB=bM?btoSplitAt(head, bM):null;
+  let narrative=sB?sB.before:head, broke=null, seen=null;
+  if(sB){
+    const sS=sM?btoSplitAt(sB.after, sM):null;
+    if(sS){ broke=btoTrimStart(sS.before); seen=btoTrimStart(sS.after); } else broke=btoTrimStart(sB.after);
+  } else if(sM){ const sS=btoSplitAt(head, sM); narrative=sS.before; seen=btoTrimStart(sS.after); }
+  if(art){ card.classList.add('has-art'); const a=document.createElement('div'); a.className='bto-card-art';
+    a.innerHTML='<img src="'+BTO_IMG+art+'.webp'+BTO_V+'" alt="'+esc(T.art[art]||[title,ref].filter(Boolean).join(', '))+'" loading="lazy" decoding="async" width="960" height="720">'; card.appendChild(a);
+    const hd=btoHead(title, ref); if(hd) a.appendChild(hd);
+  } else { const hd=btoHead(title, ref); if(hd) card.appendChild(hd); }
+  const bd=document.createElement('div'); bd.className='bto-card-bd'; card.appendChild(bd);
+  const narrP=btoEmpty(narrative)?null:btoP('sgprose', narrative);
+  const q=narrP?btoQuoteClone([...narrP.childNodes]):btoQuoteClone(nodes);
+  const narrInDetails=!!(narrP && q && narrP.textContent.length>260);
+  if(q && (narrInDetails || !narrP)){ const pq=document.createElement('p'); pq.className='bto-pq'; pq.innerHTML=q.html; if(q.ref){ pq.appendChild(document.createTextNode(' ')); pq.appendChild(q.ref); } bd.appendChild(pq); }
+  if(broke||seen){
+    const pair=document.createElement('div'); pair.className='bto-pair';
+    if(broke && !btoEmpty(broke)){ const d=document.createElement('div'); d.className='bto-half-c broke'; d.innerHTML='<p class="bto-lbl">'+esc(T.broke)+'</p>'; d.appendChild(btoP('', broke)); pair.appendChild(d); }
+    if(seen && !btoEmpty(seen)){ const d=document.createElement('div'); d.className='bto-half-c seen'; d.innerHTML='<p class="bto-lbl">'+esc(T.seen)+'</p>'; d.appendChild(btoP('', seen)); pair.appendChild(d); }
+    bd.appendChild(pair);
+  }
+  if(chipKey){ const row=document.createElement('div'); row.className='bto-chip-row'; row.innerHTML='<span class="bto-badge '+chipKey+'">'+esc(T[chipKey])+'</span>'; bd.appendChild(row); }
+  if(!btoEmpty(tail)) bd.appendChild(btoP('bto-after', tail));
+  if(narrP){
+    if(narrInDetails){ const det=document.createElement('details'); const sm=document.createElement('summary'); sm.textContent=T.read; det.appendChild(sm); det.appendChild(narrP); bd.appendChild(det); }
+    else bd.insertBefore(narrP, bd.firstChild);
+  }
+  p.replaceWith(card);
+}
+function btoRedesign(s){
+  if(!s || s.id!=='broken-then-opened') return;
+  if(!BTO_HAVE){ btoManifest().then(()=>{ if(STUDY && STUDY.id==='broken-then-opened') btoRedesign(s); }); return; }
+  const root=$('#studyBody .gs-article'); if(!root || root.classList.contains('bto-rd')) return;
+  root.classList.add('bto-rd');
+  const T=btoT();
+  const h2=root.querySelector(':scope > h2'), meta=root.querySelector(':scope > .study-meta');
+  if(h2){
+    const hero=document.createElement('div'); hero.className='bto-hero';
+    hero.innerHTML='<img src="'+BTO_IMG+'hero.webp'+BTO_V+'" alt="'+esc(T.heroAlt)+'" decoding="async" width="864" height="1152"><div class="bto-hero-tx"><p class="bto-kicker">'+esc(T.kicker)+'</p></div>';
+    const tx=hero.querySelector('.bto-hero-tx'); tx.appendChild(h2);
+    if(meta){ meta.classList.add('bto-sub'); tx.appendChild(meta); }
+    tx.insertAdjacentHTML('beforeend','<div class="bto-hero-rule"></div>');
+    const back=root.querySelector('#studyBack'); if(back) back.after(hero); else root.prepend(hero);
+  }
+  root.querySelectorAll('.sgsec').forEach((sec,si)=>{
+    const blocks=[...sec.children].filter(c=>c.matches('p.sgprose, .hsx, blockquote'));
+    blocks.forEach((p,bi)=>{ if(p.matches('p.sgprose')) btoCard(p, si, bi); });
+  });
+  const q0=root.querySelector('#gssec-0');
+  if(q0){ const p0=q0.querySelector(':scope > p.sgprose');
+    if(p0){ const qt=btoQuoteClone([...p0.childNodes]); if(qt){ const pq=document.createElement('div'); pq.className='bto-pull'; const pp=document.createElement('p'); pp.innerHTML=qt.html; pq.appendChild(pp); if(qt.ref){ const c=document.createElement('cite'); c.appendChild(qt.ref); pq.appendChild(c); } p0.before(pq); } } }
+  const tk=root.querySelector('.gstake');
+  if(tk){
+    const close=document.createElement('div'); close.className='bto-close';
+    close.innerHTML='<img src="'+BTO_IMG+'hero.webp'+BTO_V+'" alt="" loading="lazy" decoding="async"><div class="bto-close-in"><p class="bto-close-k">'+esc(T.closeK)+'</p><blockquote class="bto-close-q"></blockquote><p class="bto-close-ref"></p></div>';
+    tk.before(close); close.querySelector('.bto-close-in').appendChild(tk);
+    if(T.credit){ const cr=document.createElement('p'); cr.className='bto-credit'; cr.textContent=T.credit; close.after(cr); }
+    sgText('Ps.146.8').then(tx=>{ const q=close.querySelector('.bto-close-q'); if(!q) return; q.innerHTML='“'+sgHTML(tx.text).replace(/[:;.]\s*$/,'')+'”'; close.querySelector('.bto-close-ref').innerHTML='<button type="button" class="gsref" data-cr-read="Ps.146.8">'+esc(sgLabel('Ps.146.8'))+'</button> · '+hsxVer(tx.dir); });
+  }
+}
+
 function hsxBlock(b,si,bi){
   if(b.name==='bread-scroll') return btoBreadHTML(b,si,bi);
   if(b.name==='passage-map') return btoMapHTML(b,si,bi);
@@ -5439,7 +5755,7 @@ function hsxArkSetExplode(el,val,fromBtn){
   el.querySelectorAll('[data-ark-mode]').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.arkMode===HSX.arkExplode)));
   const s=el.querySelector('.hsx-svg'); if(s) s.innerHTML=hsxArkExplodeSVG(b);
 }
-function hsxInit(){ hsxRoots().forEach(el=>{ const n=el.dataset.hsx; if(n==='bread-scroll'){ if(!btoReduced()) el.classList.add('bto-live'); btoSetStep(el,BTO.step); return; } if(n==='passage-map'){ btoMapDraw(el); return; } hsxDetail(el); if(n==='ark-explode') hsxMountArk3D(el); }); if(!btoReduced()) requestAnimationFrame(btoScroll); }
+function hsxInit(){ hsxRoots().forEach(el=>{ const n=el.dataset.hsx; if(n==='bread-scroll'){ if(!btoReduced()) el.classList.add('bto-live'); btoSetStep(el,BTO.step); return; } if(n==='passage-map'){ btoMapDraw(el); if(!BTO_HAVE) btoManifest().then(()=>{ if(el.isConnected) btoMapDraw(el); }); return; } hsxDetail(el); if(n==='ark-explode') hsxMountArk3D(el); }); if(!btoReduced()) requestAnimationFrame(btoScroll); }
 function hsxPick(t){
   const [name,k]=t.dataset.hsxPick.split(':');
   if(name==='ark-explode') HSX.arkLayer=+k;
@@ -5448,6 +5764,7 @@ function hsxPick(t){
   else HSX[name]=+k;
   const el=t.closest('.hsx'); if(el) hsxDraw(el, t.closest('svg')?t.dataset.hsxPick:null);
 }
+$('#studyBody').addEventListener('change',e=>{ const fs=e.target && e.target.closest && e.target.closest('[data-bto-sel]'); if(!fs) return; if(fs.dataset.btoSel==='kind') BTO.mapKind=fs.value; else BTO.mapLabel=fs.value; const el=fs.closest('.hsx'); if(el) btoMapDraw(el); });
 $('#studyBody').addEventListener('click',e=>{
   const bs=e.target.closest('[data-bto-step]'); if(bs){ e.preventDefault(); const el=bs.closest('.hsx'); if(el){ btoSetStep(el,+bs.dataset.btoStep); BTO_LOCK=Date.now()+700; } return; }
   const bf=e.target.closest('[data-bto-filter]'); if(bf){ e.preventDefault(); const [g,k]=bf.dataset.btoFilter.split(':'); if(g==='kind') BTO.mapKind=k; else BTO.mapLabel=k; const el=bf.closest('.hsx'); if(el) btoMapDraw(el); return; }
