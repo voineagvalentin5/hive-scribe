@@ -93,6 +93,22 @@
       "file": "broken-then-opened.json"
     },
     {
+      "id": "widows-oil",
+      "title": "The Widow’s Oil",
+      "es_title": "El aceite de la viuda",
+      "fr_title": "L’huile de la veuve",
+      "author": "Original lesson notes for Hive Scribe",
+      "work": "The Widow’s Oil",
+      "publisher": "Codex Hive Labs",
+      "year": 2026,
+      "lessons": 0,
+      "format": "article",
+      "blurb": "2 Kings 4:1–7, verse by verse: a widow’s cry, one pot of oil, borrowed empty vessels, a shut door, and the oil that stayed. Scroll to fill the vessels.",
+      "es_blurb": "2 Reyes 4:1–7, versículo por versículo: el clamor de una viuda, una botija de aceite, vasos vacíos prestados, una puerta cerrada y el aceite que cesó. Desplázate para llenar los vasos.",
+      "fr_blurb": "2 Rois 4:1–7, verset par verset : le cri d’une veuve, un vase d’huile, des vases vides empruntés, une porte fermée et l’huile qui s’arrêta. Faites défiler pour remplir les vases.",
+      "file": "widows-oil.json"
+    },
+    {
       "id": "daniel-70-weeks",
       "title": "Daniel’s 70 Weeks",
       "es_title": "Las 70 semanas de Daniel",
