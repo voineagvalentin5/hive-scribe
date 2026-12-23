@@ -1575,6 +1575,57 @@ body.dn-present .dn-course{max-width:46rem;background:var(--dn-navy)}
 .hsx-jcomp{font:700 11px/1 system-ui,sans-serif;fill:var(--hsx-text)}
 .hsx-jline{fill:none;stroke:var(--hsx-dim);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:4 4}
 .hsx-jline.on{stroke:var(--hsx-bright);stroke-width:3;stroke-dasharray:none}
+/* r46: "Broken, Then Opened" — scroll-broken Emmaus loaf and filterable passage map. Theme tokens only, so dark and light never mix. */
+.hsx[data-hsx="bread-scroll"]{overflow:visible}
+.bto-track{position:relative;margin:6px 0 4px}
+.bto-stick{display:flex;flex-direction:column;gap:8px;padding:4px 0 6px;background:color-mix(in srgb,var(--hsx-gold) 5%,var(--paper))}
+@media (max-width:420px){.bto-loaf{max-width:200px}.bto-verse p{font-size:15.5px;line-height:1.4}.bto-verse{padding:7px 10px}.bto-note{font-size:13.5px;line-height:1.4;margin-top:5px}.hsx.bto-live .bto-stick{gap:6px}}
+.bto-scene{position:relative;border-radius:14px;border:1px solid color-mix(in srgb,var(--hsx-gold) 40%,var(--line));background:radial-gradient(ellipse at 50% 60%,var(--hsx-wash),transparent 70%),var(--paper);overflow:hidden}
+.bto-loaf{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}
+.bto-half{transition:transform .45s ease,opacity .45s ease}
+.bto-l{transform:translate(calc(var(--bto-brk,1) * -26px),calc(var(--bto-brk,1) * 5px)) rotate(calc(var(--bto-brk,1) * -7deg));transform-origin:120px 110px}
+.bto-r{transform:translate(calc(var(--bto-brk,1) * 26px),calc(var(--bto-brk,1) * 5px)) rotate(calc(var(--bto-brk,1) * 7deg));transform-origin:240px 110px}
+.bto-crumb{fill:#e9cf94;stroke:#b98a3c;stroke-width:1.4;stroke-linejoin:round}
+.bto-crust{fill:none;stroke:#a8702c;stroke-width:5;stroke-linecap:round}
+.bto-score{fill:none;stroke:#b98a3c;stroke-width:2.2;stroke-linecap:round;opacity:.8}
+.bto-hole{fill:#c9a35e;opacity:.55}
+.bto-glow{opacity:calc(var(--bto-brk,1) * .9);transition:opacity .45s ease}
+.bto-ray{stroke:var(--hsx-bright);stroke-width:2;stroke-linecap:round}
+.bto-shadow{fill:#000;opacity:.22}
+:root[data-theme=light] .bto-shadow{opacity:.12}
+.bto-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.bto-step{min-height:44px;padding:6px 3px;border-radius:10px;border:1px solid color-mix(in srgb,var(--hsx-gold) 50%,var(--line));background:transparent;color:var(--ink);font:600 11.5px/1.2 system-ui,sans-serif;cursor:pointer;overflow-wrap:normal;word-break:normal;hyphens:manual}
+@media (max-width:420px){.bto-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bto-step[aria-pressed=true]{background:var(--hsx-pk-bg);border-color:var(--hsx-pk-bg);color:var(--hsx-pk-ink)}
+.bto-step:focus-visible,.bto-chip:focus-visible,.bto-item:focus-visible{outline:2px solid var(--hsx-bright);outline-offset:2px}
+.bto-ref{font:700 13px/1.3 system-ui,sans-serif;color:var(--hsx-text);margin:0}
+.bto-verse{margin:8px 0 4px;padding:10px 12px;border-left:3px solid var(--hsx-gold);border-radius:4px 12px 12px 4px;background:var(--paper);border-top:1px solid color-mix(in srgb,var(--hsx-gold) 30%,var(--line));border-right:1px solid color-mix(in srgb,var(--hsx-gold) 30%,var(--line));border-bottom:1px solid color-mix(in srgb,var(--hsx-gold) 30%,var(--line))}
+.bto-verse p{margin:2px 0 0;font:italic 17px/1.5 'Noto Serif',Georgia,serif;color:var(--ink)}
+.bto-verse + .bto-verse{margin-top:6px}
+.bto-note{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--ink)}
+.bto-state{font:600 12px/1 system-ui,sans-serif;color:var(--ink2);text-align:center;margin:2px 0 0}
+.bto-filters{display:flex;flex-direction:column;gap:6px;margin:6px 0 8px}
+.bto-fl{font:700 12.5px/1.3 system-ui,sans-serif;color:var(--hsx-text);margin:4px 0 0}
+.bto-chips{display:flex;flex-wrap:wrap;gap:6px}
+.bto-chip{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--hsx-gold) 55%,var(--line));background:transparent;color:var(--ink);font:600 13px/1.2 system-ui,sans-serif;cursor:pointer}
+.bto-chip[aria-pressed=true]{background:var(--hsx-pk-bg);border-color:var(--hsx-pk-bg);color:var(--hsx-pk-ink)}
+.bto-count{font-size:12.5px;color:var(--ink2);margin:2px 0 6px}
+.bto-list{display:grid;grid-template-columns:1fr;gap:6px}
+@media (min-width:640px){.bto-list{grid-template-columns:1fr 1fr}}
+.bto-item{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;min-height:44px;padding:8px 10px;border-radius:12px;border:1px solid color-mix(in srgb,var(--hsx-gold) 40%,var(--line));background:var(--paper);color:var(--ink);cursor:pointer;min-width:0;width:100%}
+.bto-item[aria-pressed=true]{border-color:var(--hsx-bright);box-shadow:inset 3px 0 0 var(--hsx-gold);background:color-mix(in srgb,var(--hsx-gold) 10%,var(--paper))}
+.bto-iname{font:700 14px/1.3 system-ui,sans-serif;color:var(--ink)}
+.bto-iref{font-size:12.5px;color:var(--ink2)}
+.bto-badge{display:inline-block;font:700 11.5px/1.2 system-ui,sans-serif;padding:3px 8px;border-radius:999px;border:1px solid currentColor}
+.bto-badge.said{color:var(--hsx-text);background:var(--hsx-wash)}
+.bto-badge.drawn{color:var(--ink2);border-style:dashed}
+.bto-badge.none{color:var(--ink2);border-style:dotted}
+.bto-kinds{font-size:12px;color:var(--ink2)}
+.bto-dl{margin:8px 0 0;display:grid;grid-template-columns:1fr;gap:2px 10px}
+.bto-dl dt{font:700 12.5px/1.3 system-ui,sans-serif;color:var(--hsx-text);margin-top:6px}
+.bto-dl dd{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.bto-empty{font-size:14px;color:var(--ink);padding:8px 2px}
+@media (prefers-reduced-motion:reduce){.bto-half,.bto-glow{transition:none}}
 </style>
 
 
@@ -2018,8 +2069,8 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <div id="lift" aria-hidden="true"><span class="o"></span><span class="g"></span></div>
 <div class="arm" id="arm"></div>
 <div class="callout" id="callout" role="dialog" aria-modal="true"></div>
-<script src="js/i18n.js?v=20261221-r44"></script>
-<script src="js/ark3d.js?v=20261221-r44"></script>
+<script src="js/i18n.js?v=20261223-r46"></script>
+<script src="js/ark3d.js?v=20261223-r46"></script>
 <script src="js/apibible.config.js?v=20261205-r15"></script>
 <script src="js/plus.js?v=20261213-r29"></script>
 <script src="kids/stories.js?v=20261214-r33"></script>
@@ -5176,7 +5227,94 @@ function hsxArkJourneySVG(b){
   }).join('');
   return '<svg viewBox="0 0 360 332" role="group" aria-label="'+esc(b.ui.pick)+'">'+links+compass+nodes+'</svg>';
 }
+// r46: "Broken, Then Opened" — Emmaus loaf that breaks on scroll, and the passage map filterable by kind of breaking and by label.
+const BTO={step:3, mapKind:'all', mapLabel:'all', mapSel:0};
+const btoReduced=()=>!!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function btoLoafSVG(b){
+  return '<svg class="bto-loaf" viewBox="0 0 360 200" role="img" aria-label="'+esc(b.ui.title)+'">'+
+    '<defs><radialGradient id="btoGlowG"><stop offset="0" stop-color="var(--hsx-bright)" stop-opacity=".85"/><stop offset="1" stop-color="var(--hsx-bright)" stop-opacity="0"/></radialGradient></defs>'+
+    '<ellipse class="bto-shadow" cx="180" cy="172" rx="130" ry="12"/>'+
+    '<g class="bto-glow"><ellipse cx="180" cy="104" rx="70" ry="64" fill="url(#btoGlowG)"/>'+
+    '<path class="bto-ray" d="M180 30v-16M138 40l-9-13M222 40l9-13M112 70l-16-8M248 70l16-8"/></g>'+
+    '<g class="bto-half bto-l"><path class="bto-crumb" d="M180 44c-50 0-92 26-92 62 0 34 38 56 92 56l-7-14 9-12-9-13 8-12-8-13 8-12-7-13 8-14-6-15z"/>'+
+    '<path class="bto-crust" d="M176 46c-48 2-86 27-86 60 0 32 36 54 86 54"/><path class="bto-score" d="M112 70c10 8 14 20 12 34M132 58c8 10 10 24 6 38"/><circle class="bto-hole" cx="140" cy="118" r="4"/><circle class="bto-hole" cx="122" cy="100" r="3"/><circle class="bto-hole" cx="150" cy="80" r="3"/></g>'+
+    '<g class="bto-half bto-r"><path class="bto-crumb" d="M180 44c50 0 92 26 92 62 0 34-38 56-92 56l-7-14 9-12-9-13 8-12-8-13 8-12-7-13 8-14-6-15z"/>'+
+    '<path class="bto-crust" d="M184 46c48 2 86 27 86 60 0 32-36 54-86 54"/><path class="bto-score" d="M248 70c-10 8-14 20-12 34M228 58c-8 10-10 24-6 38"/><circle class="bto-hole" cx="222" cy="116" r="4"/><circle class="bto-hole" cx="238" cy="100" r="3"/><circle class="bto-hole" cx="210" cy="82" r="3"/></g>'+
+    '</svg>';
+}
+function btoBreadHTML(b,si,bi){
+  const steps=b.steps.map((st,k)=>'<button type="button" class="bto-step" data-bto-step="'+k+'" aria-pressed="'+(k===BTO.step)+'">'+esc(st.short)+'</button>').join('');
+  return '<div class="hsx" data-hsx="bread-scroll" data-si="'+si+'" data-bi="'+bi+'"><p class="hsx-etitle">'+esc(b.ui.title)+'</p><p class="hsx-hint" style="text-align:center">'+esc(b.ui.hint)+'</p>'+
+    '<div class="bto-track"><div class="bto-stick"><div class="bto-scene">'+btoLoafSVG(b)+'</div><p class="bto-state"></p>'+
+    '<div class="bto-steps" role="group" aria-label="'+esc(b.ui.steps)+'">'+steps+'</div>'+
+    '<div class="bto-detail" aria-live="polite"></div></div></div></div>';
+}
+function btoSetStep(el,k){
+  const b=hsxData(el); if(!b) return; k=Math.max(0,Math.min(b.steps.length-1,k)); BTO.step=k;
+  const st=b.steps[k], brk=st.state==='broken'?1:0;
+  el.style.setProperty('--bto-brk',String(brk));
+  el.querySelectorAll('.bto-step').forEach((x,i)=>x.setAttribute('aria-pressed',String(i===k)));
+  const s=el.querySelector('.bto-state'); if(s) s.textContent=brk?b.ui.broken:b.ui.whole;
+  btoBreadDetail(el,k);
+}
+async function btoBreadDetail(el,k){
+  const b=hsxData(el), st=b.steps[k], box=el.querySelector('.bto-detail'); const tok=++HSX_TOK; el._btok=tok;
+  const tx=await Promise.all(st.verses.map(r=>sgText(r))); if(el._btok!==tok) return;
+  box.innerHTML='<p class="bto-ref">'+esc(st.short)+' · '+esc(st.ref)+'</p>'+
+    st.verses.map((r,i)=>'<div class="bto-verse"><button type="button" class="gsref" data-cr-read="'+esc(r)+'">'+esc(sgLabel(r))+'</button><p>'+sgHTML(tx[i].text)+'</p><span class="hsx-cite">'+hsxVer(tx[i].dir)+'</span></div>').join('')+
+    '<p class="bto-note">'+esc(st.note)+'</p>';
+}
+let BTO_LOCK=0;
+function btoScrollToStep(el,k){
+  if(!el.classList.contains('bto-live')) return;
+  const tr=el.querySelector('.bto-track'), stick=el.querySelector('.bto-stick'); if(!tr||!stick) return;
+  const span=Math.max(240, innerHeight*0.75);
+  BTO_LOCK=Date.now()+900;
+  scrollTo({top: tr.getBoundingClientRect().top+scrollY-232-span*0.55+span*(k+0.5)/4, behavior:'auto'});
+}
+function btoScroll(){
+  if(Date.now()<BTO_LOCK) return;
+  if(btoReduced()) return;
+  document.querySelectorAll('#studyBody .hsx.bto-live[data-hsx="bread-scroll"]').forEach(el=>{
+    const tr=el.querySelector('.bto-track'), stick=el.querySelector('.bto-stick'); if(!tr||!stick) return;
+    // Progress through the four steps as the interaction travels up the visible area below the header.
+    const span=Math.max(240, innerHeight*0.75);
+    const p=Math.max(0,Math.min(0.9999,(232+span*0.55-tr.getBoundingClientRect().top)/span));
+    const k=Math.floor(p*4); if(k!==BTO.step) btoSetStep(el,k);
+  });
+}
+let BTO_TICK=false;
+addEventListener('scroll',()=>{ if(BTO_TICK) return; BTO_TICK=true; requestAnimationFrame(()=>{ BTO_TICK=false; btoScroll(); }); },{passive:true});
+function btoMapMatch(it){ return (BTO.mapKind==='all'||(it.kinds||[]).includes(BTO.mapKind)) && (BTO.mapLabel==='all'||it.label===BTO.mapLabel); }
+function btoMapHTML(b,si,bi){
+  const u=b.ui;
+  const chips=(group,keys)=>['all'].concat(keys).map(k=>'<button type="button" class="bto-chip" data-bto-filter="'+group+':'+k+'" aria-pressed="'+((group==='kind'?BTO.mapKind:BTO.mapLabel)===k)+'">'+esc(u[k])+'</button>').join('');
+  return '<div class="hsx" data-hsx="passage-map" data-si="'+si+'" data-bi="'+bi+'"><p class="hsx-etitle">'+esc(u.title)+'</p>'+
+    '<div class="bto-filters"><p class="bto-fl">'+esc(u.kindLabel)+'</p><div class="bto-chips" role="group" aria-label="'+esc(u.kindLabel)+'">'+chips('kind',['things','bodies','beliefs','pride','barriers'])+'</div>'+
+    '<p class="bto-fl">'+esc(u.labelLabel)+'</p><div class="bto-chips" role="group" aria-label="'+esc(u.labelLabel)+'">'+chips('label',['said','drawn','none'])+'</div></div>'+
+    '<p class="bto-count" aria-live="polite"></p><div class="bto-list" role="group" aria-label="'+esc(u.pick)+'"></div><div class="hsx-detail" aria-live="polite"></div></div>';
+}
+function btoBadge(b,label){ return '<span class="bto-badge '+esc(label)+'">'+esc(b.ui[label])+'</span>'; }
+function btoMapDraw(el){
+  const b=hsxData(el); if(!b) return; const u=b.ui;
+  el.querySelectorAll('[data-bto-filter]').forEach(x=>{ const [g,k]=x.dataset.btoFilter.split(':'); x.setAttribute('aria-pressed',String((g==='kind'?BTO.mapKind:BTO.mapLabel)===k)); });
+  const vis=b.items.map((it,i)=>[it,i]).filter(([it])=>btoMapMatch(it));
+  el.querySelector('.bto-count').textContent=vis.length+' / '+b.items.length+' '+u.count;
+  if(vis.length && !vis.some(([,i])=>i===BTO.mapSel)) BTO.mapSel=vis[0][1];
+  el.querySelector('.bto-list').innerHTML=vis.length?vis.map(([it,i])=>'<button type="button" class="bto-item" data-bto-item="'+i+'" aria-pressed="'+(i===BTO.mapSel)+'"><span class="bto-iname">'+esc(it.name)+'</span><span class="bto-iref">'+esc(it.ref)+'</span>'+btoBadge(b,it.label)+((it.kinds||[]).length?'<span class="bto-kinds">'+esc(it.kinds.map(k=>u[k]).join(' · '))+'</span>':'')+'</button>').join(''):'<p class="bto-empty">'+esc(u.empty)+'</p>';
+  btoMapDetail(el, vis.length);
+}
+async function btoMapDetail(el, n){
+  const b=hsxData(el), box=el.querySelector('.hsx-detail'); if(!n){ box.innerHTML=''; return; }
+  const it=b.items[BTO.mapSel], u=b.ui; const tok=++HSX_TOK; el._tok=tok;
+  const tx=await Promise.all(it.verses.map(r=>sgText(r))); if(el._tok!==tok) return;
+  box.innerHTML='<div class="hsx-dh">'+esc(it.name)+' · '+esc(it.ref)+'</div>'+btoBadge(b,it.label)+
+    '<dl class="bto-dl"><dt>'+esc(u.broke)+'</dt><dd>'+esc(it.broke)+'</dd><dt>'+esc(u.seen)+'</dt><dd>'+esc(it.seen)+'</dd><dt>'+esc(u.why)+'</dt><dd>'+esc(it.why)+'</dd></dl>'+
+    '<div style="margin-top:8px">'+hsxVerseCards(it.verses,tx)+'</div>';
+}
 function hsxBlock(b,si,bi){
+  if(b.name==='bread-scroll') return btoBreadHTML(b,si,bi);
+  if(b.name==='passage-map') return btoMapHTML(b,si,bi);
   if(b.name==='ark-explode'){
     const sel=HSX.arkLayer, pct=HSX.arkExplode;
     const picks=b.layers.map((ly,k)=>'<button type="button" class="hsx-pk" data-hsx-pick="ark-explode:'+k+'" aria-pressed="'+(k===sel)+'">'+esc(ly.short)+'</button>').join('');
@@ -5301,7 +5439,7 @@ function hsxArkSetExplode(el,val,fromBtn){
   el.querySelectorAll('[data-ark-mode]').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.arkMode===HSX.arkExplode)));
   const s=el.querySelector('.hsx-svg'); if(s) s.innerHTML=hsxArkExplodeSVG(b);
 }
-function hsxInit(){ hsxRoots().forEach(el=>{ hsxDetail(el); if(el.dataset.hsx==='ark-explode') hsxMountArk3D(el); }); }
+function hsxInit(){ hsxRoots().forEach(el=>{ const n=el.dataset.hsx; if(n==='bread-scroll'){ if(!btoReduced()) el.classList.add('bto-live'); btoSetStep(el,BTO.step); return; } if(n==='passage-map'){ btoMapDraw(el); return; } hsxDetail(el); if(n==='ark-explode') hsxMountArk3D(el); }); if(!btoReduced()) requestAnimationFrame(btoScroll); }
 function hsxPick(t){
   const [name,k]=t.dataset.hsxPick.split(':');
   if(name==='ark-explode') HSX.arkLayer=+k;
@@ -5311,6 +5449,9 @@ function hsxPick(t){
   const el=t.closest('.hsx'); if(el) hsxDraw(el, t.closest('svg')?t.dataset.hsxPick:null);
 }
 $('#studyBody').addEventListener('click',e=>{
+  const bs=e.target.closest('[data-bto-step]'); if(bs){ e.preventDefault(); const el=bs.closest('.hsx'); if(el){ btoSetStep(el,+bs.dataset.btoStep); BTO_LOCK=Date.now()+700; } return; }
+  const bf=e.target.closest('[data-bto-filter]'); if(bf){ e.preventDefault(); const [g,k]=bf.dataset.btoFilter.split(':'); if(g==='kind') BTO.mapKind=k; else BTO.mapLabel=k; const el=bf.closest('.hsx'); if(el) btoMapDraw(el); return; }
+  const bi=e.target.closest('[data-bto-item]'); if(bi){ e.preventDefault(); BTO.mapSel=+bi.dataset.btoItem; const el=bi.closest('.hsx'); if(el){ btoMapDraw(el); const f=el.querySelector('[data-bto-item="'+BTO.mapSel+'"]'); if(f) f.focus({preventScroll:true}); } return; }
   const m=e.target.closest('[data-ark-mode]'); if(m){ e.preventDefault(); const el=m.closest('.hsx'); if(el) hsxArkSetExplode(el,m.dataset.arkMode,true); return; }
   const t=e.target.closest('[data-hsx-pick]'); if(t){ e.preventDefault(); hsxPick(t); }
 });

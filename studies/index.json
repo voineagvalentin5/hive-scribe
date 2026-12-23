@@ -77,6 +77,22 @@
       "file": "ark-of-the-covenant.json"
     },
     {
+      "id": "broken-then-opened",
+      "title": "Broken, Then Opened",
+      "es_title": "Quebrantado, y luego abierto",
+      "fr_title": "Brisé, puis ouvert",
+      "author": "Original lesson notes for Hive Scribe",
+      "work": "Broken, Then Opened",
+      "publisher": "Codex Hive Labs",
+      "year": 2026,
+      "lessons": 0,
+      "format": "article",
+      "blurb": "Bread, scales, hopes, pride, and barriers: what Scripture shows giving way before eyes are opened. Scroll to break the Emmaus loaf, and filter the passage map.",
+      "es_blurb": "Pan, escamas, esperanzas, orgullo y barreras: lo que la Escritura muestra cediendo antes de que se abran los ojos. Desplázate para partir el pan de Emaús y filtra el mapa de pasajes.",
+      "fr_blurb": "Pain, écailles, espérances, orgueil et barrières : ce que l’Écriture montre céder avant que les yeux s’ouvrent. Faites défiler pour rompre le pain d’Emmaüs et filtrez la carte des passages.",
+      "file": "broken-then-opened.json"
+    },
+    {
       "id": "daniel-70-weeks",
       "title": "Daniel’s 70 Weeks",
       "es_title": "Las 70 semanas de Daniel",
