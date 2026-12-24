@@ -6151,7 +6151,7 @@ function woRedesign(s){
 // r53: "The Armor of God" (studies/armor-of-god.json). Presentation and the 3D armour-stand scroll panel (js/armor3d.js).
 // Verses in the panel, the table and the closing panel load from the bundled KJV / LSG 1910 / RVR 1909 data through sgText().
 const AG_IMG='img/ag/';
-const AG_V='?v=20261224-r53'; // bump with the release when a picture file is replaced
+const AG_V='?v=20261224-r58'; // bump with the release when a picture file is replaced
 // Picture slots by section index. To swap a picture, replace the file in img/ag/ and keep the name; list it in img/ag/manifest.json.
 const AG_ART={1:'01-chain',5:'02-redsea',6:'04-passover',8:'05-messenger',9:'06-abram',11:'07-wilderness',12:'08-isaiah59',14:'09-prayer',18:'10-eden'};
 const AG_FIG={5:['03-david',4]}; // [picture, insert before the card-body child with this index]
@@ -6160,7 +6160,7 @@ function agManifest(){ if(!AG_HAVE_P) AG_HAVE_P=fetch(AG_IMG+'manifest.json',{ca
 const agHas=name=>!!(name && AG_HAVE && AG_HAVE.has(name+'.webp'));
 const agReduced=()=>!!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const AG_T={
- en:{kicker:'Hive Scribe study · Ephesians 6:10–20',closeK:'Stand therefore',credit:'The pictures in this study are temporary illustrations made with AI image generation for Hive Scribe; they can be replaced one by one. The armour in the scroll panel is drawn in 3D in your browser.',
+ en:{kicker:'Hive Scribe study · Ephesians 6:10–20',closeK:'Stand therefore',credit:'All the pictures in this study were made with Gemini and supplied by Valentin. The armour in the scroll panel is drawn in 3D in your browser.',
   said:'The text says it',bg:'Background',drawn:'We are drawing it out',
   cards:{1:['Paul, an ambassador in bonds','Ephesians 6:20 · Acts 28:16, 20'],5:['Stand still, and see','Exodus 14:13'],6:['Your loins girded','Exodus 12:11'],8:['The feet of him that bringeth good tidings','Isaiah 52:7'],9:['I am thy shield','Genesis 15:1'],11:['It is written','Matthew 4:4'],12:['His arm brought salvation','Isaiah 59:16–17'],14:['Praying always','Ephesians 6:18'],18:['To keep the way of the tree of life','Genesis 3:24']},
   fig:{'03-david':['David put them off him','1 Samuel 17:39']},
@@ -6177,7 +6177,7 @@ const AG_T={
    '10-eden':'Painting: the eastern entrance of a garden at dusk, with a flaming sword in the air above the path that leads in toward a great tree.',
    close:'Painting: the complete Roman armour on its wooden stand in morning light from a small window.',
    still:'Still picture: the six pieces of the armour on a plain wooden stand.'}},
- fr:{kicker:'Étude Hive Scribe · Éphésiens 6:10–20',closeK:'Tenez donc ferme',credit:'Les images de cette étude sont des illustrations provisoires créées par génération d’images (IA) pour Hive Scribe ; elles peuvent être remplacées une à une. L’armure du panneau défilant est dessinée en 3D dans votre navigateur.',
+ fr:{kicker:'Étude Hive Scribe · Éphésiens 6:10–20',closeK:'Tenez donc ferme',credit:'Toutes les images de cette étude ont été réalisées avec Gemini et fournies par Valentin. L’armure du panneau défilant est dessinée en 3D dans votre navigateur.',
   said:'Le texte le dit',bg:'Arrière-plan',drawn:'C’est nous qui le déduisons',
   cards:{1:['Paul, ambassadeur dans les chaînes','Éphésiens 6:20 · Actes 28:16, 20'],5:['Restez en place, et regardez','Exode 14:13'],6:['Vos reins ceints','Exode 12:11'],8:['Les pieds de celui qui apporte de bonnes nouvelles','Ésaïe 52:7'],9:['Je suis ton bouclier','Genèse 15:1'],11:['Il est écrit','Matthieu 4:4'],12:['Son bras lui vient en aide','Ésaïe 59:16–17'],14:['En tout temps, par l’Esprit','Éphésiens 6:18'],18:['Pour garder le chemin de l’arbre de vie','Genèse 3:24']},
   fig:{'03-david':['Et il s’en débarrassa','1 Samuel 17:39']},
@@ -6194,7 +6194,7 @@ const AG_T={
    '10-eden':'Peinture : l’entrée orientale d’un jardin au crépuscule, avec une épée flamboyante dans l’air au-dessus du chemin qui mène vers un grand arbre.',
    close:'Peinture : l’armure romaine complète sur son support en bois, dans la lumière du matin entrant par une petite fenêtre.',
    still:'Image fixe : les six pièces de l’armure sur un simple support en bois.'}},
- es:{kicker:'Estudio de Hive Scribe · Efesios 6:10–20',closeK:'Estad pues firmes',credit:'Las imágenes de este estudio son ilustraciones provisionales hechas con generación de imágenes por IA para Hive Scribe; se pueden reemplazar una por una. La armadura del panel desplazable se dibuja en 3D en tu navegador.',
+ es:{kicker:'Estudio de Hive Scribe · Efesios 6:10–20',closeK:'Estad pues firmes',credit:'Todas las imágenes de este estudio fueron hechas con Gemini y proporcionadas por Valentin. La armadura del panel desplazable se dibuja en 3D en tu navegador.',
   said:'El texto lo dice',bg:'Trasfondo',drawn:'Lo estamos deduciendo',
   cards:{1:['Pablo, embajador en cadenas','Efesios 6:20 · Hechos 28:16, 20'],5:['Estaos quedos, y ved','Éxodo 14:13'],6:['Ceñidos vuestros lomos','Éxodo 12:11'],8:['Los pies del que trae alegres nuevas','Isaías 52:7'],9:['Yo soy tu escudo','Génesis 15:1'],11:['Escrito está','Mateo 4:4'],12:['Salvólo su brazo','Isaías 59:16–17'],14:['Orando en todo tiempo','Efesios 6:18'],18:['Para guardar el camino del árbol de la vida','Génesis 3:24']},
   fig:{'03-david':['Echando de sí David aquellas cosas','1 Samuel 17:39']},
