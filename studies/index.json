@@ -109,6 +109,22 @@
       "file": "widows-oil.json"
     },
     {
+      "id": "armor-of-god",
+      "title": "The Armor of God",
+      "es_title": "Toda la armadura de Dios",
+      "fr_title": "Toutes les armes de Dieu",
+      "author": "Original lesson notes for Hive Scribe",
+      "work": "The Armor of God",
+      "publisher": "Codex Hive Labs",
+      "year": 2026,
+      "lessons": 0,
+      "format": "article",
+      "blurb": "Ephesians 6:10–20, verse by verse: be strong in the Lord, stand, six pieces in Paul’s order, and the LORD who wore the breastplate and helmet first (Isaiah 59:17). Scroll to put the armour on a stand in 3D.",
+      "es_blurb": "Efesios 6:10–20, versículo por versículo: confortaos en el Señor, estad firmes, seis piezas en el orden de Pablo, y el SEÑOR que se vistió primero de la loriga y el capacete (Isaías 59:17). Desplázate para colocar la armadura en un soporte en 3D.",
+      "fr_blurb": "Éphésiens 6:10–20, verset par verset : fortifiez-vous dans le Seigneur, tenez ferme, six pièces dans l’ordre de Paul, et l’Éternel qui a revêtu le premier la cuirasse et le casque (Ésaïe 59:17). Faites défiler pour placer l’armure sur un support en 3D.",
+      "file": "armor-of-god.json"
+    },
+    {
       "id": "daniel-70-weeks",
       "title": "Daniel’s 70 Weeks",
       "es_title": "Las 70 semanas de Daniel",
