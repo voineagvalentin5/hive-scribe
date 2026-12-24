@@ -2408,7 +2408,7 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <script src="js/ark3d.js?v=20261223-r48"></script>
 <script src="js/armor3d.js?v=20261224-r53"></script>
 <script src="js/apibible.config.js?v=20261205-r15"></script>
-<script src="js/plus.js?v=20261213-r29"></script>
+<script src="js/plus.js?v=20261224-r57"></script>
 <script src="kids/stories.js?v=20261214-r33"></script>
 <script src="kids/kids.js?v=20261214-r33"></script>
 <script>
@@ -2700,7 +2700,22 @@ const EN_VERSIONS=[
 ];
 // Language of each bundled Bible text: used for labels and the lang attribute of verse text.
 const VER_LANG={rvr1909:'es', lsg:'fr'}; window.VER_LANG=VER_LANG;
-function trSayBtn(text){ const ev=ENV||enPref(), ab=ev.abbr||''; return HSP.sayBtn(text, HSP.trKind(ev), T('say.text',{abbr:ab}), T('say.listen')+' · '+ab); }
+// HTML is network-first while js/plus.js is cache-first, so a returning reader can briefly run new HTML
+// against an older cached plus.js. Keep chapter rendering working if a helper from a later release is missing.
+function hspFn(name){ const f=window.HSP&&HSP[name]; return typeof f==='function'?f:null; }
+function trKindOf(ver){
+  const fn=hspFn('trKind'); if(fn) return fn(ver);
+  const l=(window.VER_LANG||{})[ver&&ver.id]||(ver&&ver.lang)||'en';
+  return l==='fr'||l==='es'?l:'en';
+}
+function kindOfCls(cls){
+  const fn=hspFn('kindOf'); if(fn) return fn(cls);
+  return cls==='grk'?'grc':cls==='lat'?'la':cls==='arc'?'arc':'he';
+}
+function sayBtnHTML(text, kind, label, short){
+  const fn=hspFn('sayBtn'); return fn?fn(text, kind, label, short):'';
+}
+function trSayBtn(text){ const ev=ENV||enPref(), ab=ev.abbr||''; return sayBtnHTML(text, trKindOf(ev), T('say.text',{abbr:ab}), T('say.listen')+' · '+ab); }
 const verLang=id=>VER_LANG[id]||'en';
 const verLangLabel=(id,pfx)=>T(pfx+({es:'spanish',fr:'french'}[verLang(id)]||'english'));
 function enPref(){ return EN_VERSIONS.find(x=>x.id===state.settings.enVer)||EN_VERSIONS[0]; }
@@ -2801,6 +2816,7 @@ async function gotoChapter(b,c,opts={}){
   if(state.xVerse!=='all' && !vlabels(b,c).includes(state.xVerse)) state.xVerse='all';
   $('#pickLabel').textContent = refName(b,c);
   renderCov();
+  libRender();
   $('#verses').innerHTML = '<div class="loading">'+esc(T('loading.ref',{ref:refName(b,c)}))+'</div>';
   persist();
   try{
@@ -2813,10 +2829,11 @@ async function gotoChapter(b,c,opts={}){
     if(state.tab==='lex') renderLex();
     if(!opts.keepScroll) restoreScroll();
     prefetchNeighbours();
-    HSP.focus=null; HSP.sync('push');
+    if(window.HSP){ HSP.focus=null; if(typeof HSP.sync==='function') HSP.sync('push'); }
   }catch(e){
     if(seq!==loadSeq) return;
     CH=null; EN=null; ENR={}; ENN={}; liveAfterLoad();
+    libRender();
     $('#verses').innerHTML = e.message==='not-in-sample' ? `<div class="err">${esc(refName(b,c))} is not in this single-file sample (it has Genesis 1 and John 1). Open the full app (dist/) for the whole Bible.</div>`
       : `<div class="err">${esc(T('err.load',{ref:refName(b,c),err:e.message}))} ${navigator.onLine===false?esc(T('err.offlineChapter')):''}</div>`;
   }
@@ -3124,7 +3141,7 @@ function interHTML(v){
   return fillNote+(rn?`<div class="lxxref">${esc(rn)}</div>`:'')+
     `<div class="inter ${wit.cls}"${glossAttrs} dir="${wit.rtl?'rtl':'ltr'}" lang="${lang}">`+
     ws.map((w,i)=>{ const hit=state.hl&&String(state.hl.v)===String(v)&&state.hl.strongs&&w.raw&&state.hl.strongs.some(s=>strongMatch(w.raw[3],s)); const va=varWordAttrs(vd&&vd.markA&&vd.markA[i],vd&&vd.other); const key=spanishGreek&&wpKeyOf(w.raw,w.fill==='byz'?'byz':wit.id); return (gaps[i]?varGapHTML(gaps[i],vd.other):'')+`<div tabindex="0" role="button" aria-pressed="false" class="word${NOTES[`w|${state.book}|${state.ch}|${wit.id}|${v}|${i}`]?' noted':''}${hit?' hl':''}${va.cls}"${va.title} data-v="${v}" data-i="${i}"${key?` data-gloss-key="${esc(key)}"`:''}><span class="o">${esc(view(w.w,wit.cls))}</span>${w.g&&!spanishGreek?(french?`<span class="g" lang="${glLang()}" data-fr="${gL}" data-en="${esc(w.g)}" data-m="${esc(w.raw&&w.raw[4]||'')}">${esc(frG(gL,w.g,w.raw&&w.raw[4]))}</span>`:`<span class="g">${esc(w.g)}</span>`):''}${va.sr}</div>`; }).join('')+(gaps[ws.length]?varGapHTML(gaps[ws.length],vd.other):'')+
-    `</div>${vd?varLegendHTML(vd,wit.id):''}<div class="inter-foot">${HSP.sayBtn(sayTxt,HSP.kindOf(wit.cls),T('say.verse',{lang:T('say.l.'+(wit.cls==='grk'?'grk':wit.cls==='lat'?'lat':wit.cls==='arc'?'arc':'heb'))}))}${EN&&EN[v]?trSayBtn(EN[v]):''}</div><div>${badgeHTML(ws.fill==='byz'?'byz':ws.fill==='tr'?'tr':wit.id)}${glossNote}</div>`;
+    `</div>${vd?varLegendHTML(vd,wit.id):''}<div class="inter-foot">${sayBtnHTML(sayTxt,kindOfCls(wit.cls),T('say.verse',{lang:T('say.l.'+(wit.cls==='grk'?'grk':wit.cls==='lat'?'lat':wit.cls==='arc'?'arc':'heb'))}))}${EN&&EN[v]?trSayBtn(EN[v]):''}</div><div>${badgeHTML(ws.fill==='byz'?'byz':ws.fill==='tr'?'tr':wit.id)}${glossNote}</div>`;
 }
 function studyPlaces(){
  const row=document.getElementById('studyPlaces');
@@ -7207,7 +7224,7 @@ async function wpFillConc(seq, witId, key){
 function wpBodyHTML(wit, d, v, i, n, noteWit){
   const raw=d.raw, cls=wit.cls, dir=wit.rtl?'rtl':'ltr', font=cls==='grk'?'var(--grk)':cls==='lat'?"'Noto Serif',Georgia,serif":'var(--heb)';
   const key=wkey(state.book,state.ch,(noteWit||wit).id,v,i), ref=refName(state.book,state.ch,v);
-  let h=`<div class="wp-word ${cls}" dir="${dir}" style="font-family:${font}">${esc(view(d.w,cls))}</div><div class="wp-say">${HSP.sayBtn(d.w,HSP.kindOf(cls),T('say.word'))}</div>`;
+  let h=`<div class="wp-word ${cls}" dir="${dir}" style="font-family:${font}">${esc(view(d.w,cls))}</div><div class="wp-say">${sayBtnHTML(d.w,kindOfCls(cls),T('say.word'))}</div>`;
   if(d.fill) h+=`<div class="varfill wp-varfill"><span class="badge varbadge">${esc(T('var.tv',{x:d.fill==='byz'?T('var.byzName'):'TR'}))}</span> ${esc(T(d.fill==='byz'?'wp.fillByz':'wp.fillTR'))}</div>`;
   if(wit.id==='heb'||isGkWit(wit.id)){
     h+=`<div class="wp-tr">${esc(raw[1]||'')}</div>`+(raw[2]?`<div class="wp-gloss">${frGlossOn()?GQ0()+esc(frG(wit.id==='heb'?'H':'G',raw[2],raw[4]))+GQ1():'“'+esc(raw[2])+'”'}</div>`:'');
@@ -7538,7 +7555,7 @@ function ppBodyHTML(){
     `<div class="wp-sec"><label class="wp-lbl" for="ppNote">${vs.length===1?'Verse note':'Passage note'} <span class="wp-src" id="ppNoteRef">${esc(ref)} · saved on this device</span></label>`+
     `<textarea class="notebox" id="ppNote" placeholder="Your note on ${esc(ref)}…">${esc(note)}</textarea><div class="wp-muted" id="ppNoteMsg" aria-live="polite">${vs.length===1?'Same note as the ✎ verse note. ':''}Saves as you type.</div>${backupNudgeHTML()}</div>`+
     `<div class="wp-sec"><div class="wp-lbl">${esc(ref)} <span class="wp-src">${esc(ev.abbr)}</span></div><p class="wp-ctx" id="ppText">${preview||`<span class="wp-muted">${esc(T('en.noText'))}</span>`}</p></div>`+
-    `<div class="btnrow"><button type="button" class="btn primary" id="ppCopy">${esc(T('pp.copy'))}</button><button type="button" class="btn" id="ppMine">${esc(T('pp.mine'))}</button><button type="button" class="btn" data-copylink>${esc(T('pp.copyLink'))}</button>${HSP.ttsSupported()&&EN?HSP.sayBtn(passText(ppRange()), HSP.trKind(ENV||enPref()), T('say.passage'), T('say.passage')+' · '+((ENV||enPref()).abbr||'')):''}</div><div class="wp-muted" id="ppCopyMsg" aria-live="polite"></div>`;
+    `<div class="btnrow"><button type="button" class="btn primary" id="ppCopy">${esc(T('pp.copy'))}</button><button type="button" class="btn" id="ppMine">${esc(T('pp.mine'))}</button><button type="button" class="btn" data-copylink>${esc(T('pp.copyLink'))}</button>${(hspFn('ttsSupported')?HSP.ttsSupported():('speechSynthesis' in window))&&EN?sayBtnHTML(passText(ppRange()), trKindOf(ENV||enPref()), T('say.passage'), T('say.passage')+' · '+((ENV||enPref()).abbr||'')):''}</div><div class="wp-muted" id="ppCopyMsg" aria-live="polite"></div>`;
 }
 function ppRender(focus){
   if(!PSEL) return; const vs=ppRange(); if(!vs.length){ ppClose(false); return; }
