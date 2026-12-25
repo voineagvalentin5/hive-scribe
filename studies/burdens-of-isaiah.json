@@ -3,7 +3,7 @@
  "format": "article",
  "title": "The Burdens of Isaiah",
  "es_title": "Las cargas de Isaías",
- "fr_title": "Les oracles d’Ésaïe sur les nations",
+ "fr_title": "Les oracles d’Ésaïe",
  "subtitle": "The eleven messages Isaiah calls “the burden”, from Babylon to the beasts of the south: the word massa, each burden in its place, mercy inside judgment, and the God who carries His people",
  "author": "Original lesson notes for Hive Scribe",
  "work": "The Burdens of Isaiah",
@@ -360,7 +360,8 @@
       "count": "of 11",
       "prev": "Previous",
       "next": "Next",
-      "mapAlt": "Map of the lands around Israel, from Egypt to Babylon, with the eleven burdens marked."
+      "mapAlt": "Map of the lands around Israel, from Egypt to Babylon, with the eleven burdens marked.",
+      "legend": "Blue marks: the arrow at the southern edge points to Ethiopia (Isaiah 18), which lies south of this map; the dot is Ashdod (Isaiah 20)."
      },
      "places": [
       {
@@ -2091,7 +2092,7 @@
    "blocks": [
     {
      "kind": "prose",
-     "text": "The text says it. Ten of the eleven burdens are set among the nations around Israel. The ninth, “the burden of the valley of vision” (Isaiah 22:1), is set in Jerusalem, and the eleventh, “the burden of the beasts of the south” (Isaiah 30:6), is about Judah’s own messengers going down to Egypt. The burden of Damascus also turns to “the glory of Jacob” (Isaiah 17:3–4).",
+     "text": "The text says it. Nine of the eleven burdens are set among the nations around Israel. The ninth, “the burden of the valley of vision” (Isaiah 22:1), is set in Jerusalem, and the eleventh, “the burden of the beasts of the south” (Isaiah 30:6), is about Judah’s own messengers going down to Egypt. The burden of Damascus also turns to “the glory of Jacob” (Isaiah 17:3–4).",
      "links": [
       [
        "Isaiah 22:1",

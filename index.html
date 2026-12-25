@@ -2023,9 +2023,17 @@ body.dn-present .dn-course{max-width:46rem;background:var(--dn-navy)}
 .bi-place.unc .num{fill:var(--ink)}
 :root[data-theme=light] .bi-place .num{fill:#1c1408}
 .bi-extra .dot{fill:#8fb4d8;stroke:#0e1a24;stroke-width:1}
+.bi-extra{cursor:pointer}
+.bi-cush .shaft{stroke:#8fb4d8;stroke-width:3.2;stroke-linecap:round}
+.bi-cush .head{fill:#8fb4d8;stroke:#0e1a24;stroke-width:1}
+.bi-cush .hit{fill:transparent}
+.bi-maplegend{margin:-2px 4px 0;font:600 12px/1.4 system-ui,sans-serif;color:var(--ink2)}
 .bi-extra .lab,.bi-sea-lab,.bi-geo{font:600 11px/1 system-ui,sans-serif;fill:#d7e6f0;pointer-events:none}
 :root[data-theme=light] .bi-sea-lab{fill:#1d4258}
 :root[data-theme=light] .bi-extra .lab,:root[data-theme=light] .bi-geo{fill:#243018}
+:root[data-theme=light] .bi-extra .dot{fill:#2f5f86;stroke:#f4f8fb}
+:root[data-theme=light] .bi-cush .shaft{stroke:#2f5f86}
+:root[data-theme=light] .bi-cush .head{fill:#2f5f86;stroke:#f4f8fb}
 .bi-geo{fill:#f0e2c4;opacity:.9}
 :root[data-theme=light] .bi-geo{fill:#3d3426}
 .bi-steps{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
@@ -2046,7 +2054,8 @@ body.dn-present .dn-course{max-width:46rem;background:var(--dn-navy)}
 .bi-verse small{font:600 11.5px/1.2 system-ui,sans-serif;color:var(--ink2)}
 @media (max-width:640px){
 .hsx.bi-live .bi-stick{top:calc(var(--hdrH,110px) + 2px);gap:5px;padding:4px 0 4px;max-height:calc(100svh - var(--hdrH,110px) - var(--navH,0px) - 8px)}
-.bi-mapwrap{max-height:34svh}
+.bi-mapwrap{max-height:34svh;flex-shrink:0}
+.bi-maplegend,.bi-steps,.bi-nav{flex-shrink:0}
 .bi-mapwrap svg{max-height:34svh}
 .hsx.bi-live .bi-detail{overflow-y:auto;min-height:0;max-height:28svh;overscroll-behavior:contain}
 .bi-step{min-height:38px;font-size:12px}
@@ -6483,7 +6492,7 @@ function agRedesign(s){
 // r59: "The Burdens of Isaiah" (studies/burdens-of-isaiah.json). Presentation and the map of the burdens.
 // Verses in the map panel and the closing panel load from the bundled KJV / LSG 1910 / RVR 1909 data through sgText().
 const BI_IMG='img/bi/';
-const BI_V='?v=20261225-r59'; // bump with the release when a picture file is replaced
+const BI_V='?v=20261225-r59b'; // bump with the release when a picture file is replaced
 // Picture slots by section index. To swap a picture, replace the file in img/bi/ and keep the name; list it in img/bi/manifest.json.
 const BI_ART={4:'01-babylon',5:'02-king',7:'03-moab',8:'04-damascus',10:'05-egypt',12:'06-watchman',14:'07-jerusalem',15:'08-tyre',16:'09-beasts',21:'10-carry'};
 let BI_HAVE=null, BI_HAVE_P=null;
@@ -6569,8 +6578,16 @@ function biMapSVG(b){
       +'<text class="num" x="'+x+'" y="'+(y+4)+'" text-anchor="middle">'+(k+1)+'</text></g>';
   });
   (b.extra||[]).forEach((p,i)=>{
+    if(i===0){
+      // Ethiopia (Isaiah 18): Cush lies south of Egypt, beyond this map, so an arrow at the southern edge points off the map.
+      const [x]=biXY(26.6,31.3); const yb=BI_H-4;
+      marks+='<g class="bi-extra bi-cush" data-bi-extra="'+esc(p.name)+'" role="button" tabindex="0" aria-label="'+esc(p.name)+'">'
+        +'<line class="shaft" x1="'+x+'" y1="'+(yb-30)+'" x2="'+x+'" y2="'+(yb-11)+'"/>'
+        +'<path class="head" d="M'+(x-8)+' '+(yb-13)+' L'+x+' '+yb+' L'+(x+8)+' '+(yb-13)+' Z"/>'
+        +'<circle class="hit" cx="'+x+'" cy="'+(yb-15)+'" r="16"/></g>';
+      return;
+    }
     const [x,y]=biXY(p.lat,p.lon);
-    const lx=i===0?x+9:x+10, ly=i===0?y+4:y-14, anchor='start';
     marks+='<g class="bi-extra" data-bi-extra="'+esc(p.name)+'" role="button" tabindex="0" aria-label="'+esc(p.name)+'">'
       +'<circle class="dot" cx="'+x+'" cy="'+y+'" r="5"/>'
       +'</g>';
@@ -6593,6 +6610,7 @@ function biMapHTML(b,si,bi){
   return '<div class="hsx" data-hsx="burden-map" data-si="'+si+'" data-bi="'+bi+'"><p class="hsx-etitle">'+esc(u.title)+'</p><p class="bi-hint">'+esc(u.hint)+'</p>'
     +'<div class="bi-track"><div class="bi-stick">'
     +'<div class="bi-mapwrap">'+biMapSVG(b)+'</div>'
+    +(u.legend?'<p class="bi-maplegend">'+esc(u.legend)+'</p>':'')
     +'<div class="bi-steps" role="group" aria-label="'+esc(u.places)+'">'+steps+'</div>'
     +'<div class="bi-nav"><button type="button" data-bi-prev>'+esc(u.prev)+'</button><button type="button" data-bi-next>'+esc(u.next)+'</button></div>'
     +'<div class="bi-detail" aria-live="polite"></div>'
