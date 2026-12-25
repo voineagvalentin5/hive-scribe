@@ -125,6 +125,22 @@
       "file": "armor-of-god.json"
     },
     {
+      "id": "burdens-of-isaiah",
+      "title": "The Burdens of Isaiah",
+      "es_title": "Las cargas de Isaías",
+      "fr_title": "Les oracles d’Ésaïe sur les nations",
+      "author": "Original lesson notes for Hive Scribe",
+      "work": "The Burdens of Isaiah",
+      "publisher": "Codex Hive Labs",
+      "year": 2026,
+      "lessons": 0,
+      "format": "article",
+      "blurb": "The eleven messages Isaiah calls “the burden”, from Babylon to the beasts of the south: the word massa, each burden in its place, mercy inside judgment, and the God who carries His people. Tap the map to open a burden.",
+      "es_blurb": "Los once mensajes que Isaías llama «carga», desde Babilonia hasta las bestias del mediodía: la palabra massa, cada carga en su lugar, la misericordia en medio del juicio, y el Dios que lleva a su pueblo. Toca el mapa para abrir una carga.",
+      "fr_blurb": "Les onze messages qu’Ésaïe appelle « oracle », de Babylone aux bêtes du midi : le mot massa, chaque oracle à sa place, la miséricorde au milieu du jugement, et le Dieu qui porte son peuple. Touchez la carte pour ouvrir un oracle.",
+      "file": "burdens-of-isaiah.json"
+    },
+    {
       "id": "daniel-70-weeks",
       "title": "Daniel’s 70 Weeks",
       "es_title": "Las 70 semanas de Daniel",
