@@ -3260,6 +3260,7 @@ function studyPlaces(){
  const links=[];
  function place(slug,name){links.push(['https://academy.codex-hive.com/history/'+slug+'/',name])}
  function trip(file,n,name){links.push(['https://atlas.codex-hive.com/'+file+'.html?stop='+n,name])}
+ if(b==='Gen'&&c>=6&&c<=9)links.push(['./museum/noah/',({fr:'Arche de Noé · 3D (EN)',es:'Arca de Noé · 3D (EN)'})[document.documentElement.lang]||'Noah’s Ark · 3D museum']);
  if(b==='Gen'&&c>=11&&c<=13){
   const stop=c===11?1:c===12?(v>=10?8:v>=9?7:v>=8?6:v>=5?5:4):(v>=10?10:9);
   trip('origins',stop,'Abraham’s route')

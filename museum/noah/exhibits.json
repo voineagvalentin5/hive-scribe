@@ -1,0 +1,32 @@
+{
+  "cubit_rod": {
+    "exhibit_id": "cubit_rod",
+    "classification": "Scripture",
+    "scribe_ref": "Gen.6.15",
+    "narration_clip": null,
+    "interactions": [
+      "measure"
+    ],
+    "note": "Genesis gives 300 cubits for the length. Slide to compare assumed cubit lengths. Our hull uses 45.72 cm."
+  },
+  "pitch_pot": {
+    "exhibit_id": "pitch_pot",
+    "classification": "Reconstruction",
+    "scribe_ref": "Gen.6.14",
+    "narration_clip": null,
+    "interactions": [
+      "inspect"
+    ],
+    "note": "Genesis calls for pitch inside and out. This pot illustrates a possible container. Pour a sample to compare bare and coated joints in a conceptual demonstration."
+  },
+  "oil_lamp": {
+    "exhibit_id": "oil_lamp",
+    "classification": "Interpretation",
+    "scribe_ref": "Gen.6.16",
+    "narration_clip": null,
+    "interactions": [
+      "light"
+    ],
+    "note": "Genesis describes an opening. Lamps and their positions are artistic choices. Switch the lights and watch the gallery change."
+  }
+}
