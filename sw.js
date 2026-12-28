@@ -15,6 +15,14 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
+  // Keep museum pages out of the offline Bible reader's index slot.
+  if (req.mode === 'navigate' && url.pathname.includes('/museum/noah/')) {
+    e.respondWith(fetch(req, {cache:'reload'}).then(r => {
+      if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+      return r;
+    }).catch(() => caches.match(req)));
+    return;
+  }
   if (req.mode === 'navigate') {
     // Bypass the 10-minute GitHub Pages / Fastly cache so theme and CSS fixes show up on reload.
     e.respondWith(fetch(req, {cache: 'reload'}).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('index.html', copy)); return r; })
