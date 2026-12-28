@@ -1,0 +1,82 @@
+{
+  "id": "jericho",
+  "title": "Jericho and Rahab",
+  "es_title": "Jericó y Rahab",
+  "fr_title": "Jéricho et Rahab",
+  "blurb": "Which promise survives the fall of the walls?",
+  "es_blurb": "¿Qué promesa se cumple al caer los muros?",
+  "fr_blurb": "Quelle promesse subsiste après la chute des murs ?",
+  "author": "Hive Scribe",
+  "publisher": "Codex Hive Labs",
+  "year": 2026,
+  "format": "article",
+  "lessons": 0,
+  "file": "jericho.json",
+  "subtitle": "Which promise survives the fall of the walls?",
+  "work": "Jericho and Rahab",
+  "sections": [
+    {
+      "title": "News from the sea",
+      "titleLinks": [],
+      "blocks": [
+        {
+          "kind": "prose",
+          "text": "Rahab has heard what happened at the Red Sea. Listen for the difference between what the city fears and what Rahab believes about God. Whom does she include in her request?",
+          "links": []
+        },
+        {
+          "kind": "prose",
+          "text": "Joshua 2:9–14",
+          "links": [
+            [
+              "Joshua 2:9–14",
+              "Josh.2.9"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A change of rhythm",
+      "titleLinks": [],
+      "blocks": [
+        {
+          "kind": "prose",
+          "text": "Draw six marks for the first six days and seven more for the last day. Count them. What changes on day seven? How might the days of waiting have felt?",
+          "links": []
+        },
+        {
+          "kind": "prose",
+          "text": "Joshua 6:14–16",
+          "links": [
+            [
+              "Joshua 6:14–16",
+              "Josh.6.14"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Keeping a promise",
+      "titleLinks": [],
+      "blocks": [
+        {
+          "kind": "prose",
+          "text": "Read what Joshua asks the two men to do for Rahab. Compare the people brought out with the family she named in chapter 2. How could you show someone this week that your word can be trusted?",
+          "links": []
+        },
+        {
+          "kind": "prose",
+          "text": "Joshua 6:22–25",
+          "links": [
+            [
+              "Joshua 6:22–25",
+              "Josh.6.22"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

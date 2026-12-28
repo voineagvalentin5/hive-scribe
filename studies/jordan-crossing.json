@@ -1,0 +1,82 @@
+{
+  "id": "jordan-crossing",
+  "title": "Crossing the Jordan",
+  "es_title": "El cruce del Jordán",
+  "fr_title": "La traversée du Jourdain",
+  "blurb": "Why carry stones out of a river?",
+  "es_blurb": "¿Por qué sacar piedras de un río?",
+  "fr_blurb": "Pourquoi emporter des pierres du fleuve ?",
+  "author": "Hive Scribe",
+  "publisher": "Codex Hive Labs",
+  "year": 2026,
+  "format": "article",
+  "lessons": 0,
+  "file": "jordan-crossing.json",
+  "subtitle": "Why carry stones out of a river?",
+  "work": "Crossing the Jordan",
+  "sections": [
+    {
+      "title": "At the water’s edge",
+      "titleLinks": [],
+      "blocks": [
+        {
+          "kind": "prose",
+          "text": "Joshua describes the overflowing river, the feet of the priests and the ark of the covenant. Where do the priests stand while the people cross? Find the words that tell you when their task ends.",
+          "links": []
+        },
+        {
+          "kind": "prose",
+          "text": "Joshua 3:15–17",
+          "links": [
+            [
+              "Joshua 3:15–17",
+              "Josh.3.15"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Twelve shoulders",
+      "titleLinks": [],
+      "blocks": [
+        {
+          "kind": "prose",
+          "text": "Each representative carries one stone on his shoulder. Why twelve? Imagine a child pointing to the stones years later. Answer the child using the explanation Joshua gives.",
+          "links": []
+        },
+        {
+          "kind": "prose",
+          "text": "Joshua 4:4–7",
+          "links": [
+            [
+              "Joshua 4:4–7",
+              "Josh.4.4"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Two crossings",
+      "titleLinks": [],
+      "blocks": [
+        {
+          "kind": "prose",
+          "text": "Joshua connects the Jordan with the Red Sea. Look for the shift between you and us. What does that change tell you about passing faith from one generation to another?",
+          "links": []
+        },
+        {
+          "kind": "prose",
+          "text": "Joshua 4:23–24",
+          "links": [
+            [
+              "Joshua 4:23–24",
+              "Josh.4.23"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
