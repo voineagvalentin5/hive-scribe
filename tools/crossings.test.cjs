@@ -10,7 +10,7 @@ for (const id of ['red-sea','jordan-crossing','jericho']) {
     const article = JSON.parse(read('studies/'+id+'.json'));
     const file = 'studies/'+lang+id+'.json';
     assert.ok(sw.includes('"'+file+'"'));
-    if(lang) for(const [key,value] of Object.entries(JSON.parse(read(file)))) {
+    if(lang) for(const [key,value] of Object.entries(JSON.parse(read(file)).t)) {
       const parts=key.split('.'), last=parts.pop();
       const dest=parts.reduce((x,k)=>x[k],article);
       assert.equal(typeof dest[last],'string');

@@ -1,15 +1,17 @@
 {
-  "subtitle": "¿Por qué sacar piedras de un río?",
-  "sections.0.title": "A la orilla del río",
-  "sections.0.blocks.0.text": "Josué describe el río desbordado, los pies de los sacerdotes y el arca del pacto. ¿Dónde están los sacerdotes mientras el pueblo cruza? Busca las palabras que indican cuándo termina su tarea.",
-  "sections.0.blocks.1.links.0.0": "Josué 3:15–17",
-  "sections.0.blocks.1.text": "Josué 3:15–17",
-  "sections.1.title": "Doce hombros",
-  "sections.1.blocks.0.text": "Cada representante lleva una piedra al hombro. ¿Por qué doce? Imagina que años después un niño señala las piedras. Contéstale con la explicación de Josué.",
-  "sections.1.blocks.1.links.0.0": "Josué 4:4–7",
-  "sections.1.blocks.1.text": "Josué 4:4–7",
-  "sections.2.title": "Dos cruces",
-  "sections.2.blocks.0.text": "Josué relaciona el Jordán con el mar Rojo. Busca el cambio entre vosotros y nosotros. ¿Qué enseña sobre transmitir la fe de una generación a otra?",
-  "sections.2.blocks.1.links.0.0": "Josué 4:23–24",
-  "sections.2.blocks.1.text": "Josué 4:23–24"
+  "t": {
+    "subtitle": "¿Por qué sacar piedras de un río?",
+    "sections.0.title": "A la orilla del río",
+    "sections.0.blocks.0.text": "Josué describe el río desbordado, los pies de los sacerdotes y el arca del pacto. ¿Dónde están los sacerdotes mientras el pueblo cruza? Busca las palabras que indican cuándo termina su tarea.",
+    "sections.0.blocks.1.links.0.0": "Josué 3:15–17",
+    "sections.0.blocks.1.text": "Josué 3:15–17",
+    "sections.1.title": "Doce hombros",
+    "sections.1.blocks.0.text": "Cada representante lleva una piedra al hombro. ¿Por qué doce? Imagina que años después un niño señala las piedras. Contéstale con la explicación de Josué.",
+    "sections.1.blocks.1.links.0.0": "Josué 4:4–7",
+    "sections.1.blocks.1.text": "Josué 4:4–7",
+    "sections.2.title": "Dos cruces",
+    "sections.2.blocks.0.text": "Josué relaciona el Jordán con el mar Rojo. Busca el cambio entre vosotros y nosotros. ¿Qué enseña sobre transmitir la fe de una generación a otra?",
+    "sections.2.blocks.1.links.0.0": "Josué 4:23–24",
+    "sections.2.blocks.1.text": "Josué 4:23–24"
+  }
 }
