@@ -408,7 +408,7 @@ new T.GLTFLoader().load('Sweep510.glb',g=>{
   m.material.roughness=.86
  }
  })
- modelRoot=g.scene;scene.add(g.scene);g.scene.updateMatrixWorld(true);el('status').remove();frame(performance.now());el('cover').hidden=true;if(location.hash==='#holograms')project(0);window.removeEventListener('error',fail);r.setAnimationLoop(frame)
+ modelRoot=g.scene;scene.add(g.scene);g.scene.updateMatrixWorld(true);el('status').remove();if(location.hash==='#holograms'){project(0)}else{frame(performance.now())}el('cover').hidden=true;window.removeEventListener('error',fail);r.setAnimationLoop(frame)
 },undefined,fail)
 
 function archive(){el('panel').close();r.setAnimationLoop(null);const f=document.createElement('iframe');f.title='Ark archive';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:none;background:#081625';f.allow='xr-spatial-tracking';f.src='Archive510.html';document.body.append(f);let b=document.createElement('button');b.textContent='Return to yard';b.style.cssText='position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom))';b.onclick=()=>{f.remove();b.remove();drawKey='';r.setAnimationLoop(frame)};document.body.append(b)}

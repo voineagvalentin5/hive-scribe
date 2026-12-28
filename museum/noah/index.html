@@ -53,7 +53,7 @@ if(location.hash==='#holograms'){
  document.getElementById('enter').textContent='Open holograms'
  document.getElementById('summary').textContent='Drag to rotate · Pinch to zoom · 8 exhibits'
 }
-document.getElementById('enter').onclick=async function(){this.textContent='Loading…';this.disabled=true;window.addEventListener('error',fail,{once:true});try{await script('three.js');await script('loader.js');await script('holograms.js')}catch{fail()}}
+document.getElementById('enter').onclick=async function(){this.textContent='Loading…';this.disabled=true;window.addEventListener('error',fail,{once:true});try{await script('three.js');await script('loader.js');await script('holograms.js?v=2')}catch{fail()}}
 </script>
 <canvas id=world></canvas><header><div><small>Scribe　/　Genesis 6</small><h1 id=room>The shipyard</h1></div><div><button id=scale>Scale</button> <button id=vr>VR</button> <button onclick="guide()">Guide</button></div></header>
 <footer><div id=pad><div id=nub></div></div><div id=choices><button id=extra hidden>Pitch pot</button> <button id=go class=gold>Walk inside</button></div></footer>
