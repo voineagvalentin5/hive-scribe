@@ -1,6 +1,51 @@
 {
   "studies": [
     {
+      "id": "red-sea",
+      "title": "The Red Sea",
+      "es_title": "El mar Rojo",
+      "fr_title": "La mer Rouge",
+      "blurb": "What changes between standing still and moving forward?",
+      "es_blurb": "¿Qué cambia entre esperar y avanzar?",
+      "fr_blurb": "Que se passe-t-il entre attendre et avancer ?",
+      "author": "Hive Scribe",
+      "publisher": "Codex Hive Labs",
+      "year": 2026,
+      "format": "article",
+      "lessons": 0,
+      "file": "red-sea.json"
+    },
+    {
+      "id": "jordan-crossing",
+      "title": "Crossing the Jordan",
+      "es_title": "El cruce del Jordán",
+      "fr_title": "La traversée du Jourdain",
+      "blurb": "Why carry stones out of a river?",
+      "es_blurb": "¿Por qué sacar piedras de un río?",
+      "fr_blurb": "Pourquoi emporter des pierres du fleuve ?",
+      "author": "Hive Scribe",
+      "publisher": "Codex Hive Labs",
+      "year": 2026,
+      "format": "article",
+      "lessons": 0,
+      "file": "jordan-crossing.json"
+    },
+    {
+      "id": "jericho",
+      "title": "Jericho and Rahab",
+      "es_title": "Jericó y Rahab",
+      "fr_title": "Jéricho et Rahab",
+      "blurb": "Which promise survives the fall of the walls?",
+      "es_blurb": "¿Qué promesa se cumple al caer los muros?",
+      "fr_blurb": "Quelle promesse subsiste après la chute des murs ?",
+      "author": "Hive Scribe",
+      "publisher": "Codex Hive Labs",
+      "year": 2026,
+      "format": "article",
+      "lessons": 0,
+      "file": "jericho.json"
+    },
+    {
       "id": "oneness-of-god",
       "title": "The Oneness of God",
       "es_title": "La unicidad de Dios",

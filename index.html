@@ -3254,6 +3254,32 @@ function interHTML(v){
     ws.map((w,i)=>{ const hit=state.hl&&String(state.hl.v)===String(v)&&state.hl.strongs&&w.raw&&state.hl.strongs.some(s=>strongMatch(w.raw[3],s)); const va=varWordAttrs(vd&&vd.markA&&vd.markA[i],vd&&vd.other); const key=spanishGreek&&wpKeyOf(w.raw,w.fill==='byz'?'byz':wit.id); return (gaps[i]?varGapHTML(gaps[i],vd.other):'')+`<div tabindex="0" role="button" aria-pressed="false" class="word${NOTES[`w|${state.book}|${state.ch}|${wit.id}|${v}|${i}`]?' noted':''}${hit?' hl':''}${va.cls}"${va.title} data-v="${v}" data-i="${i}"${key?` data-gloss-key="${esc(key)}"`:''}><span class="o">${esc(view(w.w,wit.cls))}</span>${w.g&&!spanishGreek?(french?`<span class="g" lang="${glLang()}" data-fr="${gL}" data-en="${esc(w.g)}" data-m="${esc(w.raw&&w.raw[4]||'')}">${esc(frG(gL,w.g,w.raw&&w.raw[4]))}</span>`:`<span class="g">${esc(w.g)}</span>`):''}${va.sr}</div>`; }).join('')+(gaps[ws.length]?varGapHTML(gaps[ws.length],vd.other):'')+
     `</div>${vd?varLegendHTML(vd,wit.id):''}<div class="inter-foot">${sayBtnHTML(sayTxt,kindOfCls(wit.cls),T('say.verse',{lang:T('say.l.'+(wit.cls==='grk'?'grk':wit.cls==='lat'?'lat':wit.cls==='arc'?'arc':'heb'))}))}${EN&&EN[v]?trSayBtn(EN[v]):''}</div><div>${badgeHTML(ws.fill==='byz'?'byz':ws.fill==='tr'?'tr':wit.id)}${glossNote}</div>`;
 }
+// The same reading path appears in the chapter strip and in each article.
+const crossingStudies = [
+  [
+    "red-sea",
+    "The Red Sea",
+    "El mar Rojo",
+    "La mer Rouge"
+  ],
+  [
+    "jordan-crossing",
+    "Crossing the Jordan",
+    "El cruce del Jordán",
+    "La traversée du Jourdain"
+  ],
+  [
+    "jericho",
+    "Jericho and Rahab",
+    "Jericó y Rahab",
+    "Jéricho et Rahab"
+  ]
+];
+function crossingNav(active){
+ const L=sgLang(), col=L==='es'?2:L==='fr'?3:1;
+ const label=({es:'Estudios relacionados',fr:'Études liées'})[L]||'Related studies';
+ return '<nav aria-label="'+label+'" style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0">'+crossingStudies.map(([id,...titles])=>id===active?'<strong style="align-self:center;padding:8px" aria-current="page">'+esc(titles[col-1])+'</strong>':'<button type="button" class="btn" style="min-height:44px" data-open-study="'+id+'">'+esc(titles[col-1])+'</button>').join('')+'</nav>';
+}
 function studyPlaces(){
  const row=document.getElementById('studyPlaces');
  const b=state.book,c=Number(state.ch),v=Number(state.vf)||0;
@@ -3274,9 +3300,18 @@ function studyPlaces(){
  if(b==='Josh'&&c>=3&&c<=6)trip('exodus',c===6?18:c===5||c===4&&v>=19?17:16,'Jordan to Jericho');
  if((b==='1Kgs'&&c>=5&&c<=8)||(b==='2Chr'&&c>=2&&c<=7))place('solomons-temple','3D Temple');
  if(({ '2Sam':[5], '1Kgs':[1,5,6,7,8], '2Kgs':[25], '2Chr':[3,4,5,6,7], Isa:[22],Ezra:[6],Neh:[2],John:[5,9,10,18,19],Mark:[13,14],Matt:[26],Luke:[21]})[b]?.includes(c))place('jerusalem','Jerusalem');
- const key=JSON.stringify(links);if(row.dataset.key===key)return;
- row.dataset.key=key;row.hidden=!links.length;
+ const lesson=b==='Exod'&&[14,15].includes(c)?0:b==='Josh'&&[3,4].includes(c)?1:b==='Josh'&&[2,6].includes(c)?2:-1;
+ const key=JSON.stringify([links,lesson,sgLang()]);if(row.dataset.key===key)return;
+ row.dataset.key=key;row.hidden=!links.length&&lesson<0;
  row.innerHTML=links.map(([href,label])=>'<a href="'+href+'" target="_blank" rel="noopener" style="display:inline-block;font:600 14px/1.5 system-ui;border:1px solid currentColor;border-radius:24px;margin:4px 6px 6px 0;padding:9px 13px;color:inherit;text-decoration:none">◇ '+label+'</a>').join('');
+ if(lesson>=0){
+  const item=crossingStudies[lesson], L=sgLang();
+  const btn=document.createElement('button');
+  btn.type='button';btn.className='btn';btn.style.minHeight='44px';
+  btn.textContent=(({es:'Estudio',fr:'Étude'})[L]||'Study')+' · '+item[L==='es'?2:L==='fr'?3:1];
+  btn.addEventListener('click',()=>openStudy(item[0]));
+  row.prepend(btn);
+ }
 }
 function renderVerses(){
   studyPlaces();
@@ -5516,6 +5551,7 @@ function renderArticle(s){
     <button type="button" class="textnav" id="studyBack">${esc(dnT('back'))}</button>
     <h2>${esc(sgF(s,'title'))}</h2>
     <div class="study-meta">${esc(s.subtitle||'')}</div>
+    ${crossingStudies.some(item=>item[0]===s.id)?crossingNav(s.id):''}
     ${secs}
     ${tk}
     <div class="btnrow" style="margin-top:16px">

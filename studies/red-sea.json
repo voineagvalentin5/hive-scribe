@@ -1,0 +1,82 @@
+{
+  "id": "red-sea",
+  "title": "The Red Sea",
+  "es_title": "El mar Rojo",
+  "fr_title": "La mer Rouge",
+  "blurb": "What changes between standing still and moving forward?",
+  "es_blurb": "¿Qué cambia entre esperar y avanzar?",
+  "fr_blurb": "Que se passe-t-il entre attendre et avancer ?",
+  "author": "Hive Scribe",
+  "publisher": "Codex Hive Labs",
+  "year": 2026,
+  "format": "article",
+  "lessons": 0,
+  "file": "red-sea.json",
+  "subtitle": "What changes between standing still and moving forward?",
+  "work": "The Red Sea",
+  "sections": [
+    {
+      "title": "Two commands",
+      "titleLinks": [],
+      "blocks": [
+        {
+          "kind": "prose",
+          "text": "Moses tells the frightened people to stand still. Then the LORD tells Moses to send them forward. Read the verses aloud. Who hears each command, and what has each person been asked to do?",
+          "links": []
+        },
+        {
+          "kind": "prose",
+          "text": "Exodus 14:13–15",
+          "links": [
+            [
+              "Exodus 14:13–15",
+              "Exod.14.13"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "During the night",
+      "titleLinks": [],
+      "blocks": [
+        {
+          "kind": "prose",
+          "text": "Follow the verbs. Moses stretches out his hand, the LORD drives back the sea, and Israel walks on dry ground. Which detail tells you how long the wind blew?",
+          "links": []
+        },
+        {
+          "kind": "prose",
+          "text": "Exodus 14:21–22",
+          "links": [
+            [
+              "Exodus 14:21–22",
+              "Exod.14.21"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A song to remember",
+      "titleLinks": [],
+      "blocks": [
+        {
+          "kind": "prose",
+          "text": "Compare the fear at the shore with the words Israel sings after crossing. Choose one line you would want a child to remember. What story would you tell to explain it?",
+          "links": []
+        },
+        {
+          "kind": "prose",
+          "text": "Exodus 15:1–2",
+          "links": [
+            [
+              "Exodus 15:1–2",
+              "Exod.15.2"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
