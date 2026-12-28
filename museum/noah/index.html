@@ -23,15 +23,51 @@ button{min-height:44px}#status{display:none}
 @media(max-width:540px){#cover article{padding-inline:4vw;padding-bottom:max(14px,env(safe-area-inset-bottom))}#cover p{margin-bottom:12px;font-size:13px}#cover a,#cover button{font-size:12px;padding:10px 7px}}
 #cover article{background:linear-gradient(transparent 52%,#0713215c 67%,#030b15fa 94%);padding-bottom:max(24px,env(safe-area-inset-bottom))}#cover h1,#cover small,#summary{text-shadow:0 1px 6px #000}
 @media(orientation:portrait){#cover img{object-position:54% 50%}#cover article{justify-content:space-between;background:linear-gradient(#05111fd9,transparent 25%,transparent 78%,#05111ffa);padding-top:max(28px,env(safe-area-inset-top))}#cover article h1,#cover article small,#summary{align-self:center}#cover article h1{font-size:46px}#cover article div{margin-top:auto;align-self:center}#cover article p{background:#041320ad;padding:6px 10px;border-radius:6px}#cover article div{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}}
+#project{position:fixed;top:calc(max(15px,env(safe-area-inset-top)) + 62px);right:max(3vw,env(safe-area-inset-right));color:#a4eeff;border-color:#71d5f57d;background:#051a28ed}
+#project span{font-size:17px}
+#viewer:not([hidden]){position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(140px,1fr) auto;background:radial-gradient(ellipse at 45% 40%,transparent 32%,#00091866);padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+body.inspect header,body.inspect footer,body.inspect #hint,body.inspect #project{display:none}
+#viewer button,#viewer select,#viewer a{border-radius:9px;min-height:44px;padding:8px 11px;font:600 13px system-ui;white-space:nowrap}
+#viewer select{min-width:0;flex:1;color:#d8f8ff;background:#0c2438;border:1px solid #407087}
+#viewer button[aria-pressed=true]{color:#93f2ff;border-color:#53d3f2;background:#123849}
+#vhead,#hnav,#hctl,#actionsH{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#vhead h2{font-size:clamp(21px,4vw,34px);line-height:1.05}
+#stage{position:relative;touch-action:none;cursor:grab;outline-offset:-4px}
+#magnify{position:absolute;right:0;bottom:10px;display:flex;gap:4px}
+#viewer #magnify button,#viewer #hnav button{width:44px;font-size:20px;line-height:1}
+#caption{justify-self:center;width:min(100%,460px);background:#081928ea;border:1px solid #33506a;border-radius:16px;padding:12px;overflow:auto;touch-action:pan-y;max-height:45dvh;min-width:0}
+#hctl{margin:7px 0}#hctl button{flex:1}#story{margin:4px 0 10px;color:#dae8ee;font-size:14px;line-height:1.4}
+#actionsH a{display:inline-flex;align-items:center;color:#9ceaff}
+@media(min-width:850px),(orientation:landscape) and (max-height:580px){
+#viewer:not([hidden]){grid-template-columns:1fr min(39vw,360px);grid-template-rows:auto 1fr;gap:12px}
+#vhead{grid-column:1/-1}#caption{align-self:center;max-height:100%;min-height:0}
+}
+@media(max-height:500px){#project{top:68px}#viewer:not([hidden]){gap:3px;padding-block:6px}#vhead small{display:none}#viewer button,#viewer a{padding:6px 8px}#caption{padding:7px}#story{font-size:13px}}
+@media(max-width:360px){#viewer button,#viewer a{padding-inline:7px}#caption{padding:8px}}
 </style>
 <section id="cover"><img src="sweep.png" alt="A figure beside the ladder and towering timber hull of the ark" fetchpriority="high"><article><small>Genesis 6–9　 /　 Interactive reconstruction</small><h1>Noah’s Ark</h1><p id="summary">510 ft long · 85 ft wide · 51 ft high</p><div><button class="gold" id="enter">Enter the shipyard</button> <a href="height.svg">Human scale</a> <a href="/#Gen.6.14">Read Genesis</a></div></article></section>
 <script>
 function fail(){document.getElementById('enter').disabled=false;document.getElementById('cover').hidden=false;document.getElementById('enter').textContent='Try again';document.getElementById('enter').onclick=()=>location.reload();document.getElementById('summary').textContent='The 3D tour could not load. You can still open the shipyard image or read Genesis.'}
 function script(src){return new Promise((resolve,reject)=>{let tag=document.createElement('script');tag.src=src;tag.onload=resolve;tag.onerror=reject;document.head.append(tag)})}
-document.getElementById('enter').onclick=async function(){this.textContent='Loading…';this.disabled=true;window.addEventListener('error',fail,{once:true});try{await script('three.js');await script('loader.js');await script('sweep.js')}catch{fail()}}
+if(location.hash==='#holograms'){
+ document.getElementById('enter').textContent='Open holograms'
+ document.getElementById('summary').textContent='Drag to rotate · Pinch to zoom · 8 exhibits'
+}
+document.getElementById('enter').onclick=async function(){this.textContent='Loading…';this.disabled=true;window.addEventListener('error',fail,{once:true});try{await script('three.js');await script('loader.js');await script('holograms.js')}catch{fail()}}
 </script>
 <canvas id=world></canvas><header><div><small>Scribe　/　Genesis 6</small><h1 id=room>The shipyard</h1></div><div><button id=scale>Scale</button> <button id=vr>VR</button> <button onclick="guide()">Guide</button></div></header>
 <footer><div id=pad><div id=nub></div></div><div id=choices><button id=extra hidden>Pitch pot</button> <button id=go class=gold>Walk inside</button></div></footer>
 <div id=hint>Drag to look · Stick or WASD to move</div><div id=status>Preparing the shipyard…</div>
+<button id="project" aria-label="Open holograms"><span aria-hidden="true">◇</span> Holograms</button>
+<section hidden id="viewer" aria-label="Hologram viewer">
+<div id="vhead"><div><small>SCRIBE　 /　 HOLOGRAM</small><h2 id="htitle"></h2></div><button id="backWalk">Back to walk ×</button></div>
+<div id="stage" tabindex="0" role="application" aria-label="Drag to rotate. Pinch or scroll to zoom. Arrow keys rotate, plus and minus zoom, Home resets.">
+<div id="magnify"><button aria-label="Zoom in" id="zin">+</button><button aria-label="Zoom out" id="zout">−</button></div></div>
+<div id="caption">
+<div id="hnav"><button id="prevH" aria-label="Previous hologram">‹</button><select id="models" aria-label="Choose a hologram"></select><button id="nextH" aria-label="Next hologram">›</button></div>
+<div id="hctl"><button id="contextH" aria-pressed="false">In context</button><button id="spinH" aria-pressed="false">Turn</button><button id="homeH">Reset</button></div>
+<div id="detailsH" aria-live="polite"><small id="kind"></small><p id="story"></p></div>
+<div id="actionsH"><a id="verseH" target="_blank" rel="noopener"></a><button class="gold" id="visitH">Visit in 3D</button></div>
+</div></section>
 <dialog id=panel><div id=content></div><button onclick="el('panel').close()">Return to walk</button></dialog>
 </html>
