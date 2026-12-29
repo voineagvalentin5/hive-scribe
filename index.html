@@ -2153,6 +2153,56 @@ nav.tabs .tabdesc{display:none}
 <meta name="twitter:title" content="Hive Scribe · by Codex Hive Labs">
 <meta name="twitter:description" content="A free interlinear Bible study app by Codex Hive Labs. Read a verse, explore its Hebrew, Greek and Aramaic words, and follow the connections.">
 <meta name="twitter:image" content="https://scribe.codex-hive.com/icons/icon-512.png">
+<style>
+#hsBooksOpen{display:block;margin:5px auto;padding:5px 15px;border-radius:18px;background:var(--paper);border:1px solid var(--gold);color:var(--ink);font:600 14px/1.5 system-ui;cursor:pointer}
+body:has(#hsBooks[open]){overflow:hidden}
+#hsBooks{color-scheme:dark;position:fixed;inset:0;width:min(1100px,96vw);height:min(860px,94dvh);max-height:96dvh;max-width:98vw;margin:auto;background:radial-gradient(ellipse at top,#223750,#08131f 70%);color:#f3e3c7;border:1px solid #ab8a55;border-radius:17px;box-shadow:0 18px 75px #0008;padding:0;font:16px/1.5 system-ui;overflow:hidden}
+#hsBooks[open]{display:flex;flex-direction:column}
+#hsBooks::backdrop{background:#030911ac;backdrop-filter:blur(5px)}
+#hsBooks :is(button,input,select,textarea){font:inherit;color:inherit;box-sizing:border-box}
+#hsBooks :is(button,input,select){border:1px solid #d2af7954;background:#102133;border-radius:8px;padding:9px 13px;min-height:42px;font:500 14px system-ui}
+#hsBooks button{cursor:pointer}
+#hsBooks button:hover,#hsBooks button[aria-pressed=true]{background:#e7c78b;color:#102133}
+#hsBooks button:disabled{opacity:.4;cursor:default}
+#hsBooks :focus-visible{outline:3px solid #e3a34f;outline-offset:-3px}
+#hsBooks [hidden]{display:none!important}
+#hsBooks .sbBar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid #d3b57647}
+#sbBrand{flex:1;font:21px Georgia;color:#f2d193}
+#sbMain{overflow:auto;flex:1;min-height:0;padding:15px 22px 22px;overscroll-behavior:contain}
+#hsBooks .sbFilter{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+#hsBooks input{flex:1;min-width:130px}
+#hsBooks h3{color:#ecc78c;font:23px Georgia;margin:18px 0 12px}
+#hsBooks .sbGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:25px 14px;padding:10px 4px 20px}
+#hsBooks button.sbCover{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;min-height:190px;padding:12px 8px 12px 16px;border:1px solid #f6d79b66;border-radius:4px 9px 9px 4px;box-shadow:0 3px #dec598,0 5px #684629,0 7px #b49768,-5px 12px 12px #0008,inset 0 0 0 5px #0002,inset 0 0 0 6px #ffd68855;color:#ffe3ac;background:linear-gradient(90deg,#0007,transparent 6%,#0006 8%,transparent 13%),linear-gradient(135deg,#ffffff10,#0003),var(--binding);transition:transform .2s}
+#hsBooks .sbCover:hover{transform:translateY(-5px)}
+.sbCover strong{font:20px/1.2 Georgia;overflow-wrap:anywhere}.sbCover small{font:11px/1.3 system-ui;letter-spacing:.05em}.sbCover span{font:23px Georgia}
+#hsBooks .sbChapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:7px;margin-top:15px}
+#hsBooks #sbMain.sbReading{display:flex;flex-direction:column;padding:0}
+#hsBooks .sbReading .sbBar{padding:8px 13px}
+#hsBooks .sbPages{display:flex;flex:1;min-height:0;gap:12px;padding:12px}
+#hsBooks .sbPaper{flex:1;min-width:0;overflow:auto;overscroll-behavior:contain;background:linear-gradient(95deg,#ceb98f,#f7ebce 6%,#f5e7c9 85%,#ecd9b3);color:#2e2119;border-radius:5px 12px 12px 5px;padding:clamp(15px,3vw,40px);box-shadow:0 3px #ab8656,0 5px #e1cc99}
+#hsBooks .sbPaper h3{color:#59381f;margin:0 0 14px;font-size:28px}
+#hsBooks .sbVerse{display:block;text-align:left;width:100%;color:#32231b;background:transparent;border:none;border-radius:3px;font:1.13rem/1.68 'Noto Serif',Georgia,serif;padding:6px;user-select:text}
+#hsBooks .sbVerse:hover{background:#dac59b88}#hsBooks .sbVerse[aria-pressed=true]{background:#ecd097;box-shadow:inset 3px 0 #8f5729}
+.sbVerse sup{color:#8a4c28;font:bold .72em system-ui}.sbVerse.written sup:after{content:' ✎'}.sbVerse .kref,.sbVerse .ennote{color:#634224}
+#hsBooks .sbJournal{width:33%;display:flex;flex-direction:column;gap:9px;overflow:auto}
+#hsBooks .sbJournal textarea{background:repeating-linear-gradient(#fff5de 0 29px,#dccba7 29px 30px);color:#342216;border:none;padding:10px 13px;flex:1;min-height:110px;font:17px/30px Georgia;border-radius:6px;resize:none}
+#hsBooks .sbHint{font:14px/1.4 system-ui;color:#d4e1eb;margin:0}
+#hsBooks .sbPaper a,#hsBooks .sbPaper .lc-line{color:#53402f}
+#hsBooks .sbNote{display:block;width:100%;text-align:left;margin:8px 0;white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:700px){
+#hsBooks .sbGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 9px}
+#hsBooks button.sbCover{min-height:145px;padding:9px 6px 9px 12px}.sbCover strong{font-size:16px}.sbCover small{font-size:10px}
+#hsBooks .sbBar,#hsBooks .sbReading .sbBar{padding:7px;gap:5px}
+#hsBooks :is(button,select){padding:7px 9px;font-size:13px;min-height:38px}
+#sbBrand{display:none}#sbMain{padding:12px}
+#hsBooks .sbPages{flex-direction:column;padding:8px}
+#hsBooks .sbJournal{width:100%;max-height:42%;gap:5px;flex-shrink:0}
+#hsBooks .sbJournal textarea{min-height:75px}#hsBooks .sbJournal:focus-within{max-height:60%}
+#hsBooks .sbReading select{max-width:48%}
+}
+@media(max-height:500px){#hsBooks .sbPages{flex-direction:row}#hsBooks .sbJournal{width:41%;max-height:100%}}
+</style>
 </head>
 <body>
 <!-- Crawlable introduction for search engines and no-JS readers; visually hidden so the app layout is unchanged. -->
@@ -2263,6 +2313,7 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
 <section id="view-read">
   <aside class="libside" id="libSide" data-i18n-aria="aria.library" aria-label="Library: books and chapters">
     <div class="lib-head"><h2 class="lib-title" id="libTitle" data-i18n="library">Library</h2><button type="button" class="iconbtn lib-x" id="libClose" data-i18n-aria="aria.libCollapse" aria-label="Collapse library" aria-controls="libSide">«</button></div>
+    <button type="button" class="lib-mine" id="hsLibShelf" aria-haspopup="dialog">Books</button>
     <button type="button" class="lib-mine" id="libMine" aria-haspopup="dialog"><span aria-hidden="true" class="lib-mine-ic">❡</span> <span data-i18n="mine.title">My highlights &amp; notes</span> <span class="mine-n" id="libMineN"></span></button>
     <details class="lib-canon" id="libCanon">
       <summary><span class="lc-k" data-i18n="lib.booksShown">Books shown</span> <span class="lc-sum" id="canonSum">Protestant (66 books)</span></summary>
@@ -2290,6 +2341,7 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
     <button type="button" class="charr" id="prevCh" data-i18n-aria="aria.prev" aria-label="Previous chapter">‹</button>
     <div class="chapterhead-main">
       <button type="button" class="chaptertitle" id="pickBtn" aria-haspopup="dialog"><span id="pickLabel">Genesis 1</span></button>
+      <button type="button" id="hsBooksOpen" aria-haspopup="dialog">Books · Notes</button>
       <div class="cov" id="covLine"></div>
     </div>
     <button type="button" class="charr" id="nextCh" data-i18n-aria="aria.next" aria-label="Next chapter">›</button>
@@ -7705,6 +7757,133 @@ function escLayer(){
   if(wpState){ wpClose(true); return true; }
   return false;
 }
+// Visual shelf and reading journal. Uses Scribe's active canon, version and passage keys.
+;(()=>{
+ const lang=(en,es,fr)=>({es,fr}[document.documentElement.lang.slice(0,2)]||en)
+ const shelf=()=>lang('Books','Libros','Livres'),notes=()=>lang('Notes','Notas','Notes')
+ const btn=$('#hsBooksOpen'),panel=document.createElement('dialog')
+ panel.id='hsBooks';panel.setAttribute('aria-labelledby','sbShelf')
+ document.body.append(panel)
+ let reset=()=>{},reading=0,needle='',last={},returnTop=0
+ try{last=JSON.parse(localStorage.getItem('hiveScribe.shelf.v1')||'{}')||{}}catch{}
+ const title=()=>{btn.textContent='▤  '+shelf()+' · '+notes();$('#hsLibShelf').textContent=btn.textContent}
+ title();new MutationObserver(title).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+ function layout(){
+  panel.innerHTML='<div class="sbBar"><span id="sbBrand">Scribe</span><button id="sbShelf">'+shelf()+'</button><button id="sbNotes">'+notes()+'</button><button id="sbExit">'+lang('Close','Cerrar','Fermer')+' ×</button></div><div id="sbMain"></div>'
+  $('#sbExit').onclick=()=>panel.close()
+  $('#sbShelf').onclick=library
+  $('#sbNotes').onclick=()=>notebook()
+ }
+ function clear(){
+  reset();reset=()=>{};reading++
+  const el=$('#sbMain');el.className='';el.replaceChildren();el.scrollTop=0;return el
+ }
+ panel.addEventListener('close',()=>{clear();if(CH&&EN)renderVerses();hlCount()})
+ panel.addEventListener('keydown',e=>e.stopPropagation())
+ panel.addEventListener('click',e=>{if(e.target.closest('[data-livecopy]'))panel.close()})
+ addEventListener('hashchange',()=>{if(panel.open&&location.hash.startsWith('#kids'))panel.close()})
+ function open(){
+  if(!BOOKS.length)return
+  ppClose(false);wpClose(false);closePopup();closeSheets()
+  if(!isWide()&&drawerOpen)libSetOpen(false,false)
+  layout();panel.showModal();library()
+ }
+ btn.onclick=$('#hsLibShelf').onclick=open
+ function library(){
+  const el=clear(),search=lang('Find a book','Buscar un libro','Rechercher un livre')
+  el.innerHTML='<div class="sbFilter"><input type="search" id="sbFind" aria-label="'+search+'" placeholder="'+search+'"><button id="sbResume"></button></div><div id="sbRows"></div>'
+  const input=$('#sbFind');input.value=needle
+  $('#sbResume').textContent=lang('Read','Leer','Lire')+' · '+refName(state.book,state.ch)
+  $('#sbResume').onclick=()=>read(state.book,state.ch)
+  function list(){
+   needle=input.value;const q=stripMarks(needle.trim())
+   const books=BOOKS.filter(b=>bookVisible(b.id)&&(!q||stripMarks(bookLabel(b.id)+' '+b.name+' '+b.id).includes(q)))
+   const colors=['#75432e','#235052','#2a405f','#71333a','#493453','#426047']
+   $('#sbRows').innerHTML=[false,true].map(nt=>{
+    const group=books.filter(b=>!!b.nt===nt)
+    if(!group.length)return ''
+    return '<h3>'+esc(T(nt?'pick.nt':'pick.ot'))+'</h3><div class="sbGrid">'+group.map(b=>{
+     const chs=visibleChapters(b.id),at=last[b.id],count=Object.keys(NOTES).filter(k=>k.split('|')[1]===b.id&&/^[vp][|]/.test(k)).length
+     return '<button class="sbCover" style="--binding:'+colors[BOOKS.indexOf(b)%6]+'" data-id="'+esc(b.id)+'"><small>'+esc(T('pick.ch',{n:chs.length}))+'</small><strong>'+esc(bookLabel(b.id))+'</strong><span aria-hidden="true">✦</span><small>'+(count?'✎ '+count+'  ':'')+(chs.includes(at)?'↳ '+at:'')+'</small></button>'
+    }).join('')+'</div>'
+   }).join('')||esc(T('lib.noMatch'))
+  }
+  list();input.oninput=()=>{returnTop=0;list()}
+  $('#sbRows').onclick=e=>{const b=e.target.closest('[data-id]');if(b){returnTop=el.scrollTop;chapters(b.dataset.id)}}
+  el.scrollTop=returnTop
+ }
+ function chapters(b){
+  const el=clear(),chs=visibleChapters(b),at=b===state.book?state.ch:last[b]
+  el.innerHTML='<h3>'+esc(bookLabel(b))+'</h3><div class="sbFilter">'+(chs.includes(at)?'<button data-n="'+at+'">'+lang('Resume','Continuar','Reprendre')+' · '+at+'</button>':'')+'<button id="sbBN">'+notes()+'</button></div><div class="sbChapters">'+chs.map(c=>'<button data-n="'+c+'" aria-pressed="'+(c===at)+'">'+c+'</button>').join('')+'</div>'
+  $('#sbBN').onclick=()=>notebook(b)
+  el.querySelectorAll('[data-n]').forEach(x=>x.onclick=()=>read(b,+x.dataset.n))
+ }
+ function notebook(b){
+  const el=clear(),search=lang('Search notes','Buscar notas','Rechercher des notes')
+  el.innerHTML='<div class="sbFilter"><input type="search" id="sbFind" aria-label="'+search+'" placeholder="'+search+'"><button id="sbAll">'+esc(T('mine.title'))+'</button></div><div id="sbRows"></div>'
+  $('#sbAll').onclick=()=>{panel.close();openMine()}
+  const input=$('#sbFind')
+  input.oninput=()=>{
+   const list=$('#sbRows');list.replaceChildren()
+   for(const k of notesSorted()){
+    const n=NOTES[k], [kind,id,ch,a,z]=k.split('|')
+    if(!['p','v'].includes(kind)||!BOOK[id]||!bookVisible(id)||!chapterVisible(id,+ch)||b&&id!==b||!stripMarks(n.ref+' '+n.text).includes(stripMarks(input.value)))continue
+    const item=document.createElement('button');item.className='sbNote';item.textContent=n.ref+'\n'+n.text.slice(0,200)
+    item.onclick=()=>read(id,+ch,a,z||a);list.append(item)
+   }
+   if(!list.children.length)list.textContent=lang('No matching passage notes. Select a verse to write one.','Selecciona un versículo para escribir una nota.','Sélectionnez un verset pour écrire une note.')
+  }
+  input.oninput()
+ }
+ async function read(b,c,a,z){
+  const el=clear(),token=reading;el.textContent=T('loading.ref',{ref:refName(b,c)})
+  state.vf='all';await gotoChapter(b,c)
+  if(token!==reading||!panel.open)return
+  if(!EN||state.book!==b||state.ch!==c){
+   el.textContent=lang('Unable to open chapter. ','Capítulo no disponible. ','Chapitre indisponible. ')
+   const retry=document.createElement('button');retry.textContent=lang('Retry','Reintentar','Réessayer');retry.onclick=()=>read(b,c,a,z);el.append(retry);return
+  }
+  last[b]=c;try{localStorage.setItem('hiveScribe.shelf.v1',JSON.stringify(last))}catch{}
+  const chs=visibleChapters(b),index=chs.indexOf(c),vs=visibleVlabels(b,c).map(String)
+  const hint=lang('Tap a verse to write. Tap a second verse for a range.','Toca un versículo para escribir y otro para ampliar.','Touchez un verset pour écrire, puis un autre pour étendre.')
+  el.className='sbReading'
+  el.innerHTML='<div class="sbBar"><button id="sbPrev" aria-label="'+lang('Previous','Anterior','Précédent')+'">‹</button><select id="sbCh" aria-label="'+esc(bookLabel(b))+'">'+chs.map(x=>'<option value="'+x+'" '+(x===c?'selected':'')+'>'+esc(refName(b,x))+'</option>').join('')+'</select><button id="sbNext" aria-label="'+lang('Next','Siguiente','Suivant')+'">›</button><button id="sbVol">'+esc(ENV.abbr)+' · '+shelf()+'</button></div><div class="sbPages"><section class="sbPaper"><h3>'+esc(refName(b,c))+'</h3>'+liveCopyHTML()+vs.map(v=>'<button class="sbVerse" data-v="'+esc(v)+'" aria-pressed="false"><sup>'+esc(v)+'</sup> '+enVerseHTML(v)+'</button>').join('')+'</section><section class="sbJournal"><p class="sbHint">'+hint+'</p><strong id="sbRef"></strong><textarea id="sbText" hidden aria-labelledby="sbRef"></textarea><div id="sbSaved" role="status" class="sbHint"></div><button id="sbClear" hidden>'+lang('Clear selection','Quitar selección','Désélectionner')+'</button></section></div>'
+  $('#sbPrev').disabled=!index;$('#sbNext').disabled=index===chs.length-1
+  $('#sbPrev').onclick=()=>read(b,chs[index-1]);$('#sbNext').onclick=()=>read(b,chs[index+1]);$('#sbCh').onchange=e=>read(b,+e.target.value)
+  $('#sbVol').onclick=()=>chapters(b)
+  let selected=[],key='',anchor=''
+  const area=$('#sbText'),msg=$('#sbSaved'),buttons=Array.from(el.querySelectorAll('.sbVerse'))
+  function mark(){
+   const marked=new Set()
+   for(const k of Object.keys(NOTES)){
+    const [kind,id,num,x,y]=k.split('|')
+    if(id===b&&+num===c&&['v','p'].includes(kind))for(const v of ppLabels(b,c,x,y||x))marked.add(String(v))
+   }
+   buttons.forEach(x=>{x.classList.toggle('written',marked.has(x.dataset.v));x.setAttribute('aria-pressed',String(selected.includes(x.dataset.v)))})
+  }
+  function choose(start,end){
+   anchor=start||'';selected=start?ppLabels(b,c,start,end||start).map(String):[]
+   key=selected.length?passKey(b,c,selected):''
+   $('#sbRef').textContent=key?passRef(b,c,selected):''
+   area.hidden=$('#sbClear').hidden=!key;area.value=key&&NOTES[key]?NOTES[key].text:''
+   msg.textContent=key?lang('Autosaves on this device','Guardado local automático','Enregistrement local automatique'):''
+   mark()
+  }
+  area.oninput=()=>{
+   if(!key)return
+   const meta={kind:selected.length===1?'verse':'passage',book:b,ch:c,v:selected[0],ref:passRef(b,c,selected)}
+   if(selected.length>1)meta.v2=selected.at(-1)
+   const ok=setNote(key,area.value,meta)
+   msg.textContent=!ok?lang('Storage blocked. Copy your note.','No se pudo guardar.','Échec de sauvegarde.'):area.value.trim()?lang('Saved locally ✓','Guardada ✓','Enregistrée ✓'):lang('Note removed','Nota eliminada','Note supprimée')
+   mark();hlCount()
+  }
+  buttons.forEach(x=>x.onclick=()=>{const v=x.dataset.v;if(anchor&&selected.length===1&&anchor!==v)choose(anchor,v);else choose(v)})
+  $('#sbClear').onclick=()=>choose()
+  choose(vs.includes(a)?a:null,z)
+  if(selected.length)buttons.find(x=>x.dataset.v===selected[0])?.scrollIntoView({block:'center'})
+ }
+})()
+
 libInit(); wpInit();
 window.__ri={libSetOpen, libState:()=>({wide:isWide(), open:isWide()?libUI.open:drawerOpen}), wpOpen, wpClose, wpState:()=>wpState};
 
@@ -7945,7 +8124,7 @@ function ppOpen(b,c,a,z,opts){
   ppRender(opts.focus!==false); setChromeVars();
   const first=document.getElementById(`v-${b}-${c}-${ppRange()[0]}`); if(first&&opts.reveal!==false) requestAnimationFrame(()=>wpReveal(first));
 }
-function ppExtend(v){ if(!PSEL) return; PSEL.z=String(v); ppFlush(); ppRender(false); }
+function ppExtend(v){ if(!PSEL) return; ppFlush(); PSEL.z=String(v); ppRender(false); }
 function ppClose(restoreFocus){
   if(!PSEL && $('#passPanel').hidden) return;
   ppFlush(); const had=$('#passPanel').contains(document.activeElement), sel=PSEL;
