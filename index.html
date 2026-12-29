@@ -2154,7 +2154,7 @@ nav.tabs .tabdesc{display:none}
 <meta name="twitter:description" content="A free interlinear Bible study app by Codex Hive Labs. Read a verse, explore its Hebrew, Greek and Aramaic words, and follow the connections.">
 <meta name="twitter:image" content="https://scribe.codex-hive.com/icons/icon-512.png">
 <style>
-#hsBooksOpen{display:block;margin:5px auto;padding:5px 15px;border-radius:18px;background:var(--paper);border:1px solid var(--gold);color:var(--ink);font:600 14px/1.5 system-ui;cursor:pointer}
+#hsBooksOpen{display:block;margin:5px auto;width:min(100%,420px);padding:9px 15px;border-radius:9px;background:linear-gradient(100deg,#162639,#263f54);border:1px solid #cfaf70;color:#ffe6b4;font:600 14px/1.5 system-ui;cursor:pointer}
 body:has(#hsBooks[open]){overflow:hidden}
 #hsBooks{color-scheme:dark;position:fixed;inset:0;width:min(1100px,96vw);height:min(860px,94dvh);max-height:96dvh;max-width:98vw;margin:auto;background:radial-gradient(ellipse at top,#223750,#08131f 70%);color:#f3e3c7;border:1px solid #ab8a55;border-radius:17px;box-shadow:0 18px 75px #0008;padding:0;font:16px/1.5 system-ui;overflow:hidden}
 #hsBooks[open]{display:flex;flex-direction:column}
@@ -2302,6 +2302,7 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
       <span class="langtog-sep" aria-hidden="true">|</span>
       <button type="button" data-uilang="fr" aria-pressed="false" title="Français">FR</button>
     </div></div>
+  <button type="button" id="hsBooksOpen" aria-haspopup="dialog">Books · Notes</button>
   <nav class="tabs" role="tablist">
     <button data-i18n-title="tab.readTitle" title="Biblical philology: tap a verse to see its Hebrew, Aramaic, Greek or Latin, then tap a word for its form, Strong&#39;s number and lexicon entry." class="tab" role="tab" id="tab-read" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 5h7a3 3 0 0 1 2 1v13a3 3 0 0 0-2-1H3zM21 5h-7a3 3 0 0 0-2 1v13a3 3 0 0 1 2-1h7z"/></svg><span class="tabtxt"><span class="tabname" data-i18n="tab.read">Read &amp; Interlinear</span><small class="tabdesc" data-i18n="tab.readDesc">Biblical philology: the original words under each verse</small></span></button>
     <button data-i18n-title="tab.polyTitle" title="Polyglot: one verse in every text the app carries (Hebrew, Greek, Aramaic, Latin, English) side by side. Logos Bridge: Genesis 1 read next to John 1." class="tab" role="tab" id="tab-poly" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M10 12h4"/></svg><span class="tabtxt"><span class="tabname" data-i18n="tab.poly">Polyglot &amp; Logos</span><small class="tabdesc" data-i18n="tab.polyDesc">Every ancient text of a verse, side by side</small></span></button>
@@ -2341,7 +2342,7 @@ header.noselect{top:var(--chl-nav-h,52px);padding-top:10px}
     <button type="button" class="charr" id="prevCh" data-i18n-aria="aria.prev" aria-label="Previous chapter">‹</button>
     <div class="chapterhead-main">
       <button type="button" class="chaptertitle" id="pickBtn" aria-haspopup="dialog"><span id="pickLabel">Genesis 1</span></button>
-      <button type="button" id="hsBooksOpen" aria-haspopup="dialog">Books · Notes</button>
+      
       <div class="cov" id="covLine"></div>
     </div>
     <button type="button" class="charr" id="nextCh" data-i18n-aria="aria.next" aria-label="Next chapter">›</button>
@@ -4043,6 +4044,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){ addEventListene
   showTab(state.tab,true);
   if(route){ state.popup=null; await HSP.apply(route,{initial:true}); restored=true; window.__restored=true; HSP.sync('replace'); window.__routed=true; }
   else (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(()=>requestAnimationFrame(()=>{ finishRestore(); HSP.sync('replace'); }));
+  if(new URLSearchParams(location.search).get("open")==="books")document.getElementById("hsBooksOpen").click();
 })();
 
 // ---------- Canonical Chords: three.js ring/sphere (SVG fallback in app5) ----------
