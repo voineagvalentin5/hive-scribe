@@ -44,16 +44,25 @@ body.inspect header,body.inspect footer,body.inspect #hint,body.inspect #project
 }
 @media(max-height:500px){#project{top:68px}#viewer:not([hidden]){gap:3px;padding-block:6px}#vhead small{display:none}#viewer button,#viewer a{padding:6px 8px}#caption{padding:7px}#story{font-size:13px}}
 @media(max-width:360px){#viewer button,#viewer a{padding-inline:7px}#caption{padding:8px}}
+#content .stop{width:100%;text-align:left;margin:3px 0;padding:9px 14px}
+.stop:hover small,.gold small{color:inherit}
+#panel{max-height:88vh;max-height:88dvh;overflow:auto}
+button:focus-visible,a:focus-visible{outline:3px solid #97ebff;outline-offset:2px}
+@media(max-width:750px) and (orientation:portrait){#hint{bottom:max(138px,calc(env(safe-area-inset-bottom) + 126px))}#project{top:96px}}
+@media(max-height:500px){#choices{max-width:31vw}#hint{max-width:31vw}}
 </style>
-<section id="cover"><img src="sunwood.png" alt="A figure beside the ladder and towering timber hull of the ark" fetchpriority="high"><article><small>Genesis 6–9　 /　 Interactive reconstruction</small><h1>Noah’s Ark</h1><p id="summary">510 ft long · 85 ft wide · 51 ft high</p><div><button class="gold" id="enter">Enter the shipyard</button> <a href="height.svg">Human scale</a> <a href="/#Gen.6.14">Read Genesis</a></div></article></section>
+<section id="cover"><img src="sunwood.png" alt="A figure beside the ladder and towering timber hull of the ark" fetchpriority="high"><article><small>Genesis 6–9　 /　 Interactive reconstruction</small><h1>Noah’s Ark</h1><p id="summary">510 ft long · 85 ft wide · 51 ft high</p><div><button class="gold" id="enter">Enter the shipyard</button> <button onclick="location.hash='stores';document.getElementById('enter').click()">Tour three decks</button> <a href="height.svg">Human scale</a> <a href="/#Gen.6.14">Read Genesis</a></div></article></section>
 <script>
 function fail(){document.getElementById('enter').disabled=false;document.getElementById('cover').hidden=false;document.getElementById('enter').textContent='Try again';document.getElementById('enter').onclick=()=>location.reload();document.getElementById('summary').textContent='The 3D tour could not load. You can still open the shipyard image or read Genesis.'}
 function script(src){return new Promise((resolve,reject)=>{let tag=document.createElement('script');tag.src=src;tag.onload=resolve;tag.onerror=reject;document.head.append(tag)})}
+if(['#stores','#gallery','#pens','#family','#door'].includes(location.hash)){
+ document.getElementById('enter').textContent='Enter this exhibit'
+}
 if(location.hash==='#holograms'){
  document.getElementById('enter').textContent='Open holograms'
  document.getElementById('summary').textContent='Drag to rotate · Pinch to zoom · 8 exhibits'
 }
-document.getElementById('enter').onclick=async function(){this.textContent='Loading…';this.disabled=true;window.addEventListener('error',fail,{once:true});try{await script('three.js');await script('loader.js');await script('dry-hull.js')}catch{fail()}}
+document.getElementById('enter').onclick=async function(){this.textContent='Loading…';this.disabled=true;window.addEventListener('error',fail,{once:true});try{await script('three.js');await script('loader.js');await script('dry-hull.js?v=decks1')}catch{fail()}}
 </script>
 <canvas id=world></canvas><header><div><small>Scribe　/　Genesis 6</small><h1 id=room>The shipyard</h1></div><div><button id=scale>Scale</button> <button id=vr>VR</button> <button onclick="guide()">Guide</button></div></header>
 <footer><div id=pad><div id=nub></div></div><div id=choices><button id=extra hidden>Pitch pot</button> <button id=go class=gold>Walk inside</button></div></footer>
