@@ -502,6 +502,22 @@ body.par-on #view-read #verses .verse .vhead{vertical-align:baseline}
 .lat .o, .polytext.lat{font-family:'Noto Serif',Georgia,serif;font-size:calc(18px*var(--fs));direction:ltr}
 #view-read #verses .verse .word.hl, .word.hl{background:var(--hl);box-shadow:0 0 0 3px var(--hl)}
 .study-teaser{background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:16px;padding:12px 14px;margin:0 0 16px}
+.study-path{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:18px 0}
+.study-path button,.reading-block summary{min-height:44px;cursor:pointer;text-align:left;font:600 14px/1.45 var(--ui);color:var(--accent);background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px}
+.study-path button:hover,.reading-block summary:hover{background:var(--accent-soft)}
+.study-path button span{color:var(--ink2);font-variant-numeric:tabular-nums;margin-right:7px}
+.reading-block{margin:16px 0;line-height:1.65}
+.reading-block h4{color:var(--accent);font:600 15px/1.45 var(--ui);margin:0}
+.reading-block p{margin:5px 0 0}
+.reading-context{padding:12px 16px;border-inline-start:3px solid var(--gold);background:var(--warn-soft);border-radius:0 10px 10px 0}
+.reading-lesson{background:color-mix(in srgb,var(--paper) 94%,transparent);padding:18px 14px;border-radius:14px;margin:20px 0;overflow-wrap:anywhere}
+.study-wrap .reading-lesson h3{font:600 1.36em/1.35 Georgia,serif}
+.study-wrap .reading-lesson .study-meta{font-size:1em}
+.reading-lesson .label{margin-top:18px}
+.reading-lesson .vlink{border-bottom:1px solid var(--line)}
+.reading-lesson .vlink .r{font-size:14px}
+.reading-lesson .qlist li{line-height:1.5;margin-bottom:10px}
+@media(max-width:360px){.study-path{grid-template-columns:1fr}}
 .study-wrap{max-width:70ch;margin:0 auto}
 .study-wrap h2{font:600 clamp(22px,5vw,32px)/1.2 'Noto Serif',Georgia,serif;margin:8px 0 4px}
 .study-meta,.study-disc{font-size:13px;color:var(--ink2);line-height:1.5}
@@ -4727,6 +4743,14 @@ function renderStudyList(ix){
     <p class="note">${esc(T('st.expNote'))}</p>
     </div>`;
 }
+// Optional teaching sections for multi-lesson studies. All content is plain text.
+function studySections(L,closing){
+  const blocks=(L.readingSections||[]).filter(b=>Boolean(b.closing)===closing);
+  return blocks.map(b=>{
+    if(b.fold) return `<details class="reading-block"><summary>${esc(b.heading)}</summary><p>${esc(b.text)}</p></details>`;
+    return `<section class="reading-block${b.context?' reading-context':''}"><h4>${esc(b.heading)}</h4><p>${esc(b.text)}</p></section>`;
+  }).join('');
+}
 function renderStudyDetail(s){
   if(studyComingSoon(s)) return renderComingSoon(s);
   if(s.format==='course') return renderCourse(s);
@@ -4735,22 +4759,25 @@ function renderStudyDetail(s){
   const lessons=s.lessons.map(L=>{
     const done=(p.completed||[]).includes(L.id);
     const note=(p.notes&&p.notes[L.id])|| (NOTES[`s|${s.id}|${L.id}`]||{}).text||'';
-    return `<article class="lesson" id="lesson-${esc(L.id)}">
+    return `<article class="lesson${L.readingSections?' reading-lesson':''}" id="lesson-${esc(L.id)}">
       <div class="chlab">${esc(T('st.chapter',{n:L.chapter??L.id}))}${done?`<span class="done"> · ${esc(dnT('completed'))}</span>`:''}</div>
       <h3>${esc(L.title)}</h3>
       <p class="study-meta">${esc(L.summary)}</p>
+      ${studySections(L,false)}
       <div class="label">${esc(T('st.keyVerses'))}</div>
       ${L.verses.map(v=>`<button type="button" class="vlink" data-sref="${esc(v.ref)}" data-shl="${esc((v.highlight||[]).map(h=>h.strong).filter(Boolean).join(','))}" data-swit="${esc((v.highlight||[]).map(h=>h.wit).find(Boolean)||'')}">
         <div class="r">${esc((()=>{ try{ return sgLabel(v.ref); }catch(e){ return v.ref.replace(/\./g,' '); } })())}${v.highlight&&v.highlight.length?` · ${(v.highlight.map(h=>h.label||h.strong).join(', '))}`:''}</div>
         <div class="n">${esc(v.note||'')}</div></button>${(v.highlight||[]).some(h=>h.strong)?`<div class="study-strongs">Strong's: ${(v.highlight||[]).filter(h=>h.strong).map(h=>strongLink(h.strong,plainStrong(h.strong))+(h.label?` <i>${esc(h.label)}</i>`:'')).join(' · ')}</div>`:''}`).join('')}
       <div class="label">${esc(dnT('reflect'))}</div>
       <ol class="qlist">${L.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+      ${studySections(L,true)}
       ${L.furtherReading?`<div class="note">${esc(T('st.further'))} ${esc(L.furtherReading)}</div>`:''}
       <div class="lesson-notes"><label class="label" for="sn-${esc(L.id)}">${esc(dnT('notesFor'))}</label>
         <textarea class="notebox" id="sn-${esc(L.id)}" data-snote="${esc(L.id)}" placeholder="${esc(dnT('ph'))}">${esc(note)}</textarea>
         <div class="btnrow"><button type="button" class="btn" data-save-snote="${esc(L.id)}">${esc(T('note.save'))}</button>
           <button type="button" class="btn" data-done-lesson="${esc(L.id)}">${esc(dnT(done?'markUndone':'markDone'))}</button>
-          <span class="saved" id="smsg-${esc(L.id)}"></span></div></div>
+          <span class="saved" id="smsg-${esc(L.id)}"></span>
+          ${L.readingSections?'<button type="button" class="textnav" data-cr-go="studyPath">All sessions ↑</button>':''}</div></div>
     </article>`;
   }).join('');
   const n=(p.completed||[]).length;
@@ -4758,14 +4785,16 @@ function renderStudyDetail(s){
     <button type="button" class="textnav" id="studyBack">${esc(dnT('back'))}</button>
     <h2>${esc(s.title)}</h2>
     <div class="study-meta">${esc(s.subtitle||'')}<br>${esc(s.author)}, <i>${esc(s.work)}</i> (${esc(s.publisher)}, ${s.year}). ${esc(s.viewpoint||'')}</div>
-    <p class="study-disc">${esc(s.disclaimer)} ${esc(s.tocSource||'')}</p>
+    <p class="study-disc">${esc(s.disclaimer)} ${s.lessons[0]?.readingSections?'':esc(s.tocSource||'')}</p>
     <div class="study-prog">${esc(dnT('prog',{n,m:s.lessons.length}))}</div>
     <div class="btnrow">
       <button type="button" class="btn" data-exp-study="md">${esc(dnT('expMd'))}</button>
       <button type="button" class="btn" data-exp-study="json">${esc(dnT('expJson'))}</button>
       <button type="button" class="btn" data-exp-study="print">${esc(dnT('expPrint'))}</button>
     </div>
+    ${s.lessons[0]?.readingSections?`<nav id="studyPath" class="study-path" aria-label="Sessions">${s.lessons.map(l=>`<button type="button" data-cr-go="lesson-${esc(l.id)}"><span>${p.completed.includes(l.id)?'✓':esc(l.id.padStart(2,'0'))}</span>${esc(l.shortTitle)}</button>`).join('')}</nav>`:''}
     ${lessons}
+    ${s.lessons[0]?.readingSections?`<details class="reading-block"><summary>Sources and further reading</summary><p>${esc(s.tocSource)}</p></details>`:''}
   </div>`;
 }
 // ---------- Courses: guided teaching studies with live verse cards (studies/<id>.json with format:'course') ----------
@@ -6974,13 +7003,15 @@ async function openStudy(id, lessonId){
     showTab('study'); renderComingSoon(STUDY); return;
   }
   await loadStudy(id); const p=studyProg(id);
+  const atStart=!lessonId && STUDY.lessons?.[0]?.readingSections;
   if(lessonId) p.current=lessonId;
   if(!p.current) p.current=(STUDY.lessons[0]||{}).id;
   saveStudyProg();
   showTab('study'); await renderStudyDetail(STUDY);
   const isC=STUDY&&STUDY.format==='course', tgt=lessonId||(isC&&!(p.completed||[]).length?'':p.current||'');
+  if(atStart){ scrollTo(0,0); return; }
   const cur=tgt?document.getElementById('lesson-'+tgt):null;
-  if(cur) setTimeout(()=>{ if(isC) sgScroll(cur,false); else cur.scrollIntoView({block:'start'}); },40);
+  if(cur) setTimeout(()=>{ if(isC||cur.classList.contains("reading-lesson")) sgScroll(cur,false); else cur.scrollIntoView({block:'start'}); },40);
   else if(isC) scrollTo(0,0);
 }
 const openStudiesBtn=$('#openStudies'); if(openStudiesBtn) openStudiesBtn.onclick=()=>{ STUDY=null; showTab('study'); };
@@ -7000,7 +7031,9 @@ $('#studyBody').addEventListener('click',e=>{
   if(e.target.closest('#dnQuizNext') && STUDY){ if(!DN_Q.answered) return; DN_Q.i++; dnQuizDraw(STUDY); return; }
   if(e.target.closest('#dnQuizRetry') && STUDY){ DN_Q={i:0,score:0,answered:false,study:STUDY.id}; dnQuizDraw(STUDY); return; }
   { const ans=e.target.closest('[data-dn-ans]'); if(ans && STUDY){ dnQuizAnswer(+ans.dataset.dnAns, STUDY); return; } }
-  { const g=e.target.closest('[data-cr-go]'); if(g){ const t=document.getElementById(g.dataset.crGo); if(t){ if(DN_P.on){ const slides=dnCollectSlides(); const i=slides.findIndex(el=>el===t||el.contains(t)); if(i>=0){ DN_P.i=i; dnApplyPresent(); if(t.classList.contains('sgv')){ t.classList.add('flash'); setTimeout(()=>t.classList.remove('flash'),1600);} return; } } sgScroll(t); if(t.classList.contains('sgv')){ t.classList.add('flash'); setTimeout(()=>t.classList.remove('flash'),1600); } } return; }
+  { const g=e.target.closest('[data-cr-go]'); if(g){ const t=document.getElementById(g.dataset.crGo); if(t){ if(g.closest('.study-path,.reading-lesson')){
+      t.tabIndex=-1; t.focus({preventScroll:true}); sgScroll(t,false); return;
+    } if(DN_P.on){ const slides=dnCollectSlides(); const i=slides.findIndex(el=>el===t||el.contains(t)); if(i>=0){ DN_P.i=i; dnApplyPresent(); if(t.classList.contains('sgv')){ t.classList.add('flash'); setTimeout(()=>t.classList.remove('flash'),1600);} return; } } sgScroll(t); if(t.classList.contains('sgv')){ t.classList.add('flash'); setTimeout(()=>t.classList.remove('flash'),1600); } } return; }
     const rd=e.target.closest('[data-cr-read]'); if(rd){ const q=sgParse(rd.dataset.crRead); HSP.goRef({b:q.b,c:q.c,v:String(q.v1)}); return; }
     const xr=e.target.closest('[data-cr-xref]'); if(xr){ const q=sgParse(xr.dataset.crXref); Promise.resolve(HSP.apply({tab:'conn',b:q.b,c:q.c,v:String(q.v1)})).then(()=>HSP.sync('push')); return; }
     const wd=e.target.closest('[data-cr-word]'); if(wd){ const ref=wd.dataset.crWord, q=sgParse(ref); let hl=[]; (STUDY&&STUDY.lessons||[]).forEach(L=>L.verses.forEach(v=>{ if(v.ref===ref) hl=v.s||[]; }));
@@ -7022,10 +7055,23 @@ $('#studyBody').addEventListener('click',e=>{
   const ex=e.target.closest('[data-exp-study]'); if(ex){ exportStudy(STUDY.id, ex.dataset.expStudy); return; }
   const dn=e.target.closest('[data-done-lesson]'); if(dn){
     const lid=dn.dataset.doneLesson, p=studyProg(STUDY.id);
+    if(STUDY.lessons[0]?.readingSections){
+      // Keep unsaved drafts in the DOM when toggling progress.
+      const box=dn.closest('article'), done=!p.completed.includes(lid);
+      p.completed=done?[...p.completed,lid]:p.completed.filter(id=>id!==lid);
+      p.current=lid; saveStudyProg();
+      dn.textContent=dnT(done?'markUndone':'markDone');
+      box.querySelector('.done')?.remove();
+      if(done){ const mark=document.createElement('span'); mark.className='done'; mark.textContent=' · '+dnT('completed'); box.querySelector('.chlab').append(mark); }
+      const wrap=box.closest('.study-wrap');
+      wrap.querySelector('.study-prog').textContent=dnT('prog',{n:p.completed.length,m:STUDY.lessons.length});
+      wrap.querySelectorAll('.study-path button').forEach(b=>{ if(b.dataset.crGo===box.id) b.querySelector('span').textContent=done?'✓':lid.padStart(2,'0'); });
+      return;
+    }
     const i=(p.completed||[]).indexOf(lid);
     if(i>=0) p.completed.splice(i,1); else p.completed.push(lid);
     p.current=lid; saveStudyProg();
-    Promise.resolve(renderStudyDetail(STUDY)).then(()=>{ const el=document.getElementById('lesson-'+lid); if(el){ if(STUDY.format==='course') sgScroll(el,false); else el.scrollIntoView({block:'start'}); } });
+    Promise.resolve(renderStudyDetail(STUDY)).then(()=>{ const el=document.getElementById('lesson-'+lid); if(el){ if(STUDY.format==='course'||el.classList.contains('reading-lesson')) sgScroll(el,false); else el.scrollIntoView({block:'start'}); } });
   }
 });
 window.__studies={openStudy,renderStudy,prog:()=>STUDY_PROG};
@@ -7292,6 +7338,7 @@ function studiesMarkdown(prog, studiesMeta){
       md+=`#### ${L.chapter?`Chapter ${L.chapter} — `:''}${L.title||('Lesson '+L.id)}\n\n`;
       md+=`Status: ${done.includes(L.id)?'completed':'not marked complete'}\n\n`;
       if(L.summary) md+=`${mdEsc(L.summary)}\n\n`;
+      if(L.readingSections) L.readingSections.forEach(b=>md+=`**${mdEsc(b.heading)}**\n\n${mdEsc(b.text)}\n\n`);
       if(L.verses&&L.verses.length){ md+='Key verses:\n'; L.verses.forEach(v=>md+=`- ${v.ref}${v.note?` — ${v.note}`:''}\n`); md+='\n'; }
       if(L.questions&&L.questions.length){ md+='Reflection questions:\n'; L.questions.forEach((q,i)=>md+=`${i+1}. ${q}\n`); md+='\n'; }
       const ans=(p.notes&&p.notes[L.id])||L.answers||''; if(ans) md+=`Your notes and answers:\n\n${mdEsc(ans)}\n\n`;
