@@ -1,6 +1,16 @@
 {
   "studies": [
     {
+      "id": "exodus-ten-plagues",
+      "title": "Who is the LORD? The ten plagues of Egypt",
+      "author": "Truth Church",
+      "work": "Exodus 1–15",
+      "publisher": "Codex Hive Labs",
+      "year": 2027,
+      "lessons": 10,
+      "file": "exodus-ten-plagues.json"
+    },
+    {
       "id": "oneness-of-god",
       "title": "The Oneness of God",
       "es_title": "La unicidad de Dios",
